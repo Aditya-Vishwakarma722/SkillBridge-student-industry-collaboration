@@ -13,428 +13,523 @@
     rel="stylesheet">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/design-system.css">
   <script src="js/theme.js"></script>
+
+  <style>
+    /* Minimalist Three-Block Portal Styles (Monochrome Black & White) */
+    .role-block {
+      position: relative;
+      outline: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Ambient Subtle Grid Pattern Overlay */
+    .role-grid-overlay {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    [data-theme="light"] .role-grid-overlay {
+      background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    }
+
+    /* Softened Light Mode Canvas & Overlays (Prevents excessive harsh white) */
+    [data-theme="light"] body,
+    [data-theme="light"] #main-login-container {
+      background-color: #dce2ea !important;
+      background-image: none !important;
+    }
+
+    [data-theme="light"] .role-overlay {
+      background: linear-gradient(to top, rgba(220, 226, 234, 0.78) 0%, rgba(220, 226, 234, 0.48) 50%, rgba(220, 226, 234, 0.78) 100%) !important;
+    }
+
+    [data-theme="light"] .role-block:hover .role-overlay {
+      background: linear-gradient(to top, rgba(220, 226, 234, 0.68) 0%, rgba(220, 226, 234, 0.34) 50%, rgba(220, 226, 234, 0.68) 100%) !important;
+    }
+
+    /* Clean Minimal Typography — Black & White */
+    .luminal-title {
+      font-family: 'Outfit', 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-shadow: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Subtle Highlight in Dark Mode on Hover (No deep glow) */
+    .role-block:hover .luminal-title {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.16) !important;
+      transform: scale(1.03);
+    }
+
+    /* Pure Bold Black in Light Mode */
+    [data-theme="light"] .luminal-title {
+      color: #000000 !important;
+      -webkit-text-fill-color: #000000 !important;
+      text-shadow: none !important;
+    }
+
+    [data-theme="light"] .role-block:hover .luminal-title {
+      color: #000000 !important;
+      -webkit-text-fill-color: #000000 !important;
+      text-shadow: none !important;
+      transform: scale(1.03);
+    }
+
+    /* Subhead Monochrome Transitions */
+    .role-subhead {
+      color: rgba(255, 255, 255, 0.55);
+      transition: color 0.3s ease, letter-spacing 0.3s ease;
+    }
+
+    .role-block:hover .role-subhead {
+      color: #ffffff !important;
+      letter-spacing: 0.36em;
+    }
+
+    [data-theme="light"] .role-subhead {
+      color: rgba(0, 0, 0, 0.52) !important;
+    }
+
+    [data-theme="light"] .role-block:hover .role-subhead {
+      color: #000000 !important;
+      letter-spacing: 0.36em;
+    }
+
+    /* Accent Line Transitions */
+    .role-accent-line {
+      background-color: rgba(255, 255, 255, 0.2);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .role-block:hover .role-accent-line {
+      width: 2.25rem !important; /* w-9 */
+      background-color: #ffffff !important;
+    }
+
+    [data-theme="light"] .role-accent-line {
+      background-color: rgba(0, 0, 0, 0.2) !important;
+    }
+
+    [data-theme="light"] .role-block:hover .role-accent-line {
+      width: 2.25rem !important;
+      background-color: #000000 !important;
+    }
+
+    /* Subtle, Natural Background Photography */
+    .role-bg-img {
+      filter: brightness(0.95);
+      transition: opacity 0.5s ease-out, transform 0.6s ease-out, filter 0.5s ease-out;
+    }
+
+    .role-block:hover .role-bg-img {
+      filter: brightness(1);
+    }
+
+    [data-theme="light"] .role-block img.role-bg-img {
+      opacity: 0.38 !important;
+      filter: brightness(0.95) contrast(0.95) !important;
+    }
+
+    [data-theme="light"] .role-block:hover img.role-bg-img {
+      opacity: 0.52 !important;
+      filter: brightness(0.95) contrast(1) !important;
+    }
+
+    /* Minimal Hairline Divider Between Roles (Uniform full screen length edge-to-edge, no deep glow) */
+    .role-glow-border {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      height: 100%;
+      width: 1px;
+      z-index: 25;
+      pointer-events: none;
+      background-color: rgba(255, 255, 255, 0.14);
+      box-shadow: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .role-block:hover .role-glow-border {
+      background-color: rgba(255, 255, 255, 0.32);
+      box-shadow: none;
+    }
+
+    @media (max-width: 767px) {
+      .role-glow-border {
+        right: 0;
+        left: 0;
+        top: auto;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+      }
+    }
+
+    /* Light Mode Overrides for Minimal Hairline Divider (No deep glow) */
+    [data-theme="light"] .role-glow-border {
+      background-color: rgba(0, 0, 0, 0.12) !important;
+      box-shadow: none !important;
+    }
+
+    [data-theme="light"] .role-block:hover .role-glow-border {
+      background-color: rgba(0, 0, 0, 0.30) !important;
+      box-shadow: none !important;
+    }
+
+    /* Smooth Active State (Monochrome) */
+    .role-block.is-active {
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9);
+    }
+
+    [data-theme="light"] .role-block.is-active {
+      box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Keep floating login brand logo strictly pill-shaped (override global header bar styles) */
+    #sb-login-header,
+    [data-theme="light"] #sb-login-header {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 9999px !important;
+    }
+
+    #sb-login-brand-capsule {
+      border-radius: 9999px !important;
+    }
+
+    /* Keep role panels crisp with sharp, uncurved edges */
+    #main-login-container,
+    .role-block,
+    .role-block > div,
+    .role-block .role-bg-img,
+    .role-block .role-overlay,
+    .role-block .role-grid-overlay,
+    .role-block .role-accent-line {
+      border-radius: 0 !important;
+    }
+
+    /* Minimal, sharp-edged theme switch button */
+    #sb-theme-widget-wrap {
+      bottom: 1.25rem !important;
+      right: 1.25rem !important;
+    }
+
+    #sb-theme-toggle-btn {
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 0 !important;
+      background: rgba(10, 10, 10, 0.78) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: none !important;
+    }
+
+    #sb-theme-toggle-btn:hover {
+      transform: none !important;
+      background: rgba(24, 24, 27, 0.92) !important;
+      border-color: rgba(255, 255, 255, 0.4) !important;
+      box-shadow: none !important;
+    }
+
+    #sb-theme-toggle-btn:active {
+      transform: scale(0.95) !important;
+    }
+
+    [data-theme="light"] #sb-theme-toggle-btn {
+      background: rgba(255, 255, 255, 0.85) !important;
+      border: 1px solid rgba(0, 0, 0, 0.16) !important;
+      box-shadow: none !important;
+    }
+
+    [data-theme="light"] #sb-theme-toggle-btn:hover {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.4) !important;
+      box-shadow: none !important;
+    }
+
+    #sb-theme-icon-stage {
+      display: none !important;
+    }
+
+    #sb-mode-badge {
+      position: static !important;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    #sb-mode-badge-icon {
+      font-size: 16px !important;
+      color: rgba(255, 255, 255, 0.8) !important;
+      font-weight: 400 !important;
+    }
+
+    [data-theme="light"] #sb-mode-badge-icon {
+      color: rgba(0, 0, 0, 0.8) !important;
+    }
+
+    #sb-theme-tooltip {
+      right: 44px !important;
+      border-radius: 0 !important;
+      padding: 0.3rem 0.6rem !important;
+      font-size: 0.7rem !important;
+      box-shadow: none !important;
+    }
+  </style>
 </head>
 
-<body class="min-h-screen flex flex-col justify-between bg-[#090d16] text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-white relative overflow-x-hidden">
+<body class="min-h-screen h-screen w-screen overflow-hidden bg-black dark:bg-black light:bg-white text-white dark:text-white light:text-black antialiased relative">
 
-  <!-- Ambient Institutional Grid & Subtle Precision Spotlight -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <!-- Precision Engineering Dot Matrix -->
-    <div class="absolute inset-0 opacity-[0.45]" style="background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px); background-size: 24px 24px;"></div>
-    <!-- Soft Top Vignette & Ambient Radial Light -->
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_75%_45%_at_50%_-5%,_rgba(99,102,241,0.12),_transparent_70%)]"></div>
-    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#090d16]/50 to-[#090d16]"></div>
-  </div>
-
-  <!-- Top Minimal Header (Matching Brand Logo) -->
-  <header class="w-full border-b border-white/[0.08] bg-[#090d16]/90 backdrop-blur-md sticky top-0 z-30 relative shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2.5 group transition-opacity hover:opacity-90">
-        <div class="relative w-8 h-8 flex items-center justify-center bg-white/[0.04] border border-white/[0.1] group-hover:border-indigo-400/50 rounded-[6px] transition-all">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M2 19H22" stroke="url(#sb-auth-logo)" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-auth-logo)" stroke-width="2" stroke-linecap="round"/>
-            <path d="M8 19V12M16 19V12" stroke="url(#sb-auth-logo)" stroke-width="1.6" stroke-dasharray="2 2"/>
-            <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-            <defs>
-              <linearGradient id="sb-auth-logo" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#818cf8"/>
-                <stop offset="0.5" stop-color="#c084fc"/>
-                <stop offset="1" stop-color="#38bdf8"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-indigo-400">Bridge</span></span>
-      </a>
-
-      <div class="flex items-center gap-2 text-xs text-slate-400">
-        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span class="hidden sm:inline font-mono">Enterprise Auth Gateway</span>
+  <!-- Centered Minimalist Brand Emblem & Watermark (Middle, Pure Monochrome) -->
+  <header id="sb-login-header" class="fixed top-6 sm:top-7 left-1/2 -translate-x-1/2 z-30 pointer-events-auto select-none">
+    <a href="index.html" class="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/60 dark:bg-black/60 light:bg-white/95 border border-white/15 dark:border-white/15 light:border-black/15 backdrop-blur-xl shadow-2xl hover:border-white/30 dark:hover:border-white/30 light:hover:border-black/30 transition-all duration-300 group" id="sb-login-brand-capsule">
+      <div class="w-4 h-4 flex items-center justify-center text-white dark:text-white light:text-black group-hover:scale-105 transition-transform">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Minimalist Architectural Diamond Bridge Vertex -->
+          <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/>
+          <circle cx="12" cy="18" r="1.5" fill="currentColor"/>
+        </svg>
       </div>
-    </div>
+      <span class="text-[11px] font-bold tracking-[0.32em] uppercase text-white dark:text-white light:text-black font-sans" id="sb-login-brand-text">
+        SkillBridge
+      </span>
+    </a>
   </header>
 
-  <!-- Main Centered Authentication Experience (Spacious, Uncluttered, Focused) -->
-  <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-12 sm:py-16 w-full relative z-10">
-    <div class="w-full max-w-[430px] space-y-6">
+  <!-- Three Equal Vertical Blocks (Full Screen, Pure Black & White) -->
+  <main class="w-full h-full flex flex-col md:flex-row relative z-10" id="main-login-container">
 
-      <!-- Context Welcome Header -->
-      <div class="text-center space-y-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-[11px] font-semibold text-indigo-300">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          <span>Official Placement &amp; Enterprise Portal</span>
-        </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Sign In to SkillBridge
-        </h1>
-        <p class="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed" id="login-role-desc">
-          Access assessments, skill vector matrix, and verified job drives
-        </p>
+    <!-- ======================================================== -->
+    <!-- BLOCK 1: INSTITUTE                                       -->
+    <!-- ======================================================== -->
+    <div 
+      id="role-institute"
+      role="button"
+      tabindex="0"
+      onclick="handleRoleClick('institute')"
+      onkeydown="if(event.key==='Enter'||event.key===' ') handleRoleClick('institute')"
+      class="role-block flex-1 relative flex items-center justify-center cursor-pointer group overflow-hidden transition-all duration-700 ease-out"
+      data-role="institute"
+      aria-label="Sign in as Institute"
+    >
+      <!-- Background Image & Soft Overlay -->
+      <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <img 
+          src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=1600&auto=format&fit=crop" 
+          alt="Institute Classroom"
+          class="role-bg-img w-full h-full object-cover object-center opacity-20 group-hover:opacity-35 scale-100 group-hover:scale-105"
+        />
+        <div class="role-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/80 group-hover:via-black/45 transition-all duration-500"></div>
+        <div class="role-grid-overlay absolute inset-0 pointer-events-none opacity-30"></div>
       </div>
 
-      <!-- Frosted Glass Authentication Card -->
-      <div class="sb-card p-6 sm:p-8 rounded-[12px] border border-white/[0.1] shadow-2xl space-y-5" style="background: rgba(15, 21, 35, 0.85); backdrop-filter: blur(20px); box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);">
-
-        <!-- Segmented Role Selector -->
-        <div class="grid grid-cols-3 gap-1 p-1 bg-black/40 border border-white/[0.08] rounded-[8px]">
-          <button type="button" id="tab-student" onclick="setRole('student')" class="py-1.5 text-xs font-semibold rounded-[6px] transition-all bg-white/[0.1] text-white border border-white/[0.15] shadow-xs">Student</button>
-          <button type="button" id="tab-company" onclick="setRole('company')" class="py-1.5 text-xs font-medium rounded-[6px] transition-all text-slate-400 hover:text-white border border-transparent">Company</button>
-          <button type="button" id="tab-institute" onclick="setRole('institute')" class="py-1.5 text-xs font-medium rounded-[6px] transition-all text-slate-400 hover:text-white border border-transparent">Institute</button>
-        </div>
-
-        <!-- Single Clean Login Form -->
-        <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
-          
-          <!-- Email Input (Fixed 2.75rem Padding, No Overlap) -->
-          <div class="space-y-1.5">
-            <label class="block text-xs font-medium text-slate-300" for="login-email">Email Address</label>
-            <div class="relative flex items-center">
-              <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px] pointer-events-none select-none z-10">mail</span>
-              <input type="email" id="login-email" required class="sb-input sb-input-icon-left rounded-[4px]" style="padding-left: 2.75rem !important; padding-right: 1rem !important; height: 42px;" placeholder="student@gmail.com" value="student@gmail.com" autocomplete="email">
-            </div>
-          </div>
-
-          <!-- Password Input (Fixed 2.75rem Padding, No Overlap) -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <label class="block text-xs font-medium text-slate-300" for="login-password">Password</label>
-              <button type="button" onclick="showPasswordHint()" class="text-[11px] text-slate-400 hover:text-slate-200 hover:underline">Demo password?</button>
-            </div>
-            <div class="relative flex items-center">
-              <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px] pointer-events-none select-none z-10">lock</span>
-              <input type="password" id="login-password" required class="sb-input sb-input-icon-left sb-input-icon-right rounded-[4px]" style="padding-left: 2.75rem !important; padding-right: 2.75rem !important; height: 42px;" placeholder="••••••••" value="123" autocomplete="current-password">
-              <button type="button" onclick="togglePasswordVisibility()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 p-1 flex items-center justify-center rounded-[3px] transition-colors z-10" title="Toggle password visibility">
-                <span class="material-symbols-outlined text-[18px]" id="pwd-icon">visibility</span>
-              </button>
-            </div>
-            <!-- Discreet password hint box (no popup alert) -->
-            <div id="pwd-hint" class="hidden text-[11px] text-indigo-300 bg-indigo-950/40 border border-indigo-500/30 p-2 rounded-[4px] flex items-center justify-between">
-              <span>Default demo password for all accounts is <strong>123</strong>.</span>
-              <button type="button" onclick="hidePasswordHint()" class="text-slate-400 hover:text-white text-xs">&times;</button>
-            </div>
-          </div>
-
-          <!-- Remember Me & Role Badge -->
-          <div class="flex items-center justify-between text-xs pt-0.5">
-            <label class="flex items-center gap-2 text-slate-400 cursor-pointer select-none">
-              <input type="checkbox" id="remember-me" checked class="rounded-[2px] bg-white/[0.04] border-white/[0.15]">
-              <span>Remember credentials</span>
-            </label>
-            <span id="role-tag" class="sb-badge sb-badge-blue text-[10px]">Student Workspace</span>
-          </div>
-
-          <!-- Error Alert (Hidden by default) -->
-          <div id="login-error" class="hidden p-2.5 bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs rounded-[4px] flex items-center gap-2">
-            <span class="material-symbols-outlined text-[16px]">error</span>
-            <span id="login-error-text">Authentication failed</span>
-          </div>
-
-          <!-- Submit Button -->
-          <button type="submit" id="login-btn" class="w-full sb-btn sb-btn-primary py-2.5 text-xs font-semibold flex items-center justify-center gap-2 rounded-[4px]">
-            <span id="login-btn-text">Sign In to Student Portal</span>
-            <span class="material-symbols-outlined text-sm">arrow_forward</span>
-          </button>
-        </form>
-
-        <!-- Card Footer -->
-        <div class="pt-3.5 border-t border-white/[0.08] text-center space-y-1.5">
-          <p class="text-[11px] text-slate-400">
-            Need institutional onboarding? <a href="mailto:placement@apexuniv.edu" class="text-indigo-400 hover:underline">Contact Placement Office</a>.
-          </p>
-        </div>
-
+      <!-- Minimal Centered Content (Black & White, Bold Luminal Font) -->
+      <div class="relative z-10 flex flex-col items-center justify-center text-center p-6 sm:p-8 select-none transition-transform duration-500 group-hover:-translate-y-1">
+        <span class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
+          Sign in as
+        </span>
+        <h2 class="role-title luminal-title text-2xl sm:text-3xl md:text-[32px] lg:text-[38px] mt-3.5 sm:mt-4">
+          Institute
+        </h2>
+        <div class="role-accent-line mt-3.5 sm:mt-4 w-6 h-[1.5px]"></div>
       </div>
 
+      <!-- Thin Deep Glow Line (Divider to Student) -->
+      <div class="role-glow-border" aria-hidden="true"></div>
     </div>
+
+    <!-- ======================================================== -->
+    <!-- BLOCK 2: STUDENT (MIDDLE)                                -->
+    <!-- ======================================================== -->
+    <div 
+      id="role-student"
+      role="button"
+      tabindex="0"
+      onclick="handleRoleClick('student')"
+      onkeydown="if(event.key==='Enter'||event.key===' ') handleRoleClick('student')"
+      class="role-block flex-1 relative flex items-center justify-center cursor-pointer group overflow-hidden transition-all duration-700 ease-out"
+      data-role="student"
+      aria-label="Sign in as Student"
+    >
+      <!-- Background Image & Soft Overlay -->
+      <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <img 
+          src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop" 
+          alt="Student Study Desk"
+          class="role-bg-img w-full h-full object-cover object-center opacity-20 group-hover:opacity-35 scale-100 group-hover:scale-105"
+        />
+        <div class="role-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/80 group-hover:via-black/45 transition-all duration-500"></div>
+        <div class="role-grid-overlay absolute inset-0 pointer-events-none opacity-30"></div>
+      </div>
+
+      <!-- Minimal Centered Content (Black & White, Bold Luminal Font) -->
+      <div class="relative z-10 flex flex-col items-center justify-center text-center p-6 sm:p-8 select-none transition-transform duration-500 group-hover:-translate-y-1">
+        <span class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
+          Sign in as
+        </span>
+        <h2 class="role-title luminal-title text-2xl sm:text-3xl md:text-[32px] lg:text-[38px] mt-3.5 sm:mt-4">
+          Student
+        </h2>
+        <div class="role-accent-line mt-3.5 sm:mt-4 w-6 h-[1.5px]"></div>
+      </div>
+
+      <!-- Thin Deep Glow Line (Divider to Company) -->
+      <div class="role-glow-border" aria-hidden="true"></div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- BLOCK 3: COMPANY                                         -->
+    <!-- ======================================================== -->
+    <div 
+      id="role-company"
+      role="button"
+      tabindex="0"
+      onclick="handleRoleClick('company')"
+      onkeydown="if(event.key==='Enter'||event.key===' ') handleRoleClick('company')"
+      class="role-block flex-1 relative flex items-center justify-center cursor-pointer group overflow-hidden transition-all duration-700 ease-out"
+      data-role="company"
+      aria-label="Sign in as Company"
+    >
+      <!-- Background Image & Soft Overlay -->
+      <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <img 
+          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1600&auto=format&fit=crop" 
+          alt="Company Office Workspace"
+          class="role-bg-img w-full h-full object-cover object-center opacity-20 group-hover:opacity-35 scale-100 group-hover:scale-105"
+        />
+        <div class="role-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/80 group-hover:via-black/45 transition-all duration-500"></div>
+        <div class="role-grid-overlay absolute inset-0 pointer-events-none opacity-30"></div>
+      </div>
+
+      <!-- Minimal Centered Content (Black & White, Bold Luminal Font) -->
+      <div class="relative z-10 flex flex-col items-center justify-center text-center p-6 sm:p-8 select-none transition-transform duration-500 group-hover:-translate-y-1">
+        <span class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
+          Sign in as
+        </span>
+        <h2 class="role-title luminal-title text-2xl sm:text-3xl md:text-[32px] lg:text-[38px] mt-3.5 sm:mt-4">
+          Company
+        </h2>
+        <div class="role-accent-line mt-3.5 sm:mt-4 w-6 h-[1.5px]"></div>
+      </div>
+    </div>
+
   </main>
 
-  <!-- Floating Demo Login Widget (Positioned above footer so footer links remain fully visible) -->
-  <aside class="fixed bottom-20 right-5 sm:right-6 z-40" aria-label="Demo Login Section">
-    
-    <!-- Collapsed Floating Capsule Pill (Visible by default) -->
-    <button id="demo-widget-pill" onclick="toggleDemoWidget()" class="flex items-center gap-2 px-3.5 py-2 bg-[#0d1220]/95 hover:bg-[#131b2e] border border-white/[0.15] hover:border-indigo-500/50 text-xs font-semibold text-slate-200 rounded-full shadow-2xl transition cursor-pointer">
-      <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-      <span>Demo Accounts</span>
-      <span class="material-symbols-outlined text-[16px] text-slate-400">expand_less</span>
-    </button>
-
-    <!-- Expanded Floating Card (Hidden by default, opens when tapping pill) -->
-    <div id="demo-widget-content" class="hidden sb-card p-3.5 rounded-[6px] border border-white/[0.12] shadow-2xl space-y-2.5 w-[300px]" style="background: rgba(13, 18, 32, 0.96); backdrop-filter: blur(20px);">
-      <div class="flex items-center justify-between pb-2 border-b border-white/[0.08]">
-        <div class="flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-          <span class="text-xs font-semibold text-slate-200">Demo Login Access</span>
-        </div>
-        <button type="button" onclick="toggleDemoWidget()" class="text-slate-400 hover:text-white p-0.5" title="Close demo panel">
-          <span class="material-symbols-outlined text-[16px]">close</span>
-        </button>
-      </div>
-      <p class="text-[11px] text-slate-400 leading-snug">
-        Explore internal platform features with 1 click:
-      </p>
-      <div class="space-y-1.5">
-        <!-- Student Demo -->
-        <button onclick="enterAs('student@gmail.com', 'student', 'Student_Interface/Portal-Dashboard.html')" class="w-full px-2.5 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] flex items-center justify-between text-left transition group">
-          <div class="flex items-center gap-2">
-            <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=60&auto=format&fit=crop&q=80" class="w-6 h-6 object-cover rounded-[3px] border border-white/[0.1]" alt="Rahul Sharma">
-            <div>
-              <div class="text-xs font-medium text-slate-200 group-hover:text-white">Rahul Sharma</div>
-              <div class="text-[10px] text-slate-400">Student &bull; Java Track</div>
-            </div>
-          </div>
-          <span class="material-symbols-outlined text-[16px] text-slate-400 group-hover:text-white">arrow_forward</span>
-        </button>
-
-        <!-- Company Demo -->
-        <button onclick="enterAs('company@gmail.com', 'company', 'Company_Interface/index.html')" class="w-full px-2.5 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] flex items-center justify-between text-left transition group">
-          <div class="flex items-center gap-2">
-            <div class="w-6 h-6 bg-white/[0.05] border border-white/[0.1] rounded-[3px] flex items-center justify-center text-slate-300">
-              <span class="material-symbols-outlined text-[15px]">corporate_fare</span>
-            </div>
-            <div>
-              <div class="text-xs font-medium text-slate-200 group-hover:text-white">ABC Tech Corp</div>
-              <div class="text-[10px] text-slate-400">Corporate Recruiter</div>
-            </div>
-          </div>
-          <span class="material-symbols-outlined text-[16px] text-slate-400 group-hover:text-white">arrow_forward</span>
-        </button>
-
-        <!-- Institute Demo -->
-        <button onclick="enterAs('institute@gmail.com', 'institute', 'Institute_Interface/index.html')" class="w-full px-2.5 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] flex items-center justify-between text-left transition group">
-          <div class="flex items-center gap-2">
-            <div class="w-6 h-6 bg-white/[0.05] border border-white/[0.1] rounded-[3px] flex items-center justify-center text-slate-300">
-              <span class="material-symbols-outlined text-[15px]">account_balance</span>
-            </div>
-            <div>
-              <div class="text-xs font-medium text-slate-200 group-hover:text-white">Apex Institute of Tech</div>
-              <div class="text-[10px] text-slate-400">Placement Cell</div>
-            </div>
-          </div>
-          <span class="material-symbols-outlined text-[16px] text-slate-400 group-hover:text-white">arrow_forward</span>
-        </button>
-      </div>
+  <!-- Minimal Role Selection Feedback Toast (Non-intrusive notification on tap, Black & White) -->
+  <div 
+    id="role-feedback-toast" 
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 transition-all duration-500 opacity-0 pointer-events-none translate-y-3 select-none"
+  >
+    <div class="flex items-center gap-3 px-4 py-2.5 rounded-full bg-black/95 dark:bg-black/95 light:bg-white text-xs text-white dark:text-white light:text-black border border-white/20 dark:border-white/20 light:border-black/20 shadow-2xl backdrop-blur-md" id="role-feedback-box">
+      <span class="w-2 h-2 rounded-full bg-white dark:bg-white light:bg-black animate-pulse" id="toast-indicator"></span>
+      <span id="toast-message" class="font-medium tracking-wide">Institute selected</span>
+      <span class="text-white/40 dark:text-white/40 light:text-black/40">&bull;</span>
+      <button 
+        id="toast-enter-btn" 
+        onclick="enterSelectedRole()" 
+        class="text-white dark:text-white light:text-black font-semibold hover:underline flex items-center gap-1 transition-colors"
+      >
+        <span>Continue &rarr;</span>
+      </button>
     </div>
-  </aside>
-
-  <!-- Clean Minimal Footer -->
-  <footer class="w-full border-t border-white/[0.08] bg-[#080e1c]/90 py-4 relative z-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <div>
-        <strong class="text-slate-200 font-medium">SkillBridge</strong> &bull; Enterprise Academic &amp; Industry Collaboration Platform
-      </div>
-      <div class="flex items-center gap-4 text-[11px]">
-        <a href="mailto:placement@apexuniv.edu" class="hover:text-slate-200 transition">Contact Placement Office</a>
-        <span>&bull;</span>
-        <span>Version 7.1</span>
-      </div>
-    </div>
-  </footer>
+  </div>
 
   <script src="js/store.js"></script>
   <script>
-    let currentRole = 'student';
+    let activeSelectedRole = null;
+    let toastTimeout = null;
 
-    const roleConfig = {
-      student: {
-        name: 'Rahul Sharma',
-        email: 'student@gmail.com',
-        desc: 'Access assessments, skill vector matrix, and verified job drives',
-        btnText: 'Sign In to Student Portal',
-        badgeText: 'Student Workspace',
-        badgeClass: 'sb-badge sb-badge-blue text-[10px]',
-        redirectUrl: 'Student_Interface/Portal-Dashboard.html'
-      },
-      company: {
-        name: 'ABC Tech Corp',
-        email: 'company@gmail.com',
-        desc: 'Manage job postings, set minimum skill gating, and recruit talent',
-        btnText: 'Sign In to Company Console',
-        badgeText: 'Company Console',
-        badgeClass: 'sb-badge sb-badge-emerald text-[10px]',
-        redirectUrl: 'Company_Interface/index.html'
-      },
-      institute: {
-        name: 'Apex Institute of Technology',
-        email: 'institute@gmail.com',
-        desc: 'Track cohort readiness, department benchmarks, and placements',
-        btnText: 'Sign In to Institute Console',
-        badgeText: 'Institute Console',
-        badgeClass: 'sb-badge sb-badge-amber text-[10px]',
-        redirectUrl: 'Institute_Interface/index.html'
-      }
+    const rolePaths = {
+      institute: 'Institute_Interface/index.html',
+      student: 'Student_Interface/Portal-Dashboard.html',
+      company: 'Company_Interface/index.html'
     };
 
-    function setRole(role, preserveCustomEmail) {
-      currentRole = role;
-      const cfg = roleConfig[role];
+    const roleNames = {
+      institute: 'Institute',
+      student: 'Student',
+      company: 'Company'
+    };
 
-      // Update Tab Styles
-      ['student', 'company', 'institute'].forEach(r => {
-        const tab = document.getElementById('tab-' + r);
-        if (tab) {
-          if (r === role) {
-            tab.className = 'py-1.5 text-xs font-semibold rounded-[6px] transition-all bg-white/[0.1] text-white border border-white/[0.15] shadow-xs';
-          } else {
-            tab.className = 'py-1.5 text-xs font-medium rounded-[6px] transition-all text-slate-400 hover:text-white border border-transparent';
-          }
+    /**
+     * Tapping on a role stores the role and prepares for login styling
+     */
+    function handleRoleClick(role) {
+      activeSelectedRole = role;
+
+      // Persist selection
+      try {
+        localStorage.setItem('sb_selected_role', role);
+        if (window.SkillBridgeStore) {
+          window.SkillBridgeStore.setRole(role);
+        }
+      } catch (e) {}
+
+      // Visual active highlight on the tapped block
+      document.querySelectorAll('.role-block').forEach(b => {
+        if (b.getAttribute('data-role') === role) {
+          b.classList.add('is-active');
+        } else {
+          b.classList.remove('is-active');
         }
       });
 
-      // Update Inputs & Labels
-      const emailInput = document.getElementById('login-email');
-      if (emailInput) {
-        if (!preserveCustomEmail || !emailInput.value || Object.values(roleConfig).some(c => c.email === emailInput.value)) {
-          emailInput.value = cfg.email;
-        }
-        emailInput.placeholder = cfg.email;
-      }
+      // Dispatch custom event for extensible login style integrations
+      window.dispatchEvent(new CustomEvent('sb-role-select', { 
+        detail: { 
+          role, 
+          name: roleNames[role],
+          targetUrl: rolePaths[role] 
+        } 
+      }));
 
-      const descEl = document.getElementById('login-role-desc');
-      if (descEl) descEl.textContent = cfg.desc;
-
-      const btnTextEl = document.getElementById('login-btn-text');
-      if (btnTextEl) btnTextEl.textContent = cfg.btnText;
-
-      const badge = document.getElementById('role-tag');
-      if (badge) {
-        badge.className = cfg.badgeClass;
-        badge.textContent = cfg.badgeText;
-      }
-
-      hideError();
-      hidePasswordHint();
-
-      // Smooth fade transition between role tabs
-      const form = document.getElementById('login-form');
-      if (form) {
-        form.style.animation = 'none';
-        form.offsetHeight;
-        form.style.animation = 'sb-tab-fade 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards';
-      }
+      // Show minimal feedback toast
+      showRoleFeedback(role);
     }
 
-    function fillRoleDemo(role) {
-      setRole(role);
-      const pwd = document.getElementById('login-password');
-      if (pwd) pwd.value = '123';
+    function showRoleFeedback(role) {
+      const toast = document.getElementById('role-feedback-toast');
+      const msg = document.getElementById('toast-message');
+      const btn = document.getElementById('toast-enter-btn');
+      if (!toast || !msg) return;
+
+      const name = roleNames[role] || role;
+      msg.textContent = `${name} selected`;
+      if (btn) btn.innerHTML = `<span>Enter ${name} &rarr;</span>`;
+
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+      toast.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      }, 6000);
     }
 
-    function togglePasswordVisibility() {
-      const pwd = document.getElementById('login-password');
-      const icon = document.getElementById('pwd-icon');
-      if (!pwd || !icon) return;
-      if (pwd.type === 'password') {
-        pwd.type = 'text';
-        icon.textContent = 'visibility_off';
-      } else {
-        pwd.type = 'password';
-        icon.textContent = 'visibility';
+    function enterSelectedRole() {
+      if (activeSelectedRole && rolePaths[activeSelectedRole]) {
+        window.location.href = rolePaths[activeSelectedRole];
       }
     }
-
-    function showPasswordHint() {
-      const hintBox = document.getElementById('pwd-hint');
-      if (hintBox) hintBox.classList.toggle('hidden');
-    }
-
-    function hidePasswordHint() {
-      const hintBox = document.getElementById('pwd-hint');
-      if (hintBox) hintBox.classList.add('hidden');
-    }
-
-    function showError(msg) {
-      const errBox = document.getElementById('login-error');
-      const errText = document.getElementById('login-error-text');
-      if (errBox && errText) {
-        errText.textContent = msg;
-        errBox.classList.remove('hidden');
-      }
-    }
-
-    function hideError() {
-      const errBox = document.getElementById('login-error');
-      if (errBox) errBox.classList.add('hidden');
-    }
-
-    function handleLoginSubmit(event) {
-      if (event) event.preventDefault();
-      hideError();
-
-      const emailEl = document.getElementById('login-email');
-      const pwdEl = document.getElementById('login-password');
-      const email = emailEl ? emailEl.value.trim() : '';
-      const password = pwdEl ? pwdEl.value : '';
-
-      if (!email) {
-        showError('Please enter an email address.');
-        return;
-      }
-
-      // Check remember me checkbox
-      const rememberCheckbox = document.getElementById('remember-me');
-      if (rememberCheckbox && rememberCheckbox.checked) {
-        try {
-          localStorage.setItem('sb_remembered_user', JSON.stringify({ email, role: currentRole }));
-        } catch(e) {}
-      }
-
-      if (window.SkillBridgeStore) {
-        const res = window.SkillBridgeStore.login(email, password, currentRole);
-        const loggedUser = (res && res.user) ? res.user : res;
-
-        if (loggedUser && (loggedUser.id || loggedUser.role)) {
-          const targetRole = loggedUser.role || currentRole;
-          const redirectUrl = roleConfig[targetRole] ? roleConfig[targetRole].redirectUrl : roleConfig[currentRole].redirectUrl;
-          window.location.href = redirectUrl;
-          return;
-        } else if (res && res.success === false) {
-          showError(res.message || 'Authentication failed. Please check credentials.');
-          return;
-        }
-      }
-
-      // Fallback redirection
-      const fallbackUrl = roleConfig[currentRole].redirectUrl;
-      window.location.href = fallbackUrl;
-    }
-
-    function enterAs(email, role, redirectUrl) {
-      if (window.SkillBridgeStore) {
-        window.SkillBridgeStore.login(email, role);
-      }
-      window.location.href = redirectUrl;
-    }
-
-    function toggleDemoWidget() {
-      const content = document.getElementById('demo-widget-content');
-      const pill = document.getElementById('demo-widget-pill');
-      if (content && pill) {
-        content.classList.toggle('hidden');
-        pill.classList.toggle('hidden');
-      }
-    }
-
-    // Restore saved login if available
-    document.addEventListener('DOMContentLoaded', () => {
-      try {
-        const saved = localStorage.getItem('sb_remembered_user');
-        if (saved) {
-          const data = JSON.parse(saved);
-          if (data && data.role && roleConfig[data.role]) {
-            setRole(data.role, true);
-            if (data.email) {
-              const emailInput = document.getElementById('login-email');
-              if (emailInput) emailInput.value = data.email;
-            }
-          }
-        }
-      } catch(e) {}
-    });
   </script>
 </body>
 
