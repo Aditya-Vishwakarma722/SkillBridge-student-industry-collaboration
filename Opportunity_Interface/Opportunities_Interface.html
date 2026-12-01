@@ -233,7 +233,7 @@
           const met = userScore >= req;
           skillBadges += `
             <span class="text-[10px] px-2 py-0.5 ${met ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-200' : 'bg-[#0e1629] text-slate-300 border border-white/[0.08]'}">
-              ${sk}: ${req} pts ${met ? '✓' : ''}
+              ${sk}: ${req} ${met ? '✓' : ''}
             </span>
           `;
         }
@@ -311,7 +311,7 @@
         div.innerHTML = `
           <div class="flex items-center justify-between text-xs">
             <span class="font-semibold text-white">${gap.skill}</span>
-            <span class="text-amber-400 font-mono font-medium">Deficit: -${gap.gap} pts</span>
+            <span class="text-amber-400 font-mono font-medium">Deficit: -${gap.gap}</span>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-400">
             <span>Your Score: <strong class="text-slate-100">${gap.currentScore}</strong></span>

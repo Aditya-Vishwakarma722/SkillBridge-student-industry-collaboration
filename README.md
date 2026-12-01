@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Enterprise%20Edition-4F46E5?style=for-the-badge" alt="Enterprise Edition" />
   <img src="https://img.shields.io/badge/Theme-Smart%20Automation-059669?style=for-the-badge" alt="Theme: Smart Automation" />
-  <img src="https://img.shields.io/badge/Architecture-Standardized%201000--Point%20Vector-7C3AED?style=for-the-badge" alt="1000-Point Vector" />
+  <img src="https://img.shields.io/badge/Architecture-Uncapped%20Skill%20Vector-7C3AED?style=for-the-badge" alt="Uncapped Skill Vector" />
   <img src="https://img.shields.io/badge/Status-Fully%20Rebuilt%20%26%20Operational-10B981?style=for-the-badge" alt="Status: Operational" />
 </p>
 
@@ -20,9 +20,9 @@
 Traditional job portals rely on self-reported resumes and unverified keyword matching, leading to high noise, resume fraud, and severe mismatches between academic curricula and industry hiring thresholds.
 
 SkillBridge solves this challenge with an automated, multi-stakeholder ecosystem:
-1. **Standardized 1000-Point Skill Vector System**: Every technical competency (Java, SQL, Spring Boot, React, Python, Git, DSA, Cloud, etc.) is quantified on a normalized 0 to 1000 point scale calibrated through anti-cheated assessments and verified platform footprints.
-2. **Academic Integrity & AI Proctoring Engine**: Enforces two-factor timers (visible exam countdown + background dwell tracker), real-time face orientation simulation, window-blur / tab-switch detection (-50 pt deduction per violation, auto-termination on 3 strikes), and copy-paste blocking.
-3. **Automated Matchmaking Gate**: Direct 1-click eligibility calculation comparing candidate vectors against company-mandated minimum thresholds. If eligible, candidates take a proctored company screening test (&ge; 15/20) to deliver verified resumes directly to employers. If a deficit exists, an actionable point gap breakdown and curated learning sprint are generated.
+1. **Uncapped Skill Vector System**: Every technical competency (Java, SQL, Spring Boot, React, Python, Git, DSA, Cloud, etc.) is quantified on an open-ended scale calibrated through anti-cheated assessments and verified platform footprints.
+2. **Academic Integrity & AI Proctoring Engine**: Enforces two-factor timers (visible exam countdown + background dwell tracker), real-time face orientation simulation, window-blur / tab-switch detection (-50 deduction per violation, auto-termination on 3 strikes), and copy-paste blocking.
+3. **Automated Matchmaking Gate**: Direct 1-click eligibility calculation comparing candidate vectors against company-mandated minimum thresholds. If eligible, candidates take a proctored company screening test (&ge; 15/20) to deliver verified resumes directly to employers. If a deficit exists, an actionable gap breakdown and curated learning sprint are generated.
 4. **Institutional Analytics Console**: Academic placement cells track cohort competency distributions, department performance comparisons (CSE vs IT vs ECE), placement conversion rates, and student intervention requirements.
 5. **Verifiable Credential Portfolio**: Tamper-proof, cryptographically verifiable certificate registry with unique credential identifiers.
 
@@ -77,7 +77,7 @@ SkillBridge/
 │
 ├── Student_Interface/
 │   ├── Portal-Dashboard.html                # Student Command Center & Metrics
-│   ├── Skills_Overview.html                 # 1000-Point Vector Matrix & Career Gate
+│   ├── Skills_Overview.html                 # Uncapped Vector Matrix & Career Gate
 │   ├── Activities_Interface.html            # Verified GitHub & LeetCode Sync Engine
 │   ├── Certificates_Interface.html          # Verifiable Credential Portfolio
 │   ├── My_Applications.html                 # Hiring Pipeline & Proctored Screening Modal
@@ -120,16 +120,16 @@ SkillBridge/
 
 ## 4. Key Workflows & Features
 
-### A. The 1000-Point Skill Vector Standard
-- **Tier 1 (700 - 1000 pts)**: Industry Ready. Direct qualification for top-tier corporate drives without skill bridge requirements.
-- **Tier 2 (600 - 699 pts)**: Proficient / Near Threshold. Minor point deficit (50-80 pts). Enrolled in targeted sprint modules.
-- **Tier 3 (< 600 pts)**: Upskill Required. Enrolled in academic laboratory bridge programs.
+### A. The Uncapped Skill Vector Standard
+- **Tier 1 (&ge; 700)**: Industry Ready. Direct qualification for top-tier corporate drives without skill bridge requirements.
+- **Tier 2 (600 - 699)**: Proficient / Near Threshold. Minor deficit (50-80). Enrolled in targeted sprint modules.
+- **Tier 3 (< 600)**: Upskill Required. Enrolled in academic laboratory bridge programs.
 
 ### B. Two-Factor Timer & Proctoring Protocol
 - **Factor 1 (Exam Clock)**: Visible 20:00 countdown timer with warnings.
 - **Factor 2 (Question Dwell)**: Background per-question dwell monitoring. Flags rapid-guessing or bot automation.
 - **Academic Integrity Safeguards**:
-  - Tab switch / window blur triggers immediate strike and -50 points deduction.
+  - Tab switch / window blur triggers immediate strike and -50 deduction.
   - 3 strikes automatically terminates and invalidates the exam attempt.
   - Copy-paste prevention across question and answer elements.
   - Webcam face alignment verification.
@@ -140,7 +140,7 @@ SkillBridge/
 - Direct 1-click Proctored Screening Test (&ge; 15/20) forwards verified profile and resume to employer.
 
 ### D. Verified Platform Activity Integration
-- Automated algorithmic calibration for GitHub (commits, pull requests, repositories) and LeetCode (problems solved, acceptance rate) into verified platform boost points.
+- Automated algorithmic calibration for GitHub (commits, pull requests, repositories) and LeetCode (problems solved, acceptance rate) into verified platform boosts.
 
 ---
 

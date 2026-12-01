@@ -1,6 +1,6 @@
 ﻿/**
  * SkillBridge — Central Real-Time State Management Store v4.0
- * 1000-Point Skill Vector System + Verified Platform Activities Engine
+ * Uncapped Skill Vector System + Verified Platform Activities Engine
  * Problem Statement: Enterprise Academic & Industry Collaboration Platform
  */
 (function (window) {
@@ -41,7 +41,7 @@
     const ghStreak = 60 + (absHash % 120);
     const ghPushes = 450 + (absHash % 850);
     const ghRepos = 12 + (absHash % 18);
-    const ghScore = Math.min(300, Math.round(140 + (ghStreak * 0.35) + (ghPushes * 0.035) + (ghRepos * 1.5)));
+    const ghScore = Math.round(140 + (ghStreak * 0.35) + (ghPushes * 0.035) + (ghRepos * 1.5));
 
     const lcSolved = 250 + (absHash % 300);
     const lcEasy = Math.round(lcSolved * 0.38);
@@ -49,13 +49,13 @@
     const lcHard = lcSolved - lcEasy - lcMedium;
     const lcStreak = 30 + (absHash % 80);
     const lcRating = 1650 + (absHash % 350);
-    const lcScore = Math.min(300, Math.round(130 + (lcSolved * 0.18) + (lcStreak * 0.4) + ((lcRating - 1500) * 0.1)));
+    const lcScore = Math.round(130 + (lcSolved * 0.18) + (lcStreak * 0.4) + ((lcRating - 1500) * 0.1));
 
     const hrSolved = 120 + (absHash % 150);
     const hrStreak = 25 + (absHash % 50);
-    const hrScore = Math.min(250, Math.round(100 + (hrSolved * 0.35) + (hrStreak * 0.5)));
+    const hrScore = Math.round(100 + (hrSolved * 0.35) + (hrStreak * 0.5));
 
-    const totalScore = Math.min(1000, ghScore + lcScore + hrScore);
+    const totalScore = ghScore + lcScore + hrScore;
 
     return {
       totalScore,
@@ -68,8 +68,7 @@
         repoCount: ghRepos,
         recentPushes: `${12 + (absHash % 15)} commits this week`,
         topLanguages: ['Java', 'Spring Boot', 'TypeScript', 'SQL'],
-        score: ghScore,
-        maxScore: 300
+        score: ghScore
       },
       leetcode: {
         username: lc,
@@ -80,8 +79,7 @@
         streak: lcStreak,
         contestRating: lcRating,
         ranking: `Top ${((absHash % 5) + 3).toFixed(1)}%`,
-        score: lcScore,
-        maxScore: 300
+        score: lcScore
       },
       hackerrank: {
         username: hr,
@@ -89,8 +87,7 @@
         streak: hrStreak,
         badges: '5★ Problem Solving, 5★ Java, 4★ SQL',
         rank: 'Gold Specialist',
-        score: hrScore,
-        maxScore: 250
+        score: hrScore
       }
     };
   }
@@ -296,7 +293,7 @@
                 if (std.skills) {
                   for (const k in std.skills) {
                     if (std.skills[k] <= 100 && k !== 'violations') {
-                      std.skills[k] = Math.min(1000, std.skills[k] * 10);
+                      std.skills[k] = std.skills[k] * 10;
                     }
                   }
                   if (std.skills['Java'] !== undefined && std.skills['Java Development'] === undefined) {
@@ -558,7 +555,8 @@
       const student = state.students.find(s => s.id === currentStd.id);
       if (student) {
         if (!student.skills) student.skills = {};
-        student.skills[skillName] = Math.min(1000, Math.max(0, parseInt(newScore, 10)));
+        const parsedScore = parseInt(newScore, 10);
+        student.skills[skillName] = Math.max(0, isNaN(parsedScore) ? 0 : parsedScore);
         if (skillName.endsWith(' Development')) {
           delete student.skills[skillName.replace(' Development', '')];
         } else if (student.skills[skillName + ' Development'] !== undefined) {
@@ -568,6 +566,17 @@
         return true;
       }
       return false;
+    }
+
+    addSkillScore(skillName, delta) {
+      if (!skillName) return false;
+      const parsedDelta = parseInt(delta, 10);
+      if (isNaN(parsedDelta)) return false;
+      const currentStd = this.getCurrentStudent();
+      const currentScore = (currentStd && currentStd.skills && typeof currentStd.skills[skillName] === 'number')
+        ? currentStd.skills[skillName]
+        : 0;
+      return this.updateSkillScore(skillName, Math.max(0, currentScore + parsedDelta));
     }
 
     syncPlatformActivities(platforms) {

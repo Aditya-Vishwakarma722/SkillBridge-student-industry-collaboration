@@ -1,6 +1,6 @@
 /**
  * SkillBridge - Standardized Unified Assessment Engine v7.5
- * All-In-One Unified Exam: 20 Theory Vectors (400 pts) + 5 Coding Problems (600 pts)
+ * All-In-One Unified Exam: 20 Theory Vectors + 5 Coding Problems
  * Omnipresent Navigator Sidebar for instant jumping to any question or coding problem
  * Refined Domain Selection Pop-Up Window (Category Filter Pills, Search Bar Removed)
  * Strict Domain Isolation & Continuous Shuffling / Freshness on every attempt
@@ -1143,7 +1143,7 @@
             ${execData.passedCount} / ${execData.totalCount} Test Cases Passed
           </span>
         </div>
-        ${execData.isFullSubmit ? `<span class="font-mono font-bold text-white">${execData.score} / 120 pts</span>` : ''}
+        ${execData.isFullSubmit ? `<span class="font-mono font-bold text-white">+${execData.score}</span>` : ''}
       </div>
     `;
 
@@ -1230,7 +1230,7 @@
     window.onblur = null;
     stopTimers();
 
-    // Calculate Section 1: Theory MCQs (400 pts max)
+    // Calculate Section 1: Theory MCQs
     let mcqCorrect = 0;
     mcqQuestions.forEach((q, idx) => {
       if (userMcqAnswers[idx] === q.answer) {
@@ -1239,7 +1239,7 @@
     });
     const mcqPoints = Math.round((mcqCorrect / (mcqQuestions.length || 20)) * 400);
 
-    // Calculate Section 2: Coding Lab (600 pts max)
+    // Calculate Section 2: Coding Lab
     let codingPoints = 0;
     let labSolvedCount = 0;
     let totalTestCasesPassed = 0;
@@ -1255,9 +1255,13 @@
       }
     });
 
-    // Total Calibrated Score out of 1000
+    // Cumulative uncapped skill score (can grow without limit)
     const rawTotal = mcqPoints + codingPoints;
-    const finalScore = Math.max(300, Math.min(1000, rawTotal));
+    const currentStd = window.SkillBridgeStore ? window.SkillBridgeStore.getCurrentStudent() : null;
+    const prevScore = (currentStd && currentStd.skills && typeof currentStd.skills[selectedSkill] === 'number')
+      ? currentStd.skills[selectedSkill]
+      : 0;
+    const finalScore = prevScore + rawTotal;
 
     // Persist into SkillBridgeStore
     if (window.SkillBridgeStore) {
@@ -1265,6 +1269,7 @@
       window.SkillBridgeStore.saveAssessmentResult({
         skill: selectedSkill,
         score: finalScore,
+        earnedScore: rawTotal,
         mcqScore: mcqPoints,
         codingScore: codingPoints,
         mcqCorrect,
@@ -1285,20 +1290,20 @@
     if (headerSubmit) headerSubmit.classList.add('hidden');
 
     document.getElementById('result-skill-badge').innerText = selectedSkill;
-    document.getElementById('result-score-val').innerHTML = `${finalScore} <span class="text-sm text-slate-400 font-normal">/ 1000</span>`;
+    document.getElementById('result-score-val').textContent = `${finalScore}`;
 
     let tierLabel = '';
     if (finalScore >= 700) tierLabel = 'Industry Ready (Tier 1)';
     else if (finalScore >= 600) tierLabel = 'Proficient (Tier 2)';
     else tierLabel = 'Developing Candidate (Tier 3)';
 
-    document.getElementById('result-grade-text').innerText = `${tierLabel} • Benchmark Attained`;
+    document.getElementById('result-grade-text').innerText = `${tierLabel} • +${rawTotal} Earned`;
 
     // Detailed Breakdown
-    document.getElementById('res-mcq-score').innerText = `${mcqPoints} / 400 pts`;
+    document.getElementById('res-mcq-score').innerText = `+${mcqPoints}`;
     document.getElementById('res-mcq-breakdown').innerText = `${mcqCorrect} of ${mcqQuestions.length} questions answered correctly`;
 
-    document.getElementById('res-lab-score').innerText = `${codingPoints} / 600 pts`;
+    document.getElementById('res-lab-score').innerText = `+${codingPoints}`;
     document.getElementById('res-lab-breakdown').innerText = `${labSolvedCount} of ${codingProblems.length} problems solved (${totalTestCasesPassed}/${totalTestCases} test cases passed)`;
   };
 

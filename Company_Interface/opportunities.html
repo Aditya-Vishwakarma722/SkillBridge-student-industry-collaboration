@@ -91,7 +91,7 @@
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Manage Position Postings</h1>
         <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-          Publish engineering roles with standardized 1,000-point skill score prerequisites. Prevent unqualified applications automatically.
+          Publish engineering roles with standardized skill score prerequisites. Prevent unqualified applications automatically.
         </p>
       </div>
 
@@ -156,7 +156,7 @@
         </div>
 
         <div class="space-y-2 pt-2 border-t border-white/[0.08]">
-          <label class="block text-slate-100 font-bold">Required Skill Thresholds (out of 1000):</label>
+          <label class="block text-slate-100 font-bold">Required Skill Thresholds:</label>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-slate-300 mb-0.5">Primary Skill 1</label>
@@ -216,7 +216,7 @@
         for (const [s, reqScore] of Object.entries(opp.requiredSkills || {})) {
           reqSkillsHtml += `
             <span class="sb-badge sb-badge-blue text-[10px]">
-              ${s}: ${reqScore} / 1000
+              ${s}: ${reqScore}
             </span>
           `;
         }

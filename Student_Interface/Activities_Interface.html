@@ -107,7 +107,7 @@
       <div class="sb-card-elevated px-6 py-4 text-center bg-[#0c1220]/70 border-white/[0.08]">
         <span class="text-xs text-slate-400 font-medium">Activity Vector Score</span>
         <div class="text-3xl font-bold text-white font-mono mt-0.5" id="total-platform-score">
-          745 <span class="text-xs text-slate-400 font-normal">/ 1000</span>
+          745
         </div>
         <span class="text-[10px] text-slate-400" id="last-synced-text">Synced Today</span>
       </div>
@@ -131,7 +131,7 @@
               </a>
             </div>
           </div>
-          <span class="sb-badge sb-badge-blue font-mono" id="gh-score-badge">265 / 300</span>
+          <span class="sb-badge sb-badge-blue font-mono" id="gh-score-badge">265</span>
         </div>
 
         <div class="space-y-2 text-xs">
@@ -165,7 +165,7 @@
               </a>
             </div>
           </div>
-          <span class="sb-badge sb-badge-amber font-mono" id="lc-score-badge">280 / 300</span>
+          <span class="sb-badge sb-badge-amber font-mono" id="lc-score-badge">280</span>
         </div>
 
         <div class="space-y-2 text-xs">
@@ -199,7 +199,7 @@
               </a>
             </div>
           </div>
-          <span class="sb-badge sb-badge-emerald font-mono" id="hr-score-badge">200 / 250</span>
+          <span class="sb-badge sb-badge-emerald font-mono" id="hr-score-badge">200</span>
         </div>
 
         <div class="space-y-2 text-xs">
@@ -313,7 +313,7 @@
       const act = (std.skills && std.skills['Platform Activities']) || 745;
       const totalScoreEl = document.getElementById('total-platform-score');
       if (totalScoreEl) {
-        totalScoreEl.innerHTML = `${act} <span class="text-xs text-slate-400 font-normal">/ 1000</span>`;
+        totalScoreEl.textContent = `${act}`;
       }
 
       const metrics = std.platformActivities || {};
@@ -342,7 +342,7 @@
       const ghLinkEl = document.getElementById('gh-link');
       if (ghLinkEl) ghLinkEl.href = std.github || `https://github.com/${ghUser}`;
       const ghScoreEl = document.getElementById('gh-score-badge');
-      if (ghScoreEl) ghScoreEl.textContent = `${ghData.score || 265} / 300`;
+      if (ghScoreEl) ghScoreEl.textContent = `${ghData.score || 265}`;
       const ghStreakEl = document.getElementById('gh-streak');
       if (ghStreakEl) ghStreakEl.textContent = `${ghData.streakDays || 84} Days`;
       const ghReposEl = document.getElementById('gh-repos');
@@ -357,7 +357,7 @@
       const lcLinkEl = document.getElementById('lc-link');
       if (lcLinkEl) lcLinkEl.href = std.leetcode || `https://leetcode.com/u/${lcUser}`;
       const lcScoreEl = document.getElementById('lc-score-badge');
-      if (lcScoreEl) lcScoreEl.textContent = `${lcData.score || 280} / 300`;
+      if (lcScoreEl) lcScoreEl.textContent = `${lcData.score || 280}`;
       const lcSolvedEl = document.getElementById('lc-solved');
       if (lcSolvedEl) lcSolvedEl.textContent = `${lcData.solved || 182} Solved`;
       const lcRatingEl = document.getElementById('lc-rating');
@@ -372,7 +372,7 @@
       const hrLinkEl = document.getElementById('hr-link');
       if (hrLinkEl) hrLinkEl.href = std.hackerrank || `https://hackerrank.com/profile/${hrUser}`;
       const hrScoreEl = document.getElementById('hr-score-badge');
-      if (hrScoreEl) hrScoreEl.textContent = `${hrData.score || 200} / 250`;
+      if (hrScoreEl) hrScoreEl.textContent = `${hrData.score || 200}`;
       const hrBadgesEl = document.getElementById('hr-badges');
       if (hrBadgesEl) hrBadgesEl.textContent = hrData.badges || '5&#9733; Problem Solving, 5&#9733; Java';
       const hrSolvedEl = document.getElementById('hr-solved');
@@ -411,7 +411,7 @@
 
             if (res && res.success) {
               renderActivities();
-              showToast(`Profile links connected successfully! Overall activity score calculated: ${res.totalScore} / 1000.`);
+              showToast(`Profile links connected successfully! Overall activity score calculated: ${res.totalScore}.`);
             } else {
               showToast('Error syncing profile links. Please verify the URLs provided.', true);
             }

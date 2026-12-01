@@ -96,7 +96,7 @@
     <div class="sb-card p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-white/[0.08]">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2">
-          <span class="sb-badge sb-badge-blue">1000-Point Scoring</span>
+          <span class="sb-badge sb-badge-blue">Skill Vector Scoring</span>
           <span id="dash-college" class="sb-badge sb-badge-muted">Apex Institute of Technology</span>
         </div>
         <h1 id="dash-greeting" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -128,7 +128,7 @@
             <span class="material-symbols-outlined text-[18px]">psychology</span>
           </div>
         </div>
-        <div class="text-2xl font-bold text-white" id="dash-mean-score">820 <span class="text-xs text-slate-400 font-normal">/ 1000</span></div>
+        <div class="text-2xl font-bold text-white" id="dash-mean-score">820</div>
         <p class="text-[11px] text-emerald-400 font-medium mt-1">Tier-1 Industry Qualified</p>
       </div>
 
@@ -139,7 +139,7 @@
             <span class="material-symbols-outlined text-[18px]">terminal</span>
           </div>
         </div>
-        <div class="text-2xl font-bold text-white" id="dash-platform-score">745 <span class="text-xs text-slate-400 font-normal">/ 1000</span></div>
+        <div class="text-2xl font-bold text-white" id="dash-platform-score">745</div>
         <p class="text-[11px] text-slate-400 mt-1">Synced across GitHub/LeetCode</p>
       </div>
 
@@ -177,7 +177,7 @@
           <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
             <div>
               <h2 class="text-base font-bold text-white">Verified Technical Vectors</h2>
-              <p class="text-xs text-slate-400">Scores calibrated out of 1000 points through proctored evaluations.</p>
+              <p class="text-xs text-slate-400">Scores calibrated through proctored evaluations.</p>
             </div>
             <a href="Skills_Overview.html" class="text-xs font-medium text-indigo-400 hover:text-indigo-300 hover:underline">View All Skills &rarr;</a>
           </div>
@@ -187,7 +187,7 @@
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-white">Java Development</span>
                 <div class="flex items-center gap-2">
-                  <span class="font-mono text-slate-200 font-semibold">840 / 1000</span>
+                  <span class="font-mono text-slate-200 font-semibold">840</span>
                   <a href="../Assessment_Interface/index.html?skill=Java%20Development" class="text-[11px] text-indigo-400 hover:text-indigo-300 hover:underline">Re-test</a>
                 </div>
               </div>
@@ -199,7 +199,7 @@
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-white">SQL</span>
                 <div class="flex items-center gap-2">
-                  <span class="font-mono text-slate-200 font-semibold">780 / 1000</span>
+                  <span class="font-mono text-slate-200 font-semibold">780</span>
                   <a href="../Assessment_Interface/index.html?skill=SQL" class="text-[11px] text-indigo-400 hover:text-indigo-300 hover:underline">Re-test</a>
                 </div>
               </div>
@@ -211,7 +211,7 @@
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-white">Spring Boot</span>
                 <div class="flex items-center gap-2">
-                  <span class="font-mono text-slate-200 font-semibold">710 / 1000</span>
+                  <span class="font-mono text-slate-200 font-semibold">710</span>
                   <a href="../Assessment_Interface/index.html?skill=Spring%20Boot" class="text-[11px] text-indigo-400 hover:text-indigo-300 hover:underline">Re-test</a>
                 </div>
               </div>
@@ -223,7 +223,7 @@
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-white">React</span>
                 <div class="flex items-center gap-2">
-                  <span class="font-mono text-slate-200 font-semibold">650 / 1000</span>
+                  <span class="font-mono text-slate-200 font-semibold">650</span>
                   <a href="../Assessment_Interface/index.html?skill=React" class="text-[11px] text-indigo-400 hover:text-indigo-300 hover:underline">Re-test</a>
                 </div>
               </div>
@@ -235,7 +235,7 @@
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-white">Git</span>
                 <div class="flex items-center gap-2">
-                  <span class="font-mono text-slate-200 font-semibold">890 / 1000</span>
+                  <span class="font-mono text-slate-200 font-semibold">890</span>
                   <a href="../Assessment_Interface/index.html?skill=Git" class="text-[11px] text-indigo-400 hover:text-indigo-300 hover:underline">Re-test</a>
                 </div>
               </div>
@@ -317,10 +317,10 @@
                 <span class="material-symbols-outlined text-slate-200 text-lg">code</span>
                 <div>
                   <div class="font-bold text-white">GitHub</div>
-                  <div class="text-[11px] text-slate-400">84 Day Streak &bull; 14 Repos</div>
+                  <div class="text-[11px] text-slate-400" id="dash-gh-meta">84 Day Streak &bull; 14 Repos</div>
                 </div>
               </div>
-              <span class="sb-badge sb-badge-blue font-mono font-bold">265/300</span>
+              <span class="sb-badge sb-badge-blue font-mono font-bold" id="dash-gh-score">265</span>
             </div>
 
             <div class="p-3.5 bg-[#0c1220]/70 border border-white/[0.08] flex items-center justify-between">
@@ -328,10 +328,10 @@
                 <span class="material-symbols-outlined text-amber-600 text-lg">terminal</span>
                 <div>
                   <div class="font-bold text-white">LeetCode</div>
-                  <div class="text-[11px] text-slate-400">182 Solved &bull; 1740 Rating</div>
+                  <div class="text-[11px] text-slate-400" id="dash-lc-meta">182 Solved &bull; 1740 Rating</div>
                 </div>
               </div>
-              <span class="sb-badge sb-badge-amber font-mono font-bold">280/400</span>
+              <span class="sb-badge sb-badge-amber font-mono font-bold" id="dash-lc-score">280</span>
             </div>
 
             <div class="p-3.5 bg-[#0c1220]/70 border border-white/[0.08] flex items-center justify-between">
@@ -339,10 +339,10 @@
                 <span class="material-symbols-outlined text-emerald-600 text-lg">military_tech</span>
                 <div>
                   <div class="font-bold text-white">HackerRank</div>
-                  <div class="text-[11px] text-slate-400">5-Star Java &bull; Gold SQL</div>
+                  <div class="text-[11px] text-slate-400" id="dash-hr-meta">5-Star Java &bull; Gold SQL</div>
                 </div>
               </div>
-              <span class="sb-badge sb-badge-emerald font-mono font-bold">200/300</span>
+              <span class="sb-badge sb-badge-emerald font-mono font-bold" id="dash-hr-score">200</span>
             </div>
           </div>
         </div>
@@ -421,11 +421,25 @@
       }
       const meanScore = count > 0 ? Math.round(total / count) : 750;
       const meanEl = document.getElementById('dash-mean-score');
-      if (meanEl) meanEl.innerHTML = `${meanScore} <span class="text-xs text-slate-400 font-normal">/ 1000</span>`;
+      if (meanEl) meanEl.textContent = `${meanScore}`;
       
       const platformScore = skills['Platform Activities'] || 745;
       const platEl = document.getElementById('dash-platform-score');
-      if (platEl) platEl.innerHTML = `${platformScore} <span class="text-xs text-slate-400 font-normal">/ 1000</span>`;
+      if (platEl) platEl.textContent = `${platformScore}`;
+
+      const pa = student.platformActivities || {};
+      const ghScoreEl = document.getElementById('dash-gh-score');
+      if (ghScoreEl && pa.github) ghScoreEl.textContent = `${pa.github.score}`;
+      const ghMetaEl = document.getElementById('dash-gh-meta');
+      if (ghMetaEl && pa.github) ghMetaEl.textContent = `${pa.github.streakDays} Day Streak • ${pa.github.repoCount} Repos`;
+      const lcScoreEl = document.getElementById('dash-lc-score');
+      if (lcScoreEl && pa.leetcode) lcScoreEl.textContent = `${pa.leetcode.score}`;
+      const lcMetaEl = document.getElementById('dash-lc-meta');
+      if (lcMetaEl && pa.leetcode) lcMetaEl.textContent = `${pa.leetcode.solved} Solved • ${pa.leetcode.contestRating} Rating`;
+      const hrScoreEl = document.getElementById('dash-hr-score');
+      if (hrScoreEl && pa.hackerrank) hrScoreEl.textContent = `${pa.hackerrank.score}`;
+      const hrMetaEl = document.getElementById('dash-hr-meta');
+      if (hrMetaEl && pa.hackerrank) hrMetaEl.textContent = `${pa.hackerrank.solved} Solved • ${pa.hackerrank.rank}`;
 
       // Applications
       const myApps = (state.applications || []).filter(a => a.studentId === student.id);
@@ -436,10 +450,12 @@
       const skillContainer = document.getElementById('dash-skills-container');
       if (skillContainer) {
         const primarySkills = ['Java Development', 'SQL', 'Spring Boot', 'React', 'Git'];
+        const primaryScores = primarySkills.map(skillName => skills[skillName] || skills[skillName.replace(' Development', '')] || 600);
+        const maxSkillScore = Math.max(...primaryScores, 1);
         let skillsHtml = '';
-        primarySkills.forEach(skillName => {
-          const score = skills[skillName] || skills[skillName.replace(' Development', '')] || 600;
-          const pct = Math.min(100, Math.round((score / 1000) * 100));
+        primarySkills.forEach((skillName, idx) => {
+          const score = primaryScores[idx];
+          const pct = Math.min(100, Math.round((score / maxSkillScore) * 100));
           let colorClass = 'bg-blue-600';
           if (score >= 800) colorClass = 'bg-emerald-600';
           else if (score < 650) colorClass = 'bg-amber-500';
@@ -449,7 +465,7 @@
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-white">${skillName}</span>
                 <div class="flex items-center gap-2">
-                  <span class="font-mono text-slate-200 font-semibold">${score} / 1000</span>
+                  <span class="font-mono text-slate-200 font-semibold">${score}</span>
                   <a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(skillName)}" class="text-[11px] text-indigo-400 hover:text-indigo-300 hover:underline">Re-test</a>
                 </div>
               </div>
@@ -535,7 +551,7 @@
         div.innerHTML = `
           <div class="flex items-center justify-between text-xs">
             <span class="font-semibold text-white">${gap.skill}</span>
-            <span class="text-amber-400 font-mono font-medium">Deficit: -${gap.gap} pts</span>
+            <span class="text-amber-400 font-mono font-medium">Deficit: -${gap.gap}</span>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-400">
             <span>Your Score: <strong class="text-slate-100">${gap.currentScore}</strong></span>
