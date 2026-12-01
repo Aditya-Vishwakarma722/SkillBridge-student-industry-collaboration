@@ -64,27 +64,51 @@
     }
 
     /* ======================================================================
-       MINIMAL AUTHENTIC MONOCHROME UPPER HEADER BAR
+       MINIMAL AUTHENTIC MONOCHROME UPPER HEADER BAR (Spacious & Uncluttered)
        ====================================================================== */
-    body.sb-mono-dash #sb-global-header {
-      background: rgba(4, 4, 6, 0.86) !important;
-      backdrop-filter: blur(14px) !important;
-      -webkit-backdrop-filter: blur(14px) !important;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    body.sb-mono-dash #sb-global-header,
+    body.sb-mono-dash header#sb-global-header {
+      height: 72px !important;
+      min-height: 72px !important;
+      max-height: 72px !important;
+      background: rgba(0, 0, 0, 0.82) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
       box-shadow: none !important;
     }
 
-    [data-theme="light"] body.sb-mono-dash #sb-global-header {
-      background: rgba(242, 245, 248, 0.88) !important;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.14) !important;
+    body.sb-mono-dash #sb-global-header > div {
+      height: 72px !important;
+      min-height: 72px !important;
+      max-height: 72px !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header,
+    [data-theme="light"] body.sb-mono-dash header#sb-global-header {
+      background: rgba(242, 245, 248, 0.85) !important;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12) !important;
       box-shadow: none !important;
+    }
+
+    body.sb-mono-dash #sb-global-header .sb-brand-icon {
+      color: #ffffff !important;
+      transition: transform 0.3s var(--sb-ease-fluent);
+    }
+
+    body.sb-mono-dash #sb-global-header a:hover .sb-brand-icon {
+      transform: scale(1.06);
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-brand-icon {
+      color: #000000 !important;
     }
 
     body.sb-mono-dash #sb-global-header .sb-brand-name {
       font-family: 'Outfit', sans-serif !important;
       font-size: 12px !important;
       font-weight: 800 !important;
-      letter-spacing: 0.28em !important;
+      letter-spacing: 0.32em !important;
       text-transform: uppercase !important;
       color: #ffffff !important;
     }
@@ -93,83 +117,89 @@
       color: #000000 !important;
     }
 
-    body.sb-mono-dash #sb-global-header .sb-brand-box {
-      border: 1px solid rgba(255, 255, 255, 0.22) !important;
-      background: rgba(255, 255, 255, 0.04) !important;
-      color: #ffffff !important;
-    }
-
-    [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-brand-box {
-      border: 1px solid rgba(0, 0, 0, 0.22) !important;
-      background: rgba(0, 0, 0, 0.04) !important;
-      color: #000000 !important;
-    }
-
-    body.sb-mono-dash #sb-global-header .sb-role-tag {
-      font-size: 9px !important;
-      font-weight: 700 !important;
-      letter-spacing: 0.24em !important;
-      text-transform: uppercase !important;
-      padding: 0.2rem 0.55rem !important;
-      border: 1px solid rgba(255, 255, 255, 0.18) !important;
-      color: rgba(255, 255, 255, 0.72) !important;
-      background: transparent !important;
-    }
-
-    [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-role-tag {
-      border-color: rgba(0, 0, 0, 0.18) !important;
-      color: rgba(0, 0, 0, 0.72) !important;
-    }
-
-    /* Monochrome Navigation Links */
+    :root:not([data-theme="light"]) body.sb-mono-dash #sb-global-header nav a.sb-nav-link,
     body.sb-mono-dash #sb-global-header nav a.sb-nav-link {
       position: relative;
       white-space: nowrap !important;
       flex-shrink: 0;
       background: transparent !important;
-      border: 1px solid transparent !important;
-      color: rgba(255, 255, 255, 0.55) !important;
+      border: 0 solid transparent !important;
+      box-shadow: none !important;
+      color: rgba(255, 255, 255, 0.48) !important;
+      font-family: 'Inter', sans-serif !important;
       font-size: 11px !important;
       font-weight: 600 !important;
-      letter-spacing: 0.05em !important;
+      letter-spacing: 0.14em !important;
       text-transform: uppercase !important;
-      padding: 0.42rem 0.65rem !important;
-      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease !important;
+      padding: 0.45rem 0 !important;
+      transition: color 0.25s ease !important;
     }
 
-    body.sb-mono-dash #sb-global-header nav a.sb-nav-link .material-symbols-outlined {
+    :root:not([data-theme="light"]) body.sb-mono-dash #sb-global-header nav a.sb-nav-link span,
+    body.sb-mono-dash #sb-global-header nav a.sb-nav-link span {
       color: inherit !important;
-      font-size: 15px !important;
-      opacity: 0.75;
     }
 
+    body.sb-mono-dash #sb-global-header nav a.sb-nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background-color: #ffffff;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.3s var(--sb-ease-fluent);
+    }
+
+    :root:not([data-theme="light"]) body.sb-mono-dash #sb-global-header nav a.sb-nav-link:hover,
     body.sb-mono-dash #sb-global-header nav a.sb-nav-link:hover {
       color: #ffffff !important;
-      background: rgba(255, 255, 255, 0.05) !important;
-      border-color: rgba(255, 255, 255, 0.14) !important;
+      background: transparent !important;
+      border: 0 solid transparent !important;
     }
 
+    body.sb-mono-dash #sb-global-header nav a.sb-nav-link:hover::after {
+      transform: scaleX(0.45);
+    }
+
+    :root:not([data-theme="light"]) body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active,
+    :root:not([data-theme="light"]) body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active:hover,
     body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active {
       color: #ffffff !important;
-      background: rgba(255, 255, 255, 0.07) !important;
-      border-color: rgba(255, 255, 255, 0.22) !important;
-      border-bottom: 2px solid #ffffff !important;
+      background: transparent !important;
+      border: 0 solid transparent !important;
+      box-shadow: none !important;
       font-weight: 700 !important;
     }
 
-    /* Light Mode Monochrome Nav Links (Higher Specificity Overrides) */
+    :root:not([data-theme="light"]) body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active span,
+    body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active span {
+      color: #ffffff !important;
+    }
+
+    body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Light Mode Monochrome Nav Links */
     [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link,
     [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link:not(.active):not(.bg-indigo-500\/15) {
-      color: rgba(0, 0, 0, 0.56) !important;
+      color: rgba(0, 0, 0, 0.48) !important;
       background-color: transparent !important;
-      border-color: transparent !important;
+      border: none !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link::after {
+      background-color: #000000;
     }
 
     [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link:hover,
     [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link:not(.active):hover {
       color: #000000 !important;
-      background-color: rgba(0, 0, 0, 0.05) !important;
-      border-color: rgba(0, 0, 0, 0.14) !important;
+      background-color: transparent !important;
+      border: none !important;
     }
 
     [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link:hover span {
@@ -179,9 +209,8 @@
     [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active,
     [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active:hover {
       color: #000000 !important;
-      background-color: rgba(255, 255, 255, 0.72) !important;
-      border: 1px solid rgba(0, 0, 0, 0.16) !important;
-      border-bottom: 2px solid #000000 !important;
+      background-color: transparent !important;
+      border: none !important;
       box-shadow: none !important;
     }
 
@@ -190,47 +219,26 @@
       color: #000000 !important;
     }
 
-    /* Profile & Logout Controls */
-    body.sb-mono-dash #sb-global-header .sb-profile-chip {
-      background: rgba(255, 255, 255, 0.03) !important;
-      border: 1px solid rgba(255, 255, 255, 0.16) !important;
-      color: #ffffff !important;
-    }
-
-    body.sb-mono-dash #sb-global-header .sb-profile-chip:hover {
-      background: rgba(255, 255, 255, 0.08) !important;
-      border-color: rgba(255, 255, 255, 0.4) !important;
-    }
-
-    [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-profile-chip {
-      background: rgba(255, 255, 255, 0.68) !important;
-      border-color: rgba(0, 0, 0, 0.16) !important;
-      color: #000000 !important;
-    }
-
-    [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-profile-chip span {
-      color: #000000 !important;
-    }
-
+    /* Minimal Right Exit Control */
     body.sb-mono-dash #sb-global-header .sb-logout-btn {
-      color: rgba(255, 255, 255, 0.6) !important;
-      border: 1px solid transparent !important;
+      color: rgba(255, 255, 255, 0.52) !important;
+      border: none !important;
+      background: transparent !important;
+      transition: color 0.2s ease !important;
     }
 
     body.sb-mono-dash #sb-global-header .sb-logout-btn:hover {
       color: #ffffff !important;
-      background: rgba(255, 255, 255, 0.08) !important;
-      border-color: rgba(255, 255, 255, 0.25) !important;
+      background: transparent !important;
     }
 
     [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-logout-btn {
-      color: rgba(0, 0, 0, 0.6) !important;
+      color: rgba(0, 0, 0, 0.52) !important;
     }
 
     [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-logout-btn:hover {
       color: #000000 !important;
-      background: rgba(0, 0, 0, 0.06) !important;
-      border-color: rgba(0, 0, 0, 0.25) !important;
+      background: transparent !important;
     }
 
     /* ======================================================================
@@ -1035,6 +1043,174 @@
       background: #f5f7fa !important;
       border: 1px solid rgba(0, 0, 0, 0.2) !important;
     }
+
+    /* ======================================================================
+       MINIMAL SHARP-EDGED MONOCHROME THEME SWITCH BUTTON (Matches Index)
+       ====================================================================== */
+    body.sb-mono-dash #sb-theme-widget-wrap {
+      bottom: 1.25rem !important;
+      right: 1.25rem !important;
+    }
+
+    body.sb-mono-dash #sb-theme-toggle-btn {
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 0 !important;
+      background: rgba(10, 10, 10, 0.82) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      box-shadow: none !important;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease !important;
+    }
+
+    body.sb-mono-dash #sb-theme-toggle-btn:hover {
+      transform: none !important;
+      background: rgba(24, 24, 27, 0.94) !important;
+      border-color: rgba(255, 255, 255, 0.45) !important;
+      box-shadow: none !important;
+    }
+
+    body.sb-mono-dash #sb-theme-toggle-btn:active {
+      transform: scale(0.95) !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-theme-toggle-btn {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border: 1px solid rgba(0, 0, 0, 0.18) !important;
+      box-shadow: none !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-theme-toggle-btn:hover {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.45) !important;
+      box-shadow: none !important;
+    }
+
+    body.sb-mono-dash #sb-theme-icon-stage {
+      display: none !important;
+    }
+
+    body.sb-mono-dash #sb-mode-badge {
+      position: static !important;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    body.sb-mono-dash #sb-mode-badge-icon {
+      font-size: 16px !important;
+      color: rgba(255, 255, 255, 0.85) !important;
+      font-weight: 400 !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-mode-badge-icon {
+      color: rgba(0, 0, 0, 0.85) !important;
+    }
+
+    body.sb-mono-dash #sb-theme-tooltip {
+      right: 44px !important;
+      border-radius: 0 !important;
+      padding: 0.35rem 0.7rem !important;
+      font-size: 10px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      background: rgba(10, 10, 10, 0.94) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      color: #ffffff !important;
+      box-shadow: none !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-theme-tooltip {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid rgba(0, 0, 0, 0.2) !important;
+      color: #000000 !important;
+    }
+
+    /* Floating Student Profile Logo Button (positioned directly above theme switch) */
+    body.sb-mono-dash #sb-profile-widget-wrap {
+      position: fixed;
+      bottom: calc(1.25rem + 36px + 0.5rem);
+      right: 1.25rem;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      border-radius: 0 !important;
+    }
+
+    body.sb-mono-dash #sb-floating-profile-btn {
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 0 !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      background: rgba(10, 10, 10, 0.82) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: rgba(255, 255, 255, 0.85) !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none !important;
+      box-shadow: none !important;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease !important;
+    }
+
+    body.sb-mono-dash #sb-floating-profile-btn:hover {
+      border-color: rgba(255, 255, 255, 0.45) !important;
+      background: #141414 !important;
+      color: #ffffff !important;
+      transform: none !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-floating-profile-btn {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-color: rgba(0, 0, 0, 0.18) !important;
+      color: rgba(0, 0, 0, 0.85) !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-floating-profile-btn:hover {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.5) !important;
+      color: #000000 !important;
+    }
+
+    body.sb-mono-dash #sb-profile-tooltip {
+      position: absolute;
+      right: 44px;
+      top: 50%;
+      transform: translateY(-50%) translateX(4px);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      border-radius: 0 !important;
+      padding: 0.35rem 0.7rem !important;
+      font-size: 10px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      background: rgba(10, 10, 10, 0.94) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      color: #ffffff !important;
+      box-shadow: none !important;
+      transition: opacity 0.2s ease, transform 0.2s ease !important;
+    }
+
+    body.sb-mono-dash #sb-profile-widget-wrap:hover #sb-profile-tooltip,
+    body.sb-mono-dash #sb-floating-profile-btn:focus-visible + #sb-profile-tooltip {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-profile-tooltip {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid rgba(0, 0, 0, 0.2) !important;
+      color: #000000 !important;
+    }
   </style>
 </head>
 
@@ -1042,69 +1218,64 @@
   <!-- ReactBits-Inspired Animated Squares Canvas Background -->
   <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Monochrome Global Navigation Header -->
-  <header id="sb-global-header" data-sb-role="student" data-sb-user="std_rahul" data-sb-page="portal-dashboard.html" class="sticky top-0 z-50 w-full h-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
+  <!-- Minimal Monochrome Global Header -->
+  <header id="sb-global-header" data-sb-role="student" data-sb-user="std_rahul" data-sb-page="portal-dashboard.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
 
-      <!-- Left: Monochrome Architectural Brand Mark & Role Tag -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="sb-brand-box relative w-7 h-7 flex items-center justify-center">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Architectural Diamond Bridge Vertex (Matches Main Login Page) -->
-              <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
-              <circle cx="12" cy="18" r="1.5" fill="currentColor" />
-            </svg>
-          </div>
+      <!-- Left: Minimal Brand Mark & Wordmark (No role badge) -->
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
           <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <span class="hidden sm:inline-block sb-role-tag">Student</span>
       </div>
 
-      <!-- Center: Minimal Flat Monochrome Navigation Tabs -->
-      <nav class="hidden md:flex items-center gap-1 lg:gap-1.5">
-        <a href="../Student_Interface/Portal-Dashboard.html" class="sb-nav-link active flex items-center gap-1.5">
-          <span class="material-symbols-outlined">space_dashboard</span>
+      <!-- Center: Airy Typography Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Student_Interface/Portal-Dashboard.html" class="sb-nav-link active">
           <span>Dashboard</span>
         </a>
-        <a href="../Student_Interface/Skills_Overview.html" class="sb-nav-link flex items-center gap-1.5">
-          <span class="material-symbols-outlined">psychology</span>
+        <a href="../Student_Interface/Skills_Overview.html" class="sb-nav-link">
           <span>Skill Matrix</span>
         </a>
-        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-nav-link flex items-center gap-1.5">
-          <span class="material-symbols-outlined">work</span>
+        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-nav-link">
           <span>Opportunities</span>
         </a>
-        <a href="../Assessment_Interface/index.html" class="sb-nav-link flex items-center gap-1.5">
-          <span class="material-symbols-outlined">quiz</span>
+        <a href="../Assessment_Interface/index.html" class="sb-nav-link">
           <span>Assessments</span>
         </a>
-        <a href="../Student_Interface/My_Applications.html" class="sb-nav-link flex items-center gap-1.5">
-          <span class="material-symbols-outlined">assignment</span>
+        <a href="../Student_Interface/My_Applications.html" class="sb-nav-link">
           <span>Applications</span>
         </a>
-        <a href="../Student_Interface/Activities_Interface.html" class="sb-nav-link flex items-center gap-1.5">
-          <span class="material-symbols-outlined">code_blocks</span>
+        <a href="../Student_Interface/Activities_Interface.html" class="sb-nav-link">
           <span>Activities</span>
         </a>
       </nav>
 
-      <!-- Right: Minimal Profile Capsule & Exit -->
-      <div class="flex items-center gap-2.5 flex-shrink-0">
-        <a href="../Student_Interface/Profile_Interface.html" class="sb-profile-chip flex items-center gap-2.5 px-3 py-1.5 group" title="View Your Profile (Rahul Sharma)">
-          <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=300&auto=format&fit=crop&q=80" alt="Rahul Sharma" width="22" height="22" loading="eager" class="w-5 h-5 object-cover">
-          <span class="hidden lg:block text-[11px] font-semibold tracking-wide">Rahul Sharma</span>
-        </a>
-
-        <a href="../index.html" class="sb-logout-btn p-2 flex items-center justify-center" title="Exit to Portal Gateway">
+      <!-- Right: Clean Exit Action -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
           <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
 
-        <button id="sb-mobile-toggle" class="md:hidden p-2 sb-logout-btn">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Student_Interface/Portal-Dashboard.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Dashboard</a>
+      <a href="../Student_Interface/Skills_Overview.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Skill Matrix</a>
+      <a href="../Opportunity_Interface/Opportunities_Interface.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Opportunities</a>
+      <a href="../Assessment_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Assessments</a>
+      <a href="../Student_Interface/My_Applications.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Applications</a>
+      <a href="../Student_Interface/Activities_Interface.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Activities</a>
     </div>
   </header>
 
@@ -1301,6 +1472,14 @@
     </section>
 
   </main>
+
+  <!-- Floating Student Profile Button (above theme switch) -->
+  <div id="sb-profile-widget-wrap">
+    <a href="../Student_Interface/Profile_Interface.html" id="sb-floating-profile-btn" aria-label="Open Student Profile" title="Student Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">person</span>
+    </a>
+    <div id="sb-profile-tooltip">Student Profile</div>
+  </div>
 
   <!-- Skill Deficit Remediator Modal -->
   <div id="gap-modal" class="sb-modal-backdrop hidden">

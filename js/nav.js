@@ -190,12 +190,11 @@
         headerEl.innerHTML = `
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
             
-            <!-- Left: Brand Logo & Role Pill -->
+            <!-- Left: Brand Logo -->
             <div class="flex items-center gap-3.5 flex-shrink-0">
               <a href="${rootPath}index.html" class="flex items-center gap-2.5 group hover:opacity-90">
                 ${getBrandLogoSvg()}
               </a>
-              <div class="hidden sm:block">${roleBadge}</div>
             </div>
 
             <!-- Center: Spacious Role Navigation Links -->
@@ -350,8 +349,13 @@
       const href = link.getAttribute('href') || '';
       const isCurrent = checkIsCurrent(href, currentPath);
 
+      const isMonoDash = document.body && document.body.classList.contains('sb-mono-dash');
+
       // Actively synchronize active class on initial load
-      if (isCurrent) {
+      if (isMonoDash) {
+        link.classList.toggle('active', isCurrent);
+        link.classList.remove('bg-indigo-500/15', 'border-indigo-500/40', 'text-indigo-200', 'text-slate-400', 'border-transparent');
+      } else if (isCurrent) {
         link.classList.add('active', 'bg-indigo-500/15', 'border-indigo-500/40', 'font-semibold', 'text-indigo-200');
         link.classList.remove('text-slate-400', 'border-transparent');
       } else {
