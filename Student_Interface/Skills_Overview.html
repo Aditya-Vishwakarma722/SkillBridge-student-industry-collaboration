@@ -4,390 +4,241 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="view-transition" content="same-origin">
-  <title>Skill Matrix &amp; Gap Analysis — SkillBridge</title>
+  <title>Skill Matrix — SkillBridge</title>
 
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="student" data-sb-user="std_rahul" data-sb-page="skills_overview.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+  <!-- Minimal Monochrome Global Header -->
+  <header id="sb-global-header" data-sb-role="student" data-sb-user="std_rahul" data-sb-page="skills_overview.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+
+      <!-- Left: Minimal Brand Mark & Wordmark (No role badge) -->
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-blue text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Student</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Student_Interface/Portal-Dashboard.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">space_dashboard</span>
+      <!-- Center: Airy Typography Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Student_Interface/Portal-Dashboard.html" class="sb-nav-link">
           <span>Dashboard</span>
         </a>
-        <a href="../Student_Interface/Skills_Overview.html" class="sb-nav-link active flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-indigo-200 bg-indigo-500/15 border border-indigo-500/40 font-semibold rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-indigo-400">psychology</span>
+        <a href="../Student_Interface/Skills_Overview.html" class="sb-nav-link active">
           <span>Skill Matrix</span>
         </a>
-        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">work</span>
+        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-nav-link">
           <span>Opportunities</span>
         </a>
-        <a href="../Assessment_Interface/index.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">quiz</span>
+        <a href="../Assessment_Interface/index.html" class="sb-nav-link">
           <span>Assessments</span>
         </a>
-        <a href="../Student_Interface/My_Applications.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">assignment</span>
+        <a href="../Student_Interface/My_Applications.html" class="sb-nav-link">
           <span>Applications</span>
         </a>
-        <a href="../Student_Interface/Activities_Interface.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">code_blocks</span>
+        <a href="../Student_Interface/Activities_Interface.html" class="sb-nav-link">
           <span>Activities</span>
         </a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Student_Interface/Profile_Interface.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (Rahul Sharma)">
-          <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=300&auto=format&fit=crop&q=80" alt="Rahul Sharma" width="24" height="24" loading="eager" class="w-6 h-6 object-cover rounded-[3px] border border-white/[0.1] group-hover:border-indigo-400/60">
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">Rahul Sharma</span>
+      <!-- Right: Clean Exit Action (No photo icon) -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
 
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Student_Interface/Portal-Dashboard.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Dashboard</a>
+      <a href="../Student_Interface/Skills_Overview.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Skill Matrix</a>
+      <a href="../Opportunity_Interface/Opportunities_Interface.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Opportunities</a>
+      <a href="../Assessment_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Assessments</a>
+      <a href="../Student_Interface/My_Applications.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Applications</a>
+      <a href="../Student_Interface/Activities_Interface.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Activities</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+  <!-- Main Minimal Editorial Skill Matrix -->
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-20 md:space-y-24">
 
-    <!-- Header Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-white/[0.08]">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="sb-badge sb-badge-blue">Skill Vector System</span>
-          <span class="sb-badge sb-badge-emerald">Verified Vectors</span>
-        </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Technical Skill Vector Matrix</h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-          Standardized competency benchmarks. Take proctored assessments to upgrade individual skill vectors and qualify for company openings.
-        </p>
-      </div>
+    <!-- ================================================================== -->
+    <!-- 1. HERO MATRIX BANNER (Focal Section Matching Dashboard)           -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="matrix-hero-title">
+      <div class="sb-greeting-strip">
 
-      <div class="flex items-center gap-2.5">
-        <a href="../Assessment_Interface/index.html" class="sb-btn sb-btn-primary">
-          <span class="material-symbols-outlined text-[16px]">quiz</span>
-          <span>Take Assessment</span>
+        <!-- Left Action: Dashboard Overview -->
+        <a href="Portal-Dashboard.html" class="sb-greeting-side sb-greeting-side-left">
+          <span class="sb-side-kicker">Overview</span>
+          <span class="sb-side-title">Dashboard</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
-        <a href="Portal-Dashboard.html" class="sb-btn sb-btn-secondary">
-          <span class="material-symbols-outlined text-[16px]">space_dashboard</span>
-          <span>Dashboard</span>
+
+        <!-- Center: Focused Matrix Title + Prominent Under-Bar -->
+        <div class="sb-greeting-center">
+          <span class="sb-hero-pill">Skill Vector System</span>
+          <span class="sb-section-kicker mt-1">Verified Competency Matrix</span>
+          <h1 id="matrix-hero-title" class="sb-greeting-title">
+            Skill Matrix
+          </h1>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Standardized competency benchmarks out of 1000 points. Upgrade individual vectors to unlock corporate drives.
+          </p>
+        </div>
+
+        <!-- Right Action: Take Assessment -->
+        <a href="../Assessment_Interface/index.html" class="sb-greeting-side sb-greeting-side-right">
+          <span class="sb-side-kicker">Calibration</span>
+          <span class="sb-side-title">Take Assessment</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 2. TIER DISTRIBUTION (Attached Row with Focus Hover Numerals)      -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="tier-section-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Readiness Classification</span>
+        <h2 id="tier-section-heading" class="sb-section-title">Tier Distribution</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="sb-attached-row sb-attached-row-3">
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="tier1-count">2</div>
+          <div class="sb-cell-topic">Tier 1 &middot; Industry Ready</div>
+          <div class="sb-cell-meta">Score &ge; 700 &bull; Corporate Drive Eligible</div>
+        </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="tier2-count">2</div>
+          <div class="sb-cell-topic">Tier 2 &middot; Proficient</div>
+          <div class="sb-cell-meta">600 &ndash; 699 &bull; Internship Ready</div>
+        </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="tier3-count">2</div>
+          <div class="sb-cell-topic">Tier 3 &middot; Developing</div>
+          <div class="sb-cell-meta">Score &lt; 600 &bull; Remediation Advised</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 3. STANDARDIZED SKILL VECTORS (Attached Monochrome Matrix Grid)    -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="domains-section-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker" id="skills-domain-count">6 Active Domains</span>
+        <h2 id="domains-section-heading" class="sb-section-title">Standardized Skill Vectors</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="../Assessment_Interface/index.html" class="sb-header-subtab">
+          <span>Assess New Domain</span>
+          <span>&rarr;</span>
         </a>
       </div>
-    </div>
 
-    <!-- Tier Distribution Summary Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="sb-card p-4 space-y-1.5 border-white/[0.08]">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-400">Tier 1: Industry Ready</span>
-          <span class="sb-badge sb-badge-emerald text-[10px]">&ge; 700</span>
+      <div id="skills-grid" class="sb-matrix-grid">
+        <div class="sb-matrix-cell">
+          <div class="sb-cell-num">780</div>
+          <div class="sb-cell-topic">Java Development</div>
+          <div class="sb-cell-tier sb-cell-tier-strong">Tier 1 Ready</div>
+          <div class="sb-cell-meta">Benchmark: 700</div>
+          <a href="../Assessment_Interface/index.html?skill=Java%20Development" class="sb-cell-action">Re-assess &rarr;</a>
         </div>
-        <div class="text-2xl font-bold text-white" id="tier1-count">2 Skills</div>
-        <p class="text-[11px] text-slate-400">Direct eligibility for Tier-1 corporate drives</p>
-      </div>
-
-      <div class="sb-card p-4 space-y-1.5 border-white/[0.08]">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-400">Tier 2: Proficient</span>
-          <span class="sb-badge sb-badge-blue text-[10px]">600 - 699</span>
+        <div class="sb-matrix-cell">
+          <div class="sb-cell-num">720</div>
+          <div class="sb-cell-topic">Git</div>
+          <div class="sb-cell-tier sb-cell-tier-strong">Tier 1 Ready</div>
+          <div class="sb-cell-meta">Benchmark: 700</div>
+          <a href="../Assessment_Interface/index.html?skill=Git" class="sb-cell-action">Re-assess &rarr;</a>
         </div>
-        <div class="text-2xl font-bold text-white" id="tier2-count">2 Skills</div>
-        <p class="text-[11px] text-slate-400">Near threshold; eligible for internships &amp; workshops</p>
-      </div>
-
-      <div class="sb-card p-4 space-y-1.5 border-white/[0.08]">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-400">Tier 3: Developing</span>
-          <span class="sb-badge sb-badge-amber text-[10px]">&lt; 600</span>
+        <div class="sb-matrix-cell">
+          <div class="sb-cell-num">650</div>
+          <div class="sb-cell-topic">SQL</div>
+          <div class="sb-cell-tier">Tier 2 Proficient</div>
+          <div class="sb-cell-meta">Benchmark: 700</div>
+          <a href="../Assessment_Interface/index.html?skill=SQL" class="sb-cell-action">Re-assess &rarr;</a>
         </div>
-        <div class="text-2xl font-bold text-white" id="tier3-count">2 Skills</div>
-        <p class="text-[11px] text-slate-400">Skill gaps detected; complete practice assessments</p>
-      </div>
-    </div>
-
-    <!-- Skills Matrix Grid -->
-    <div class="sb-card p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <div>
-          <h2 class="text-base font-bold text-white">Standardized Skill Vectors (<span id="skills-domain-count">6 Active Domains</span>)</h2>
-          <p class="text-xs text-slate-400">Evaluated continuously through verified assessments with no upper limit.</p>
+        <div class="sb-matrix-cell">
+          <div class="sb-cell-num">600</div>
+          <div class="sb-cell-topic">React</div>
+          <div class="sb-cell-tier">Tier 2 Proficient</div>
+          <div class="sb-cell-meta">Benchmark: 700</div>
+          <a href="../Assessment_Interface/index.html?skill=React" class="sb-cell-action">Re-assess &rarr;</a>
         </div>
-        <div class="flex items-center gap-2">
-          <a href="../Assessment_Interface/index.html" class="sb-btn sb-btn-primary text-xs py-1.5 px-3">
-            <span class="material-symbols-outlined text-sm">add_circle</span>
-            <span>Assess New Domain</span>
-          </a>
-          <span class="text-xs text-slate-400 font-mono hidden sm:inline" id="last-updated-text">Real-Time Calibrated</span>
+        <div class="sb-matrix-cell">
+          <div class="sb-cell-num">550</div>
+          <div class="sb-cell-topic">Python Development</div>
+          <div class="sb-cell-tier">Tier 3 Gap</div>
+          <div class="sb-cell-meta">Benchmark: 700</div>
+          <a href="../Assessment_Interface/index.html?skill=Python%20Development" class="sb-cell-action">Re-assess &rarr;</a>
+        </div>
+        <div class="sb-matrix-cell">
+          <div class="sb-cell-num">420</div>
+          <div class="sb-cell-topic">Spring Boot</div>
+          <div class="sb-cell-tier">Tier 3 Gap</div>
+          <div class="sb-cell-meta">Benchmark: 700</div>
+          <a href="../Assessment_Interface/index.html?skill=Spring%20Boot" class="sb-cell-action">Re-assess &rarr;</a>
         </div>
       </div>
+    </section>
 
-      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 min-h-[300px]">
-        <div class="sb-card-elevated p-4 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-white">Java Development</h3>
-              <p class="text-[11px] text-slate-400 font-mono mt-0.5">780</p>
-            </div>
-            <span class="sb-badge sb-badge-emerald text-[10px]">Tier 1 Ready</span>
-          </div>
-
-          <div class="sb-progress-track">
-            <div class="sb-progress-fill bg-emerald-600" style="width: 78%"></div>
-          </div>
-
-          <div class="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[11px]">
-            <span class="text-slate-400">Benchmark: 700</span>
-            <a href="../Assessment_Interface/index.html?skill=Java%20Development" class="text-indigo-400 hover:text-indigo-400 hover:underline font-semibold flex items-center gap-0.5">
-              <span>Re-assess</span>
-              <span class="material-symbols-outlined text-[12px]">open_in_new</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="sb-card-elevated p-4 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-white">Git</h3>
-              <p class="text-[11px] text-slate-400 font-mono mt-0.5">720</p>
-            </div>
-            <span class="sb-badge sb-badge-emerald text-[10px]">Tier 1 Ready</span>
-          </div>
-
-          <div class="sb-progress-track">
-            <div class="sb-progress-fill bg-emerald-600" style="width: 72%"></div>
-          </div>
-
-          <div class="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[11px]">
-            <span class="text-slate-400">Benchmark: 700</span>
-            <a href="../Assessment_Interface/index.html?skill=Git" class="text-indigo-400 hover:text-indigo-400 hover:underline font-semibold flex items-center gap-0.5">
-              <span>Re-assess</span>
-              <span class="material-symbols-outlined text-[12px]">open_in_new</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="sb-card-elevated p-4 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-white">SQL</h3>
-              <p class="text-[11px] text-slate-400 font-mono mt-0.5">650</p>
-            </div>
-            <span class="sb-badge sb-badge-blue text-[10px]">Tier 2 Proficient</span>
-          </div>
-
-          <div class="sb-progress-track">
-            <div class="sb-progress-fill bg-blue-600" style="width: 65%"></div>
-          </div>
-
-          <div class="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[11px]">
-            <span class="text-slate-400">Benchmark: 700</span>
-            <a href="../Assessment_Interface/index.html?skill=SQL" class="text-indigo-400 hover:text-indigo-400 hover:underline font-semibold flex items-center gap-0.5">
-              <span>Re-assess</span>
-              <span class="material-symbols-outlined text-[12px]">open_in_new</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="sb-card-elevated p-4 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-white">React</h3>
-              <p class="text-[11px] text-slate-400 font-mono mt-0.5">600</p>
-            </div>
-            <span class="sb-badge sb-badge-blue text-[10px]">Tier 2 Proficient</span>
-          </div>
-
-          <div class="sb-progress-track">
-            <div class="sb-progress-fill bg-blue-600" style="width: 60%"></div>
-          </div>
-
-          <div class="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[11px]">
-            <span class="text-slate-400">Benchmark: 700</span>
-            <a href="../Assessment_Interface/index.html?skill=React" class="text-indigo-400 hover:text-indigo-400 hover:underline font-semibold flex items-center gap-0.5">
-              <span>Re-assess</span>
-              <span class="material-symbols-outlined text-[12px]">open_in_new</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="sb-card-elevated p-4 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-white">Python Development</h3>
-              <p class="text-[11px] text-slate-400 font-mono mt-0.5">550</p>
-            </div>
-            <span class="sb-badge sb-badge-amber text-[10px]">Tier 3 Gap</span>
-          </div>
-
-          <div class="sb-progress-track">
-            <div class="sb-progress-fill bg-amber-500" style="width: 55%"></div>
-          </div>
-
-          <div class="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[11px]">
-            <span class="text-slate-400">Benchmark: 700</span>
-            <a href="../Assessment_Interface/index.html?skill=Python%20Development" class="text-indigo-400 hover:text-indigo-400 hover:underline font-semibold flex items-center gap-0.5">
-              <span>Re-assess</span>
-              <span class="material-symbols-outlined text-[12px]">open_in_new</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="sb-card-elevated p-4 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-white">Spring Boot</h3>
-              <p class="text-[11px] text-slate-400 font-mono mt-0.5">420</p>
-            </div>
-            <span class="sb-badge sb-badge-amber text-[10px]">Tier 3 Gap</span>
-          </div>
-
-          <div class="sb-progress-track">
-            <div class="sb-progress-fill bg-amber-500" style="width: 42%"></div>
-          </div>
-
-          <div class="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[11px]">
-            <span class="text-slate-400">Benchmark: 700</span>
-            <a href="../Assessment_Interface/index.html?skill=Spring%20Boot" class="text-indigo-400 hover:text-indigo-400 hover:underline font-semibold flex items-center gap-0.5">
-              <span>Re-assess</span>
-              <span class="material-symbols-outlined text-[12px]">open_in_new</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Assess New Domain Card -->
-        <div class="sb-card-elevated border border-dashed border-white/[0.12] hover:border-indigo-400/50 bg-white/[0.02] hover:bg-white/[0.04] p-5 flex flex-col justify-between transition-colors">
-          <div class="space-y-2">
-            <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
-              <span class="material-symbols-outlined text-xl">add</span>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Assess New Domain</h3>
-              <p class="text-xs text-slate-400 mt-1">Expand your verified skill matrix. Take a 20-minute adaptive assessment in DSA, Cloud Computing, Cybersecurity, AI/ML, and more.</p>
-            </div>
-          </div>
-          <div class="pt-3 border-t border-white/[0.08] mt-3">
-            <a href="../Assessment_Interface/index.html" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
-              <span>Explore Assessments</span>
-              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-<!-- Role Eligibility Gate Preview -->
-    <div class="sb-card p-6 space-y-4">
-      <div class="border-b border-white/[0.08] pb-3">
-        <h2 class="text-base font-bold text-white">Corporate Role Eligibility Gates</h2>
-        <p class="text-xs text-slate-400">Preview eligibility requirements for major engineering career profiles.</p>
+    <!-- ================================================================== -->
+    <!-- 4. CORPORATE ROLE ELIGIBILITY GATES (Attached Columns)             -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="gates-section-heading" class="pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Career Benchmarks</span>
+        <h2 id="gates-section-heading" class="sb-section-title">Corporate Role Eligibility Gates</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-header-subtab">
+          <span>Explore All Roles</span>
+          <span>&rarr;</span>
+        </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs min-h-[200px]" id="role-gates-container">
-        <div class="sb-card-elevated p-4 space-y-3">
-          <div class="flex items-start justify-between">
-            <div>
-              <h3 class="font-bold text-white">Java Backend Engineer</h3>
-              <p class="text-[11px] text-slate-400">ABC Tech Corp</p>
-            </div>
-            <span class="sb-badge sb-badge-emerald text-[10px]">Eligible</span>
-          </div>
-          <div class="space-y-0.5 border-t border-white/[0.08] pt-2 text-[11px]">
-            <div class="flex justify-between items-center py-1">
-              <span class="text-slate-300">Java Development:</span>
-              <span class="font-mono text-emerald-400 font-semibold">780 / 700 ✓</span>
-            </div>
-            <div class="flex justify-between items-center py-1">
-              <span class="text-slate-300">SQL:</span>
-              <span class="font-mono text-emerald-400 font-semibold">650 / 600 ✓</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="sb-card-elevated p-4 space-y-3">
-          <div class="flex items-start justify-between">
-            <div>
-              <h3 class="font-bold text-white">Full Stack React Developer</h3>
-              <p class="text-[11px] text-slate-400">Global Dynamics</p>
-            </div>
-            <span class="sb-badge sb-badge-amber text-[10px]">Deficit</span>
-          </div>
-          <div class="space-y-0.5 border-t border-white/[0.08] pt-2 text-[11px]">
-            <div class="flex justify-between items-center py-1">
-              <span class="text-slate-300">React:</span>
-              <span class="font-mono text-amber-400 font-semibold">600 / 700 (-100)</span>
-            </div>
-            <div class="flex justify-between items-center py-1">
-              <span class="text-slate-300">Web Development:</span>
-              <a href="../Assessment_Interface/index.html?skill=Web%20Development" class="text-indigo-400 hover:underline font-medium text-[11px] flex items-center gap-0.5">Not Evaluated <span class="material-symbols-outlined text-[12px]">arrow_forward</span></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="sb-card-elevated p-4 space-y-3">
-          <div class="flex items-start justify-between">
-            <div>
-              <h3 class="font-bold text-white">Data & SQL Analyst</h3>
-              <p class="text-[11px] text-slate-400">Apex Labs</p>
-            </div>
-            <span class="sb-badge sb-badge-amber text-[10px]">Deficit</span>
-          </div>
-          <div class="space-y-0.5 border-t border-white/[0.08] pt-2 text-[11px]">
-            <div class="flex justify-between items-center py-1">
-              <span class="text-slate-300">SQL:</span>
-              <span class="font-mono text-amber-400 font-semibold">650 / 700 (-50)</span>
-            </div>
-            <div class="flex justify-between items-center py-1">
-              <span class="text-slate-300">Python Development:</span>
-              <span class="font-mono text-amber-400 font-semibold">550 / 650 (-100)</span>
-            </div>
-          </div>
-        </div>      </div>
-    </div>
+      <div id="role-gates-container" class="sb-attached-row sb-attached-row-3">
+        <!-- Populated dynamically via renderSkills() -->
+      </div>
+    </section>
 
   </main>
 
+  <!-- Floating Student Profile Button (above theme switch) -->
+  <div id="sb-profile-widget-wrap">
+    <a href="../Student_Interface/Profile_Interface.html" id="sb-floating-profile-btn" aria-label="Open Student Profile" title="Student Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">person</span>
+    </a>
+    <div id="sb-profile-tooltip">Student Profile</div>
+  </div>
+
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
   <script>
     const ROLE_GATES = [
       {
@@ -409,6 +260,16 @@
 
     let lastSkillsKey = null;
 
+    function getTierMeta(score) {
+      if (score >= 700) {
+        return { tier: 1, label: 'Tier 1 Ready', strong: true };
+      }
+      if (score >= 600) {
+        return { tier: 2, label: 'Tier 2 Proficient', strong: false };
+      }
+      return { tier: 3, label: 'Tier 3 Gap', strong: false };
+    }
+
     function renderSkills() {
       if (!window.SkillBridgeStore) return;
       const student = window.SkillBridgeStore.getCurrentStudent();
@@ -422,7 +283,7 @@
       const container = document.getElementById('skills-grid');
       if (!container) return;
 
-      // Extract only active evaluated domains (excluding Platform Activities)
+      // Extract active evaluated domains (excluding aggregate Platform Activities)
       const activeSkills = [];
       for (const [k, v] of Object.entries(rawSkills)) {
         if (k !== 'Platform Activities' && typeof v === 'number') {
@@ -430,107 +291,61 @@
         }
       }
 
-      // Sort by score descending (Tier 1 highest first)
       activeSkills.sort((a, b) => b.score - a.score);
 
-      // Update Domain Count Header
       const countEl = document.getElementById('skills-domain-count');
       if (countEl) {
         countEl.textContent = `${activeSkills.length} Active Domain${activeSkills.length === 1 ? '' : 's'}`;
       }
 
-      container.innerHTML = '';
-
       let t1 = 0, t2 = 0, t3 = 0;
-      const maxSkillScore = Math.max(...activeSkills.map(s => s.score), 1);
+      let gridHtml = '';
 
       activeSkills.forEach(item => {
-        const k = item.name;
-        const score = item.score;
-        const pct = Math.min(100, Math.round((score / maxSkillScore) * 100));
+        const meta = getTierMeta(item.score);
+        if (meta.tier === 1) t1++;
+        else if (meta.tier === 2) t2++;
+        else t3++;
 
-        let badge = '';
-        let colorClass = 'bg-blue-600';
-        if (score >= 700) {
-          t1++;
-          badge = '<span class="sb-badge sb-badge-emerald text-[10px]">Tier 1 Ready</span>';
-          colorClass = 'bg-emerald-600';
-        } else if (score >= 600) {
-          t2++;
-          badge = '<span class="sb-badge sb-badge-blue text-[10px]">Tier 2 Proficient</span>';
-          colorClass = 'bg-blue-600';
-        } else {
-          t3++;
-          badge = '<span class="sb-badge sb-badge-amber text-[10px]">Tier 3 Gap</span>';
-          colorClass = 'bg-amber-500';
-        }
-
-        const card = document.createElement('div');
-        card.className = 'sb-card-elevated p-4 space-y-3';
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-white">${k}</h3>
-              <p class="text-[11px] text-slate-400 font-mono mt-0.5">${score}</p>
-            </div>
-            ${badge}
-          </div>
-
-          <div class="sb-progress-track">
-            <div class="sb-progress-fill ${colorClass}" style="width: ${pct}%"></div>
-          </div>
-
-          <div class="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[11px]">
-            <span class="text-slate-400">Benchmark: 700</span>
-            <a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(k)}" class="text-indigo-400 hover:text-indigo-400 hover:underline font-semibold flex items-center gap-0.5">
-              <span>Re-assess</span>
-              <span class="material-symbols-outlined text-[12px]">open_in_new</span>
-            </a>
+        gridHtml += `
+          <div class="sb-matrix-cell">
+            <div class="sb-cell-num">${item.score}</div>
+            <div class="sb-cell-topic">${item.name}</div>
+            <div class="sb-cell-tier ${meta.strong ? 'sb-cell-tier-strong' : ''}">${meta.label}</div>
+            <div class="sb-cell-meta">Benchmark: 700</div>
+            <a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(item.name)}" class="sb-cell-action">Re-assess &rarr;</a>
           </div>
         `;
-        container.appendChild(card);
       });
 
-      // Append "Assess New Domain" Card
-      const addCard = document.createElement('div');
-      addCard.className = 'sb-card-elevated border border-dashed border-white/[0.12] hover:border-indigo-400/50 bg-white/[0.02] hover:bg-white/[0.04] p-5 flex flex-col justify-between transition-colors';
-      addCard.innerHTML = `
-        <div class="space-y-2">
-          <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-xl">add</span>
-          </div>
-          <div>
-            <h3 class="text-sm font-bold text-white">Assess New Domain</h3>
-            <p class="text-xs text-slate-400 mt-1">Expand your verified skill matrix. Take a 20-minute adaptive assessment in DSA, Cloud Computing, Cybersecurity, AI/ML, and more.</p>
-          </div>
-        </div>
-        <div class="pt-3 border-t border-white/[0.08] mt-3">
-          <a href="../Assessment_Interface/index.html" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
-            <span>Explore Assessments</span>
-            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-          </a>
-        </div>
-      `;
-      container.appendChild(addCard);
+      // Keep 3-column desktop matrix crisp when item count is not divisible by 3
+      const remainder = activeSkills.length % 3;
+      if (remainder !== 0) {
+        const fillers = 3 - remainder;
+        for (let i = 0; i < fillers; i++) {
+          gridHtml += `<div class="sb-matrix-cell sb-matrix-cell-empty hidden md:flex" aria-hidden="true"></div>`;
+        }
+      }
+
+      container.innerHTML = gridHtml;
 
       const t1El = document.getElementById('tier1-count');
-      if (t1El) t1El.innerText = `${t1} Skill${t1 === 1 ? '' : 's'}`;
+      if (t1El) t1El.textContent = `${t1}`;
       const t2El = document.getElementById('tier2-count');
-      if (t2El) t2El.innerText = `${t2} Skill${t2 === 1 ? '' : 's'}`;
+      if (t2El) t2El.textContent = `${t2}`;
       const t3El = document.getElementById('tier3-count');
-      if (t3El) t3El.innerText = `${t3} Skill${t3 === 1 ? '' : 's'}`;
+      if (t3El) t3El.textContent = `${t3}`;
 
-      // Render Role Gates
+      // Render Corporate Role Eligibility Gates in Attached Monochrome Columns
       const gatesContainer = document.getElementById('role-gates-container');
       if (!gatesContainer) return;
-      gatesContainer.innerHTML = '';
+
+      let gatesHtml = '';
       ROLE_GATES.forEach(gate => {
         const evalRes = window.SkillBridgeStore.evaluateEligibility(rawSkills, gate.thresholds);
         const isElig = evalRes && (evalRes.isEligible || evalRes.eligible);
-        const card = document.createElement('div');
-        card.className = 'sb-card-elevated p-4 space-y-3';
 
-        let reqText = '';
+        let reqRows = '';
         for (const [sName, minSc] of Object.entries(gate.thresholds)) {
           let cur = rawSkills[sName];
           if (cur === undefined) cur = rawSkills[sName.replace(' Development', '')];
@@ -541,38 +356,36 @@
 
           let scoreDisplay = '';
           if (!evaluated) {
-            scoreDisplay = `<a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(sName)}" class="text-indigo-400 hover:underline font-medium text-[11px] flex items-center gap-0.5">Not Evaluated <span class="material-symbols-outlined text-[12px]">arrow_forward</span></a>`;
+            scoreDisplay = `<a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(sName)}" class="sb-gate-link">Assess &rarr;</a>`;
           } else if (met) {
-            scoreDisplay = `<span class="font-mono text-emerald-400 font-semibold">${cur} / ${minSc} \u2713</span>`;
+            scoreDisplay = `<span class="sb-gate-score">${cur} / ${minSc} &check;</span>`;
           } else {
-            scoreDisplay = `<span class="font-mono text-amber-400 font-semibold">${cur} / ${minSc} (-${minSc - cur})</span>`;
+            scoreDisplay = `<span class="sb-gate-score sb-gate-score-muted">${cur} / ${minSc} (-${minSc - cur})</span>`;
           }
 
-          reqText += `
-            <div class="flex justify-between items-center py-1">
-              <span class="text-slate-300">${sName}:</span>
+          reqRows += `
+            <div class="sb-gate-row">
+              <span class="sb-gate-skill">${sName}</span>
               ${scoreDisplay}
             </div>
           `;
         }
 
-        card.innerHTML = `
-          <div class="flex items-start justify-between">
-            <div>
-              <h3 class="font-bold text-white">${gate.role}</h3>
-              <p class="text-[11px] text-slate-400">${gate.company}</p>
+        gatesHtml += `
+          <div class="sb-attached-cell sb-gate-cell">
+            <div class="sb-gate-header">
+              <span class="sb-opp-tag ${isElig ? 'sb-opp-tag-strong' : ''}">${isElig ? 'Eligible' : 'Skill Deficit'}</span>
+              <h3 class="sb-gate-title">${gate.role}</h3>
+              <span class="sb-gate-company">${gate.company}</span>
             </div>
-            ${isElig 
-              ? '<span class="sb-badge sb-badge-emerald text-[10px]">Eligible</span>'
-              : '<span class="sb-badge sb-badge-amber text-[10px]">Deficit</span>'
-            }
-          </div>
-          <div class="space-y-0.5 border-t border-white/[0.08] pt-2 text-[11px]">
-            ${reqText}
+            <div class="sb-gate-rows">
+              ${reqRows}
+            </div>
           </div>
         `;
-        gatesContainer.appendChild(card);
       });
+
+      gatesContainer.innerHTML = gatesHtml;
     }
 
     let skillsRenderScheduled = false;
@@ -585,7 +398,6 @@
       });
     }
 
-    // Initial render
     renderSkills();
     window.addEventListener('skillbridge-state-change', scheduleSkillsRender);
     window.addEventListener('skillbridge:update', scheduleSkillsRender);
@@ -593,6 +405,3 @@
   </script>
 </body>
 </html>
-
-
-
