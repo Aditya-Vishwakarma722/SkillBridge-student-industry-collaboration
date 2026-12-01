@@ -36,72 +36,238 @@
       color: #000000 !important;
     }
 
-    /* Sharp Architectural Corners Inside Dashboard */
+    /* Sharp Architectural Corners Inside Dashboard & Header */
     body.sb-mono-dash main *,
+    body.sb-mono-dash #sb-global-header *,
     body.sb-mono-dash #gap-modal .sb-modal-content,
     body.sb-mono-dash #gap-modal button,
     body.sb-mono-dash #gap-modal div {
       border-radius: 0 !important;
     }
 
-    /* Header Alignment with Monochrome Canvas */
+    /* Preserve crisp avatar corners if desired, or keep architectural sharp */
+    body.sb-mono-dash #sb-global-header .sb-header-brand-mark {
+      border-radius: 0 !important;
+    }
+
+    /* ======================================================================
+       REACTBITS-INSPIRED ANIMATED MONOCHROME CANVAS BACKGROUND
+       ====================================================================== */
+    #rb-squares-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      display: block;
+    }
+
+    /* ======================================================================
+       MINIMAL AUTHENTIC MONOCHROME UPPER HEADER BAR
+       ====================================================================== */
     body.sb-mono-dash #sb-global-header {
-      background: rgba(0, 0, 0, 0.88) !important;
+      background: rgba(4, 4, 6, 0.86) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
       box-shadow: none !important;
     }
 
     [data-theme="light"] body.sb-mono-dash #sb-global-header {
-      background: rgba(244, 246, 249, 0.94) !important;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.12) !important;
+      background: rgba(242, 245, 248, 0.88) !important;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.14) !important;
+      box-shadow: none !important;
     }
 
-    /* Subtle Dot Matrix Background Texture (Matches Index) */
-    .dash-dot-grid {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-      background-size: 32px 32px;
+    body.sb-mono-dash #sb-global-header .sb-brand-name {
+      font-family: 'Outfit', sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.28em !important;
+      text-transform: uppercase !important;
+      color: #ffffff !important;
     }
 
-    [data-theme="light"] .dash-dot-grid {
-      background-image: radial-gradient(rgba(0, 0, 0, 0.055) 1px, transparent 1px);
+    [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-brand-name {
+      color: #000000 !important;
     }
 
-    /* Editorial Fonts */
+    body.sb-mono-dash #sb-global-header .sb-brand-box {
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+      color: #ffffff !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-brand-box {
+      border: 1px solid rgba(0, 0, 0, 0.22) !important;
+      background: rgba(0, 0, 0, 0.04) !important;
+      color: #000000 !important;
+    }
+
+    body.sb-mono-dash #sb-global-header .sb-role-tag {
+      font-size: 9px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.24em !important;
+      text-transform: uppercase !important;
+      padding: 0.2rem 0.55rem !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      color: rgba(255, 255, 255, 0.72) !important;
+      background: transparent !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-role-tag {
+      border-color: rgba(0, 0, 0, 0.18) !important;
+      color: rgba(0, 0, 0, 0.72) !important;
+    }
+
+    /* Monochrome Navigation Links */
+    body.sb-mono-dash #sb-global-header nav a.sb-nav-link {
+      position: relative;
+      white-space: nowrap !important;
+      flex-shrink: 0;
+      background: transparent !important;
+      border: 1px solid transparent !important;
+      color: rgba(255, 255, 255, 0.55) !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.05em !important;
+      text-transform: uppercase !important;
+      padding: 0.42rem 0.65rem !important;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease !important;
+    }
+
+    body.sb-mono-dash #sb-global-header nav a.sb-nav-link .material-symbols-outlined {
+      color: inherit !important;
+      font-size: 15px !important;
+      opacity: 0.75;
+    }
+
+    body.sb-mono-dash #sb-global-header nav a.sb-nav-link:hover {
+      color: #ffffff !important;
+      background: rgba(255, 255, 255, 0.05) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+
+    body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active {
+      color: #ffffff !important;
+      background: rgba(255, 255, 255, 0.07) !important;
+      border-color: rgba(255, 255, 255, 0.22) !important;
+      border-bottom: 2px solid #ffffff !important;
+      font-weight: 700 !important;
+    }
+
+    /* Light Mode Monochrome Nav Links (Higher Specificity Overrides) */
+    [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link,
+    [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link:not(.active):not(.bg-indigo-500\/15) {
+      color: rgba(0, 0, 0, 0.56) !important;
+      background-color: transparent !important;
+      border-color: transparent !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link:hover,
+    [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link:not(.active):hover {
+      color: #000000 !important;
+      background-color: rgba(0, 0, 0, 0.05) !important;
+      border-color: rgba(0, 0, 0, 0.14) !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link:hover span {
+      color: #000000 !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active,
+    [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active:hover {
+      color: #000000 !important;
+      background-color: rgba(255, 255, 255, 0.72) !important;
+      border: 1px solid rgba(0, 0, 0, 0.16) !important;
+      border-bottom: 2px solid #000000 !important;
+      box-shadow: none !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active span,
+    [data-theme="light"] body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active:hover span {
+      color: #000000 !important;
+    }
+
+    /* Profile & Logout Controls */
+    body.sb-mono-dash #sb-global-header .sb-profile-chip {
+      background: rgba(255, 255, 255, 0.03) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      color: #ffffff !important;
+    }
+
+    body.sb-mono-dash #sb-global-header .sb-profile-chip:hover {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.4) !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-profile-chip {
+      background: rgba(255, 255, 255, 0.68) !important;
+      border-color: rgba(0, 0, 0, 0.16) !important;
+      color: #000000 !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-profile-chip span {
+      color: #000000 !important;
+    }
+
+    body.sb-mono-dash #sb-global-header .sb-logout-btn {
+      color: rgba(255, 255, 255, 0.6) !important;
+      border: 1px solid transparent !important;
+    }
+
+    body.sb-mono-dash #sb-global-header .sb-logout-btn:hover {
+      color: #ffffff !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.25) !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-logout-btn {
+      color: rgba(0, 0, 0, 0.6) !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header .sb-logout-btn:hover {
+      color: #000000 !important;
+      background: rgba(0, 0, 0, 0.06) !important;
+      border-color: rgba(0, 0, 0, 0.25) !important;
+    }
+
+    /* ======================================================================
+       EDITORIAL SECTION HEADERS (Larger, Authoritative + Under-Bar)
+       ====================================================================== */
     .font-display {
       font-family: 'Outfit', 'Space Grotesk', sans-serif;
     }
 
-    /* Unified Centered Section Header + Thin Under-Bar */
     .sb-section-head {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
+      margin-bottom: 2.25rem;
     }
 
     .sb-section-kicker {
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.34em;
+      letter-spacing: 0.36em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.48);
+      color: rgba(255, 255, 255, 0.5);
     }
 
     [data-theme="light"] .sb-section-kicker {
-      color: rgba(0, 0, 0, 0.48);
+      color: rgba(0, 0, 0, 0.5);
     }
 
     .sb-section-title {
       font-family: 'Outfit', 'Space Grotesk', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
       color: #ffffff !important;
-      margin-top: 0.3rem;
+      margin-top: 0.4rem;
+      line-height: 1.15;
     }
 
     [data-theme="light"] .sb-section-title {
@@ -109,31 +275,30 @@
     }
 
     .sb-underbar {
-      width: 28px;
-      height: 1.5px;
-      background-color: rgba(255, 255, 255, 0.45);
-      margin-top: 0.7rem;
+      width: 40px;
+      height: 2px;
+      background-color: rgba(255, 255, 255, 0.6);
+      margin-top: 0.85rem;
       transition: width 0.35s var(--sb-ease-fluent), background-color 0.35s ease;
     }
 
     [data-theme="light"] .sb-underbar {
-      background-color: rgba(0, 0, 0, 0.42);
+      background-color: rgba(0, 0, 0, 0.55);
     }
 
-    /* Small Centered Action Tab Directly Below Section Header */
     .sb-header-subtab {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      margin-top: 0.9rem;
-      padding: 0.35rem 0.9rem;
+      gap: 0.45rem;
+      margin-top: 1.15rem;
+      padding: 0.4rem 1.05rem;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background-color: rgba(255, 255, 255, 0.03);
+      color: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background-color: rgba(255, 255, 255, 0.04);
       transition: all 0.25s var(--sb-ease-fluent);
     }
 
@@ -141,12 +306,13 @@
       color: #000000 !important;
       background-color: #ffffff;
       border-color: #ffffff;
+      transform: translateY(-1px);
     }
 
     [data-theme="light"] .sb-header-subtab {
-      color: rgba(0, 0, 0, 0.72) !important;
-      border-color: rgba(0, 0, 0, 0.2);
-      background-color: rgba(255, 255, 255, 0.55);
+      color: rgba(0, 0, 0, 0.78) !important;
+      border-color: rgba(0, 0, 0, 0.22);
+      background-color: rgba(255, 255, 255, 0.65);
     }
 
     [data-theme="light"] .sb-header-subtab:hover {
@@ -156,24 +322,31 @@
     }
 
     /* ======================================================================
-       1. GREETING TAB (3-Part Minimal Login-Style Strip)
+       1. FOCUSED HERO GREETING TAB (Commanding Focal Point of Dashboard)
        ====================================================================== */
     .sb-greeting-strip {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background-color: rgba(8, 8, 10, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background-color: rgba(8, 8, 10, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      min-height: 290px;
+      box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.75);
     }
 
     @media (min-width: 768px) {
       .sb-greeting-strip {
-        grid-template-columns: 1fr 1.65fr 1fr;
+        grid-template-columns: 1fr 1.85fr 1fr;
+        min-height: 315px;
       }
     }
 
     [data-theme="light"] .sb-greeting-strip {
-      border-color: rgba(0, 0, 0, 0.16);
-      background-color: rgba(245, 247, 250, 0.72);
+      border-color: rgba(0, 0, 0, 0.22);
+      background-color: rgba(246, 248, 251, 0.84);
+      box-shadow: 0 20px 52px -18px rgba(15, 23, 42, 0.12);
     }
 
     .sb-greeting-side {
@@ -183,50 +356,47 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 2rem 1.5rem;
+      padding: 2.5rem 1.75rem;
       text-decoration: none;
-      transition: background-color 0.35s var(--sb-ease-fluent);
+      transition: background-color 0.4s var(--sb-ease-fluent);
     }
 
     .sb-greeting-side:hover {
-      background-color: rgba(255, 255, 255, 0.04);
+      background-color: rgba(255, 255, 255, 0.055);
     }
 
     [data-theme="light"] .sb-greeting-side:hover {
-      background-color: rgba(255, 255, 255, 0.65);
+      background-color: rgba(255, 255, 255, 0.75);
     }
 
     .sb-greeting-side-left {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .sb-greeting-side-right {
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     @media (min-width: 768px) {
       .sb-greeting-side-left {
         border-bottom: none;
-        border-right: 1px solid rgba(255, 255, 255, 0.16);
+        border-right: 1px solid rgba(255, 255, 255, 0.18);
       }
       .sb-greeting-side-right {
         border-top: none;
-        border-left: 1px solid rgba(255, 255, 255, 0.16);
+        border-left: 1px solid rgba(255, 255, 255, 0.18);
       }
     }
 
-    [data-theme="light"] .sb-greeting-side-left {
-      border-color: rgba(0, 0, 0, 0.14);
-    }
-
+    [data-theme="light"] .sb-greeting-side-left,
     [data-theme="light"] .sb-greeting-side-right {
-      border-color: rgba(0, 0, 0, 0.14);
+      border-color: rgba(0, 0, 0, 0.15);
     }
 
     .sb-side-kicker {
       font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.32em;
+      letter-spacing: 0.34em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.5);
       transition: color 0.3s ease, letter-spacing 0.35s var(--sb-ease-fluent);
@@ -234,11 +404,11 @@
 
     .sb-greeting-side:hover .sb-side-kicker {
       color: #ffffff;
-      letter-spacing: 0.36em;
+      letter-spacing: 0.38em;
     }
 
     [data-theme="light"] .sb-side-kicker {
-      color: rgba(0, 0, 0, 0.48);
+      color: rgba(0, 0, 0, 0.5);
     }
 
     [data-theme="light"] .sb-greeting-side:hover .sb-side-kicker {
@@ -247,37 +417,42 @@
 
     .sb-side-title {
       font-family: 'Outfit', 'Space Grotesk', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: #ffffff !important;
-      margin-top: 0.55rem;
-      transition: transform 0.35s var(--sb-ease-fluent);
+      margin-top: 0.65rem;
+      transition: transform 0.38s var(--sb-ease-fluent), text-shadow 0.38s ease;
     }
 
     .sb-greeting-side:hover .sb-side-title {
-      transform: scale(1.04);
+      transform: scale(1.06);
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.3);
     }
 
     [data-theme="light"] .sb-side-title {
       color: #000000 !important;
     }
 
+    [data-theme="light"] .sb-greeting-side:hover .sb-side-title {
+      text-shadow: none;
+    }
+
     .sb-side-bar {
-      width: 20px;
+      width: 22px;
       height: 1.5px;
-      background-color: rgba(255, 255, 255, 0.24);
-      margin-top: 0.7rem;
+      background-color: rgba(255, 255, 255, 0.25);
+      margin-top: 0.75rem;
       transition: width 0.4s var(--sb-ease-fluent), background-color 0.35s ease;
     }
 
     .sb-greeting-side:hover .sb-side-bar {
-      width: 34px;
+      width: 38px;
       background-color: #ffffff;
     }
 
     [data-theme="light"] .sb-side-bar {
-      background-color: rgba(0, 0, 0, 0.22);
+      background-color: rgba(0, 0, 0, 0.25);
     }
 
     [data-theme="light"] .sb-greeting-side:hover .sb-side-bar {
@@ -285,69 +460,128 @@
     }
 
     .sb-greeting-center {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 2.5rem 2rem;
+      padding: 3.25rem 2.25rem;
+      background: radial-gradient(ellipse 85% 65% at 50% 50%, rgba(255, 255, 255, 0.045), transparent 72%);
+    }
+
+    [data-theme="light"] .sb-greeting-center {
+      background: radial-gradient(ellipse 85% 65% at 50% 50%, rgba(255, 255, 255, 0.75), transparent 75%);
+    }
+
+    .sb-hero-pill {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 0.85rem;
+    }
+
+    [data-theme="light"] .sb-hero-pill {
+      border-color: rgba(0, 0, 0, 0.2);
+      color: rgba(0, 0, 0, 0.78);
+      background-color: rgba(255, 255, 255, 0.6);
     }
 
     .sb-greeting-title {
       font-family: 'Outfit', 'Space Grotesk', sans-serif;
-      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-size: clamp(2.25rem, 3.8vw, 3.1rem);
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: #ffffff !important;
       margin-top: 0.45rem;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     [data-theme="light"] .sb-greeting-title {
       color: #000000 !important;
     }
 
+    .sb-greeting-underbar {
+      width: 48px;
+      height: 2px;
+      background-color: #ffffff;
+      margin-top: 1.05rem;
+    }
+
+    [data-theme="light"] .sb-greeting-underbar {
+      background-color: #000000;
+    }
+
     .sb-greeting-sub {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.55);
-      max-width: 36ch;
-      margin-top: 0.85rem;
-      line-height: 1.55;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.58);
+      max-width: 38ch;
+      margin-top: 1.05rem;
+      line-height: 1.6;
     }
 
     [data-theme="light"] .sb-greeting-sub {
-      color: rgba(0, 0, 0, 0.58);
+      color: rgba(0, 0, 0, 0.62);
     }
 
     /* ======================================================================
-       2. SCORES TAB (Two Separate Paired Containers, Thin White Borders)
+       2. SCORES TAB (Two Separate Paired Containers + Focus Hover Numerals)
        ====================================================================== */
     .sb-score-pair {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       border: 1px solid rgba(255, 255, 255, 0.26);
-      background-color: rgba(8, 8, 10, 0.72);
+      background-color: rgba(8, 8, 10, 0.74);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     [data-theme="light"] .sb-score-pair {
       border-color: rgba(0, 0, 0, 0.18);
-      background-color: rgba(245, 247, 250, 0.74);
+      background-color: rgba(246, 248, 251, 0.82);
     }
 
     .sb-score-cell {
-      padding: 1.75rem 1.5rem 1.85rem;
+      position: relative;
+      padding: 1.85rem 1.6rem 1.95rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: background-color 0.25s ease;
+      cursor: default;
+      transition: background-color 0.35s var(--sb-ease-fluent);
+    }
+
+    .sb-score-cell::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: #ffffff;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.38s var(--sb-ease-fluent);
+    }
+
+    .sb-score-cell:hover::before {
+      transform: scaleX(1);
+    }
+
+    [data-theme="light"] .sb-score-cell::before {
+      background-color: #000000;
     }
 
     .sb-score-cell:hover {
-      background-color: rgba(255, 255, 255, 0.03);
+      background-color: rgba(255, 255, 255, 0.045);
     }
 
     [data-theme="light"] .sb-score-cell:hover {
-      background-color: rgba(255, 255, 255, 0.55);
+      background-color: rgba(255, 255, 255, 0.72);
     }
 
     .sb-score-cell:first-child {
@@ -365,48 +599,79 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.56);
+      transition: color 0.3s ease;
+    }
+
+    .sb-score-cell:hover .sb-score-tag {
+      color: #ffffff;
     }
 
     [data-theme="light"] .sb-score-tag {
       color: rgba(0, 0, 0, 0.55);
     }
 
+    [data-theme="light"] .sb-score-cell:hover .sb-score-tag {
+      color: #000000;
+    }
+
     .sb-score-num {
       font-family: 'Outfit', 'Space Grotesk', sans-serif;
-      font-size: clamp(2.6rem, 4.2vw, 3.4rem);
+      font-size: clamp(2.65rem, 4.2vw, 3.45rem);
       font-weight: 800;
       line-height: 1;
       letter-spacing: -0.02em;
       color: #ffffff !important;
-      margin-top: 1.25rem;
+      margin-top: 1.3rem;
+      transform-origin: left center;
+      transition: transform 0.38s var(--sb-ease-fluent), text-shadow 0.38s ease;
+    }
+
+    .sb-score-cell:hover .sb-score-num {
+      transform: scale(1.13) translateY(-2px);
+      text-shadow: 0 0 22px rgba(255, 255, 255, 0.35);
     }
 
     [data-theme="light"] .sb-score-num {
       color: #000000 !important;
     }
 
+    [data-theme="light"] .sb-score-cell:hover .sb-score-num {
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
     .sb-score-meta {
       font-size: 11px;
       color: rgba(255, 255, 255, 0.44);
-      margin-top: 0.65rem;
+      margin-top: 0.7rem;
+      transition: color 0.3s ease;
+    }
+
+    .sb-score-cell:hover .sb-score-meta {
+      color: rgba(255, 255, 255, 0.72);
     }
 
     [data-theme="light"] .sb-score-meta {
       color: rgba(0, 0, 0, 0.48);
     }
 
+    [data-theme="light"] .sb-score-cell:hover .sb-score-meta {
+      color: rgba(0, 0, 0, 0.78);
+    }
+
     /* ======================================================================
-       3 & 4. ATTACHED ROW GRID (Verified Technical Vectors & Platform Activity)
+       3 & 4. ATTACHED ROW GRID + FOCUS HOVER NUMERAL ANIMATION
        ====================================================================== */
     .sb-attached-row {
       display: grid;
       border: 1px solid rgba(255, 255, 255, 0.24);
-      background-color: rgba(8, 8, 10, 0.72);
+      background-color: rgba(8, 8, 10, 0.74);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     [data-theme="light"] .sb-attached-row {
       border-color: rgba(0, 0, 0, 0.18);
-      background-color: rgba(245, 247, 250, 0.74);
+      background-color: rgba(246, 248, 251, 0.82);
     }
 
     .sb-attached-cell {
@@ -416,13 +681,34 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 2rem 1.25rem;
+      padding: 2.25rem 1.25rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-      transition: background-color 0.25s ease;
+      cursor: default;
+      transition: background-color 0.35s var(--sb-ease-fluent);
+    }
+
+    .sb-attached-cell::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: #ffffff;
+      transform: scaleX(0);
+      transition: transform 0.38s var(--sb-ease-fluent);
+    }
+
+    .sb-attached-cell:hover::before {
+      transform: scaleX(1);
+    }
+
+    [data-theme="light"] .sb-attached-cell::before {
+      background-color: #000000;
     }
 
     .sb-attached-cell:hover {
-      background-color: rgba(255, 255, 255, 0.035);
+      background-color: rgba(255, 255, 255, 0.05);
     }
 
     [data-theme="light"] .sb-attached-cell {
@@ -430,10 +716,9 @@
     }
 
     [data-theme="light"] .sb-attached-cell:hover {
-      background-color: rgba(255, 255, 255, 0.6);
+      background-color: rgba(255, 255, 255, 0.75);
     }
 
-    /* Remove trailing borders cleanly on responsive grids */
     @media (min-width: 768px) {
       .sb-attached-row-5 {
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -465,15 +750,26 @@
 
     .sb-cell-num {
       font-family: 'Outfit', 'Space Grotesk', sans-serif;
-      font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+      font-size: clamp(2.15rem, 3.2vw, 2.8rem);
       font-weight: 800;
       line-height: 1;
       letter-spacing: -0.02em;
       color: #ffffff !important;
+      transform-origin: center center;
+      transition: transform 0.38s var(--sb-ease-fluent), text-shadow 0.38s ease;
+    }
+
+    .sb-attached-cell:hover .sb-cell-num {
+      transform: scale(1.16) translateY(-3px);
+      text-shadow: 0 0 22px rgba(255, 255, 255, 0.38);
     }
 
     [data-theme="light"] .sb-cell-num {
       color: #000000 !important;
+    }
+
+    [data-theme="light"] .sb-attached-cell:hover .sb-cell-num {
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
     }
 
     .sb-cell-topic {
@@ -482,32 +778,51 @@
       font-weight: 600;
       letter-spacing: 0.04em;
       color: rgba(255, 255, 255, 0.78);
-      margin-top: 0.75rem;
+      margin-top: 0.85rem;
+      transition: color 0.3s ease, transform 0.38s var(--sb-ease-fluent);
+    }
+
+    .sb-attached-cell:hover .sb-cell-topic {
+      color: #ffffff;
+      transform: translateY(1px);
     }
 
     [data-theme="light"] .sb-cell-topic {
       color: rgba(0, 0, 0, 0.82);
     }
 
+    [data-theme="light"] .sb-attached-cell:hover .sb-cell-topic {
+      color: #000000;
+    }
+
     .sb-cell-meta {
       font-size: 11px;
       color: rgba(255, 255, 255, 0.45);
-      margin-top: 0.35rem;
+      margin-top: 0.38rem;
+      transition: color 0.3s ease;
+    }
+
+    .sb-attached-cell:hover .sb-cell-meta {
+      color: rgba(255, 255, 255, 0.72);
     }
 
     [data-theme="light"] .sb-cell-meta {
       color: rgba(0, 0, 0, 0.5);
     }
 
+    [data-theme="light"] .sb-attached-cell:hover .sb-cell-meta {
+      color: rgba(0, 0, 0, 0.78);
+    }
+
     .sb-cell-action {
-      margin-top: 0.8rem;
+      margin-top: 0.85rem;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.48);
       border-bottom: 1px solid transparent;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      transition: color 0.25s ease, border-color 0.25s ease;
     }
 
     .sb-attached-cell:hover .sb-cell-action {
@@ -525,26 +840,49 @@
     }
 
     /* ======================================================================
-       5. RECOMMENDED OPPORTUNITIES (Monochrome Architectural Rows)
+       5. RECOMMENDED OPPORTUNITIES (Monochrome Architectural Rows + Hover)
        ====================================================================== */
     .sb-opps-list {
       border: 1px solid rgba(255, 255, 255, 0.24);
-      background-color: rgba(8, 8, 10, 0.72);
+      background-color: rgba(8, 8, 10, 0.74);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     [data-theme="light"] .sb-opps-list {
       border-color: rgba(0, 0, 0, 0.18);
-      background-color: rgba(245, 247, 250, 0.74);
+      background-color: rgba(246, 248, 251, 0.82);
     }
 
     .sb-opp-row {
-      padding: 1.35rem 1.75rem;
+      position: relative;
+      padding: 1.5rem 1.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 1rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      transition: background-color 0.25s ease;
+      transition: background-color 0.3s ease;
+    }
+
+    .sb-opp-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: #ffffff;
+      transform: scaleY(0);
+      transition: transform 0.35s var(--sb-ease-fluent);
+    }
+
+    .sb-opp-row:hover::before {
+      transform: scaleY(1);
+    }
+
+    [data-theme="light"] .sb-opp-row::before {
+      background-color: #000000;
     }
 
     @media (min-width: 640px) {
@@ -559,7 +897,7 @@
     }
 
     .sb-opp-row:hover {
-      background-color: rgba(255, 255, 255, 0.035);
+      background-color: rgba(255, 255, 255, 0.045);
     }
 
     [data-theme="light"] .sb-opp-row {
@@ -567,15 +905,21 @@
     }
 
     [data-theme="light"] .sb-opp-row:hover {
-      background-color: rgba(255, 255, 255, 0.65);
+      background-color: rgba(255, 255, 255, 0.72);
     }
 
     .sb-opp-title {
       font-family: 'Outfit', sans-serif;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
       letter-spacing: 0.02em;
       color: #ffffff !important;
+      transition: transform 0.3s var(--sb-ease-fluent);
+      display: inline-block;
+    }
+
+    .sb-opp-row:hover .sb-opp-title {
+      transform: translateX(3px);
     }
 
     [data-theme="light"] .sb-opp-title {
@@ -587,13 +931,13 @@
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
+      padding: 0.22rem 0.52rem;
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: rgba(255, 255, 255, 0.72);
     }
 
     .sb-opp-tag-strong {
-      border-color: rgba(255, 255, 255, 0.6);
+      border-color: rgba(255, 255, 255, 0.65);
       color: #ffffff;
     }
 
@@ -610,7 +954,7 @@
     .sb-opp-meta {
       font-size: 12px;
       color: rgba(255, 255, 255, 0.5);
-      margin-top: 0.35rem;
+      margin-top: 0.4rem;
     }
 
     [data-theme="light"] .sb-opp-meta {
@@ -621,7 +965,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.6rem 1.15rem;
+      padding: 0.65rem 1.25rem;
       font-family: 'Outfit', sans-serif;
       font-size: 11px;
       font-weight: 700;
@@ -630,11 +974,12 @@
       background-color: #ffffff;
       color: #000000 !important;
       border: 1px solid #ffffff;
-      transition: background-color 0.2s ease, opacity 0.2s ease;
+      transition: background-color 0.2s ease, transform 0.2s var(--sb-ease-fluent);
     }
 
     .sb-mono-btn-primary:hover {
       background-color: rgba(255, 255, 255, 0.85);
+      transform: translateY(-1px);
     }
 
     [data-theme="light"] .sb-mono-btn-primary {
@@ -651,7 +996,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.6rem 1.15rem;
+      padding: 0.65rem 1.25rem;
       font-family: 'Outfit', sans-serif;
       font-size: 11px;
       font-weight: 700;
@@ -660,12 +1005,13 @@
       background-color: transparent;
       color: #ffffff !important;
       border: 1px solid rgba(255, 255, 255, 0.3);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--sb-ease-fluent);
     }
 
     .sb-mono-btn-secondary:hover {
       border-color: #ffffff;
       background-color: rgba(255, 255, 255, 0.06);
+      transform: translateY(-1px);
     }
 
     [data-theme="light"] .sb-mono-btn-secondary {
@@ -693,75 +1039,69 @@
 </head>
 
 <body class="sb-mono-dash min-h-screen flex flex-col relative">
-  <div class="dash-dot-grid" aria-hidden="true"></div>
+  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Global Navigation Header (Preserved for Seamless Navigation) -->
-  <header id="sb-global-header" data-sb-role="student" data-sb-user="std_rahul" data-sb-page="portal-dashboard.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
+  <!-- Monochrome Global Navigation Header -->
+  <header id="sb-global-header" data-sb-role="student" data-sb-user="std_rahul" data-sb-page="portal-dashboard.html" class="sticky top-0 z-50 w-full h-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
 
-      <!-- Left: Brand Logo & Role Pill -->
+      <!-- Left: Monochrome Architectural Brand Mark & Role Tag -->
       <div class="flex items-center gap-3.5 flex-shrink-0">
         <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round" />
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round" />
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2" />
-              <circle cx="12" cy="5" r="2" fill="#38bdf8" />
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8" />
-                  <stop offset="0.5" stop-color="#c084fc" />
-                  <stop offset="1" stop-color="#38bdf8" />
-                </linearGradient>
-              </defs>
+          <div class="sb-brand-box relative w-7 h-7 flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Architectural Diamond Bridge Vertex (Matches Main Login Page) -->
+              <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+              <circle cx="12" cy="18" r="1.5" fill="currentColor" />
             </svg>
           </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-blue text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Student</span></div>
+        <span class="hidden sm:inline-block sb-role-tag">Student</span>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Student_Interface/Portal-Dashboard.html" class="sb-nav-link active flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-indigo-200 bg-indigo-500/15 border border-indigo-500/40 font-semibold rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-indigo-400">space_dashboard</span>
+      <!-- Center: Minimal Flat Monochrome Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-1.5">
+        <a href="../Student_Interface/Portal-Dashboard.html" class="sb-nav-link active flex items-center gap-1.5">
+          <span class="material-symbols-outlined">space_dashboard</span>
           <span>Dashboard</span>
         </a>
-        <a href="../Student_Interface/Skills_Overview.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">psychology</span>
+        <a href="../Student_Interface/Skills_Overview.html" class="sb-nav-link flex items-center gap-1.5">
+          <span class="material-symbols-outlined">psychology</span>
           <span>Skill Matrix</span>
         </a>
-        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">work</span>
+        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-nav-link flex items-center gap-1.5">
+          <span class="material-symbols-outlined">work</span>
           <span>Opportunities</span>
         </a>
-        <a href="../Assessment_Interface/index.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">quiz</span>
+        <a href="../Assessment_Interface/index.html" class="sb-nav-link flex items-center gap-1.5">
+          <span class="material-symbols-outlined">quiz</span>
           <span>Assessments</span>
         </a>
-        <a href="../Student_Interface/My_Applications.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">assignment</span>
+        <a href="../Student_Interface/My_Applications.html" class="sb-nav-link flex items-center gap-1.5">
+          <span class="material-symbols-outlined">assignment</span>
           <span>Applications</span>
         </a>
-        <a href="../Student_Interface/Activities_Interface.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">code_blocks</span>
+        <a href="../Student_Interface/Activities_Interface.html" class="sb-nav-link flex items-center gap-1.5">
+          <span class="material-symbols-outlined">code_blocks</span>
           <span>Activities</span>
         </a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Student_Interface/Profile_Interface.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (Rahul Sharma)">
-          <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=300&auto=format&fit=crop&q=80" alt="Rahul Sharma" width="24" height="24" loading="eager" class="w-6 h-6 object-cover rounded-[3px] border border-white/[0.1] group-hover:border-indigo-400/60">
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">Rahul Sharma</span>
+      <!-- Right: Minimal Profile Capsule & Exit -->
+      <div class="flex items-center gap-2.5 flex-shrink-0">
+        <a href="../Student_Interface/Profile_Interface.html" class="sb-profile-chip flex items-center gap-2.5 px-3 py-1.5 group" title="View Your Profile (Rahul Sharma)">
+          <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=300&auto=format&fit=crop&q=80" alt="Rahul Sharma" width="22" height="22" loading="eager" class="w-5 h-5 object-cover">
+          <span class="hidden lg:block text-[11px] font-semibold tracking-wide">Rahul Sharma</span>
         </a>
 
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
+        <a href="../index.html" class="sb-logout-btn p-2 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
 
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-2 sb-logout-btn">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
@@ -769,10 +1109,10 @@
   </header>
 
   <!-- Main Minimal Editorial Dashboard -->
-  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-12">
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-20 md:space-y-24">
 
     <!-- ================================================================== -->
-    <!-- 1. GREETING TAB (3-Part Minimal Login Style: Explore | Greeting | Assessment) -->
+    <!-- 1. HERO GREETING TAB (Prominent Focal Section)                     -->
     <!-- ================================================================== -->
     <section aria-labelledby="dash-greeting">
       <div class="sb-greeting-strip">
@@ -784,13 +1124,14 @@
           <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
 
-        <!-- Center: Greeting Header + Thin Under-Bar -->
+        <!-- Center: Focused Greeting Hub + Prominent Under-Bar -->
         <div class="sb-greeting-center">
-          <span id="dash-college" class="sb-section-kicker">Apex Institute of Technology</span>
+          <span class="sb-hero-pill">Student Dashboard</span>
+          <span id="dash-college" class="sb-section-kicker mt-1">Apex Institute of Technology</span>
           <h1 id="dash-greeting" class="sb-greeting-title">
             Welcome back, Rahul
           </h1>
-          <div class="sb-underbar" aria-hidden="true"></div>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
           <p class="sb-greeting-sub">
             Verified skill vectors calibrated out of 1000 points for transparent eligibility.
           </p>
@@ -807,9 +1148,9 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- 2. SCORES TAB (Two Attached Pairs Separated Cleanly)               -->
+    <!-- 2. SCORES TAB (Two Separate Paired Containers)                     -->
     <!-- ================================================================== -->
-    <section aria-labelledby="scores-section-heading" class="space-y-6">
+    <section aria-labelledby="scores-section-heading">
       <div class="sb-section-head">
         <span class="sb-section-kicker">Performance Index</span>
         <h2 id="scores-section-heading" class="sb-section-title">Candidate Scores</h2>
@@ -852,7 +1193,7 @@
     <!-- ================================================================== -->
     <!-- 3. VERIFIED TECHNICAL VECTORS TAB (Attached Row, No Graphs)        -->
     <!-- ================================================================== -->
-    <section aria-labelledby="vectors-section-heading" class="space-y-6">
+    <section aria-labelledby="vectors-section-heading">
       <div class="sb-section-head">
         <span class="sb-section-kicker">Proctored Evaluations</span>
         <h2 id="vectors-section-heading" class="sb-section-title">Verified Technical Vectors</h2>
@@ -895,7 +1236,7 @@
     <!-- ================================================================== -->
     <!-- 4. PLATFORM ACTIVITY TAB (Attached Row Matching Technical Vectors)  -->
     <!-- ================================================================== -->
-    <section aria-labelledby="activity-section-heading" class="space-y-6">
+    <section aria-labelledby="activity-section-heading">
       <div class="sb-section-head">
         <span class="sb-section-kicker">External Telemetry</span>
         <h2 id="activity-section-heading" class="sb-section-title">Platform Activity</h2>
@@ -928,7 +1269,7 @@
     <!-- ================================================================== -->
     <!-- 5. RECOMMENDED OPPORTUNITIES                                       -->
     <!-- ================================================================== -->
-    <section aria-labelledby="opps-section-heading" class="space-y-6 pb-8">
+    <section aria-labelledby="opps-section-heading" class="pb-12">
       <div class="sb-section-head">
         <span class="sb-section-kicker">Industry Alignment</span>
         <h2 id="opps-section-heading" class="sb-section-title">Recommended Opportunities</h2>
@@ -984,6 +1325,105 @@
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
   <script>
+    /* ======================================================================
+       ReactBits Squares Background (Vanilla Canvas Adaptation)
+       Source inspiration: DavidHDev/react-bits Squares component
+       ====================================================================== */
+    (function initReactBitsSquares() {
+      const canvas = document.getElementById('rb-squares-bg');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const squareSize = 52;
+      const speed = 0.28;
+      const gridOffset = { x: 0, y: 0 };
+      let hoveredSquare = null;
+      let animId = null;
+
+      function isLight() {
+        return document.documentElement.getAttribute('data-theme') === 'light';
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawGrid() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const light = isLight();
+
+        ctx.clearRect(0, 0, w, h);
+
+        const startX = Math.floor(gridOffset.x / squareSize) * squareSize;
+        const startY = Math.floor(gridOffset.y / squareSize) * squareSize;
+
+        const borderColor = light ? 'rgba(0, 0, 0, 0.055)' : 'rgba(255, 255, 255, 0.055)';
+        const hoverFill = light ? 'rgba(0, 0, 0, 0.045)' : 'rgba(255, 255, 255, 0.05)';
+
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = borderColor;
+
+        for (let x = startX; x < w + squareSize; x += squareSize) {
+          for (let y = startY; y < h + squareSize; y += squareSize) {
+            const squareX = x - (gridOffset.x % squareSize);
+            const squareY = y - (gridOffset.y % squareSize);
+
+            if (
+              hoveredSquare &&
+              Math.floor((x - startX) / squareSize) === hoveredSquare.x &&
+              Math.floor((y - startY) / squareSize) === hoveredSquare.y
+            ) {
+              ctx.fillStyle = hoverFill;
+              ctx.fillRect(squareX, squareY, squareSize, squareSize);
+            }
+
+            ctx.strokeRect(squareX + 0.5, squareY + 0.5, squareSize, squareSize);
+          }
+        }
+
+        // Subtle ReactBits radial edge vignette fade
+        const gradient = ctx.createRadialGradient(
+          w / 2, h / 2, 0,
+          w / 2, h / 2, Math.sqrt(w * w + h * h) / 2
+        );
+        gradient.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        gradient.addColorStop(1, light ? 'rgba(220, 226, 234, 0.72)' : 'rgba(0, 0, 0, 0.78)');
+
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      function updateAnimation() {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced) {
+          gridOffset.x = (gridOffset.x - speed + squareSize) % squareSize;
+          gridOffset.y = (gridOffset.y - speed + squareSize) % squareSize;
+        }
+        drawGrid();
+        animId = requestAnimationFrame(updateAnimation);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('mousemove', (e) => {
+        const startX = Math.floor(gridOffset.x / squareSize) * squareSize;
+        const startY = Math.floor(gridOffset.y / squareSize) * squareSize;
+        hoveredSquare = {
+          x: Math.floor((e.clientX + (gridOffset.x % squareSize) - startX + startX) / squareSize) - Math.floor(startX / squareSize),
+          y: Math.floor((e.clientY + (gridOffset.y % squareSize) - startY + startY) / squareSize) - Math.floor(startY / squareSize)
+        };
+      });
+      window.addEventListener('mouseleave', () => { hoveredSquare = null; });
+      window.addEventListener('skillbridge-theme-change', drawGrid);
+
+      resizeCanvas();
+      updateAnimation();
+    })();
+
     let lastDashboardKey = null;
 
     function renderDashboard() {
