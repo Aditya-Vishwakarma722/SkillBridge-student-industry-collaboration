@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,32 +9,710 @@
 
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/design-system.css">
   <script src="../js/theme.js"></script>
-</head>
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
+  <style>
+    :root {
+      --sb-ease-fluent: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Monochrome Canvas Matching Main Login Page */
+    html,
+    body.sb-mono-dash {
+      background-color: #000000 !important;
+      background-image: none !important;
+      color: #ffffff !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    [data-theme="light"] html,
+    [data-theme="light"] body.sb-mono-dash,
+    html.light body.sb-mono-dash {
+      background-color: #dce2ea !important;
+      background-image: none !important;
+      color: #000000 !important;
+    }
+
+    /* Sharp Architectural Corners Inside Dashboard */
+    body.sb-mono-dash main *,
+    body.sb-mono-dash #gap-modal .sb-modal-content,
+    body.sb-mono-dash #gap-modal button,
+    body.sb-mono-dash #gap-modal div {
+      border-radius: 0 !important;
+    }
+
+    /* Header Alignment with Monochrome Canvas */
+    body.sb-mono-dash #sb-global-header {
+      background: rgba(0, 0, 0, 0.88) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow: none !important;
+    }
+
+    [data-theme="light"] body.sb-mono-dash #sb-global-header {
+      background: rgba(244, 246, 249, 0.94) !important;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12) !important;
+    }
+
+    /* Subtle Dot Matrix Background Texture (Matches Index) */
+    .dash-dot-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    [data-theme="light"] .dash-dot-grid {
+      background-image: radial-gradient(rgba(0, 0, 0, 0.055) 1px, transparent 1px);
+    }
+
+    /* Editorial Fonts */
+    .font-display {
+      font-family: 'Outfit', 'Space Grotesk', sans-serif;
+    }
+
+    /* Unified Centered Section Header + Thin Under-Bar */
+    .sb-section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .sb-section-kicker {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    [data-theme="light"] .sb-section-kicker {
+      color: rgba(0, 0, 0, 0.48);
+    }
+
+    .sb-section-title {
+      font-family: 'Outfit', 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ffffff !important;
+      margin-top: 0.3rem;
+    }
+
+    [data-theme="light"] .sb-section-title {
+      color: #000000 !important;
+    }
+
+    .sb-underbar {
+      width: 28px;
+      height: 1.5px;
+      background-color: rgba(255, 255, 255, 0.45);
+      margin-top: 0.7rem;
+      transition: width 0.35s var(--sb-ease-fluent), background-color 0.35s ease;
+    }
+
+    [data-theme="light"] .sb-underbar {
+      background-color: rgba(0, 0, 0, 0.42);
+    }
+
+    /* Small Centered Action Tab Directly Below Section Header */
+    .sb-header-subtab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.9rem;
+      padding: 0.35rem 0.9rem;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background-color: rgba(255, 255, 255, 0.03);
+      transition: all 0.25s var(--sb-ease-fluent);
+    }
+
+    .sb-header-subtab:hover {
+      color: #000000 !important;
+      background-color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    [data-theme="light"] .sb-header-subtab {
+      color: rgba(0, 0, 0, 0.72) !important;
+      border-color: rgba(0, 0, 0, 0.2);
+      background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    [data-theme="light"] .sb-header-subtab:hover {
+      color: #ffffff !important;
+      background-color: #000000;
+      border-color: #000000;
+    }
+
+    /* ======================================================================
+       1. GREETING TAB (3-Part Minimal Login-Style Strip)
+       ====================================================================== */
+    .sb-greeting-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background-color: rgba(8, 8, 10, 0.75);
+    }
+
+    @media (min-width: 768px) {
+      .sb-greeting-strip {
+        grid-template-columns: 1fr 1.65fr 1fr;
+      }
+    }
+
+    [data-theme="light"] .sb-greeting-strip {
+      border-color: rgba(0, 0, 0, 0.16);
+      background-color: rgba(245, 247, 250, 0.72);
+    }
+
+    .sb-greeting-side {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      text-decoration: none;
+      transition: background-color 0.35s var(--sb-ease-fluent);
+    }
+
+    .sb-greeting-side:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    [data-theme="light"] .sb-greeting-side:hover {
+      background-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .sb-greeting-side-left {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .sb-greeting-side-right {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    @media (min-width: 768px) {
+      .sb-greeting-side-left {
+        border-bottom: none;
+        border-right: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .sb-greeting-side-right {
+        border-top: none;
+        border-left: 1px solid rgba(255, 255, 255, 0.16);
+      }
+    }
+
+    [data-theme="light"] .sb-greeting-side-left {
+      border-color: rgba(0, 0, 0, 0.14);
+    }
+
+    [data-theme="light"] .sb-greeting-side-right {
+      border-color: rgba(0, 0, 0, 0.14);
+    }
+
+    .sb-side-kicker {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      transition: color 0.3s ease, letter-spacing 0.35s var(--sb-ease-fluent);
+    }
+
+    .sb-greeting-side:hover .sb-side-kicker {
+      color: #ffffff;
+      letter-spacing: 0.36em;
+    }
+
+    [data-theme="light"] .sb-side-kicker {
+      color: rgba(0, 0, 0, 0.48);
+    }
+
+    [data-theme="light"] .sb-greeting-side:hover .sb-side-kicker {
+      color: #000000;
+    }
+
+    .sb-side-title {
+      font-family: 'Outfit', 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffffff !important;
+      margin-top: 0.55rem;
+      transition: transform 0.35s var(--sb-ease-fluent);
+    }
+
+    .sb-greeting-side:hover .sb-side-title {
+      transform: scale(1.04);
+    }
+
+    [data-theme="light"] .sb-side-title {
+      color: #000000 !important;
+    }
+
+    .sb-side-bar {
+      width: 20px;
+      height: 1.5px;
+      background-color: rgba(255, 255, 255, 0.24);
+      margin-top: 0.7rem;
+      transition: width 0.4s var(--sb-ease-fluent), background-color 0.35s ease;
+    }
+
+    .sb-greeting-side:hover .sb-side-bar {
+      width: 34px;
+      background-color: #ffffff;
+    }
+
+    [data-theme="light"] .sb-side-bar {
+      background-color: rgba(0, 0, 0, 0.22);
+    }
+
+    [data-theme="light"] .sb-greeting-side:hover .sb-side-bar {
+      background-color: #000000;
+    }
+
+    .sb-greeting-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.5rem 2rem;
+    }
+
+    .sb-greeting-title {
+      font-family: 'Outfit', 'Space Grotesk', sans-serif;
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff !important;
+      margin-top: 0.45rem;
+      line-height: 1.15;
+    }
+
+    [data-theme="light"] .sb-greeting-title {
+      color: #000000 !important;
+    }
+
+    .sb-greeting-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.55);
+      max-width: 36ch;
+      margin-top: 0.85rem;
+      line-height: 1.55;
+    }
+
+    [data-theme="light"] .sb-greeting-sub {
+      color: rgba(0, 0, 0, 0.58);
+    }
+
+    /* ======================================================================
+       2. SCORES TAB (Two Separate Paired Containers, Thin White Borders)
+       ====================================================================== */
+    .sb-score-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background-color: rgba(8, 8, 10, 0.72);
+    }
+
+    [data-theme="light"] .sb-score-pair {
+      border-color: rgba(0, 0, 0, 0.18);
+      background-color: rgba(245, 247, 250, 0.74);
+    }
+
+    .sb-score-cell {
+      padding: 1.75rem 1.5rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background-color 0.25s ease;
+    }
+
+    .sb-score-cell:hover {
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    [data-theme="light"] .sb-score-cell:hover {
+      background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .sb-score-cell:first-child {
+      border-right: 1px solid rgba(255, 255, 255, 0.26);
+    }
+
+    [data-theme="light"] .sb-score-cell:first-child {
+      border-right: 1px solid rgba(0, 0, 0, 0.18);
+    }
+
+    .sb-score-tag {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    [data-theme="light"] .sb-score-tag {
+      color: rgba(0, 0, 0, 0.55);
+    }
+
+    .sb-score-num {
+      font-family: 'Outfit', 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 4.2vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #ffffff !important;
+      margin-top: 1.25rem;
+    }
+
+    [data-theme="light"] .sb-score-num {
+      color: #000000 !important;
+    }
+
+    .sb-score-meta {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.44);
+      margin-top: 0.65rem;
+    }
+
+    [data-theme="light"] .sb-score-meta {
+      color: rgba(0, 0, 0, 0.48);
+    }
+
+    /* ======================================================================
+       3 & 4. ATTACHED ROW GRID (Verified Technical Vectors & Platform Activity)
+       ====================================================================== */
+    .sb-attached-row {
+      display: grid;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background-color: rgba(8, 8, 10, 0.72);
+    }
+
+    [data-theme="light"] .sb-attached-row {
+      border-color: rgba(0, 0, 0, 0.18);
+      background-color: rgba(245, 247, 250, 0.74);
+    }
+
+    .sb-attached-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background-color 0.25s ease;
+    }
+
+    .sb-attached-cell:hover {
+      background-color: rgba(255, 255, 255, 0.035);
+    }
+
+    [data-theme="light"] .sb-attached-cell {
+      border-color: rgba(0, 0, 0, 0.15);
+    }
+
+    [data-theme="light"] .sb-attached-cell:hover {
+      background-color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Remove trailing borders cleanly on responsive grids */
+    @media (min-width: 768px) {
+      .sb-attached-row-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .sb-attached-row-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .sb-attached-cell {
+        border-bottom: none;
+        border-right: 1px solid rgba(255, 255, 255, 0.22);
+      }
+      .sb-attached-cell:last-child {
+        border-right: none !important;
+      }
+      [data-theme="light"] .sb-attached-cell {
+        border-right-color: rgba(0, 0, 0, 0.16);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .sb-attached-row-5,
+      .sb-attached-row-3 {
+        grid-template-columns: 1fr;
+      }
+      .sb-attached-cell:last-child {
+        border-bottom: none !important;
+      }
+    }
+
+    .sb-cell-num {
+      font-family: 'Outfit', 'Space Grotesk', sans-serif;
+      font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #ffffff !important;
+    }
+
+    [data-theme="light"] .sb-cell-num {
+      color: #000000 !important;
+    }
+
+    .sb-cell-topic {
+      font-family: 'Outfit', 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 0.75rem;
+    }
+
+    [data-theme="light"] .sb-cell-topic {
+      color: rgba(0, 0, 0, 0.82);
+    }
+
+    .sb-cell-meta {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-top: 0.35rem;
+    }
+
+    [data-theme="light"] .sb-cell-meta {
+      color: rgba(0, 0, 0, 0.5);
+    }
+
+    .sb-cell-action {
+      margin-top: 0.8rem;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.48);
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sb-attached-cell:hover .sb-cell-action {
+      color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.65);
+    }
+
+    [data-theme="light"] .sb-cell-action {
+      color: rgba(0, 0, 0, 0.48);
+    }
+
+    [data-theme="light"] .sb-attached-cell:hover .sb-cell-action {
+      color: #000000;
+      border-bottom-color: rgba(0, 0, 0, 0.65);
+    }
+
+    /* ======================================================================
+       5. RECOMMENDED OPPORTUNITIES (Monochrome Architectural Rows)
+       ====================================================================== */
+    .sb-opps-list {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background-color: rgba(8, 8, 10, 0.72);
+    }
+
+    [data-theme="light"] .sb-opps-list {
+      border-color: rgba(0, 0, 0, 0.18);
+      background-color: rgba(245, 247, 250, 0.74);
+    }
+
+    .sb-opp-row {
+      padding: 1.35rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background-color 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      .sb-opp-row {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .sb-opp-row:last-child {
+      border-bottom: none;
+    }
+
+    .sb-opp-row:hover {
+      background-color: rgba(255, 255, 255, 0.035);
+    }
+
+    [data-theme="light"] .sb-opp-row {
+      border-bottom-color: rgba(0, 0, 0, 0.14);
+    }
+
+    [data-theme="light"] .sb-opp-row:hover {
+      background-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .sb-opp-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff !important;
+    }
+
+    [data-theme="light"] .sb-opp-title {
+      color: #000000 !important;
+    }
+
+    .sb-opp-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .sb-opp-tag-strong {
+      border-color: rgba(255, 255, 255, 0.6);
+      color: #ffffff;
+    }
+
+    [data-theme="light"] .sb-opp-tag {
+      border-color: rgba(0, 0, 0, 0.22);
+      color: rgba(0, 0, 0, 0.7);
+    }
+
+    [data-theme="light"] .sb-opp-tag-strong {
+      border-color: #000000;
+      color: #000000;
+    }
+
+    .sb-opp-meta {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 0.35rem;
+    }
+
+    [data-theme="light"] .sb-opp-meta {
+      color: rgba(0, 0, 0, 0.56);
+    }
+
+    .sb-mono-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background-color: #ffffff;
+      color: #000000 !important;
+      border: 1px solid #ffffff;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .sb-mono-btn-primary:hover {
+      background-color: rgba(255, 255, 255, 0.85);
+    }
+
+    [data-theme="light"] .sb-mono-btn-primary {
+      background-color: #000000;
+      color: #ffffff !important;
+      border-color: #000000;
+    }
+
+    [data-theme="light"] .sb-mono-btn-primary:hover {
+      background-color: rgba(0, 0, 0, 0.82);
+    }
+
+    .sb-mono-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background-color: transparent;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sb-mono-btn-secondary:hover {
+      border-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    [data-theme="light"] .sb-mono-btn-secondary {
+      color: #000000 !important;
+      border-color: rgba(0, 0, 0, 0.32);
+    }
+
+    [data-theme="light"] .sb-mono-btn-secondary:hover {
+      border-color: #000000;
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    /* Monochrome Gap Modal Overrides */
+    #gap-modal .sb-modal-content {
+      background: #0a0a0c !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.9) !important;
+    }
+
+    [data-theme="light"] #gap-modal .sb-modal-content {
+      background: #f5f7fa !important;
+      border: 1px solid rgba(0, 0, 0, 0.2) !important;
+    }
+  </style>
+</head>
+
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <div class="dash-dot-grid" aria-hidden="true"></div>
+
+  <!-- Global Navigation Header (Preserved for Seamless Navigation) -->
   <header id="sb-global-header" data-sb-role="student" data-sb-user="std_rahul" data-sb-page="portal-dashboard.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
+
       <!-- Left: Brand Logo & Role Pill -->
       <div class="flex items-center gap-3.5 flex-shrink-0">
         <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
           <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
+              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round" />
+              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2" />
+              <circle cx="12" cy="5" r="2" fill="#38bdf8" />
               <defs>
                 <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
+                  <stop stop-color="#818cf8" />
+                  <stop offset="0.5" stop-color="#c084fc" />
+                  <stop offset="1" stop-color="#38bdf8" />
                 </linearGradient>
               </defs>
             </svg>
@@ -89,291 +768,205 @@
     </div>
   </header>
 
-  <!-- Main Content View -->
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+  <!-- Main Minimal Editorial Dashboard -->
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-12">
 
-    <!-- Hero Context Header -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-white/[0.08]">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="sb-badge sb-badge-blue">Skill Vector Scoring</span>
-          <span id="dash-college" class="sb-badge sb-badge-muted">Apex Institute of Technology</span>
-        </div>
-        <h1 id="dash-greeting" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-          Welcome back, Rahul
-        </h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-          Your skill vectors are verified through proctored assessments and platform activity. Opportunities display transparent eligibility based on company thresholds.
-        </p>
-      </div>
+    <!-- ================================================================== -->
+    <!-- 1. GREETING TAB (3-Part Minimal Login Style: Explore | Greeting | Assessment) -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="dash-greeting">
+      <div class="sb-greeting-strip">
 
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-btn sb-btn-primary">
-          <span class="material-symbols-outlined text-[16px]">travel_explore</span>
-          <span>Explore Open Roles</span>
+        <!-- Left Action: Explore Roles -->
+        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-greeting-side sb-greeting-side-left">
+          <span class="sb-side-kicker">Opportunities</span>
+          <span class="sb-side-title">Explore Roles</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
-        <a href="../Assessment_Interface/index.html" class="sb-btn sb-btn-secondary">
-          <span class="material-symbols-outlined text-[16px]">quiz</span>
-          <span>Take Assessment</span>
-        </a>
-      </div>
-    </div>
 
-    <!-- 4 Key Candidate Vector Metrics -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="sb-metric-box">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-medium text-slate-400">Mean Skill Vector</span>
-          <div class="w-8 h-8 bg-blue-500/10 text-blue-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">psychology</span>
-          </div>
-        </div>
-        <div class="text-2xl font-bold text-white" id="dash-mean-score">820</div>
-        <p class="text-[11px] text-emerald-400 font-medium mt-1">Tier-1 Industry Qualified</p>
-      </div>
-
-      <div class="sb-metric-box">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-medium text-slate-400">Platform Activity</span>
-          <div class="w-8 h-8 bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">terminal</span>
-          </div>
-        </div>
-        <div class="text-2xl font-bold text-white" id="dash-platform-score">745</div>
-        <p class="text-[11px] text-slate-400 mt-1">Synced across GitHub/LeetCode</p>
-      </div>
-
-      <div class="sb-metric-box">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-medium text-slate-400">Active Applications</span>
-          <div class="w-8 h-8 bg-amber-500/10 text-amber-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
-          </div>
-        </div>
-        <div class="text-2xl font-bold text-white" id="dash-apps-count">1 <span class="text-xs text-slate-400 font-normal">Active</span></div>
-        <p class="text-[11px] text-slate-400 mt-1">1 Under Shortlist Review</p>
-      </div>
-
-      <div class="sb-metric-box">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-medium text-slate-400">Eligible Roles</span>
-          <div class="w-8 h-8 bg-sky-500/10 text-sky-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">verified</span>
-          </div>
-        </div>
-        <div class="text-2xl font-bold text-white" id="dash-eligible-count">4 <span class="text-xs text-slate-400 font-normal">Openings</span></div>
-        <p class="text-[11px] text-slate-400 mt-1">100% threshold match</p>
-      </div>
-    </div>
-
-    <!-- 2-Column Split: Skill Vectors + Matching Opportunities -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-      <!-- Left 2 Cols: Primary Skills & Assessments Matrix -->
-      <div class="lg:col-span-2 space-y-6">
-
-        <!-- Skills Progress Card -->
-        <div class="sb-card p-6 space-y-5">
-          <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-            <div>
-              <h2 class="text-base font-bold text-white">Verified Technical Vectors</h2>
-              <p class="text-xs text-slate-400">Scores calibrated through proctored evaluations.</p>
-            </div>
-            <a href="Skills_Overview.html" class="text-xs font-medium text-indigo-400 hover:text-indigo-300 hover:underline">View All Skills &rarr;</a>
-          </div>
-
-          <div id="dash-skills-container" class="space-y-4 min-h-[260px]">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-white">Java Development</span>
-                <div class="flex items-center gap-2">
-                  <span class="font-mono text-slate-200 font-semibold">840</span>
-                  <a href="../Assessment_Interface/index.html?skill=Java%20Development" class="text-[11px] text-indigo-400 hover:text-indigo-300 hover:underline">Re-test</a>
-                </div>
-              </div>
-              <div class="sb-progress-track">
-                <div class="sb-progress-fill bg-emerald-600" style="width: 84%"></div>
-              </div>
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-white">SQL</span>
-                <div class="flex items-center gap-2">
-                  <span class="font-mono text-slate-200 font-semibold">780</span>
-                  <a href="../Assessment_Interface/index.html?skill=SQL" class="text-[11px] text-indigo-400 hover:text-indigo-300 hover:underline">Re-test</a>
-                </div>
-              </div>
-              <div class="sb-progress-track">
-                <div class="sb-progress-fill bg-blue-600" style="width: 78%"></div>
-              </div>
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-white">Spring Boot</span>
-                <div class="flex items-center gap-2">
-                  <span class="font-mono text-slate-200 font-semibold">710</span>
-                  <a href="../Assessment_Interface/index.html?skill=Spring%20Boot" class="text-[11px] text-indigo-400 hover:text-indigo-300 hover:underline">Re-test</a>
-                </div>
-              </div>
-              <div class="sb-progress-track">
-                <div class="sb-progress-fill bg-blue-600" style="width: 71%"></div>
-              </div>
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-white">React</span>
-                <div class="flex items-center gap-2">
-                  <span class="font-mono text-slate-200 font-semibold">650</span>
-                  <a href="../Assessment_Interface/index.html?skill=React" class="text-[11px] text-indigo-400 hover:text-indigo-300 hover:underline">Re-test</a>
-                </div>
-              </div>
-              <div class="sb-progress-track">
-                <div class="sb-progress-fill bg-blue-600" style="width: 65%"></div>
-              </div>
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-white">Git</span>
-                <div class="flex items-center gap-2">
-                  <span class="font-mono text-slate-200 font-semibold">890</span>
-                  <a href="../Assessment_Interface/index.html?skill=Git" class="text-[11px] text-indigo-400 hover:text-indigo-300 hover:underline">Re-test</a>
-                </div>
-              </div>
-              <div class="sb-progress-track">
-                <div class="sb-progress-fill bg-emerald-600" style="width: 89%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Matching Opportunities Card -->
-        <div class="sb-card p-6 space-y-4">
-          <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-            <div>
-              <h2 class="text-base font-bold text-white">Recommended Opportunities</h2>
-              <p class="text-xs text-slate-400">Positions where your verified skill scores meet required thresholds.</p>
-            </div>
-            <a href="../Opportunity_Interface/Opportunities_Interface.html" class="text-xs font-medium text-indigo-400 hover:text-indigo-300 hover:underline">Browse All &rarr;</a>
-          </div>
-
-          <div id="dash-opps-container" class="space-y-3 min-h-[240px]">
-            <div class="sb-card-elevated p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sb-card-interactive">
-              <div class="space-y-1">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-sm font-bold text-white">Junior Backend Engineer (Java)</span>
-                  <span class="sb-badge sb-badge-muted text-[10px]">Full-time</span>
-                  <span class="sb-badge sb-badge-emerald text-[10px]">Threshold Met</span>
-                </div>
-                <p class="text-xs text-slate-400">ABC Tech Corp &bull; Bengaluru / Hybrid &bull; &#8377;8.5 LPA</p>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <a href="../Opportunity_Interface/opportunity-details.html?id=opp_1" class="sb-btn sb-btn-primary text-xs">Apply Now</a>
-              </div>
-            </div>
-            <div class="sb-card-elevated p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sb-card-interactive">
-              <div class="space-y-1">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-sm font-bold text-white">Cloud Microservices Intern</span>
-                  <span class="sb-badge sb-badge-muted text-[10px]">Internship</span>
-                  <span class="sb-badge sb-badge-amber text-[10px]">Skill Deficit</span>
-                </div>
-                <p class="text-xs text-slate-400">CloudScale Systems &bull; Remote &bull; &#8377;28,000 / mo</p>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <button onclick="showGapModal('opp_2')" class="sb-btn sb-btn-secondary text-xs">View Skill Gap</button>
-              </div>
-            </div>
-            <div class="sb-card-elevated p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sb-card-interactive">
-              <div class="space-y-1">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-sm font-bold text-white">Full Stack Trainee</span>
-                  <span class="sb-badge sb-badge-muted text-[10px]">Full-time</span>
-                  <span class="sb-badge sb-badge-emerald text-[10px]">Threshold Met</span>
-                </div>
-                <p class="text-xs text-slate-400">FinTech Global &bull; Hyderabad &bull; &#8377;7.2 LPA</p>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <a href="../Opportunity_Interface/opportunity-details.html?id=opp_3" class="sb-btn sb-btn-primary text-xs">Apply Now</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Right 1 Col: Platform Activities + Integrity -->
-      <div class="space-y-6">
-
-        <!-- External Coding Sync -->
-        <div class="sb-card p-6 space-y-4">
-          <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-            <h2 class="text-base font-bold text-white">Platform Activity</h2>
-            <a href="Activities_Interface.html" class="text-xs font-medium text-indigo-400 hover:text-indigo-300 hover:underline">Recalibrate &rarr;</a>
-          </div>
-
-          <div class="space-y-3 text-xs">
-            <div class="p-3.5 bg-[#0c1220]/70 border border-white/[0.08] flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-slate-200 text-lg">code</span>
-                <div>
-                  <div class="font-bold text-white">GitHub</div>
-                  <div class="text-[11px] text-slate-400" id="dash-gh-meta">84 Day Streak &bull; 14 Repos</div>
-                </div>
-              </div>
-              <span class="sb-badge sb-badge-blue font-mono font-bold" id="dash-gh-score">265</span>
-            </div>
-
-            <div class="p-3.5 bg-[#0c1220]/70 border border-white/[0.08] flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-amber-600 text-lg">terminal</span>
-                <div>
-                  <div class="font-bold text-white">LeetCode</div>
-                  <div class="text-[11px] text-slate-400" id="dash-lc-meta">182 Solved &bull; 1740 Rating</div>
-                </div>
-              </div>
-              <span class="sb-badge sb-badge-amber font-mono font-bold" id="dash-lc-score">280</span>
-            </div>
-
-            <div class="p-3.5 bg-[#0c1220]/70 border border-white/[0.08] flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-emerald-600 text-lg">military_tech</span>
-                <div>
-                  <div class="font-bold text-white">HackerRank</div>
-                  <div class="text-[11px] text-slate-400" id="dash-hr-meta">5-Star Java &bull; Gold SQL</div>
-                </div>
-              </div>
-              <span class="sb-badge sb-badge-emerald font-mono font-bold" id="dash-hr-score">200</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Academic Integrity & Proctoring -->
-        <div class="sb-card p-6 space-y-3">
-          <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-            <h2 class="text-base font-bold text-white">Academic Integrity</h2>
-            <span class="sb-badge sb-badge-emerald">Clean Record</span>
-          </div>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            All assessment attempts are monitored with two-factor timers and tab-switch detection. Zero proctoring strikes recorded.
+        <!-- Center: Greeting Header + Thin Under-Bar -->
+        <div class="sb-greeting-center">
+          <span id="dash-college" class="sb-section-kicker">Apex Institute of Technology</span>
+          <h1 id="dash-greeting" class="sb-greeting-title">
+            Welcome back, Rahul
+          </h1>
+          <div class="sb-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Verified skill vectors calibrated out of 1000 points for transparent eligibility.
           </p>
-          <div class="p-3 bg-[#0c1220]/70 border border-white/[0.08] flex items-center justify-between text-xs">
-            <span class="text-slate-400">Integrity Trust Score</span>
-            <span class="font-mono font-bold text-emerald-400">100% Verified</span>
+        </div>
+
+        <!-- Right Action: Take Assessment -->
+        <a href="../Assessment_Interface/index.html" class="sb-greeting-side sb-greeting-side-right">
+          <span class="sb-side-kicker">Calibration</span>
+          <span class="sb-side-title">Take Assessment</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 2. SCORES TAB (Two Attached Pairs Separated Cleanly)               -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="scores-section-heading" class="space-y-6">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Performance Index</span>
+        <h2 id="scores-section-heading" class="sb-section-title">Candidate Scores</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Pair 1: Mean Skill Vector & Platform Activity (Attached with Thin Border) -->
+        <div class="sb-score-pair">
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Mean Skill Vector</span>
+            <div class="sb-score-num" id="dash-mean-score">620</div>
+            <p class="sb-score-meta">Tier-1 Industry Qualified</p>
+          </div>
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Platform Activity</span>
+            <div class="sb-score-num" id="dash-platform-score">699</div>
+            <p class="sb-score-meta">GitHub &middot; LeetCode</p>
+          </div>
+        </div>
+
+        <!-- Pair 2: Active Applications & Eligible Roles (Attached with Thin Border) -->
+        <div class="sb-score-pair">
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Active Applications</span>
+            <div class="sb-score-num" id="dash-apps-count">0</div>
+            <p class="sb-score-meta" id="dash-apps-meta">Under Shortlist Review</p>
+          </div>
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Eligible Roles</span>
+            <div class="sb-score-num" id="dash-eligible-count">1</div>
+            <p class="sb-score-meta">100% Threshold Match</p>
           </div>
         </div>
 
       </div>
+    </section>
 
-    </div>
+    <!-- ================================================================== -->
+    <!-- 3. VERIFIED TECHNICAL VECTORS TAB (Attached Row, No Graphs)        -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="vectors-section-heading" class="space-y-6">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Proctored Evaluations</span>
+        <h2 id="vectors-section-heading" class="sb-section-title">Verified Technical Vectors</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="Skills_Overview.html" id="view-all-skills-tab" class="sb-header-subtab">
+          <span>View All Skills</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div id="dash-skills-container" class="sb-attached-row sb-attached-row-5">
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">780</div>
+          <div class="sb-cell-topic">Java Development</div>
+          <a href="../Assessment_Interface/index.html?skill=Java%20Development" class="sb-cell-action">Re-test</a>
+        </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">650</div>
+          <div class="sb-cell-topic">SQL</div>
+          <a href="../Assessment_Interface/index.html?skill=SQL" class="sb-cell-action">Re-test</a>
+        </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">420</div>
+          <div class="sb-cell-topic">Spring Boot</div>
+          <a href="../Assessment_Interface/index.html?skill=Spring%20Boot" class="sb-cell-action">Re-test</a>
+        </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">600</div>
+          <div class="sb-cell-topic">React</div>
+          <a href="../Assessment_Interface/index.html?skill=React" class="sb-cell-action">Re-test</a>
+        </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">720</div>
+          <div class="sb-cell-topic">Git</div>
+          <a href="../Assessment_Interface/index.html?skill=Git" class="sb-cell-action">Re-test</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 4. PLATFORM ACTIVITY TAB (Attached Row Matching Technical Vectors)  -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="activity-section-heading" class="space-y-6">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">External Telemetry</span>
+        <h2 id="activity-section-heading" class="sb-section-title">Platform Activity</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="Activities_Interface.html" class="sb-header-subtab">
+          <span>Recalibrate</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div class="sb-attached-row sb-attached-row-3">
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="dash-gh-score">265</div>
+          <div class="sb-cell-topic">GitHub</div>
+          <div class="sb-cell-meta" id="dash-gh-meta">84 Day Streak &bull; 14 Repos</div>
+        </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="dash-lc-score">280</div>
+          <div class="sb-cell-topic">LeetCode</div>
+          <div class="sb-cell-meta" id="dash-lc-meta">182 Solved &bull; 1740 Rating</div>
+        </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="dash-hr-score">200</div>
+          <div class="sb-cell-topic">HackerRank</div>
+          <div class="sb-cell-meta" id="dash-hr-meta">5-Star Java &bull; Gold SQL</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 5. RECOMMENDED OPPORTUNITIES                                       -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="opps-section-heading" class="space-y-6 pb-8">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Industry Alignment</span>
+        <h2 id="opps-section-heading" class="sb-section-title">Recommended Opportunities</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-header-subtab">
+          <span>Browse All</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div id="dash-opps-container" class="sb-opps-list">
+        <div class="sb-opp-row">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="sb-opp-title">Java Backend Intern</span>
+              <span class="sb-opp-tag">Internship</span>
+              <span class="sb-opp-tag sb-opp-tag-strong">Threshold Met</span>
+            </div>
+            <p class="sb-opp-meta">ABC Tech &bull; Remote &bull; &#8377;25,000 / mo</p>
+          </div>
+          <div class="flex items-center shrink-0">
+            <a href="../Opportunity_Interface/opportunity-details.html?id=opp_1" class="sb-mono-btn-primary">
+              <span>Apply Now</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
   </main>
 
   <!-- Skill Deficit Remediator Modal -->
   <div id="gap-modal" class="sb-modal-backdrop hidden">
     <div class="sb-modal-content p-6 sm:p-8 space-y-5">
-      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <h3 class="text-base font-bold text-white" id="gap-modal-title">Skill Gap Analysis</h3>
-        <button onclick="closeGapModal()" class="text-slate-400 hover:text-slate-200">
+      <div class="flex items-center justify-between border-b border-white/[0.14] pb-3">
+        <h3 class="text-base font-bold font-display tracking-wide" id="gap-modal-title">Skill Gap Analysis</h3>
+        <button onclick="closeGapModal()" class="opacity-60 hover:opacity-100 transition-opacity">
           <span class="material-symbols-outlined text-lg">close</span>
         </button>
       </div>
@@ -382,8 +975,8 @@
         <!-- Injected via JS -->
       </div>
 
-      <div class="pt-3 border-t border-white/[0.08] flex justify-end">
-        <button onclick="closeGapModal()" class="sb-btn sb-btn-secondary">Close</button>
+      <div class="pt-3 border-t border-white/[0.14] flex justify-end">
+        <button onclick="closeGapModal()" class="sb-mono-btn-secondary">Close</button>
       </div>
     </div>
   </div>
@@ -422,7 +1015,7 @@
       const meanScore = count > 0 ? Math.round(total / count) : 750;
       const meanEl = document.getElementById('dash-mean-score');
       if (meanEl) meanEl.textContent = `${meanScore}`;
-      
+
       const platformScore = skills['Platform Activities'] || 745;
       const platEl = document.getElementById('dash-platform-score');
       if (platEl) platEl.textContent = `${platformScore}`;
@@ -431,47 +1024,48 @@
       const ghScoreEl = document.getElementById('dash-gh-score');
       if (ghScoreEl && pa.github) ghScoreEl.textContent = `${pa.github.score}`;
       const ghMetaEl = document.getElementById('dash-gh-meta');
-      if (ghMetaEl && pa.github) ghMetaEl.textContent = `${pa.github.streakDays} Day Streak • ${pa.github.repoCount} Repos`;
+      if (ghMetaEl && pa.github) ghMetaEl.textContent = `${pa.github.streakDays} Day Streak \u2022 ${pa.github.repoCount} Repos`;
       const lcScoreEl = document.getElementById('dash-lc-score');
       if (lcScoreEl && pa.leetcode) lcScoreEl.textContent = `${pa.leetcode.score}`;
       const lcMetaEl = document.getElementById('dash-lc-meta');
-      if (lcMetaEl && pa.leetcode) lcMetaEl.textContent = `${pa.leetcode.solved} Solved • ${pa.leetcode.contestRating} Rating`;
+      if (lcMetaEl && pa.leetcode) lcMetaEl.textContent = `${pa.leetcode.solved} Solved \u2022 ${pa.leetcode.contestRating} Rating`;
       const hrScoreEl = document.getElementById('dash-hr-score');
       if (hrScoreEl && pa.hackerrank) hrScoreEl.textContent = `${pa.hackerrank.score}`;
       const hrMetaEl = document.getElementById('dash-hr-meta');
-      if (hrMetaEl && pa.hackerrank) hrMetaEl.textContent = `${pa.hackerrank.solved} Solved • ${pa.hackerrank.rank}`;
+      if (hrMetaEl && pa.hackerrank) hrMetaEl.textContent = `${pa.hackerrank.solved} Solved \u2022 ${pa.hackerrank.rank}`;
 
-      // Applications
+      // Applications (Clean numeral focus)
       const myApps = (state.applications || []).filter(a => a.studentId === student.id);
       const appsEl = document.getElementById('dash-apps-count');
-      if (appsEl) appsEl.innerHTML = `${myApps.length} <span class="text-xs text-slate-400 font-normal">Active</span>`;
+      if (appsEl) appsEl.textContent = `${myApps.length}`;
 
-      // Render Skills only if changed
+      // Render Verified Technical Vectors as Attached Horizontal Row (No Graphs)
       const skillContainer = document.getElementById('dash-skills-container');
+      const viewAllTab = document.getElementById('view-all-skills-tab');
       if (skillContainer) {
+        const allTechSkills = Object.entries(skills).filter(([k, v]) => k !== 'Platform Activities' && typeof v === 'number');
         const primarySkills = ['Java Development', 'SQL', 'Spring Boot', 'React', 'Git'];
-        const primaryScores = primarySkills.map(skillName => skills[skillName] || skills[skillName.replace(' Development', '')] || 600);
-        const maxSkillScore = Math.max(...primaryScores, 1);
-        let skillsHtml = '';
-        primarySkills.forEach((skillName, idx) => {
-          const score = primaryScores[idx];
-          const pct = Math.min(100, Math.round((score / maxSkillScore) * 100));
-          let colorClass = 'bg-blue-600';
-          if (score >= 800) colorClass = 'bg-emerald-600';
-          else if (score < 650) colorClass = 'bg-amber-500';
+        const displaySkills = primarySkills.map(skillName => ({
+          name: skillName,
+          score: skills[skillName] || skills[skillName.replace(' Development', '')] || 600
+        }));
 
+        if (viewAllTab) {
+          const totalCount = allTechSkills.length;
+          if (totalCount > displaySkills.length) {
+            viewAllTab.innerHTML = `<span>View All Skills (${totalCount})</span><span>&rarr;</span>`;
+          } else {
+            viewAllTab.innerHTML = `<span>View All Skills</span><span>&rarr;</span>`;
+          }
+        }
+
+        let skillsHtml = '';
+        displaySkills.forEach(item => {
           skillsHtml += `
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-white">${skillName}</span>
-                <div class="flex items-center gap-2">
-                  <span class="font-mono text-slate-200 font-semibold">${score}</span>
-                  <a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(skillName)}" class="text-[11px] text-indigo-400 hover:text-indigo-300 hover:underline">Re-test</a>
-                </div>
-              </div>
-              <div class="sb-progress-track">
-                <div class="sb-progress-fill ${colorClass}" style="width: ${pct}%"></div>
-              </div>
+            <div class="sb-attached-cell">
+              <div class="sb-cell-num">${item.score}</div>
+              <div class="sb-cell-topic">${item.name}</div>
+              <a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(item.name)}" class="sb-cell-action">Re-test</a>
             </div>
           `;
         });
@@ -480,7 +1074,7 @@
         }
       }
 
-      // Eligible Opportunities Match
+      // Recommended Opportunities in Minimal Monochrome Row Format
       let eligibleCount = 0;
       const oppsContainer = document.getElementById('dash-opps-container');
       if (oppsContainer) {
@@ -490,23 +1084,23 @@
           if (evalRes.eligible) eligibleCount++;
 
           oppsHtml += `
-            <div class="sb-card-elevated p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sb-card-interactive">
-              <div class="space-y-1">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-sm font-bold text-white">${opp.title}</span>
-                  <span class="sb-badge sb-badge-muted text-[10px]">${opp.type}</span>
-                  ${evalRes.eligible 
-                    ? '<span class="sb-badge sb-badge-emerald text-[10px]">Threshold Met</span>'
-                    : '<span class="sb-badge sb-badge-amber text-[10px]">Skill Deficit</span>'
+            <div class="sb-opp-row">
+              <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="sb-opp-title">${opp.title}</span>
+                  <span class="sb-opp-tag">${opp.type}</span>
+                  ${evalRes.eligible
+                    ? '<span class="sb-opp-tag sb-opp-tag-strong">Threshold Met</span>'
+                    : '<span class="sb-opp-tag">Skill Deficit</span>'
                   }
                 </div>
-                <p class="text-xs text-slate-400">${opp.companyName} \u2022 ${opp.location} \u2022 ${opp.stipend}</p>
+                <p class="sb-opp-meta">${opp.companyName} \u2022 ${opp.location} \u2022 ${opp.stipend}</p>
               </div>
 
-              <div class="flex items-center gap-2 shrink-0">
-                ${evalRes.eligible 
-                  ? `<a href="../Opportunity_Interface/opportunity-details.html?id=${opp.id}" class="sb-btn sb-btn-primary text-xs">Apply Now</a>`
-                  : `<button onclick="showGapModal('${opp.id}')" class="sb-btn sb-btn-secondary text-xs">View Skill Gap</button>`
+              <div class="flex items-center shrink-0">
+                ${evalRes.eligible
+                  ? `<a href="../Opportunity_Interface/opportunity-details.html?id=${opp.id}" class="sb-mono-btn-primary"><span>Apply Now</span><span>&rarr;</span></a>`
+                  : `<button onclick="showGapModal('${opp.id}')" class="sb-mono-btn-secondary"><span>View Skill Gap</span></button>`
                 }
               </div>
             </div>
@@ -518,7 +1112,7 @@
       }
 
       const eligibleEl = document.getElementById('dash-eligible-count');
-      if (eligibleEl) eligibleEl.innerHTML = `${eligibleCount} <span class="text-xs text-slate-400 font-normal">Openings</span>`;
+      if (eligibleEl) eligibleEl.textContent = `${eligibleCount}`;
     }
 
     let dashRenderScheduled = false;
@@ -531,7 +1125,6 @@
       });
     }
 
-    // Initial render
     renderDashboard();
 
     function showGapModal(oppId) {
@@ -547,19 +1140,18 @@
 
       evalRes.gaps.forEach(gap => {
         const div = document.createElement('div');
-        div.className = 'p-3 border border-white/[0.08] bg-[#0c1220]/70 space-y-2';
+        div.className = 'p-4 border border-white/[0.16] space-y-2';
         div.innerHTML = `
           <div class="flex items-center justify-between text-xs">
-            <span class="font-semibold text-white">${gap.skill}</span>
-            <span class="text-amber-400 font-mono font-medium">Deficit: -${gap.gap}</span>
+            <span class="font-bold font-display tracking-wide">${gap.skill}</span>
+            <span class="font-mono text-[11px] opacity-75">Deficit: -${gap.gap}</span>
           </div>
-          <div class="flex items-center justify-between text-[11px] text-slate-400">
-            <span>Your Score: <strong class="text-slate-100">${gap.currentScore}</strong></span>
-            <span>Required: <strong class="text-emerald-400">${gap.requiredScore}</strong></span>
+          <div class="flex items-center justify-between text-[11px] opacity-65">
+            <span>Your Score: <strong>${gap.currentScore}</strong></span>
+            <span>Required: <strong>${gap.requiredScore}</strong></span>
           </div>
-          <div class="text-[11px] text-slate-300 bg-[#080e1c] p-2.5 border border-white/[0.08] space-y-1">
-            <p>Complete the assessment for ${gap.skill} to meet this threshold.</p>
-            <a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(gap.skill)}" class="text-indigo-400 hover:underline font-medium inline-block">
+          <div class="pt-1">
+            <a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(gap.skill)}" class="text-[11px] font-semibold uppercase tracking-widest underline underline-offset-4 hover:opacity-80 inline-block">
               Launch ${gap.skill} Assessment &rarr;
             </a>
           </div>
@@ -579,7 +1171,5 @@
     document.addEventListener('DOMContentLoaded', scheduleDashboardRender);
   </script>
 </body>
+
 </html>
-
-
-
