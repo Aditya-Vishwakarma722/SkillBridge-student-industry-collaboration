@@ -19,12 +19,109 @@
   <script src="js/theme.js"></script>
 
   <style>
-    /* Minimalist Three-Block Portal Styles (Monochrome Black & White) */
-    .role-block {
+    :root {
+      --sb-ease-fluent: cubic-bezier(0.22, 1, 0.36, 1);
+      --sb-square-size: min(468px, 92vw, 74vh);
+    }
+
+    /* Minimalist Three-Block Portal Container */
+    #main-login-container {
       position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #000000;
+      transition: background-color 0.55s var(--sb-ease-fluent);
+    }
+
+    /* Explicitly Positioned Role Panels for Smooth Geometric Morphing & Slide-Away */
+    .role-block {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 33.333333%;
       outline: none;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      z-index: 10;
+      will-change: transform, left, top, width, height, opacity;
+      transition:
+        left 0.68s var(--sb-ease-fluent),
+        top 0.68s var(--sb-ease-fluent),
+        width 0.68s var(--sb-ease-fluent),
+        height 0.68s var(--sb-ease-fluent),
+        transform 0.68s var(--sb-ease-fluent),
+        opacity 0.48s var(--sb-ease-fluent),
+        border-color 0.45s ease,
+        box-shadow 0.68s var(--sb-ease-fluent);
+    }
+
+    .role-block[data-index="0"] { left: 0%; }
+    .role-block[data-index="1"] { left: 33.333333%; }
+    .role-block[data-index="2"] { left: 66.666666%; }
+
+    /* Mobile Stacked Initial Layout (< 768px) */
+    @media (max-width: 767px) {
+      .role-block {
+        left: 0 !important;
+        width: 100%;
+        height: 33.333333%;
+      }
+      .role-block[data-index="0"] { top: 0%; }
+      .role-block[data-index="1"] { top: 33.333333%; }
+      .role-block[data-index="2"] { top: 66.666666%; }
+    }
+
+    /* ======================================================================
+       ACTIVE FOCUSED STATE:
+       Selected role morphs smoothly into a centered square login box;
+       Unselected roles slide smoothly away off-stage.
+       ====================================================================== */
+    #main-login-container.is-focused .role-block.is-selected {
+      left: calc(50% - var(--sb-square-size) / 2) !important;
+      top: calc(52% - var(--sb-square-size) / 2) !important;
+      width: var(--sb-square-size) !important;
+      height: var(--sb-square-size) !important;
+      z-index: 25;
+      cursor: default;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: rgba(10, 10, 12, 0.92);
+      box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    [data-theme="light"] #main-login-container.is-focused .role-block.is-selected {
+      border: 1px solid rgba(0, 0, 0, 0.18) !important;
+      background-color: rgba(245, 247, 250, 0.94);
+      box-shadow: 0 28px 64px -16px rgba(15, 23, 42, 0.14), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Unselected panels slide away cleanly without blocking the centered square */
+    #main-login-container.is-focused .role-block.is-away-left {
+      transform: translate3d(-115%, 0, 0) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    #main-login-container.is-focused .role-block.is-away-right {
+      transform: translate3d(115%, 0, 0) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @media (max-width: 767px) {
+      #main-login-container.is-focused .role-block.is-away-left {
+        transform: translate3d(0, -115%, 0) scale(0.96);
+      }
+      #main-login-container.is-focused .role-block.is-away-right {
+        transform: translate3d(0, 115%, 0) scale(0.96);
+      }
     }
 
     /* Ambient Subtle Grid Pattern Overlay */
@@ -48,8 +145,16 @@
       background: linear-gradient(to top, rgba(220, 226, 234, 0.78) 0%, rgba(220, 226, 234, 0.48) 50%, rgba(220, 226, 234, 0.78) 100%) !important;
     }
 
-    [data-theme="light"] .role-block:hover .role-overlay {
+    [data-theme="light"] .role-block:not(.is-selected):hover .role-overlay {
       background: linear-gradient(to top, rgba(220, 226, 234, 0.68) 0%, rgba(220, 226, 234, 0.34) 50%, rgba(220, 226, 234, 0.68) 100%) !important;
+    }
+
+    #main-login-container.is-focused .role-block.is-selected .role-overlay {
+      background: linear-gradient(to bottom, rgba(10, 10, 12, 0.82) 0%, rgba(8, 8, 10, 0.94) 100%) !important;
+    }
+
+    [data-theme="light"] #main-login-container.is-focused .role-block.is-selected .role-overlay {
+      background: linear-gradient(to bottom, rgba(246, 248, 250, 0.88) 0%, rgba(238, 242, 246, 0.96) 100%) !important;
     }
 
     /* Clean Minimal Typography — Black & White */
@@ -59,25 +164,29 @@
       letter-spacing: 0.08em;
       color: #ffffff;
       text-shadow: none;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.45s var(--sb-ease-fluent);
     }
 
-    /* Subtle Highlight in Dark Mode on Hover (No deep glow) */
-    .role-block:hover .luminal-title {
+    .role-block:not(.is-selected):hover .luminal-title {
       color: #ffffff !important;
       -webkit-text-fill-color: #ffffff !important;
       text-shadow: 0 1px 6px rgba(255, 255, 255, 0.16) !important;
       transform: scale(1.03);
     }
 
-    /* Pure Bold Black in Light Mode */
+    #main-login-container.is-focused .role-block.is-selected .luminal-title {
+      font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+      letter-spacing: 0.04em;
+      margin-top: 0.35rem;
+    }
+
     [data-theme="light"] .luminal-title {
       color: #000000 !important;
       -webkit-text-fill-color: #000000 !important;
       text-shadow: none !important;
     }
 
-    [data-theme="light"] .role-block:hover .luminal-title {
+    [data-theme="light"] .role-block:not(.is-selected):hover .luminal-title {
       color: #000000 !important;
       -webkit-text-fill-color: #000000 !important;
       text-shadow: none !important;
@@ -87,51 +196,76 @@
     /* Subhead Monochrome Transitions */
     .role-subhead {
       color: rgba(255, 255, 255, 0.55);
-      transition: color 0.3s ease, letter-spacing 0.3s ease;
+      transition: color 0.35s ease, letter-spacing 0.45s var(--sb-ease-fluent);
     }
 
-    .role-block:hover .role-subhead {
+    .role-block:not(.is-selected):hover .role-subhead {
       color: #ffffff !important;
       letter-spacing: 0.36em;
+    }
+
+    #main-login-container.is-focused .role-block.is-selected .role-subhead {
+      color: rgba(255, 255, 255, 0.55) !important;
+      letter-spacing: 0.28em;
     }
 
     [data-theme="light"] .role-subhead {
       color: rgba(0, 0, 0, 0.52) !important;
     }
 
-    [data-theme="light"] .role-block:hover .role-subhead {
+    [data-theme="light"] .role-block:not(.is-selected):hover .role-subhead {
       color: #000000 !important;
       letter-spacing: 0.36em;
+    }
+
+    [data-theme="light"] #main-login-container.is-focused .role-block.is-selected .role-subhead {
+      color: rgba(0, 0, 0, 0.52) !important;
     }
 
     /* Accent Line Transitions */
     .role-accent-line {
       background-color: rgba(255, 255, 255, 0.2);
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.45s var(--sb-ease-fluent);
     }
 
-    .role-block:hover .role-accent-line {
-      width: 2.25rem !important; /* w-9 */
+    .role-block:not(.is-selected):hover .role-accent-line {
+      width: 2.25rem !important;
       background-color: #ffffff !important;
+    }
+
+    #main-login-container.is-focused .role-block.is-selected .role-accent-line {
+      width: 2rem !important;
+      margin-top: 0.65rem;
+      background-color: rgba(255, 255, 255, 0.45) !important;
     }
 
     [data-theme="light"] .role-accent-line {
       background-color: rgba(0, 0, 0, 0.2) !important;
     }
 
-    [data-theme="light"] .role-block:hover .role-accent-line {
+    [data-theme="light"] .role-block:not(.is-selected):hover .role-accent-line {
       width: 2.25rem !important;
       background-color: #000000 !important;
+    }
+
+    [data-theme="light"] #main-login-container.is-focused .role-block.is-selected .role-accent-line {
+      background-color: rgba(0, 0, 0, 0.4) !important;
     }
 
     /* Subtle, Natural Background Photography */
     .role-bg-img {
       filter: brightness(0.95);
-      transition: opacity 0.5s ease-out, transform 0.6s ease-out, filter 0.5s ease-out;
+      transition: opacity 0.6s var(--sb-ease-fluent), transform 0.75s var(--sb-ease-fluent), filter 0.5s ease-out;
     }
 
-    .role-block:hover .role-bg-img {
+    .role-block:not(.is-selected):hover .role-bg-img {
       filter: brightness(1);
+    }
+
+    #main-login-container.is-focused .role-block.is-selected .role-bg-img {
+      opacity: 0.14 !important;
+      transform: scale(1.02) !important;
+      filter: grayscale(100%) brightness(0.85);
     }
 
     [data-theme="light"] .role-block img.role-bg-img {
@@ -139,12 +273,17 @@
       filter: brightness(0.95) contrast(0.95) !important;
     }
 
-    [data-theme="light"] .role-block:hover img.role-bg-img {
+    [data-theme="light"] .role-block:not(.is-selected):hover img.role-bg-img {
       opacity: 0.52 !important;
       filter: brightness(0.95) contrast(1) !important;
     }
 
-    /* Minimal Hairline Divider Between Roles (Uniform full screen length edge-to-edge, no deep glow) */
+    [data-theme="light"] #main-login-container.is-focused .role-block.is-selected img.role-bg-img {
+      opacity: 0.14 !important;
+      filter: grayscale(100%) brightness(1.02) !important;
+    }
+
+    /* Minimal Hairline Divider Between Roles */
     .role-glow-border {
       position: absolute;
       right: 0;
@@ -156,12 +295,15 @@
       pointer-events: none;
       background-color: rgba(255, 255, 255, 0.14);
       box-shadow: none;
-      transition: background-color 0.3s ease;
+      transition: background-color 0.3s ease, opacity 0.3s ease;
     }
 
     .role-block:hover .role-glow-border {
       background-color: rgba(255, 255, 255, 0.32);
-      box-shadow: none;
+    }
+
+    #main-login-container.is-focused .role-glow-border {
+      opacity: 0 !important;
     }
 
     @media (max-width: 767px) {
@@ -175,24 +317,459 @@
       }
     }
 
-    /* Light Mode Overrides for Minimal Hairline Divider (No deep glow) */
     [data-theme="light"] .role-glow-border {
       background-color: rgba(0, 0, 0, 0.12) !important;
-      box-shadow: none !important;
     }
 
     [data-theme="light"] .role-block:hover .role-glow-border {
       background-color: rgba(0, 0, 0, 0.30) !important;
+    }
+
+    /* ======================================================================
+       SMOOTH GRID REVEAL FOR LOGIN BOX INSIDE THE SQUARE
+       ====================================================================== */
+    .role-content-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 2rem;
+      position: relative;
+      z-index: 15;
+    }
+
+    @media (max-width: 480px) {
+      .role-content-wrap {
+        padding: 1rem 1.25rem;
+      }
+      #main-login-container.is-focused .role-block.is-selected .luminal-title {
+        font-size: 1.4rem;
+        margin-top: 0.25rem;
+      }
+      #main-login-container.is-focused .role-block.is-selected .role-accent-line {
+        margin-top: 0.45rem;
+      }
+      .sb-auth-form {
+        padding-top: 0.9rem !important;
+        gap: 0.65rem !important;
+      }
+      .sb-auth-input {
+        height: 36px !important;
+        font-size: 12.5px !important;
+      }
+      .sb-auth-submit {
+        height: 38px !important;
+      }
+    }
+
+    .role-header-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.55s var(--sb-ease-fluent);
+    }
+
+    .role-block:not(.is-selected):hover .role-header-group {
+      transform: translateY(-4px);
+    }
+
+    /* Smooth accordion grid expansion pushes the title smoothly upward */
+    .role-form-shell {
+      display: grid;
+      grid-template-rows: 0fr;
+      width: 100%;
+      max-width: 320px;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition:
+        grid-template-rows 0.62s var(--sb-ease-fluent),
+        opacity 0.45s ease 0.12s,
+        transform 0.6s var(--sb-ease-fluent) 0.1s;
+    }
+
+    .role-block.is-selected .role-form-shell {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .role-form-inner {
+      overflow: hidden;
+    }
+
+    /* Minimal Square Close / Overview Button */
+    .role-close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.55);
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+      cursor: pointer;
+      z-index: 30;
+      transition:
+        opacity 0.35s ease 0.2s,
+        transform 0.35s var(--sb-ease-fluent) 0.2s,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    .role-block.is-selected .role-close-btn {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .role-close-btn:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    [data-theme="light"] .role-close-btn {
+      color: rgba(0, 0, 0, 0.55);
+      border-color: rgba(0, 0, 0, 0.14);
+    }
+
+    [data-theme="light"] .role-close-btn:hover {
+      color: #000000;
+      border-color: rgba(0, 0, 0, 0.45);
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    /* ======================================================================
+       MINIMAL AUTHENTIC MONOCHROME LOGIN FORM CONTROLS
+       ====================================================================== */
+    .sb-auth-form {
+      padding-top: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .sb-auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      text-align: left;
+    }
+
+    .sb-auth-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    [data-theme="light"] .sb-auth-label {
+      color: rgba(0, 0, 0, 0.55);
+    }
+
+    .sb-auth-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .sb-auth-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 0.85rem;
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      color: #ffffff !important;
+      background-color: rgba(255, 255, 255, 0.04) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      border-radius: 0 !important;
+      outline: none !important;
+      box-shadow: none !important;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .sb-auth-input-pwd {
+      padding-right: 2.4rem !important;
+    }
+
+    .sb-auth-input::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .sb-auth-input:focus {
+      background-color: rgba(255, 255, 255, 0.07) !important;
+      border-color: #ffffff !important;
+      outline: none !important;
+      box-shadow: none !important;
+      --tw-ring-shadow: 0 0 #0000 !important;
+      --tw-ring-color: transparent !important;
+    }
+
+    [data-theme="light"] .sb-auth-input {
+      color: #000000 !important;
+      background-color: rgba(255, 255, 255, 0.72) !important;
+      border: 1px solid rgba(0, 0, 0, 0.16) !important;
+      outline: none !important;
       box-shadow: none !important;
     }
 
-    /* Smooth Active State (Monochrome) */
-    .role-block.is-active {
-      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9);
+    [data-theme="light"] .sb-auth-input::placeholder {
+      color: rgba(0, 0, 0, 0.35);
     }
 
-    [data-theme="light"] .role-block.is-active {
-      box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.9);
+    [data-theme="light"] .sb-auth-input:focus {
+      background-color: #ffffff !important;
+      border-color: #000000 !important;
+      outline: none !important;
+      box-shadow: none !important;
+      --tw-ring-shadow: 0 0 #0000 !important;
+      --tw-ring-color: transparent !important;
+    }
+
+    .sb-auth-eye-btn {
+      position: absolute;
+      right: 0.55rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.45);
+      background: transparent;
+      border: none;
+      padding: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .sb-auth-eye-btn:hover {
+      color: #ffffff;
+    }
+
+    [data-theme="light"] .sb-auth-eye-btn {
+      color: rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] .sb-auth-eye-btn:hover {
+      color: #000000;
+    }
+
+    .sb-auth-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    [data-theme="light"] .sb-auth-meta-row {
+      color: rgba(0, 0, 0, 0.52);
+    }
+
+    .sb-auth-demo-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      transition: color 0.2s ease;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .sb-auth-demo-btn:hover {
+      color: #ffffff;
+    }
+
+    [data-theme="light"] .sb-auth-demo-btn {
+      color: rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="light"] .sb-auth-demo-btn:hover {
+      color: #000000;
+    }
+
+    .sb-auth-error {
+      display: none;
+      font-size: 11px;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      text-align: left;
+    }
+
+    .sb-auth-error.is-visible {
+      display: block;
+    }
+
+    [data-theme="light"] .sb-auth-error {
+      border-color: rgba(0, 0, 0, 0.35);
+      background-color: rgba(0, 0, 0, 0.06);
+      color: #000000;
+    }
+
+    .sb-auth-submit {
+      margin-top: 0.25rem;
+      width: 100%;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background-color: #ffffff;
+      color: #000000;
+      border: 1px solid #ffffff;
+      border-radius: 0 !important;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--sb-ease-fluent);
+    }
+
+    .sb-auth-submit:hover {
+      background-color: rgba(255, 255, 255, 0.88);
+    }
+
+    .sb-auth-submit:active {
+      transform: scale(0.985);
+    }
+
+    [data-theme="light"] .sb-auth-submit {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: #000000;
+    }
+
+    [data-theme="light"] .sb-auth-submit:hover {
+      background-color: rgba(0, 0, 0, 0.84);
+    }
+
+    /* ======================================================================
+       CORNER ROLE DOCK ("the other will be in the corner")
+       ====================================================================== */
+    #corner-roles-dock {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-18px, 12px, 0);
+      transition:
+        opacity 0.5s var(--sb-ease-fluent) 0.18s,
+        transform 0.6s var(--sb-ease-fluent) 0.18s;
+    }
+
+    #corner-roles-dock.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+
+    .corner-role-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.5rem 0.9rem;
+      min-width: 96px;
+      background: rgba(10, 10, 10, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      overflow: hidden;
+      border-radius: 0 !important;
+      transition:
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        transform 0.35s var(--sb-ease-fluent);
+    }
+
+    .corner-role-card:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(24, 24, 27, 0.94);
+      transform: translateY(-2px);
+    }
+
+    .corner-role-card:active {
+      transform: scale(0.96);
+    }
+
+    .corner-role-sub {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.48);
+      line-height: 1.2;
+    }
+
+    .corner-role-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-top: 1px;
+    }
+
+    [data-theme="light"] .corner-role-card {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-color: rgba(0, 0, 0, 0.16) !important;
+      color: #000000 !important;
+    }
+
+    [data-theme="light"] .corner-role-card:hover {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.45) !important;
+    }
+
+    [data-theme="light"] .corner-role-sub {
+      color: rgba(0, 0, 0, 0.48) !important;
+    }
+
+    [data-theme="light"] .corner-role-name {
+      color: #000000 !important;
+    }
+
+    @media (max-width: 480px) {
+      #corner-roles-dock {
+        left: 0.9rem;
+        bottom: 1.25rem;
+        gap: 0.35rem;
+      }
+      .corner-role-card {
+        min-width: 80px;
+        padding: 0.42rem 0.7rem;
+      }
+      .corner-role-name {
+        font-size: 12px;
+      }
     }
 
     /* Keep floating login brand logo strictly pill-shaped (override global header bar styles) */
@@ -299,7 +876,7 @@
 
   <!-- Centered Minimalist Brand Emblem & Watermark (Middle, Pure Monochrome) -->
   <header id="sb-login-header" class="fixed top-6 sm:top-7 left-1/2 -translate-x-1/2 z-30 pointer-events-auto select-none">
-    <a href="index.html" class="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/60 dark:bg-black/60 light:bg-white/95 border border-white/15 dark:border-white/15 light:border-black/15 backdrop-blur-xl shadow-2xl hover:border-white/30 dark:hover:border-white/30 light:hover:border-black/30 transition-all duration-300 group" id="sb-login-brand-capsule">
+    <a href="index.html" onclick="if(activeSelectedRole){ event.preventDefault(); resetRoleSelection(); }" class="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/60 dark:bg-black/60 light:bg-white/95 border border-white/15 dark:border-white/15 light:border-black/15 backdrop-blur-xl shadow-2xl hover:border-white/30 dark:hover:border-white/30 light:hover:border-black/30 transition-all duration-300 group" id="sb-login-brand-capsule">
       <div class="w-4 h-4 flex items-center justify-center text-white dark:text-white light:text-black group-hover:scale-105 transition-transform">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <!-- Minimalist Architectural Diamond Bridge Vertex -->
@@ -315,7 +892,7 @@
   </header>
 
   <!-- Three Equal Vertical Blocks (Full Screen, Pure Black & White) -->
-  <main class="w-full h-full flex flex-col md:flex-row relative z-10" id="main-login-container">
+  <main id="main-login-container">
 
     <!-- ======================================================== -->
     <!-- BLOCK 1: INSTITUTE                                       -->
@@ -324,12 +901,18 @@
       id="role-institute"
       role="button"
       tabindex="0"
-      onclick="handleRoleClick('institute')"
-      onkeydown="if(event.key==='Enter'||event.key===' ') handleRoleClick('institute')"
-      class="role-block flex-1 relative flex items-center justify-center cursor-pointer group overflow-hidden transition-all duration-700 ease-out"
+      onclick="handleRoleCardClick(event, 'institute')"
+      onkeydown="if((event.key==='Enter'||event.key===' ')&&event.target===this){ event.preventDefault(); selectRole('institute'); }"
+      class="role-block group"
       data-role="institute"
+      data-index="0"
       aria-label="Sign in as Institute"
     >
+      <!-- Close Button (Visible when focused in square mode) -->
+      <button type="button" class="role-close-btn" onclick="event.stopPropagation(); resetRoleSelection();" aria-label="Back to all roles" title="Back to all roles">
+        <span class="material-symbols-outlined text-[16px]">close</span>
+      </button>
+
       <!-- Background Image & Soft Overlay -->
       <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <img 
@@ -341,18 +924,52 @@
         <div class="role-grid-overlay absolute inset-0 pointer-events-none opacity-30"></div>
       </div>
 
-      <!-- Minimal Centered Content (Black & White, Bold Luminal Font) -->
-      <div class="relative z-10 flex flex-col items-center justify-center text-center p-6 sm:p-8 select-none transition-transform duration-500 group-hover:-translate-y-1">
-        <span class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
-          Sign in as
-        </span>
-        <h2 class="role-title luminal-title text-2xl sm:text-3xl md:text-[32px] lg:text-[38px] mt-3.5 sm:mt-4">
-          Institute
-        </h2>
-        <div class="role-accent-line mt-3.5 sm:mt-4 w-6 h-[1.5px]"></div>
+      <!-- Centered Content + Smoothly Expanded Login Box -->
+      <div class="role-content-wrap">
+        <div class="role-header-group">
+          <span class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
+            Sign in as
+          </span>
+          <h2 class="role-title luminal-title text-2xl sm:text-3xl md:text-[32px] lg:text-[38px] mt-3.5 sm:mt-4">
+            Institute
+          </h2>
+          <div class="role-accent-line mt-3.5 sm:mt-4 w-6 h-[1.5px]"></div>
+        </div>
+
+        <!-- Minimal Authentic Login Form (Reveals inside square) -->
+        <div class="role-form-shell">
+          <div class="role-form-inner">
+            <form class="sb-auth-form" onsubmit="handleAuthSubmit(event, 'institute')">
+              <div class="sb-auth-field">
+                <label class="sb-auth-label" for="email-institute">Institutional Email</label>
+                <div class="sb-auth-input-wrap">
+                  <input id="email-institute" type="email" required autocomplete="email" class="sb-auth-input" placeholder="institute@gmail.com" value="institute@gmail.com" />
+                </div>
+              </div>
+              <div class="sb-auth-field">
+                <label class="sb-auth-label" for="password-institute">Password</label>
+                <div class="sb-auth-input-wrap">
+                  <input id="password-institute" type="password" required autocomplete="current-password" class="sb-auth-input sb-auth-input-pwd" placeholder="••••••••" value="123" />
+                  <button type="button" class="sb-auth-eye-btn" onclick="togglePwd('password-institute', this)" aria-label="Toggle password visibility">
+                    <span class="material-symbols-outlined text-[16px]">visibility</span>
+                  </button>
+                </div>
+              </div>
+              <div class="sb-auth-meta-row">
+                <span class="opacity-75">Apex Institute Console</span>
+                <button type="button" class="sb-auth-demo-btn" onclick="fillDemo('institute')">Use demo</button>
+              </div>
+              <div id="error-institute" class="sb-auth-error" role="alert"></div>
+              <button type="submit" class="sb-auth-submit" id="submit-institute">
+                <span>Sign In</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
 
-      <!-- Thin Deep Glow Line (Divider to Student) -->
+      <!-- Hairline Divider -->
       <div class="role-glow-border" aria-hidden="true"></div>
     </div>
 
@@ -363,12 +980,18 @@
       id="role-student"
       role="button"
       tabindex="0"
-      onclick="handleRoleClick('student')"
-      onkeydown="if(event.key==='Enter'||event.key===' ') handleRoleClick('student')"
-      class="role-block flex-1 relative flex items-center justify-center cursor-pointer group overflow-hidden transition-all duration-700 ease-out"
+      onclick="handleRoleCardClick(event, 'student')"
+      onkeydown="if((event.key==='Enter'||event.key===' ')&&event.target===this){ event.preventDefault(); selectRole('student'); }"
+      class="role-block group"
       data-role="student"
+      data-index="1"
       aria-label="Sign in as Student"
     >
+      <!-- Close Button (Visible when focused in square mode) -->
+      <button type="button" class="role-close-btn" onclick="event.stopPropagation(); resetRoleSelection();" aria-label="Back to all roles" title="Back to all roles">
+        <span class="material-symbols-outlined text-[16px]">close</span>
+      </button>
+
       <!-- Background Image & Soft Overlay -->
       <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <img 
@@ -380,18 +1003,52 @@
         <div class="role-grid-overlay absolute inset-0 pointer-events-none opacity-30"></div>
       </div>
 
-      <!-- Minimal Centered Content (Black & White, Bold Luminal Font) -->
-      <div class="relative z-10 flex flex-col items-center justify-center text-center p-6 sm:p-8 select-none transition-transform duration-500 group-hover:-translate-y-1">
-        <span class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
-          Sign in as
-        </span>
-        <h2 class="role-title luminal-title text-2xl sm:text-3xl md:text-[32px] lg:text-[38px] mt-3.5 sm:mt-4">
-          Student
-        </h2>
-        <div class="role-accent-line mt-3.5 sm:mt-4 w-6 h-[1.5px]"></div>
+      <!-- Centered Content + Smoothly Expanded Login Box -->
+      <div class="role-content-wrap">
+        <div class="role-header-group">
+          <span class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
+            Sign in as
+          </span>
+          <h2 class="role-title luminal-title text-2xl sm:text-3xl md:text-[32px] lg:text-[38px] mt-3.5 sm:mt-4">
+            Student
+          </h2>
+          <div class="role-accent-line mt-3.5 sm:mt-4 w-6 h-[1.5px]"></div>
+        </div>
+
+        <!-- Minimal Authentic Login Form (Reveals inside square) -->
+        <div class="role-form-shell">
+          <div class="role-form-inner">
+            <form class="sb-auth-form" onsubmit="handleAuthSubmit(event, 'student')">
+              <div class="sb-auth-field">
+                <label class="sb-auth-label" for="email-student">Student Email</label>
+                <div class="sb-auth-input-wrap">
+                  <input id="email-student" type="email" required autocomplete="email" class="sb-auth-input" placeholder="student@gmail.com" value="student@gmail.com" />
+                </div>
+              </div>
+              <div class="sb-auth-field">
+                <label class="sb-auth-label" for="password-student">Password</label>
+                <div class="sb-auth-input-wrap">
+                  <input id="password-student" type="password" required autocomplete="current-password" class="sb-auth-input sb-auth-input-pwd" placeholder="••••••••" value="123" />
+                  <button type="button" class="sb-auth-eye-btn" onclick="togglePwd('password-student', this)" aria-label="Toggle password visibility">
+                    <span class="material-symbols-outlined text-[16px]">visibility</span>
+                  </button>
+                </div>
+              </div>
+              <div class="sb-auth-meta-row">
+                <span class="opacity-75">Candidate Workspace</span>
+                <button type="button" class="sb-auth-demo-btn" onclick="fillDemo('student')">Use demo</button>
+              </div>
+              <div id="error-student" class="sb-auth-error" role="alert"></div>
+              <button type="submit" class="sb-auth-submit" id="submit-student">
+                <span>Sign In</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
 
-      <!-- Thin Deep Glow Line (Divider to Company) -->
+      <!-- Hairline Divider -->
       <div class="role-glow-border" aria-hidden="true"></div>
     </div>
 
@@ -402,12 +1059,18 @@
       id="role-company"
       role="button"
       tabindex="0"
-      onclick="handleRoleClick('company')"
-      onkeydown="if(event.key==='Enter'||event.key===' ') handleRoleClick('company')"
-      class="role-block flex-1 relative flex items-center justify-center cursor-pointer group overflow-hidden transition-all duration-700 ease-out"
+      onclick="handleRoleCardClick(event, 'company')"
+      onkeydown="if((event.key==='Enter'||event.key===' ')&&event.target===this){ event.preventDefault(); selectRole('company'); }"
+      class="role-block group"
       data-role="company"
+      data-index="2"
       aria-label="Sign in as Company"
     >
+      <!-- Close Button (Visible when focused in square mode) -->
+      <button type="button" class="role-close-btn" onclick="event.stopPropagation(); resetRoleSelection();" aria-label="Back to all roles" title="Back to all roles">
+        <span class="material-symbols-outlined text-[16px]">close</span>
+      </button>
+
       <!-- Background Image & Soft Overlay -->
       <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <img 
@@ -419,117 +1082,279 @@
         <div class="role-grid-overlay absolute inset-0 pointer-events-none opacity-30"></div>
       </div>
 
-      <!-- Minimal Centered Content (Black & White, Bold Luminal Font) -->
-      <div class="relative z-10 flex flex-col items-center justify-center text-center p-6 sm:p-8 select-none transition-transform duration-500 group-hover:-translate-y-1">
-        <span class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
-          Sign in as
-        </span>
-        <h2 class="role-title luminal-title text-2xl sm:text-3xl md:text-[32px] lg:text-[38px] mt-3.5 sm:mt-4">
-          Company
-        </h2>
-        <div class="role-accent-line mt-3.5 sm:mt-4 w-6 h-[1.5px]"></div>
+      <!-- Centered Content + Smoothly Expanded Login Box -->
+      <div class="role-content-wrap">
+        <div class="role-header-group">
+          <span class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
+            Sign in as
+          </span>
+          <h2 class="role-title luminal-title text-2xl sm:text-3xl md:text-[32px] lg:text-[38px] mt-3.5 sm:mt-4">
+            Company
+          </h2>
+          <div class="role-accent-line mt-3.5 sm:mt-4 w-6 h-[1.5px]"></div>
+        </div>
+
+        <!-- Minimal Authentic Login Form (Reveals inside square) -->
+        <div class="role-form-shell">
+          <div class="role-form-inner">
+            <form class="sb-auth-form" onsubmit="handleAuthSubmit(event, 'company')">
+              <div class="sb-auth-field">
+                <label class="sb-auth-label" for="email-company">Work Email</label>
+                <div class="sb-auth-input-wrap">
+                  <input id="email-company" type="email" required autocomplete="email" class="sb-auth-input" placeholder="company@gmail.com" value="company@gmail.com" />
+                </div>
+              </div>
+              <div class="sb-auth-field">
+                <label class="sb-auth-label" for="password-company">Password</label>
+                <div class="sb-auth-input-wrap">
+                  <input id="password-company" type="password" required autocomplete="current-password" class="sb-auth-input sb-auth-input-pwd" placeholder="••••••••" value="123" />
+                  <button type="button" class="sb-auth-eye-btn" onclick="togglePwd('password-company', this)" aria-label="Toggle password visibility">
+                    <span class="material-symbols-outlined text-[16px]">visibility</span>
+                  </button>
+                </div>
+              </div>
+              <div class="sb-auth-meta-row">
+                <span class="opacity-75">Recruiter Console</span>
+                <button type="button" class="sb-auth-demo-btn" onclick="fillDemo('company')">Use demo</button>
+              </div>
+              <div id="error-company" class="sb-auth-error" role="alert"></div>
+              <button type="submit" class="sb-auth-submit" id="submit-company">
+                <span>Sign In</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
 
   </main>
 
-  <!-- Minimal Role Selection Feedback Toast (Non-intrusive notification on tap, Black & White) -->
-  <div 
-    id="role-feedback-toast" 
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 transition-all duration-500 opacity-0 pointer-events-none translate-y-3 select-none"
-  >
-    <div class="flex items-center gap-3 px-4 py-2.5 rounded-full bg-black/95 dark:bg-black/95 light:bg-white text-xs text-white dark:text-white light:text-black border border-white/20 dark:border-white/20 light:border-black/20 shadow-2xl backdrop-blur-md" id="role-feedback-box">
-      <span class="w-2 h-2 rounded-full bg-white dark:bg-white light:bg-black animate-pulse" id="toast-indicator"></span>
-      <span id="toast-message" class="font-medium tracking-wide">Institute selected</span>
-      <span class="text-white/40 dark:text-white/40 light:text-black/40">&bull;</span>
-      <button 
-        id="toast-enter-btn" 
-        onclick="enterSelectedRole()" 
-        class="text-white dark:text-white light:text-black font-semibold hover:underline flex items-center gap-1 transition-colors"
-      >
-        <span>Continue &rarr;</span>
-      </button>
-    </div>
-  </div>
+  <!-- Corner Dock for Unselected Roles (Visible cleanly in bottom-left corner when a role is active) -->
+  <nav id="corner-roles-dock" aria-label="Other sign-in roles"></nav>
 
   <script src="js/store.js"></script>
   <script>
     let activeSelectedRole = null;
-    let toastTimeout = null;
+    const roleOrder = ['institute', 'student', 'company'];
 
-    const rolePaths = {
-      institute: 'Institute_Interface/index.html',
-      student: 'Student_Interface/Portal-Dashboard.html',
-      company: 'Company_Interface/index.html'
+    const roleMeta = {
+      institute: {
+        name: 'Institute',
+        email: 'institute@gmail.com',
+        password: '123',
+        targetUrl: 'Institute_Interface/index.html'
+      },
+      student: {
+        name: 'Student',
+        email: 'student@gmail.com',
+        password: '123',
+        targetUrl: 'Student_Interface/Portal-Dashboard.html'
+      },
+      company: {
+        name: 'Company',
+        email: 'company@gmail.com',
+        password: '123',
+        targetUrl: 'Company_Interface/index.html'
+      }
     };
 
-    const roleNames = {
-      institute: 'Institute',
-      student: 'Student',
-      company: 'Company'
-    };
+    function handleRoleCardClick(event, role) {
+      // If clicking inside an already active role card, don't re-trigger selection
+      if (activeSelectedRole === role) return;
+      selectRole(role);
+    }
 
-    /**
-     * Tapping on a role stores the role and prepares for login styling
-     */
-    function handleRoleClick(role) {
+    function selectRole(role) {
+      if (!roleMeta[role]) return;
       activeSelectedRole = role;
 
-      // Persist selection
+      const container = document.getElementById('main-login-container');
+      const selectedIdx = roleOrder.indexOf(role);
+
+      // Persist selected role
       try {
         localStorage.setItem('sb_selected_role', role);
-        if (window.SkillBridgeStore) {
+        if (window.SkillBridgeStore && typeof window.SkillBridgeStore.setRole === 'function') {
           window.SkillBridgeStore.setRole(role);
         }
       } catch (e) {}
 
-      // Visual active highlight on the tapped block
-      document.querySelectorAll('.role-block').forEach(b => {
-        if (b.getAttribute('data-role') === role) {
-          b.classList.add('is-active');
+      container.classList.add('is-focused');
+
+      // Morph clicked block into centered square; slide other two cleanly away
+      roleOrder.forEach((r, idx) => {
+        const block = document.getElementById(`role-${r}`);
+        if (!block) return;
+
+        block.classList.remove('is-selected', 'is-away-left', 'is-away-right');
+        clearError(r);
+
+        if (r === role) {
+          block.classList.add('is-selected');
+          block.setAttribute('aria-expanded', 'true');
         } else {
-          b.classList.remove('is-active');
+          block.setAttribute('aria-expanded', 'false');
+          if (idx < selectedIdx) {
+            block.classList.add('is-away-left');
+          } else {
+            block.classList.add('is-away-right');
+          }
         }
       });
 
-      // Dispatch custom event for extensible login style integrations
-      window.dispatchEvent(new CustomEvent('sb-role-select', { 
-        detail: { 
-          role, 
-          name: roleNames[role],
-          targetUrl: rolePaths[role] 
-        } 
-      }));
+      // Render unselected roles neatly in the bottom-left corner
+      renderCornerRoles(role);
 
-      // Show minimal feedback toast
-      showRoleFeedback(role);
+      // Gently focus the email input after the smooth expansion settles
+      setTimeout(() => {
+        if (activeSelectedRole === role) {
+          const emailEl = document.getElementById(`email-${role}`);
+          if (emailEl) emailEl.focus({ preventScroll: true });
+        }
+      }, 420);
     }
 
-    function showRoleFeedback(role) {
-      const toast = document.getElementById('role-feedback-toast');
-      const msg = document.getElementById('toast-message');
-      const btn = document.getElementById('toast-enter-btn');
-      if (!toast || !msg) return;
+    function renderCornerRoles(selectedRole) {
+      const dock = document.getElementById('corner-roles-dock');
+      if (!dock) return;
 
-      const name = roleNames[role] || role;
-      msg.textContent = `${name} selected`;
-      if (btn) btn.innerHTML = `<span>Enter ${name} &rarr;</span>`;
+      const others = roleOrder.filter(r => r !== selectedRole);
+      dock.innerHTML = others.map(r => `
+        <button
+          type="button"
+          class="corner-role-card"
+          onclick="selectRole('${r}')"
+          aria-label="Switch to ${roleMeta[r].name} sign in"
+        >
+          <span class="corner-role-sub">Sign in as</span>
+          <span class="corner-role-name">${roleMeta[r].name}</span>
+        </button>
+      `).join('');
 
-      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
-      toast.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
-
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
-        toast.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
-      }, 6000);
+      // Force frame before adding .is-visible so entrance animates smoothly
+      requestAnimationFrame(() => {
+        dock.classList.add('is-visible');
+      });
     }
 
-    function enterSelectedRole() {
-      if (activeSelectedRole && rolePaths[activeSelectedRole]) {
-        window.location.href = rolePaths[activeSelectedRole];
+    function resetRoleSelection() {
+      activeSelectedRole = null;
+      const container = document.getElementById('main-login-container');
+      const dock = document.getElementById('corner-roles-dock');
+
+      if (dock) {
+        dock.classList.remove('is-visible');
+      }
+
+      if (container) {
+        container.classList.remove('is-focused');
+      }
+
+      roleOrder.forEach(r => {
+        const block = document.getElementById(`role-${r}`);
+        if (block) {
+          block.classList.remove('is-selected', 'is-away-left', 'is-away-right');
+          block.setAttribute('aria-expanded', 'false');
+        }
+        clearError(r);
+      });
+    }
+
+    function togglePwd(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn ? btn.querySelector('.material-symbols-outlined') : null;
+      if (!input) return;
+
+      if (input.type === 'password') {
+        input.type = 'text';
+        if (icon) icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        if (icon) icon.textContent = 'visibility';
       }
     }
+
+    function fillDemo(role) {
+      const meta = roleMeta[role];
+      if (!meta) return;
+      const emailEl = document.getElementById(`email-${role}`);
+      const pwdEl = document.getElementById(`password-${role}`);
+      if (emailEl) emailEl.value = meta.email;
+      if (pwdEl) pwdEl.value = meta.password;
+      clearError(role);
+    }
+
+    function showError(role, message) {
+      const el = document.getElementById(`error-${role}`);
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add('is-visible');
+    }
+
+    function clearError(role) {
+      const el = document.getElementById(`error-${role}`);
+      if (!el) return;
+      el.textContent = '';
+      el.classList.remove('is-visible');
+    }
+
+    function handleAuthSubmit(event, role) {
+      event.preventDefault();
+      clearError(role);
+
+      const emailEl = document.getElementById(`email-${role}`);
+      const pwdEl = document.getElementById(`password-${role}`);
+      const submitBtn = document.getElementById(`submit-${role}`);
+
+      const email = emailEl ? emailEl.value.trim() : '';
+      const password = pwdEl ? pwdEl.value : '';
+
+      if (!email) {
+        showError(role, 'Please enter your email address.');
+        return;
+      }
+      if (!password) {
+        showError(role, 'Please enter your password.');
+        return;
+      }
+
+      if (window.SkillBridgeStore && typeof window.SkillBridgeStore.login === 'function') {
+        const res = window.SkillBridgeStore.login(email, password, role);
+        if (res && res.success === false) {
+          showError(role, res.message || 'Invalid credentials for this portal.');
+          return;
+        }
+        const user = (res && res.user) ? res.user : res;
+        const targetRole = (user && user.role && roleMeta[user.role]) ? user.role : role;
+        if (submitBtn) {
+          submitBtn.innerHTML = '<span>Signing In...</span>';
+          submitBtn.disabled = true;
+        }
+        window.location.href = roleMeta[targetRole].targetUrl;
+        return;
+      }
+
+      window.location.href = roleMeta[role].targetUrl;
+    }
+
+    // Allow Escape key to smoothly collapse back to the 3-panel split view
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeSelectedRole) {
+        resetRoleSelection();
+      }
+    });
+
+    // Support optional ?role=institute|student|company deep link
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const initialRole = params.get('role');
+        if (initialRole && roleMeta[initialRole]) {
+          requestAnimationFrame(() => selectRole(initialRole));
+        }
+      } catch (e) {}
+    });
   </script>
 </body>
 
