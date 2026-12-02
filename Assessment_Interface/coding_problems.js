@@ -1,5 +1,5 @@
 /**
- * SkillBridge â€” Domain-Specific Coding Lab & Practical Challenges
+ * SkillBridge — Domain-Specific Coding Lab & Practical Challenges
  * Dedicated problem banks for all 18 standardized domains:
  * Java, Python, DSA, C, Web Dev, React, Spring Boot, SQL, Cloud, Git,
  * QA, AI/ML, Data Analytics, IoT, Robotics, Blockchain, Cybersecurity, UI/UX
@@ -25,7 +25,7 @@
         description: `Implement a bounded ring buffer that processes a sequence of <code>push</code> values and a capacity <code>k</code>. Return the elements currently present in the buffer in FIFO order after all operations are applied (overwriting oldest on overflow).`,
         inputFormat: `The first parameter <code>capacity</code> is an integer. The second parameter <code>items</code> is an array of integers.`,
         outputFormat: `Return an array of integers representing the active buffer contents.`,
-        constraints: ['1 â‰¤ capacity â‰¤ 100', '0 â‰¤ items.length â‰¤ 1000'],
+        constraints: ['1 <= capacity <= 100', '0 <= items.length <= 1000'],
         starterCode: {
           javascript: `function solve(capacity, items) {\n    // Implement bounded circular buffer\n    return [];\n}`,
           python: `def solve(capacity: int, items: list) -> list:\n    # Implement bounded circular buffer\n    return []`,
@@ -65,7 +65,7 @@
         description: `Given a list of transactions where each item is <code>[dept, amount]</code>, calculate the total spend per department and return an array of <code>[dept, total]</code> pairs sorted alphabetically by department name.`,
         inputFormat: `The parameter <code>records</code> is an array of [string, number] pairs.`,
         outputFormat: `Return an array of [string, number] pairs sorted by department.`,
-        constraints: ['1 â‰¤ records.length â‰¤ 10^4', '0 â‰¤ amount â‰¤ 10^7'],
+        constraints: ['1 <= records.length <= 10^4', '0 <= amount <= 10^7'],
         starterCode: {
           javascript: `function solve(records) {\n    // Aggregate amounts by department\n    return [];\n}`,
           python: `def solve(records: list) -> list:\n    return []`,
@@ -103,7 +103,7 @@
         description: `Given a sequence of cache access keys <code>keys</code> and cache capacity <code>limit</code>, simulate LRU key eviction and return the array of keys remaining in the cache from most to least recently used.`,
         inputFormat: `The first parameter is <code>limit</code> (int). The second parameter is <code>keys</code> (string array).`,
         outputFormat: `Return an array of strings representing the final active cache keys.`,
-        constraints: ['1 â‰¤ limit â‰¤ 50', '1 â‰¤ keys.length â‰¤ 1000'],
+        constraints: ['1 <= limit <= 50', '1 <= keys.length <= 1000'],
         starterCode: {
           javascript: `function solve(limit, keys) {\n    // Simulate LRU cache order\n    return [];\n}`,
           python: `def solve(limit: int, keys: list) -> list:\n    return []`,
@@ -145,7 +145,7 @@
         description: `Given a code snippet string <code>code</code>, determine if all brackets <code>()</code>, <code>{}</code>, and <code>[]</code> are balanced and properly nested.`,
         inputFormat: `The parameter <code>code</code> is a string.`,
         outputFormat: `Return true if balanced, false otherwise.`,
-        constraints: ['0 â‰¤ code.length â‰¤ 10^4'],
+        constraints: ['0 <= code.length <= 10^4'],
         starterCode: {
           javascript: `function solve(code) {\n    return false;\n}`,
           python: `def solve(code: str) -> bool:\n    return False`,
@@ -187,7 +187,7 @@
         description: `Given an array of memory allocation sizes <code>allocations</code>, find the contiguous window of allocations that caused the largest peak sum (representing max heap spike) and return its peak value.`,
         inputFormat: `The parameter <code>allocations</code> is an array of positive/negative delta integers.`,
         outputFormat: `Return an integer representing the maximum contiguous sum.`,
-        constraints: ['1 â‰¤ allocations.length â‰¤ 10^5'],
+        constraints: ['1 <= allocations.length <= 10^5'],
         starterCode: {
           javascript: `function solve(allocations) {\n    return 0;\n}`,
           python: `def solve(allocations: list) -> int:\n    return 0`,
@@ -233,7 +233,7 @@
         description: `Given a dictionary mapping items to category labels <code>mapping</code>, invert the dictionary so that category labels are keys and their values are sorted lists of items belonging to that category.`,
         inputFormat: `The parameter <code>mapping</code> is an object/dict where keys and values are strings.`,
         outputFormat: `Return an inverted dictionary with sorted array values.`,
-        constraints: ['0 â‰¤ Object.keys(mapping).length â‰¤ 1000'],
+        constraints: ['0 <= Object.keys(mapping).length <= 1000'],
         starterCode: {
           javascript: `function solve(mapping) {\n    return {};\n}`,
           python: `def solve(mapping: dict) -> dict:\n    # Invert mapping with sorted lists\n    return {}`,
@@ -273,7 +273,7 @@
         description: `Given an array of meeting intervals <code>intervals</code> where <code>intervals[i] = [start_i, end_i]</code>, merge all overlapping intervals and return an array of the non-overlapping intervals that cover all intervals in the input.`,
         inputFormat: `The parameter <code>intervals</code> is an array of [start, end] pairs.`,
         outputFormat: `Return an array of merged [start, end] pairs sorted by start time.`,
-        constraints: ['1 â‰¤ intervals.length â‰¤ 10^4'],
+        constraints: ['1 <= intervals.length <= 10^4'],
         starterCode: {
           javascript: `function solve(intervals) {\n    return [];\n}`,
           python: `def solve(intervals: list) -> list:\n    return []`,
@@ -319,7 +319,7 @@
         description: `Given a list of items <code>items</code> and a chunk size <code>size</code>, partition the list into sublists of length <code>size</code>. The final sublist may be smaller if the total length is not evenly divisible.`,
         inputFormat: `The first parameter <code>items</code> is an array. The second parameter <code>size</code> is an integer.`,
         outputFormat: `Return an array of chunks.`,
-        constraints: ['1 â‰¤ size â‰¤ 1000', '0 â‰¤ items.length â‰¤ 10^5'],
+        constraints: ['1 <= size <= 1000', '0 <= items.length <= 10^5'],
         starterCode: {
           javascript: `function solve(items, size) {\n    return [];\n}`,
           python: `def solve(items: list, size: int) -> list:\n    return []`,
@@ -358,7 +358,7 @@
         description: `Given a nested dictionary <code>nested</code>, flatten it into a single-level dictionary where keys are joined by a dot <code>.</code> to represent their hierarchical path.`,
         inputFormat: `The parameter <code>nested</code> is an object with nested key-value pairs.`,
         outputFormat: `Return a single-level object with dotted keys.`,
-        constraints: ['Max recursion depth â‰¤ 10', 'Keys consist of alphanumeric characters.'],
+        constraints: ['Max recursion depth <= 10', 'Keys consist of alphanumeric characters.'],
         starterCode: {
           javascript: `function solve(nested) {\n    return {};\n}`,
           python: `def solve(nested: dict) -> dict:\n    return {}`,
@@ -404,7 +404,7 @@
         description: `Given an array of integers <code>nums</code> and an integer <code>target</code>, return indices of the two numbers such that they add up to <code>target</code>. Exactly one solution exists.`,
         inputFormat: `The first parameter <code>nums</code> is an array. The second parameter <code>target</code> is an integer.`,
         outputFormat: `Return an array of two indices [i, j].`,
-        constraints: ['2 â‰¤ nums.length â‰¤ 10^4'],
+        constraints: ['2 <= nums.length <= 10^4'],
         starterCode: {
           javascript: `function solve(nums, target) {\n    return [];\n}`,
           python: `def solve(nums: list, target: int) -> list:\n    return []`,
@@ -451,7 +451,7 @@
         description: `Given relative luminance values of foreground <code>L1</code> and background <code>L2</code> (values between 0.0 and 1.0), calculate the contrast ratio using the WCAG formula: <code>(max(L1, L2) + 0.05) / (min(L1, L2) + 0.05)</code> rounded to 2 decimal places. Return a boolean <code>true</code> if the ratio meets AA normal text standard (&ge; 4.5), or <code>false</code> otherwise.`,
         inputFormat: `The first parameter <code>l1</code> is a float. The second parameter <code>l2</code> is a float.`,
         outputFormat: `Return boolean true if ratio >= 4.5, false otherwise.`,
-        constraints: ['0.0 â‰¤ l1, l2 â‰¤ 1.0'],
+        constraints: ['0.0 <= l1, l2 <= 1.0'],
         starterCode: {
           javascript: `function solve(l1, l2) {\n    // Check if contrast ratio meets WCAG AA (>= 4.5)\n    return false;\n}`,
           python: `def solve(l1: float, l2: float) -> bool:\n    return False`,
@@ -473,7 +473,7 @@
         },
         visibleTestCases: [
           { id: 'v1', label: 'Sample Case 1', input: { l1: 1.0, l2: 0.0 }, expectedOutput: true, explanation: 'Black on white ratio is 21.0:1, passes AA.' },
-          { id: 'v2', label: 'Sample Case 2', input: { l1: 0.5, l2: 0.3 }, expectedOutput: false, explanation: '(0.5 + 0.05) / (0.3 + 0.05) = 0.55 / 0.35 â‰ˆ 1.57:1, fails AA.' }
+          { id: 'v2', label: 'Sample Case 2', input: { l1: 0.5, l2: 0.3 }, expectedOutput: false, explanation: '(0.5 + 0.05) / (0.3 + 0.05) = 0.55 / 0.35 ~ 1.57:1, fails AA.' }
         ],
         hiddenTestCases: [
           { id: 'h1', label: 'Hidden Case 1 (Boundary pass)', input: { l1: 0.85, l2: 0.15 }, expectedOutput: true },
@@ -489,7 +489,7 @@
         description: `Given current viewport width <code>viewportWidth</code>, minimum font size <code>minFont</code> (at min viewport 320px), and maximum font size <code>maxFont</code> (at max viewport 1200px), calculate the clamped linear font size in pixels rounded to the nearest integer. If viewport &le; 320 return minFont; if viewport &ge; 1200 return maxFont. Otherwise linearly interpolate.`,
         inputFormat: `The parameters are <code>viewportWidth</code>, <code>minFont</code>, <code>maxFont</code> (integers).`,
         outputFormat: `Return the clamped integer pixel size.`,
-        constraints: ['100 â‰¤ viewportWidth â‰¤ 4000', '10 â‰¤ minFont â‰¤ maxFont â‰¤ 100'],
+        constraints: ['100 <= viewportWidth <= 4000', '10 <= minFont <= maxFont <= 100'],
         starterCode: {
           javascript: `function solve(viewportWidth, minFont, maxFont) {\n    return 0;\n}`,
           python: `def solve(viewportWidth: int, minFont: int, maxFont: int) -> int:\n    return 0`,
@@ -530,7 +530,7 @@
 Sum the score contributions and multiply by 2.5 to get the overall SUS score out of 100. Return the final score rounded to 1 decimal place.`,
         inputFormat: `The parameter <code>responses</code> is an array of 10 integers (1 to 5).`,
         outputFormat: `Return a float score rounded to 1 decimal place.`,
-        constraints: ['responses.length == 10', '1 â‰¤ responses[i] â‰¤ 5'],
+        constraints: ['responses.length == 10', '1 <= responses[i] <= 5'],
         starterCode: {
           javascript: `function solve(responses) {\n    return 0.0;\n}`,
           python: `def solve(responses: list) -> float:\n    return 0.0`,
@@ -569,7 +569,7 @@ Sum the score contributions and multiply by 2.5 to get the overall SUS score out
         description: `Given a primary color hue angle in degrees <code>hue</code> (0 to 359), return an array of 2 integers: <code>[hue, complementaryHue]</code>, where <code>complementaryHue = (hue + 180) % 360</code>.`,
         inputFormat: `The parameter <code>hue</code> is an integer (0 to 359).`,
         outputFormat: `Return an array of two integers [primaryHue, complementaryHue].`,
-        constraints: ['0 â‰¤ hue â‰¤ 359'],
+        constraints: ['0 <= hue <= 359'],
         starterCode: {
           javascript: `function solve(hue) {\n    return [];\n}`,
           python: `def solve(hue: int) -> list:\n    return []`,
@@ -603,7 +603,7 @@ Sum the score contributions and multiply by 2.5 to get the overall SUS score out
         description: `Given a container width <code>containerWidth</code>, minimum card width <code>minCardWidth</code>, and column gap <code>gap</code>, calculate the maximum number of columns that fit using CSS Grid <code>repeat(auto-fill, minmax(minCardWidth, 1fr))</code> rules. At least 1 column always fits. Formula: <code>floor((containerWidth + gap) / (minCardWidth + gap))</code>.`,
         inputFormat: `The parameters are <code>containerWidth</code>, <code>minCardWidth</code>, and <code>gap</code> (integers).`,
         outputFormat: `Return an integer representing column count.`,
-        constraints: ['1 â‰¤ containerWidth â‰¤ 5000', '1 â‰¤ minCardWidth â‰¤ containerWidth', '0 â‰¤ gap â‰¤ 100'],
+        constraints: ['1 <= containerWidth <= 5000', '1 <= minCardWidth <= containerWidth', '0 <= gap <= 100'],
         starterCode: {
           javascript: `function solve(containerWidth, minCardWidth, gap) {\n    return 1;\n}`,
           python: `def solve(containerWidth: int, minCardWidth: int, gap: int) -> int:\n    return 1`,
@@ -644,7 +644,7 @@ Sum the score contributions and multiply by 2.5 to get the overall SUS score out
         description: `Given a tabular employee dataset where each row is <code>[dept, empName, salary]</code>, return an array of <code>[dept, maxSalary]</code> pairs sorted alphabetically by department name.`,
         inputFormat: `The parameter <code>employees</code> is an array of [string, string, number] rows.`,
         outputFormat: `Return an array of [string, number] representing max salary per department.`,
-        constraints: ['1 â‰¤ employees.length â‰¤ 10^4'],
+        constraints: ['1 <= employees.length <= 10^4'],
         starterCode: {
           javascript: `function solve(employees) {\n    return [];\n}`,
           python: `def solve(employees: list) -> list:\n    return []`,
@@ -682,7 +682,7 @@ Sum the score contributions and multiply by 2.5 to get the overall SUS score out
         description: `Given a sequential log of user IDs who logged in consecutively <code>logins</code>, find and return all distinct user IDs that logged in at least 3 consecutive times in the log, sorted in ascending order.`,
         inputFormat: `The parameter <code>logins</code> is an array of integer user IDs.`,
         outputFormat: `Return an array of distinct integer user IDs sorted ascending.`,
-        constraints: ['0 â‰¤ logins.length â‰¤ 10^5'],
+        constraints: ['0 <= logins.length <= 10^5'],
         starterCode: {
           javascript: `function solve(logins) {\n    return [];\n}`,
           python: `def solve(logins: list) -> list:\n    return []`,
@@ -722,7 +722,7 @@ Sum the score contributions and multiply by 2.5 to get the overall SUS score out
         description: `Given a sequential list of daily revenues <code>revenues</code>, compute the cumulative running sum for each day and return the resulting array.`,
         inputFormat: `The parameter <code>revenues</code> is an array of non-negative integers.`,
         outputFormat: `Return an array of integers representing the running cumulative total.`,
-        constraints: ['0 â‰¤ revenues.length â‰¤ 10^4'],
+        constraints: ['0 <= revenues.length <= 10^4'],
         starterCode: {
           javascript: `function solve(revenues) {\n    return [];\n}`,
           python: `def solve(revenues: list) -> list:\n    return []`,
@@ -757,7 +757,7 @@ Sum the score contributions and multiply by 2.5 to get the overall SUS score out
         description: `Given a list of registered user emails <code>emails</code>, return all duplicate emails sorted alphabetically in lowercase. If no duplicates exist, return an empty array.`,
         inputFormat: `The parameter <code>emails</code> is an array of email strings.`,
         outputFormat: `Return an array of duplicate email strings sorted ascending.`,
-        constraints: ['0 â‰¤ emails.length â‰¤ 10^4'],
+        constraints: ['0 <= emails.length <= 10^4'],
         starterCode: {
           javascript: `function solve(emails) {\n    return [];\n}`,
           python: `def solve(emails: list) -> list:\n    return []`,
@@ -796,7 +796,7 @@ Sum the score contributions and multiply by 2.5 to get the overall SUS score out
         description: `Given an employee list where each row is <code>[empId, managerId]</code> (managerId is null/empty for CEO), return an array of <code>[managerId, reportCount]</code> for all managers with at least 1 report, sorted by managerId in ascending order.`,
         inputFormat: `The parameter <code>hierarchy</code> is an array of [empId, managerId] pairs.`,
         outputFormat: `Return an array of [managerId, reportCount] pairs sorted ascending.`,
-        constraints: ['1 â‰¤ hierarchy.length â‰¤ 10^4'],
+        constraints: ['1 <= hierarchy.length <= 10^4'],
         starterCode: {
           javascript: `function solve(hierarchy) {\n    return [];\n}`,
           python: `def solve(hierarchy: list) -> list:\n    return []`,
@@ -847,7 +847,7 @@ Sum the score contributions and multiply by 2.5 to get the overall SUS score out
 If length is 0, return 0. Otherwise, calculate entropy $E = \text{round}(L \times \log_2(R))$ where $L$ is password length. Return $E$.`,
         inputFormat: `The parameter <code>password</code> is a string.`,
         outputFormat: `Return an integer representing calculated Shannon entropy.`,
-        constraints: ['0 â‰¤ password.length â‰¤ 1000'],
+        constraints: ['0 <= password.length <= 1000'],
         starterCode: {
           javascript: `function solve(password) {\n    return 0;\n}`,
           python: `def solve(password: str) -> int:\n    return 0`,
@@ -889,7 +889,7 @@ If length is 0, return 0. Otherwise, calculate entropy $E = \text{round}(L \time
         description: `Given a bucket capacity <code>capacity</code>, replenishment rate per second <code>refillRate</code>, and request timestamps in seconds <code>timestamps</code>, determine which requests are accepted (true) or rejected (false). Each request consumes 1 token. Tokens replenish up to capacity at refillRate tokens per second. Bucket starts full at time 0.`,
         inputFormat: `The parameters are <code>capacity</code> (int), <code>refillRate</code> (float), and <code>timestamps</code> (array of floats).`,
         outputFormat: `Return an array of booleans corresponding to each request.`,
-        constraints: ['1 â‰¤ capacity â‰¤ 100', '0.1 â‰¤ refillRate â‰¤ 100'],
+        constraints: ['1 <= capacity <= 100', '0.1 <= refillRate <= 100'],
         starterCode: {
           javascript: `function solve(capacity, refillRate, timestamps) {\n    return [];\n}`,
           python: `def solve(capacity: int, refillRate: float, timestamps: list) -> list:\n    return []`,
@@ -937,7 +937,7 @@ If length is 0, return 0. Otherwise, calculate entropy $E = \text{round}(L \time
         description: `Given a plaintext string <code>text</code> and a shift key <code>shift</code> (integer), encrypt all alphabetical letters by shifting them forward by <code>shift</code> positions in the alphabet, preserving letter casing. Non-alphabetic characters remain unchanged.`,
         inputFormat: `The first parameter <code>text</code> is a string. The second parameter <code>shift</code> is an integer.`,
         outputFormat: `Return the encrypted ciphertext string.`,
-        constraints: ['0 â‰¤ text.length â‰¤ 10^4', '-1000 â‰¤ shift â‰¤ 1000'],
+        constraints: ['0 <= text.length <= 10^4', '-1000 <= shift <= 1000'],
         starterCode: {
           javascript: `function solve(text, shift) {\n    return '';\n}`,
           python: `def solve(text: str, shift: int) -> str:\n    return ""`,
@@ -980,7 +980,7 @@ If length is 0, return 0. Otherwise, calculate entropy $E = \text{round}(L \time
         description: `Given a user input query string <code>query</code>, detect if it contains common SQL injection signature patterns such as <code>OR 1=1</code>, <code>UNION SELECT</code>, <code>DROP TABLE</code>, or <code>--</code> comment indicators (case-insensitive). Return true if suspicious, false if safe.`,
         inputFormat: `The parameter <code>query</code> is a string.`,
         outputFormat: `Return boolean true if malicious signature detected, false otherwise.`,
-        constraints: ['0 â‰¤ query.length â‰¤ 1000'],
+        constraints: ['0 <= query.length <= 1000'],
         starterCode: {
           javascript: `function solve(query) {\n    return false;\n}`,
           python: `def solve(query: str) -> bool:\n    return False`,
@@ -1058,7 +1058,7 @@ If length is 0, return 0. Otherwise, calculate entropy $E = \text{round}(L \time
     'DSA (Data Structures & Algorithms)': [
       {
         id: 'dsa_1',
-        title: 'Two Sum â€” Target Pair Discovery',
+        title: 'Two Sum — Target Pair Discovery',
         platform: 'LeetCode 1 / HackerRank',
         difficulty: 'Easy',
         category: 'Arrays & Hash Maps',

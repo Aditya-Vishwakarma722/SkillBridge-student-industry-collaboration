@@ -982,6 +982,37 @@
       return { success: true, student };
     }
 
+    isDemoStudent(student) {
+      const target = student || this.getCurrentStudent();
+      if (!target) return false;
+      const email = (target.email || '').toLowerCase().trim();
+      return Boolean(target.isDemo === true || target.id === 'std_rahul' || email === 'student@gmail.com');
+    }
+
+    resetDemoCheats() {
+      const state = this.getState();
+      const currentStd = this.getCurrentStudent();
+      if (!this.isDemoStudent(currentStd)) {
+        return { success: false, message: 'Cheat restriction reset is only permitted on the Demo Student Account.' };
+      }
+      const student = state.students.find(s => s.id === currentStd.id);
+      if (!student) return { success: false, message: 'Student not found' };
+
+      student.violations = 0;
+      student.isBanned = false;
+      student.banStatus = null;
+      if (!Array.isArray(student.violationLogs)) student.violationLogs = [];
+      student.violationLogs.unshift({
+        timestamp: new Date().toLocaleString(),
+        reason: 'Demo account cheat restriction counter reset to 0',
+        domain: 'Demo Account Reset',
+        countAtEvent: 0
+      });
+
+      this.saveState(state);
+      return { success: true, student };
+    }
+
     getViolationStatus(studentId) {
       const state = this.getState();
       const student = studentId
@@ -993,6 +1024,7 @@
         violations,
         threshold: 10,
         isBanned,
+        isDemo: this.isDemoStudent(student),
         banStatus: isBanned ? (student.banStatus || 'Account Banned — Contact your Institute to unban') : null,
         logs: (student && student.violationLogs) || []
       };

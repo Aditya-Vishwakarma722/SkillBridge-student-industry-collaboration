@@ -1518,6 +1518,9 @@
       const restBanner = document.getElementById('dash-restriction-banner');
       if (restBanner && window.SkillBridgeStore.getViolationStatus) {
         const vStatus = window.SkillBridgeStore.getViolationStatus(student.id);
+        const demoResetBtn = vStatus.isDemo
+          ? `<button type="button" id="demo-reset-cheats-btn" onclick="resetDemoRestrictionPoints()" class="sb-mono-btn-secondary sb-modal-btn-sm shrink-0">Reset Demo Points to 0</button>`
+          : '';
         if (vStatus.isBanned) {
           restBanner.classList.remove('hidden');
           restBanner.innerHTML = `
@@ -1529,7 +1532,10 @@
                 Your account exceeded the ${vStatus.threshold} cheat restriction threshold due to assessment window switching. Please ask your Institute Administrator to unban your account.
               </p>
             </div>
-            <span class="font-mono text-xs px-3 py-1.5 border border-rose-500/60 text-rose-400 shrink-0 uppercase tracking-wider font-bold">Locked</span>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="font-mono text-xs px-3 py-1.5 border border-rose-500/60 text-rose-400 uppercase tracking-wider font-bold">Locked</span>
+              ${demoResetBtn}
+            </div>
           `;
         } else if (vStatus.violations > 0) {
           restBanner.classList.remove('hidden');
@@ -1543,7 +1549,10 @@
                 A window-switching cheat restriction was added (${vStatus.violations} counted). Crossing ${vStatus.threshold} cheats bans your account until unbanned by your Institute${latest}.
               </p>
             </div>
-            <span class="font-mono text-xs px-3 py-1.5 border border-current/25 shrink-0">${vStatus.threshold - vStatus.violations} Left Before Ban</span>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="font-mono text-xs px-3 py-1.5 border border-current/25">${vStatus.threshold - vStatus.violations} Left Before Ban</span>
+              ${demoResetBtn}
+            </div>
           `;
         } else {
           restBanner.classList.add('hidden');
@@ -1718,6 +1727,15 @@
 
     function closeGapModal() {
       document.getElementById('gap-modal').classList.add('hidden');
+    }
+
+    function resetDemoRestrictionPoints() {
+      if (!window.SkillBridgeStore || typeof window.SkillBridgeStore.resetDemoCheats !== 'function') return;
+      const res = window.SkillBridgeStore.resetDemoCheats();
+      if (res && res.success) {
+        lastDashboardKey = null;
+        renderDashboard();
+      }
     }
 
     window.addEventListener('skillbridge-state-change', scheduleDashboardRender);

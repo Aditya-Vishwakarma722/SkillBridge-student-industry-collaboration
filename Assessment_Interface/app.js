@@ -155,6 +155,10 @@
 
     if (!banner) return;
 
+    const demoResetBtn = status.isDemo
+      ? `<button type="button" id="asm-demo-reset-cheats-btn" onclick="resetDemoCheats()" class="sb-mono-btn-secondary sb-modal-btn-sm shrink-0">Reset Demo Points to 0</button>`
+      : '';
+
     if (status.isBanned) {
       banner.classList.remove('hidden');
       banner.innerHTML = `
@@ -166,9 +170,12 @@
             Your account crossed the threshold of ${status.threshold} window-switching cheat points. Assessments are locked until your Institute unbans your account.
           </p>
         </div>
-        <a href="../Student_Interface/Portal-Dashboard.html" class="sb-mono-btn-secondary sb-modal-btn-sm shrink-0">
-          <span>Back to Dashboard</span>
-        </a>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a href="../Student_Interface/Portal-Dashboard.html" class="sb-mono-btn-secondary sb-modal-btn-sm">
+            <span>Back to Dashboard</span>
+          </a>
+          ${demoResetBtn}
+        </div>
       `;
       if (heroBtn) {
         heroBtn.disabled = true;
@@ -205,12 +212,23 @@
             Exhausting 5 warnings in an assessment logs +1 cheat point. Reaching ${status.threshold} cheats bans your account.
           </p>
         </div>
-        <span class="font-mono text-xs opacity-60 shrink-0">${status.threshold - status.violations} Remaining Before Ban</span>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span class="font-mono text-xs opacity-60">${status.threshold - status.violations} Remaining Before Ban</span>
+          ${demoResetBtn}
+        </div>
       `;
     } else {
       banner.classList.add('hidden');
     }
   }
+
+  window.resetDemoCheats = function () {
+    if (!window.SkillBridgeStore || typeof window.SkillBridgeStore.resetDemoCheats !== 'function') return;
+    const res = window.SkillBridgeStore.resetDemoCheats();
+    if (res && res.success) {
+      renderBanStatusBanner();
+    }
+  };
 
   function updateSelectedDomainUI() {
     const meta = DOMAIN_METADATA.find(d => d.name === selectedSkill) || DOMAIN_METADATA[0];
