@@ -928,44 +928,134 @@
       return false;
     }
 
-    logCheatingViolation(reason) {
-      reason = reason || 'Tab switch or unauthorized action';
+    recordAssessmentCheat(reason, domain) {
+      reason = reason || 'Exceeded 5 window/tab switch warnings during assessment';
       const state = this.getState();
       const currentStd = this.getCurrentStudent();
       const student = state.students.find(s => s.id === currentStd.id);
       if (student) {
-        if (!student.violations) student.violations = 0;
-        if (!student.violationLogs) student.violationLogs = [];
-        student.violations += 1;
-        student.violationLogs.unshift({ timestamp: new Date().toLocaleString(), reason });
+        student.violations = (student.violations || 0) + 1;
+        if (!Array.isArray(student.violationLogs)) student.violationLogs = [];
+        student.violationLogs.unshift({
+          timestamp: new Date().toLocaleString(),
+          reason,
+          domain: domain || 'Assessment',
+          countAtEvent: student.violations
+        });
 
-        if (student.skills) {
-          for (const k in student.skills) {
-            if (k !== 'Platform Activities') {
-              student.skills[k] = Math.max(0, student.skills[k] - 50);
-            }
-          }
-        }
-        let banStatus = null;
-        if (student.violations >= 10) banStatus = 'Permanent Ban';
-        else if (student.violations >= 8) banStatus = '3 Months Ban';
-        else if (student.violations >= 5) banStatus = '30 Days Ban';
-        else if (student.violations >= 3) banStatus = '3 Days Ban';
-        student.banStatus = banStatus;
+        const isBanned = student.violations >= 10;
+        student.isBanned = isBanned;
+        student.banStatus = isBanned ? 'Account Banned — Contact your Institute to unban' : null;
 
         this.saveState(state);
-        return { violations: student.violations, banStatus, logs: student.violationLogs };
+        return {
+          violations: student.violations,
+          isBanned,
+          banStatus: student.banStatus,
+          logs: student.violationLogs
+        };
       }
-      return { violations: 0, banStatus: null, logs: [] };
+      return { violations: 0, isBanned: false, banStatus: null, logs: [] };
     }
 
-    getViolationStatus() {
-      const student = this.getCurrentStudent();
+    logCheatingViolation(reason, domain) {
+      return this.recordAssessmentCheat(reason, domain);
+    }
+
+    unbanStudent(studentId) {
+      const state = this.getState();
+      const student = state.students.find(s => s.id === studentId);
+      if (!student) return { success: false, message: 'Student not found' };
+
+      student.violations = 0;
+      student.isBanned = false;
+      student.banStatus = null;
+      if (!Array.isArray(student.violationLogs)) student.violationLogs = [];
+      student.violationLogs.unshift({
+        timestamp: new Date().toLocaleString(),
+        reason: 'Account unbanned & restriction points cleared by Institute',
+        domain: 'Institute Admin',
+        countAtEvent: 0
+      });
+
+      this.saveState(state);
+      return { success: true, student };
+    }
+
+    getViolationStatus(studentId) {
+      const state = this.getState();
+      const student = studentId
+        ? state.students.find(s => s.id === studentId)
+        : this.getCurrentStudent();
+      const violations = (student && student.violations) || 0;
+      const isBanned = Boolean(student && (student.isBanned || violations >= 10));
       return {
-        violations: (student && student.violations) || 0,
-        banStatus: (student && student.banStatus) || null,
+        violations,
+        threshold: 10,
+        isBanned,
+        banStatus: isBanned ? (student.banStatus || 'Account Banned — Contact your Institute to unban') : null,
         logs: (student && student.violationLogs) || []
       };
+    }
+
+    isCurrentStudentBanned() {
+      return this.getViolationStatus();
+    }
+
+    getSeenAssessmentItems(domain, studentId) {
+      const state = this.getState();
+      const targetId = studentId || (this.getCurrentStudent() || {}).id;
+      const student = state.students.find(s => s.id === targetId);
+      if (!student || !domain) return { mcqs: [], coding: [], attempts: 0 };
+      const map = student.seenAssessmentItems || {};
+      const entry = map[domain] || {};
+      return {
+        mcqs: Array.isArray(entry.mcqs) ? entry.mcqs.slice() : [],
+        coding: Array.isArray(entry.coding) ? entry.coding.slice() : [],
+        attempts: entry.attempts || 0
+      };
+    }
+
+    markAssessmentItemsSeen(domain, mcqIds, codingIds, studentId) {
+      if (!domain) return false;
+      const state = this.getState();
+      const targetId = studentId || (this.getCurrentStudent() || {}).id;
+      const student = state.students.find(s => s.id === targetId);
+      if (!student) return false;
+
+      if (!student.seenAssessmentItems) student.seenAssessmentItems = {};
+      if (!student.seenAssessmentItems[domain]) {
+        student.seenAssessmentItems[domain] = { mcqs: [], coding: [], attempts: 0 };
+      }
+
+      const entry = student.seenAssessmentItems[domain];
+      const mcqSet = new Set(Array.isArray(entry.mcqs) ? entry.mcqs : []);
+      const codingSet = new Set(Array.isArray(entry.coding) ? entry.coding : []);
+
+      (mcqIds || []).forEach(id => { if (id) mcqSet.add(id); });
+      (codingIds || []).forEach(id => { if (id) codingSet.add(id); });
+
+      entry.mcqs = Array.from(mcqSet);
+      entry.coding = Array.from(codingSet);
+      entry.attempts = (entry.attempts || 0) + 1;
+
+      this.saveState(state);
+      return true;
+    }
+
+    clearSeenAssessmentItems(domain, bucket, studentId) {
+      if (!domain) return false;
+      const state = this.getState();
+      const targetId = studentId || (this.getCurrentStudent() || {}).id;
+      const student = state.students.find(s => s.id === targetId);
+      if (!student || !student.seenAssessmentItems || !student.seenAssessmentItems[domain]) return false;
+
+      if (bucket === 'mcqs') student.seenAssessmentItems[domain].mcqs = [];
+      else if (bucket === 'coding') student.seenAssessmentItems[domain].coding = [];
+      else student.seenAssessmentItems[domain] = { mcqs: [], coding: [], attempts: student.seenAssessmentItems[domain].attempts || 0 };
+
+      this.saveState(state);
+      return true;
     }
 
     evaluateEligibility(studentSkills, requiredSkills) {
@@ -1141,12 +1231,15 @@
       };
     }
 
-    getAssessmentHistory() {
+    getAssessmentHistory(studentId) {
       try {
         const raw = localStorage.getItem(ASSESSMENT_HISTORY_KEY);
         if (!raw) return [];
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed.history) ? parsed.history : [];
+        const list = Array.isArray(parsed.history) ? parsed.history : [];
+        if (studentId === 'all') return list;
+        const targetId = studentId || (this.getCurrentStudent() || {}).id;
+        return list.filter(item => !item.studentId || item.studentId === targetId);
       } catch(e) {
         return [];
       }
@@ -1154,9 +1247,17 @@
 
     saveAssessmentResult(result) {
       try {
-        const history = this.getAssessmentHistory();
-        history.push(result);
-        localStorage.setItem(ASSESSMENT_HISTORY_KEY, JSON.stringify({ history: history.slice(-10) }));
+        const raw = localStorage.getItem(ASSESSMENT_HISTORY_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        const history = Array.isArray(parsed.history) ? parsed.history : [];
+        const student = this.getCurrentStudent();
+        const entry = Object.assign({
+          studentId: student ? student.id : 'anonymous',
+          timestamp: Date.now(),
+          date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        }, result || {});
+        history.push(entry);
+        localStorage.setItem(ASSESSMENT_HISTORY_KEY, JSON.stringify({ history: history.slice(-30) }));
       } catch(e) {
         console.warn('Unable to save assessment result:', e);
       }

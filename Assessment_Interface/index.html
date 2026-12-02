@@ -86,48 +86,32 @@
   </header>
 
   <!-- Active Exam Global Bar (Shown only during live exam) -->
-  <header id="exam-header" class="hidden w-full border-b border-white/[0.08] bg-[#080e1c]/95 backdrop-blur-md sticky top-0 z-40">
+  <header id="exam-header" class="hidden w-full sb-exam-topbar sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
 
-      <!-- Left: Logo & Selected Skill -->
+      <!-- Left: Brand & Selected Domain -->
       <div class="flex items-center gap-3 shrink-0">
-        <a href="../Student_Interface/Portal-Dashboard.html"
-          class="flex items-center gap-2.5 text-white hover:opacity-90 transition">
-          <div id="sb-asm-logo-box" class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 19H22" stroke="url(#sb-asm-logo)" stroke-width="2.2" stroke-linecap="square"/><path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-asm-logo)" stroke-width="2" stroke-linecap="square"/><circle cx="12" cy="5" r="2" fill="#38bdf8"/><defs><linearGradient id="sb-asm-logo" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse"><stop stop-color="#818cf8"/><stop offset="0.5" stop-color="#c084fc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs></svg>
-          </div>
-          <span class="text-sm font-bold tracking-tight text-white font-sans hidden sm:inline">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span> Assessment</span>
-        </a>
-        <span class="sb-badge sb-badge-blue text-[10px]" id="current-skill-pill">Java Development</span>
+        <div class="flex items-center gap-2.5">
+          <div class="w-7 h-7 border border-current/25 flex items-center justify-center font-display font-bold text-xs">SB</div>
+          <span class="font-display font-bold text-sm tracking-tight hidden sm:inline">SkillBridge Assessment</span>
+        </div>
+        <span class="sb-opp-tag" id="current-skill-pill">Java Development</span>
+        <span class="font-mono text-[10px] opacity-55 hidden md:inline" id="exam-attempt-pill">Attempt #1</span>
       </div>
 
-      <!-- Center: Clocks & Timers -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Exam Total Clock -->
-        <div class="flex items-center gap-1.5 bg-[#0e1629] border border-white/[0.08] px-2.5 py-1 rounded">
-          <span class="material-symbols-outlined text-amber-400 text-sm">alarm</span>
-          <span class="text-[11px] text-slate-400 hidden sm:inline">Exam Clock:</span>
-          <span class="font-mono font-bold text-white text-xs sm:text-sm" id="exam-timer">60:00</span>
+      <!-- Right Corner: Integrity Warnings Counter + Corner Countdown Timer + Exit -->
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 border border-current/20 text-[11px] font-mono" title="Window switching warnings remaining">
+          <span class="w-1.5 h-1.5 bg-rose-400"></span>
+          <span id="violation-text">0 / 5 Warnings</span>
         </div>
 
-        <!-- Active Item Dwell Timer -->
-        <div class="flex items-center gap-1.5 bg-[#0e1629] border border-white/[0.08] px-2.5 py-1 rounded">
-          <span class="material-symbols-outlined text-indigo-400 text-sm" id="dwell-icon">schedule</span>
-          <span class="text-[11px] text-slate-400 hidden sm:inline" id="dwell-label">Item Time:</span>
-          <span class="font-mono font-bold text-indigo-300 text-xs sm:text-sm" id="item-dwell-timer">00:00</span>
+        <div class="sb-exam-corner-timer" aria-label="Remaining assessment time">
+          <span class="material-symbols-outlined text-[15px] opacity-70">schedule</span>
+          <span id="exam-timer">60:00</span>
         </div>
-      </div>
 
-      <!-- Right: Integrity Monitor Status & Action Buttons -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <div class="flex items-center gap-1.5 px-2.5 py-1 bg-[#0e1629] border border-white/[0.08] text-slate-300 text-xs font-medium rounded" title="Tab focus is tracked during examination">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span class="hidden sm:inline">Focus Monitored</span>
-        </div>
-        <button onclick="submitEntireExam()" id="header-submit-btn" class="hidden sb-btn sb-btn-primary text-xs px-3 py-1 bg-emerald-600 hover:bg-emerald-700">
-          <span>Submit Exam</span>
-        </button>
-        <button onclick="confirmExit()" class="sb-btn sb-btn-secondary text-xs px-2.5 py-1 hover:border-rose-400 hover:text-rose-400 transition">
+        <button type="button" onclick="confirmExit()" class="sb-mono-btn-secondary sb-modal-btn-sm">
           <span>Exit</span>
         </button>
       </div>
@@ -159,13 +143,15 @@
           </div>
 
           <!-- Right Action Box: Start Assessment -->
-          <button type="button" onclick="startAssessment()" class="sb-greeting-side sb-greeting-side-right w-full cursor-pointer bg-transparent">
-            <span class="sb-side-kicker">60 Min Session</span>
-            <span class="sb-side-title">Start Test</span>
+          <button type="button" id="hero-start-btn" onclick="startAssessment()" class="sb-greeting-side sb-greeting-side-right w-full cursor-pointer bg-transparent">
+            <span class="sb-side-kicker" id="hero-start-kicker">60 Min Session</span>
+            <span class="sb-side-title" id="hero-start-label">Start Test</span>
             <span class="sb-side-bar" aria-hidden="true"></span>
           </button>
 
         </div>
+        <!-- Dynamic Restriction / Ban Status Alert (visible if violations > 0 or banned) -->
+        <div id="ban-status-banner" class="hidden mt-6 sb-restriction-banner flex flex-col sm:flex-row sm:items-center justify-between gap-4"></div>
       </section>
 
       <!-- 2. Target Assessment Domain Selector -->
@@ -247,28 +233,28 @@
           </div>
           <div class="sb-guideline-row">
             <span class="sb-guideline-num">02</span>
-            <div class="text-xs leading-relaxed"><strong class="font-display">Omnipresent Navigator:</strong> <span class="opacity-65">Jump directly between any theory question or coding problem at any time via the exam sidebar.</span></div>
+            <div class="text-xs leading-relaxed"><strong class="font-display">Top Header Navigator:</strong> <span class="opacity-65">All 20 MCQs appear along the top header strip with the 5 Coding Problems stacked directly beneath for instant jumping.</span></div>
           </div>
           <div class="sb-guideline-row">
             <span class="sb-guideline-num">03</span>
-            <div class="text-xs leading-relaxed"><strong class="font-display">60 Minutes Total:</strong> <span class="opacity-65">Dedicated dwell timers monitor active focus duration across each question and problem.</span></div>
+            <div class="text-xs leading-relaxed"><strong class="font-display">60 Minutes Total:</strong> <span class="opacity-65">Live countdown timer tracks total remaining session duration from the top corner.</span></div>
           </div>
           <div class="sb-guideline-row">
             <span class="sb-guideline-num">04</span>
-            <div class="text-xs leading-relaxed"><strong class="font-display">Multi-Language Sandbox:</strong> <span class="opacity-65">Compile and verify coding problems in Python 3, JavaScript, Java 17, or C++.</span></div>
+            <div class="text-xs leading-relaxed"><strong class="font-display">20-Point Calibration (+20 Max):</strong> <span class="opacity-65">+1 point per 2 correct MCQs (max 10) plus +2 points per coding problem passing &ge;2 example &amp; &ge;2 hidden tests (max 10).</span></div>
           </div>
           <div class="sb-guideline-row">
             <span class="sb-guideline-num">05</span>
-            <div class="text-xs leading-relaxed"><strong class="font-display">Tab Focus Monitored:</strong> <span class="opacity-65">Switching away from the examination tab logs an integrity strike; 3 strikes terminate the attempt.</span></div>
+            <div class="text-xs leading-relaxed"><strong class="font-display">Strict Proctoring (5 Warnings):</strong> <span class="opacity-65">Switching windows logs a warning; 5 warnings terminate the test, redirect to Dashboard with +1 cheat point (10 cheats triggers account ban).</span></div>
           </div>
           <div class="sb-guideline-row">
             <span class="sb-guideline-num">06</span>
-            <div class="text-xs leading-relaxed"><strong class="font-display">Industry Readiness Benchmark:</strong> <span class="opacity-65">Target &ge; 700 calibrated score for Tier-1 corporate eligibility.</span></div>
+            <div class="text-xs leading-relaxed"><strong class="font-display">Zero Repeats Engine:</strong> <span class="opacity-65">Every attempt delivers 20 fresh MCQs &amp; 5 unique coding problems (2 Easy, 2 Medium, 1 Hard) never previously seen by your account.</span></div>
           </div>
         </div>
 
         <div class="pt-10 flex justify-center">
-          <button type="button" onclick="startAssessment()" class="sb-mono-btn-primary">
+          <button type="button" id="footer-start-btn" onclick="startAssessment()" class="sb-mono-btn-primary">
             <span>Start Assessment &amp; Coding Lab</span>
             <span>&rarr;</span>
           </button>
@@ -278,374 +264,266 @@
     </div>
 
     <!-- Active Examination View (Hidden by default) -->
-    <div id="exam-view" class="hidden">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div id="exam-view" class="hidden space-y-6">
 
-        <!-- ======================================================== -->
-        <!-- LEFT: Omnipresent Exam Sidebar (Questions Palette & Status) -->
-        <!-- ======================================================== -->
-        <aside class="lg:col-span-4 xl:col-span-3 space-y-4 lg:sticky lg:top-20">
-
-          <!-- Overall Progress Card -->
-          <div class="sb-card p-4 space-y-2 border-white/[0.08] bg-[#0e1629]">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-white">Exam Progress:</span>
-              <span class="font-mono font-bold text-indigo-400" id="overall-progress-text">0 / 25</span>
-            </div>
-            <div class="sb-progress-track">
-              <div class="sb-progress-fill bg-indigo-500" id="overall-progress-bar" style="width: 0%"></div>
-            </div>
-            <div class="text-[11px] text-slate-400 pt-0.5 flex justify-between">
-              <span id="overall-progress-detail">0/20 MCQs &bull; 0/5 Coding</span>
-              <span class="text-emerald-400 font-semibold" id="overall-pct-text">0%</span>
-            </div>
+      <!-- TOP HEADER SECTION 1: 20 Questions Strip -->
+      <section class="sb-exam-nav-box" aria-label="20 Theory Questions Navigator">
+        <div class="sb-exam-nav-head">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-60">Section 01</span>
+            <h2 class="font-display font-bold text-sm tracking-tight">20 Questions</h2>
           </div>
-
-          <!-- Integrity & Tab-Switch Status Card -->
-          <div class="sb-card p-3.5 space-y-2 border-white/[0.08] bg-[#0e1629]">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-white flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-base text-indigo-400">visibility</span>
-                <span>Focus Monitor</span>
-              </span>
-              <span class="font-bold text-emerald-400 text-xs font-mono" id="violation-text">0 / 3 Strikes</span>
-            </div>
-            <p class="text-[10px] text-slate-400 leading-normal">
-              Switching tabs or unfocusing the window is logged. 3 strikes will invalidate the current attempt.
-            </p>
+          <div class="flex items-center gap-4 text-[11px] font-mono">
+            <span class="opacity-65" id="sidebar-mcq-count">0 / 20 Answered</span>
+            <span class="opacity-45 hidden sm:inline" id="overall-progress-text">0 / 25 Total</span>
           </div>
+        </div>
+        <div class="sb-mcq-strip" id="sidebar-mcq-palette">
+          <!-- Q1..Q20 rendered via app.js -->
+        </div>
+      </section>
 
-          <!-- Section 1 Palette: 20 Theory MCQs -->
-          <div class="sb-card p-4 space-y-3 border-white/[0.08] bg-[#0e1629]">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white text-xs flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-blue-400 text-sm">quiz</span>
-                <span>Section 1: Theory MCQs</span>
-              </span>
-              <span class="text-[11px] text-slate-400 font-mono" id="sidebar-mcq-count">0/20</span>
-            </div>
-
-            <!-- 20 Question Buttons Grid (5 cols x 4 rows) -->
-            <div class="grid grid-cols-5 gap-1.5" id="sidebar-mcq-palette">
-              <!-- Rendered via JS -->
-            </div>
-
-            <!-- Legend -->
-            <div class="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-white/[0.08]">
-              <span class="flex items-center gap-1">
-                <span class="w-2.5 h-2.5 rounded bg-emerald-600 inline-block"></span> Answered
-              </span>
-              <span class="flex items-center gap-1">
-                <span class="w-2.5 h-2.5 rounded bg-indigo-950 border border-indigo-400 inline-block"></span> Current
-              </span>
-              <span class="flex items-center gap-1">
-                <span class="w-2.5 h-2.5 rounded bg-[#080e1c] border border-white/[0.2] inline-block"></span> Unanswered
-              </span>
-            </div>
+      <!-- SEPARATE HEADER SECTION 2: 5 Coding Problems Strip Below -->
+      <section class="sb-exam-nav-box" aria-label="5 Coding Problems Navigator">
+        <div class="sb-exam-nav-head">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-60">Section 02</span>
+            <h2 class="font-display font-bold text-sm tracking-tight">5 Coding Problems</h2>
+            <span class="font-mono text-[10px] opacity-50">2 Easy &bull; 2 Medium &bull; 1 Hard</span>
           </div>
-
-          <!-- Section 2 Palette: 5 Coding Lab Problems -->
-          <div class="sb-card p-4 space-y-3 border-white/[0.08] bg-[#0e1629]">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white text-xs flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-emerald-400 text-sm">code</span>
-                <span>Section 2: Coding Lab</span>
-              </span>
-              <span class="text-[11px] text-slate-400 font-mono" id="sidebar-coding-count">0/5</span>
-            </div>
-
-            <!-- 5 Problem Cards List -->
-            <div class="space-y-1.5" id="sidebar-coding-palette">
-              <!-- Rendered via JS: P1 to P5 -->
-            </div>
+          <div class="flex items-center gap-4 text-[11px] font-mono">
+            <span class="opacity-65" id="sidebar-coding-count">0 / 5 Passed</span>
           </div>
+        </div>
+        <div class="sb-coding-strip" id="sidebar-coding-palette">
+          <!-- P1..P5 rendered via app.js -->
+        </div>
+      </section>
 
-          <!-- Sidebar Submit Button -->
-          <div class="pt-1">
-            <button onclick="submitEntireExam()" class="sb-btn sb-btn-primary w-full py-2.5 text-xs flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 shadow-sm">
-              <span class="material-symbols-outlined text-base">task_alt</span>
-              <span>Finish &amp; Submit Assessment</span>
+      <!-- STAGE A: Multiple-Choice Question View -->
+      <section id="stage-mcq" class="sb-exam-stage-box p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b border-current/15 pb-4 flex-wrap gap-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="font-mono font-bold text-xs tracking-wider" id="q-number-pill">QUESTION 1 OF 20</span>
+            <span class="sb-opp-tag" id="q-diff-badge">Easy</span>
+            <span class="font-mono text-[10px] opacity-50 uppercase tracking-wider" id="q-platform-badge">SkillBridge Curated</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-[11px] opacity-55">
+              Time: <b id="q-dwell-timer-inline" class="opacity-100">00:00</b>
+            </span>
+            <button type="button" onclick="clearCurrentMcqChoice()" id="btn-clear-choice" class="font-mono text-[11px] opacity-60 hover:opacity-100 transition underline underline-offset-4">
+              Clear
             </button>
           </div>
+        </div>
 
-        </aside>
+        <h2 class="text-base sm:text-lg font-medium leading-relaxed whitespace-pre-line font-sans" id="q-prompt">
+          Loading question...
+        </h2>
 
-        <!-- ======================================================== -->
-        <!-- RIGHT: Active Stage (MCQ Question OR Coding Lab Problem) -->
-        <!-- ======================================================== -->
-        <section class="lg:col-span-8 xl:col-span-9 min-w-0 space-y-4">
+        <div class="space-y-2.5" id="options-container">
+          <!-- Options rendered dynamically -->
+        </div>
 
-          <!-- -------------------------------------------------------- -->
-          <!-- STAGE A: Multiple-Choice Question View                   -->
-          <!-- -------------------------------------------------------- -->
-          <div id="stage-mcq" class="sb-card p-6 sm:p-8 space-y-6 border-white/[0.08] bg-[#0e1629]">
+        <div class="pt-5 border-t border-current/15 flex items-center justify-between flex-wrap gap-3">
+          <button type="button" onclick="prevMcq()" id="btn-prev-mcq" class="sb-mono-btn-secondary sb-modal-btn-sm disabled:opacity-35">
+            <span>&larr; Previous</span>
+          </button>
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="jumpToNextUnanswered()" class="sb-mono-btn-secondary sb-modal-btn-sm">
+              <span>Next Unanswered</span>
+            </button>
+            <button type="button" onclick="nextMcq()" id="btn-next-mcq" class="sb-mono-btn-primary sb-modal-btn-sm">
+              <span>Next &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
 
-            <!-- Question Top Status Header -->
-            <div class="flex items-center justify-between border-b border-white/[0.08] pb-3 flex-wrap gap-2">
+      <!-- STAGE B: Coding Environment View -->
+      <section id="stage-coding" class="hidden space-y-4">
+        <div class="sb-exam-stage-box p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="font-mono font-bold text-xs tracking-wider" id="prob-num-pill">PROBLEM 1 OF 5</span>
+            <span class="sb-opp-tag" id="prob-difficulty-badge">Easy</span>
+            <span class="font-mono text-[10px] opacity-55 uppercase tracking-wider" id="prob-platform-tag">Platform Source</span>
+            <span class="font-mono text-[10px] opacity-75" id="prob-score-status">Unverified (0 / 2 pts)</span>
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="font-mono text-[11px] opacity-55 mr-2">
+              Time: <b id="problem-dwell-timer-inline" class="opacity-100">00:00</b>
+            </span>
+            <button type="button" onclick="runSampleCases()" id="btn-run-sample" class="sb-mono-btn-secondary sb-modal-btn-sm">
+              <span>Run Example Tests</span>
+            </button>
+            <button type="button" onclick="submitCurrentProblem()" id="btn-submit-prob" class="sb-mono-btn-primary sb-modal-btn-sm">
+              <span>Run &amp; Verify Problem</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <!-- Left: Problem Statement + 3 Example & 3 Hidden Result Panel -->
+          <div class="lg:col-span-5 sb-exam-stage-box flex flex-col overflow-hidden max-h-[680px]">
+            <div class="p-4 border-b border-current/15">
+              <h2 class="font-display font-bold text-base tracking-tight" id="prob-title">Problem Title</h2>
+            </div>
+
+            <div class="flex border-b border-current/15 text-xs font-mono">
+              <button type="button" onclick="switchProblemTab('desc')" id="ptab-desc" class="px-4 py-2.5 font-bold border-b-2 border-current">Statement</button>
+              <button type="button" onclick="switchProblemTab('samples')" id="ptab-samples" class="px-4 py-2.5 opacity-60 hover:opacity-100">Examples (3)</button>
+              <button type="button" onclick="switchProblemTab('output')" id="ptab-output" class="px-4 py-2.5 opacity-60 hover:opacity-100 flex items-center gap-1.5">
+                <span>Test Output</span>
+                <span id="output-dot" class="w-1.5 h-1.5 bg-current opacity-40"></span>
+              </button>
+            </div>
+
+            <div id="pview-desc" class="p-4 space-y-4 overflow-y-auto flex-1 text-xs leading-relaxed">
+              <div id="prob-description" class="space-y-2"></div>
+              <div class="pt-3 border-t border-current/12 space-y-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider opacity-60 block">Input Format</span>
+                <div id="prob-input-format" class="font-mono text-[11px] p-2.5 border border-current/12"></div>
+                <span class="font-mono text-[10px] uppercase tracking-wider opacity-60 block">Output Format</span>
+                <div id="prob-output-format" class="font-mono text-[11px] p-2.5 border border-current/12"></div>
+              </div>
+              <div class="pt-3 border-t border-current/12 space-y-1.5">
+                <span class="font-mono text-[10px] uppercase tracking-wider opacity-60 block">Constraints</span>
+                <ul id="prob-constraints" class="list-disc list-inside space-y-1 font-mono text-[11px] opacity-80"></ul>
+              </div>
+            </div>
+
+            <div id="pview-samples" class="hidden p-4 space-y-3 overflow-y-auto flex-1 text-xs">
+              <div id="prob-sample-cases" class="space-y-3"></div>
+            </div>
+
+            <div id="pview-output" class="hidden p-4 space-y-3 overflow-y-auto flex-1 text-xs">
+              <div id="prob-execution-console" class="space-y-3">
+                <div class="p-6 text-center opacity-60">
+                  <p class="font-medium">No runs executed yet.</p>
+                  <p class="text-[11px] mt-1">Click &ldquo;Run Example Tests&rdquo; to verify example cases or &ldquo;Run &amp; Verify Problem&rdquo; to evaluate all 3 Example + 3 Hidden cases (+2 pts if &ge;2 of each pass).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Multi-Language Code Editor -->
+          <div class="lg:col-span-7 sb-code-surface flex flex-col overflow-hidden max-h-[680px]">
+            <div class="sb-code-topbar px-4 py-2.5 flex items-center justify-between text-xs flex-wrap gap-2">
               <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-indigo-400 tracking-wider font-mono" id="q-number-pill">QUESTION 1 OF 20</span>
-                <span class="sb-badge sb-badge-blue text-[10px]" id="q-diff-badge">STANDARD DIFFICULTY</span>
+                <span class="font-mono text-[11px] opacity-60">Language:</span>
+                <select id="code-lang-selector" onchange="changeLanguage()" class="bg-transparent border border-current/25 text-xs px-2.5 py-1 font-mono outline-none">
+                  <option value="javascript" class="bg-black text-white">JavaScript (Node)</option>
+                  <option value="python" class="bg-black text-white">Python 3</option>
+                  <option value="java" class="bg-black text-white">Java 17</option>
+                  <option value="cpp" class="bg-black text-white">C++ (GCC)</option>
+                </select>
               </div>
               <div class="flex items-center gap-3">
-                <div class="flex items-center gap-1 text-[11px] font-mono text-slate-400">
-                  <span class="material-symbols-outlined text-xs text-indigo-400">schedule</span>
-                  <span>Question Time:</span>
-                  <b id="q-dwell-timer-inline" class="text-white">00:00</b>
-                </div>
-                <button onclick="clearCurrentMcqChoice()" id="btn-clear-choice" class="text-[11px] text-slate-400 hover:text-rose-400 transition flex items-center gap-0.5">
-                  <span class="material-symbols-outlined text-xs">clear</span>
-                  <span>Clear Selection</span>
-                </button>
+                <button type="button" onclick="loadSampleSolution()" class="font-mono text-[11px] opacity-70 hover:opacity-100 underline underline-offset-4">Load Demo Solution</button>
+                <button type="button" onclick="resetCurrentCode()" class="font-mono text-[11px] opacity-55 hover:opacity-100 underline underline-offset-4">Reset</button>
               </div>
             </div>
 
-            <!-- Question Statement -->
-            <h2 class="text-base sm:text-lg font-bold text-white leading-relaxed" id="q-prompt">
-              Loading question prompt...
-            </h2>
-
-            <!-- Options Radio List -->
-            <div class="space-y-3" id="options-container">
-              <!-- Options populated dynamically -->
+            <div class="relative flex-1 flex flex-col min-h-[430px]">
+              <textarea id="code-editor" spellcheck="false" class="w-full flex-1 bg-transparent font-mono text-xs leading-6 p-4 border-0 focus:ring-0 resize-none outline-none overflow-y-auto" placeholder="// Write your solution here..."></textarea>
             </div>
 
-            <!-- Question Navigation Footer -->
-            <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between flex-wrap gap-3">
-              <button onclick="prevMcq()" id="btn-prev-mcq" class="sb-btn sb-btn-secondary text-xs disabled:opacity-40">
-                <span class="material-symbols-outlined text-sm">arrow_back</span>
-                <span>Previous Question</span>
-              </button>
-              <div class="flex items-center gap-2">
-                <button onclick="jumpToNextUnanswered()" class="sb-btn sb-btn-secondary text-xs text-indigo-300 border-indigo-500/40 hover:bg-indigo-950/60">
-                  <span>Next Unanswered</span>
-                  <span class="material-symbols-outlined text-sm">fast_forward</span>
-                </button>
-                <button onclick="nextMcq()" id="btn-next-mcq" class="sb-btn sb-btn-primary text-xs">
-                  <span>Next Question</span>
-                  <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                </button>
-              </div>
+            <div class="sb-code-topbar px-4 py-2 flex items-center justify-between text-[11px] font-mono opacity-60">
+              <span id="editor-char-count">0 lines</span>
+              <span>3 Example + 3 Hidden Test Cases</span>
             </div>
-
           </div>
+        </div>
 
-          <!-- -------------------------------------------------------- -->
-          <!-- STAGE B: Interactive Coding Lab View                    -->
-          <!-- -------------------------------------------------------- -->
-          <div id="stage-coding" class="hidden space-y-4">
+        <div class="flex items-center justify-between pt-1">
+          <button type="button" onclick="prevProblemNav()" id="btn-prev-prob" class="sb-mono-btn-secondary sb-modal-btn-sm">
+            <span>&larr; <span id="btn-prev-prob-label">Previous Problem</span></span>
+          </button>
+          <button type="button" onclick="nextProblemNav()" id="btn-next-prob" class="sb-mono-btn-secondary sb-modal-btn-sm">
+            <span><span id="btn-next-prob-label">Next Problem</span> &rarr;</span>
+          </button>
+        </div>
+      </section>
 
-            <!-- Problem Meta & Quick Action Strip -->
-            <div class="sb-card p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-white/[0.08] bg-[#0e1629]">
-              <div class="flex items-center gap-2.5">
-                <span class="sb-badge sb-badge-purple text-[10px]" id="prob-num-pill">PROBLEM 1 OF 5</span>
-                <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider" id="prob-platform-tag">LeetCode Classic</span>
-                <span class="sb-badge sb-badge-emerald text-[10px]" id="prob-difficulty-badge">Easy</span>
-              </div>
+      <!-- BOTTOM SUBMIT BAR -->
+      <section class="sb-exam-nav-box p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-0.5 text-center sm:text-left">
+          <div class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-55">Final Submission</div>
+          <div class="text-xs font-mono opacity-80" id="overall-progress-detail">0 / 20 MCQs Answered &bull; 0 / 5 Coding Passed</div>
+        </div>
+        <button type="button" onclick="submitEntireExam()" id="bottom-submit-btn" class="sb-mono-btn-primary w-full sm:w-auto">
+          <span>Submit Assessment</span>
+          <span>&rarr;</span>
+        </button>
+      </section>
 
-              <!-- Problem Dwell Timer & Quick Actions -->
-              <div class="flex items-center gap-3 shrink-0 justify-between sm:justify-end">
-                <div class="flex items-center gap-1.5 px-2.5 py-1 bg-amber-950/40 border border-amber-500/30 text-amber-300 rounded text-xs font-mono">
-                  <span class="material-symbols-outlined text-amber-400 text-sm">timer</span>
-                  <span class="text-slate-400">Problem Time:</span>
-                  <b id="problem-dwell-timer-inline" class="font-bold text-amber-300">00:00</b>
-                </div>
-
-                <div class="flex items-center gap-2">
-                  <button onclick="runSampleCases()" id="btn-run-sample" class="sb-btn sb-btn-secondary text-xs px-3 py-1.5 flex items-center gap-1">
-                    <span class="material-symbols-outlined text-sm text-blue-400">play_arrow</span>
-                    <span>Run Sample Cases</span>
-                  </button>
-                  <button onclick="submitCurrentProblem()" id="btn-submit-prob" class="sb-btn sb-btn-primary text-xs px-3 py-1.5 flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700">
-                    <span class="material-symbols-outlined text-sm">task_alt</span>
-                    <span>Submit Problem</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Split Workspace: Problem Specifications (Left) + Code Editor (Right) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[580px]">
-
-              <!-- Left: Problem Statement & Test Case Viewer (5 Cols) -->
-              <div class="lg:col-span-5 sb-card flex flex-col overflow-hidden border-white/[0.08] bg-[#0e1629] max-h-[720px]">
-                <div class="p-4 border-b border-white/[0.08] bg-[#080e1c]/80">
-                  <h2 class="text-sm font-bold text-white line-clamp-1" id="prob-title">Two Sum — Target Pair Discovery</h2>
-                </div>
-
-                <!-- Problem Tabs -->
-                <div class="flex border-b border-white/[0.08] bg-[#080e1c]/90 text-xs">
-                  <button onclick="switchProblemTab('desc')" id="ptab-desc" class="px-4 py-2 font-bold text-indigo-400 border-b-2 border-indigo-400">Description</button>
-                  <button onclick="switchProblemTab('samples')" id="ptab-samples" class="px-4 py-2 font-medium text-slate-400 hover:text-white">Sample Cases</button>
-                  <button onclick="switchProblemTab('output')" id="ptab-output" class="px-4 py-2 font-medium text-slate-400 hover:text-white flex items-center gap-1">
-                    <span>Test Results</span>
-                    <span id="output-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
-                  </button>
-                </div>
-
-                <!-- Tab 1: Description -->
-                <div id="pview-desc" class="p-4 space-y-4 overflow-y-auto flex-1 text-xs text-slate-300 leading-relaxed">
-                  <div id="prob-description" class="space-y-2"></div>
-                  <div class="pt-2 border-t border-white/[0.08] space-y-2">
-                    <span class="font-bold text-white block">Input Format:</span>
-                    <div id="prob-input-format" class="text-slate-300 font-mono text-[11px] bg-[#080e1c] p-2 border border-white/[0.08] rounded"></div>
-                    <span class="font-bold text-white block">Output Format:</span>
-                    <div id="prob-output-format" class="text-slate-300 font-mono text-[11px] bg-[#080e1c] p-2 border border-white/[0.08] rounded"></div>
-                  </div>
-                  <div class="pt-2 border-t border-white/[0.08] space-y-1.5">
-                    <span class="font-bold text-white block">Constraints:</span>
-                    <ul id="prob-constraints" class="list-disc list-inside space-y-1 text-slate-300 font-mono text-[11px]"></ul>
-                  </div>
-                </div>
-
-                <!-- Tab 2: Sample Cases -->
-                <div id="pview-samples" class="hidden p-4 space-y-3 overflow-y-auto flex-1 text-xs">
-                  <div id="prob-sample-cases" class="space-y-3"></div>
-                </div>
-
-                <!-- Tab 3: Execution Output / Results -->
-                <div id="pview-output" class="hidden p-4 space-y-3 overflow-y-auto flex-1 text-xs">
-                  <div id="prob-execution-console" class="space-y-3">
-                    <div class="p-6 text-center text-slate-400">
-                      <span class="material-symbols-outlined text-3xl block mb-1">terminal</span>
-                      <p class="font-medium text-slate-300">No test runs executed yet.</p>
-                      <span class="text-[11px]">Click "Run Sample Cases" or "Submit Problem" to execute your solution.</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Right: Code Editor (7 Cols) -->
-              <div class="lg:col-span-7 sb-card flex flex-col overflow-hidden border-white/[0.08] bg-[#0d1117] max-h-[720px] rounded">
-                <!-- Editor Top Bar -->
-                <div class="p-3 border-b border-slate-800 bg-[#161b22] flex items-center justify-between text-xs flex-wrap gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-slate-400 font-mono text-[11px]">Language:</span>
-                    <select id="code-lang-selector" onchange="changeLanguage()" class="bg-[#0d1117] text-slate-200 border border-slate-700 text-xs rounded px-2.5 py-1 focus:border-indigo-500 focus:ring-0">
-                      <option value="javascript">JavaScript (Node.js 18)</option>
-                      <option value="python">Python 3</option>
-                      <option value="java">Java 17 (OpenJDK)</option>
-                      <option value="cpp">C++ (GCC 11)</option>
-                    </select>
-                  </div>
-
-                  <div class="flex items-center gap-2">
-                    <button onclick="loadSampleSolution()" class="text-indigo-400 hover:text-indigo-200 text-[11px] flex items-center gap-1 px-2 py-0.5 rounded hover:bg-slate-800 transition" title="Auto-fill working solution for testing">
-                      <span class="material-symbols-outlined text-[13px]">code</span>
-                      <span>Load Solution (Demo)</span>
-                    </button>
-                    <button onclick="resetCurrentCode()" class="text-slate-400 hover:text-slate-200 text-[11px] flex items-center gap-1 px-2 py-0.5 rounded hover:bg-slate-800 transition" title="Reset to starter template">
-                      <span class="material-symbols-outlined text-[13px]">restart_alt</span>
-                      <span>Reset Template</span>
-                    </button>
-                    <span class="text-slate-300">|</span>
-                    <span class="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
-                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Sandbox Ready
-                    </span>
-                  </div>
-                </div>
-
-                <!-- Code Textarea -->
-                <div class="relative flex-1 flex flex-col min-h-[460px]">
-                  <textarea id="code-editor" spellcheck="false" class="w-full flex-1 bg-[#0d1117] text-slate-200 font-mono text-xs leading-5 p-4 border-0 focus:ring-0 resize-none outline-none overflow-y-auto" placeholder="// Write your solution here..."></textarea>
-                </div>
-
-                <!-- Editor Footer Status -->
-                <div class="px-4 py-2 border-t border-slate-800 bg-[#161b22] flex items-center justify-between text-[11px] text-slate-400">
-                  <span id="editor-char-count">0 lines</span>
-                  <span>Tab size: 4 spaces &bull; UTF-8</span>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- Section 2 Footer Navigation & Quick Jump -->
-            <div class="sb-card p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-white/[0.08] bg-[#0e1629]">
-              <button onclick="prevProblemNav()" id="btn-prev-prob" class="sb-btn sb-btn-secondary text-xs flex items-center justify-center gap-1">
-                <span class="material-symbols-outlined text-sm">arrow_back</span>
-                <span id="btn-prev-prob-label">Previous Problem</span>
-              </button>
-
-              <div class="flex items-center gap-2 justify-end">
-                <button onclick="nextProblemNav()" id="btn-next-prob" class="sb-btn sb-btn-secondary text-xs flex items-center gap-1">
-                  <span id="btn-next-prob-label">Next Problem</span>
-                  <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                </button>
-                <button onclick="submitEntireExam()" class="sb-btn sb-btn-primary text-xs flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700">
-                  <span class="material-symbols-outlined text-sm">check_circle</span>
-                  <span>Finish &amp; Submit Entire Exam</span>
-                </button>
-              </div>
-            </div>
-
-          </div>
-
-        </section>
-
-      </div>
     </div>
 
-    <!-- Exam Result View (Hidden by default) -->
-    <div id="result-view" class="hidden sb-card p-6 sm:p-8 space-y-6 text-center max-w-2xl mx-auto border-white/[0.08] bg-[#0e1629]">
-      <div class="w-16 h-16 bg-emerald-950/60 text-emerald-400 flex items-center justify-center mx-auto rounded-full border border-emerald-500/30">
-        <span class="material-symbols-outlined text-3xl">verified</span>
-      </div>
+    <!-- Exam Result & Full Answer Review View (Hidden by default) -->
+    <div id="result-view" class="hidden space-y-10 max-w-5xl mx-auto">
 
-      <div class="space-y-1">
-        <span class="sb-badge sb-badge-emerald text-xs" id="result-skill-badge">Java Development</span>
-        <h2 class="text-2xl font-bold text-white tracking-tight">Standardized Assessment Complete</h2>
-        <p class="text-xs text-slate-400">Your score has been calibrated across theoretical comprehension (20 MCQs) and practical coding lab problems (5 Problems).</p>
-      </div>
-
-      <!-- Big Overall Score -->
-      <div class="sb-card-elevated p-6 max-w-sm mx-auto space-y-1 border-white/[0.08] bg-[#080e1c]">
-        <span class="text-xs text-slate-400 font-medium">Overall Calibrated Score</span>
-        <div class="text-4xl font-bold text-emerald-400 font-mono" id="result-score-val">
-          840
-        </div>
-        <p class="text-xs text-emerald-300 font-semibold" id="result-grade-text">Industry Ready (Tier 1)</p>
-      </div>
-
-      <!-- 2 Vectors Breakdown Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left text-xs max-w-lg mx-auto">
-        <div class="sb-card-elevated p-4 space-y-2 border-white/[0.08] bg-[#080e1c]">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-white flex items-center gap-1">
-              <span class="material-symbols-outlined text-blue-400 text-sm">quiz</span>
-              <span>Section 1: Theory MCQs</span>
-            </span>
+      <!-- Result Header + 20-Point Summary -->
+      <section class="sb-exam-stage-box p-6 sm:p-10 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-current/15 pb-6">
+          <div class="space-y-2">
+            <span class="sb-opp-tag" id="result-skill-badge">Java Development</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Assessment Complete</h2>
+            <p class="text-xs opacity-65 max-w-xl" id="result-grade-text">Verified across 20 Theory MCQs and 5 Coding Problems.</p>
           </div>
-          <div class="text-xl font-bold text-white font-mono" id="res-mcq-score">+340</div>
-          <p class="text-[11px] text-slate-400" id="res-mcq-breakdown">17 of 20 questions answered correctly</p>
-        </div>
-
-        <div class="sb-card-elevated p-4 space-y-2 border-white/[0.08] bg-[#080e1c]">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-white flex items-center gap-1">
-              <span class="material-symbols-outlined text-emerald-400 text-sm">code</span>
-              <span>Section 2: Coding Lab</span>
-            </span>
+          <div class="sm:text-right">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-55 block">Points Added This Session</span>
+            <div class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight" id="result-earned-val">+0 / 20</div>
+            <div class="font-mono text-xs opacity-75 mt-1">New Skill Vector: <strong id="result-score-val">700</strong></div>
           </div>
-          <div class="text-xl font-bold text-white font-mono" id="res-lab-score">+500</div>
-          <p class="text-[11px] text-slate-400" id="res-lab-breakdown">4 of 5 coding problems passed (17 test cases)</p>
         </div>
-      </div>
 
-      <div class="text-xs text-slate-400 max-w-md mx-auto">
-        This verified skill vector is permanently signed and synced across matching corporate hiring partners in real time.
-      </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="border border-current/15 p-5 space-y-1.5">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-55">Section 01 &bull; 20 MCQs (+1 per 2 correct)</span>
+            <div class="font-display text-2xl font-bold" id="res-mcq-score">+0 / 10 pts</div>
+            <p class="text-xs opacity-65" id="res-mcq-breakdown">0 of 20 questions answered correctly (no negative marking)</p>
+          </div>
+          <div class="border border-current/15 p-5 space-y-1.5">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-55">Section 02 &bull; 5 Coding (+2 per problem)</span>
+            <div class="font-display text-2xl font-bold" id="res-lab-score">+0 / 10 pts</div>
+            <p class="text-xs opacity-65" id="res-lab-breakdown">0 of 5 coding problems qualified (&ge;2 Example &amp; &ge;2 Hidden)</p>
+          </div>
+        </div>
 
-      <div class="pt-2 flex justify-center gap-3 flex-wrap">
-        <a href="../Student_Interface/Skills_Overview.html" class="sb-btn sb-btn-primary">
-          <span>View Updated Skill Matrix</span>
-          <span class="material-symbols-outlined text-sm">arrow_forward</span>
-        </a>
-        <a href="../Student_Interface/Portal-Dashboard.html" class="sb-btn sb-btn-secondary">
-          <span>Student Dashboard</span>
-        </a>
-        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-btn sb-btn-secondary">
-          <span>View Matched Opportunities</span>
-        </a>
-      </div>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="../Student_Interface/Skills_Overview.html" class="sb-mono-btn-primary sb-modal-btn-sm">
+            <span>View Updated Skill Matrix &rarr;</span>
+          </a>
+          <a href="../Student_Interface/Portal-Dashboard.html" class="sb-mono-btn-secondary sb-modal-btn-sm">
+            <span>Student Dashboard</span>
+          </a>
+          <button type="button" onclick="window.location.reload()" class="sb-mono-btn-secondary sb-modal-btn-sm">
+            <span>Take Another Fresh Assessment</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Full Post-Test Answer & Solution Review -->
+      <section class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="sb-section-kicker">Post-Test Solution Key</span>
+            <h3 class="font-display text-2xl font-bold tracking-tight">Answer &amp; Code Review</h3>
+            <div class="sb-underbar mt-2" aria-hidden="true"></div>
+          </div>
+          <div class="sb-flat-filter-strip" id="review-filter-tabs">
+            <button type="button" onclick="setReviewFilter('all')" class="cat-pill active" data-rf="all">All (25)</button>
+            <button type="button" onclick="setReviewFilter('mcqs')" class="cat-pill" data-rf="mcqs">20 MCQs</button>
+            <button type="button" onclick="setReviewFilter('coding')" class="cat-pill" data-rf="coding">5 Coding Problems</button>
+          </div>
+        </div>
+
+        <div id="review-container" class="space-y-4">
+          <!-- Populated cleanly after submission -->
+        </div>
+      </section>
+
     </div>
 
   </main>
@@ -696,44 +574,45 @@
   </div>
 
   <!-- ======================================================== -->
-  <!-- MODAL: Non-Blocking Exit Confirmation Dialog              -->
+  <!-- MODAL: Monochrome Exit Confirmation Dialog               -->
   <!-- ======================================================== -->
-  <div id="exit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="sb-card p-6 max-w-md w-full space-y-4 border border-white/[0.12] shadow-2xl bg-[#0e1629] rounded-lg animate-in fade-in zoom-in-95 duration-150">
-      <div class="w-12 h-12 rounded-full bg-rose-950/60 text-rose-400 flex items-center justify-center mx-auto border border-rose-500/30">
-        <span class="material-symbols-outlined text-2xl">logout</span>
-      </div>
-      <div class="text-center space-y-1.5">
-        <h3 class="text-lg font-bold text-white">Exit Assessment?</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Your current exam session will be abandoned. Answered questions and written code will not be scored or saved to your profile.
-        </p>
-      </div>
+  <div id="exit-modal" class="hidden sb-modal-backdrop sb-mono-modal" onclick="if (event.target === this) closeExitModal();">
+    <div class="sb-warning-modal-panel space-y-5 text-center" style="border-color: currentColor;">
+      <span class="font-mono text-[10px] uppercase tracking-[0.16em] opacity-60 block">Session Control</span>
+      <h3 class="font-display text-xl font-bold tracking-tight">Exit Assessment?</h3>
+      <p class="text-xs opacity-70 leading-relaxed">
+        Your current session will terminate immediately and unsubmitted answers will not be scored.
+      </p>
       <div class="flex items-center justify-center gap-3 pt-2">
-        <button onclick="closeExitModal()" class="sb-btn sb-btn-secondary text-xs px-4 py-2 flex-1">
-          <span>Continue Exam</span>
+        <button type="button" onclick="closeExitModal()" class="sb-mono-btn-secondary sb-modal-btn-sm flex-1">
+          <span>Continue Test</span>
         </button>
-        <button onclick="proceedExit()" class="sb-btn sb-btn-primary text-xs px-4 py-2 bg-rose-600 hover:bg-rose-700 flex-1">
-          <span>Yes, Exit Exam</span>
+        <button type="button" onclick="proceedExit()" class="sb-mono-btn-primary sb-modal-btn-sm flex-1">
+          <span>Exit Test</span>
         </button>
       </div>
     </div>
   </div>
 
   <!-- ======================================================== -->
-  <!-- TOAST: Non-Blocking Tab-Switch Integrity Warning Toast   -->
+  <!-- MODAL: Centered Strict Window-Switch Warning Popup (5)   -->
   <!-- ======================================================== -->
-  <div id="tab-switch-toast" class="hidden fixed top-20 right-6 z-50 max-w-sm w-full bg-[#0e1629] text-white p-4 rounded-lg shadow-2xl border border-rose-500 space-y-1.5 transition">
-    <div class="flex items-center justify-between">
-      <span class="font-bold text-xs flex items-center gap-1.5 text-rose-400">
-        <span class="material-symbols-outlined text-base text-rose-400">warning</span>
-        <span>Tab Switch Detected</span>
-      </span>
-      <span class="text-[10px] bg-rose-950 text-rose-300 border border-rose-800 px-2 py-0.5 rounded font-mono font-bold" id="toast-strike-count">Strike 1 of 3</span>
+  <div id="tab-warning-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="sb-warning-modal-panel space-y-5 text-center" role="alertdialog" aria-modal="true" aria-labelledby="warning-modal-title">
+      <div class="flex items-center justify-center gap-2 text-rose-500 font-mono text-xs uppercase tracking-[0.16em] font-bold">
+        <span class="material-symbols-outlined text-lg">warning</span>
+        <span id="toast-strike-count">Warning 1 of 5</span>
+      </div>
+      <h3 id="warning-modal-title" class="font-display text-2xl font-extrabold tracking-tight">Window Switch Detected</h3>
+      <p class="text-xs opacity-75 leading-relaxed" id="warning-modal-body">
+        Leaving or unfocusing the assessment window is prohibited. After 5 warnings, your test ends immediately, redirects to your Dashboard, and adds 1 cheat restriction point (10 cheats trigger account ban).
+      </p>
+      <div class="pt-2">
+        <button type="button" id="warning-ack-btn" onclick="dismissWarningModal()" class="sb-mono-btn-primary sb-modal-btn-sm w-full">
+          <span>Return to Assessment</span>
+        </button>
+      </div>
     </div>
-    <p class="text-xs text-slate-300 leading-relaxed">
-      Browser focus loss has been recorded. 3 violations will forfeit the current assessment session.
-    </p>
   </div>
 
   <!-- Floating Student Profile Button (above theme switch) -->
@@ -749,6 +628,7 @@
   <script src="../js/mono-bg.js"></script>
   <script src="questions.js"></script>
   <script src="coding_problems.js"></script>
+  <script src="assessment_engine.js"></script>
   <script src="app.js"></script>
 </body>
 

@@ -208,11 +208,19 @@
             <span class="sb-badge ${mean >= 700 ? 'sb-badge-emerald' : 'sb-badge-amber'} text-[10px]">
               ${mean >= 700 ? 'Tier 1: Industry Ready' : 'Tier 2: In Training'}
             </span>
-            <span class="text-slate-400 text-[11px]">Zero Violations</span>
+            <div class="flex items-center gap-2">${(std.isBanned || (std.violations || 0) >= 10) ? `<span class="text-rose-400 font-mono text-[11px] font-bold">BANNED (${std.violations || 0}/10)</span><button type="button" onclick="handleUnbanStudent('${std.id}')" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-semibold rounded-[4px] transition">Unban</button>` : ((std.violations || 0) > 0 ? `<span class="text-amber-400 font-mono text-[11px] font-semibold">${std.violations}/10 Cheats</span><button type="button" onclick="handleUnbanStudent('${std.id}')" class="px-2 py-0.5 border border-amber-400/50 text-amber-300 hover:bg-amber-500/15 text-[10px] rounded-[4px] transition">Clear</button>` : `<span class="text-slate-400 text-[11px]">Zero Violations</span>`)}</div>
           </div>
         `;
         container.appendChild(card);
       });
+    }
+
+    function handleUnbanStudent(studentId) {
+      if (!window.SkillBridgeStore || typeof window.SkillBridgeStore.unbanStudent !== 'function') return;
+      const res = window.SkillBridgeStore.unbanStudent(studentId);
+      if (res && res.success) {
+        renderStudents();
+      }
     }
 
     window.addEventListener('skillbridge-state-change', renderStudents);

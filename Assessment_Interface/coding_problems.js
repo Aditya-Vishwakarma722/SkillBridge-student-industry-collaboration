@@ -1409,7 +1409,7 @@ If length is 0, return 0. Otherwise, calculate entropy $E = \text{round}(L \time
           cpp: '#include <vector>\\nusing namespace std;\\nclass Solution {\\npublic:\\n    vector<int> solve(vector<int>& arr, int k) {\\n        return arr;\\n    }\\n};'
         },
         solutionCode: {
-          javascript: 'function solve(arr, k) {\\n    if (!arr.length) return [];\\n    k = k % arr.length;\\n    return arr.slice(-k).concat(arr.slice(0, arr.length - k));\\n}',
+          javascript: 'function solve(arr, k) {\n    if (!arr.length) return [];\n    k = k % arr.length;\n    if (k === 0) return arr.slice();\n    return arr.slice(-k).concat(arr.slice(0, arr.length - k));\n}',
           python: 'def solve(arr: list, k: int) -> list:\\n    if not arr: return []\\n    k = k % len(arr)\\n    return arr[-k:] + arr[:-k] if k else arr',
           java: 'class Solution {\\n    public int[] solve(int[] arr, int k) {\\n        return arr;\\n    }\\n}',
           cpp: '#include <vector>\\nusing namespace std;\\nclass Solution {\\npublic:\\n    vector<int> solve(vector<int>& arr, int k) {\\n        return arr;\\n    }\\n};'
@@ -2139,7 +2139,7 @@ If length is 0, return 0. Otherwise, calculate entropy $E = \text{round}(L \time
         },
         visibleTestCases: [
           { id: 'v1', label: 'Sample Case 1', input: { servers: ['serverA', 'serverB', 'serverC'], key: 'user_101' }, expectedOutput: 'serverB', explanation: 'Char codes sum mod 3 routes to serverB.' },
-          { id: 'v2', label: 'Sample Case 2', input: { servers: ['node1', 'node2'], key: 'session' }, expectedOutput: 'node2', explanation: 'Sum mod 2 routes to node2.' }
+          { id: 'v2', label: 'Sample Case 2', input: { servers: ['node1', 'node2'], key: 'session' }, expectedOutput: 'node1', explanation: 'Sum of ASCII codes (772) mod 2 routes to node1.' }
         ],
         hiddenTestCases: [
           { id: 'h1', label: 'Hidden Case 1 (Single server)', input: { servers: ['onlyNode'], key: 'anything' }, expectedOutput: 'onlyNode' },
