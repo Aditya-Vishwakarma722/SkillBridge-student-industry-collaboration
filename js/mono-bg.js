@@ -93,4 +93,20 @@
 
   resizeCanvas();
   updateAnimation();
+
+  // Universal background scroll lock whenever any .sb-modal-backdrop is visible
+  function syncModalBodyScrollLock() {
+    const anyOpen = Array.from(document.querySelectorAll('.sb-modal-backdrop'))
+      .some(el => !el.classList.contains('hidden'));
+    document.documentElement.classList.toggle('sb-modal-open', anyOpen);
+    document.body.classList.toggle('sb-modal-open', anyOpen);
+  }
+
+  if (typeof MutationObserver !== 'undefined') {
+    const modalObserver = new MutationObserver(syncModalBodyScrollLock);
+    document.querySelectorAll('.sb-modal-backdrop').forEach(el => {
+      modalObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
+    });
+  }
+  syncModalBodyScrollLock();
 })();

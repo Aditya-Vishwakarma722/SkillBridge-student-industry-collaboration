@@ -153,7 +153,11 @@
     const modal = document.getElementById('domain-modal');
     if (modal) {
       modal.classList.remove('hidden');
+      document.documentElement.classList.add('sb-modal-open');
+      document.body.classList.add('sb-modal-open');
       renderDomainCards();
+      const grid = document.getElementById('domain-cards-grid');
+      if (grid) grid.scrollTop = 0;
     }
   };
 
@@ -161,7 +165,15 @@
     isModalOpen = false;
     const modal = document.getElementById('domain-modal');
     if (modal) modal.classList.add('hidden');
+    document.documentElement.classList.remove('sb-modal-open');
+    document.body.classList.remove('sb-modal-open');
   };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isModalOpen) {
+      window.closeDomainModal();
+    }
+  });
 
   function renderDomainCards() {
     const grid = document.getElementById('domain-cards-grid');
@@ -186,34 +198,31 @@
 
     filtered.forEach(domain => {
       const isSelected = domain.name === selectedSkill;
-      const card = document.createElement('div');
-      card.className = `p-3.5 rounded-[8px] border cursor-pointer transition-all flex flex-col justify-between space-y-2 text-left relative group ${
-        isSelected
-          ? 'border-indigo-500 bg-indigo-950/40 text-indigo-200 ring-1 ring-indigo-500/60 shadow-xs'
-          : 'border-white/[0.08] bg-[#0c1220]/80 hover:border-white/20 hover:bg-[#121929] text-slate-200'
-      }`;
-      card.onclick = () => window.selectDomain(domain.name);
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = `sb-domain-cell text-left ${isSelected ? 'is-selected' : ''}`;
+      cell.onclick = () => window.selectDomain(domain.name);
 
-      card.innerHTML = `
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <div class="domain-modal-icon-box w-8 h-8 rounded-[6px] ${isSelected ? 'bg-indigo-600 text-white shadow-xs' : 'bg-white/[0.04] text-slate-300 border border-white/[0.08]'} flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-lg">${domain.icon}</span>
-            </div>
-            ${isSelected ? '<span class="sb-badge sb-badge-blue text-[9px] font-bold">Selected</span>' : `<span class="text-[9px] text-slate-400 font-mono">${domain.category}</span>`}
-          </div>
-          <div>
-            <h4 class="text-xs font-bold ${isSelected ? 'text-white' : 'text-slate-100 group-hover:text-indigo-300'} line-clamp-1">${domain.name}</h4>
-            <p class="text-[11px] text-slate-400 line-clamp-2 pt-0.5 leading-relaxed">${domain.desc}</p>
-          </div>
+      cell.innerHTML = `
+        <div class="flex items-center justify-between gap-2 w-full">
+          <span class="sb-domain-cat">${domain.category}</span>
+          ${isSelected ? '<span class="sb-opp-tag sb-opp-tag-strong">Selected</span>' : '<span class="sb-domain-arrow">&rarr;</span>'}
         </div>
-        <div class="pt-1.5 border-t border-white/[0.06] flex items-center justify-between text-[10px] text-slate-400 font-mono">
-          <span>20 MCQs + 5 Coding</span>
-          <span class="${isSelected ? 'text-indigo-400 font-bold' : 'text-slate-400 group-hover:text-indigo-300'}">Select &rarr;</span>
-        </div>
+        <div class="sb-domain-title">${domain.name}</div>
       `;
-      grid.appendChild(card);
+      grid.appendChild(cell);
     });
+
+    const remainder = filtered.length % 3;
+    if (remainder !== 0) {
+      const fillers = 3 - remainder;
+      for (let i = 0; i < fillers; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'sb-domain-cell sb-domain-cell-empty hidden md:block';
+        empty.setAttribute('aria-hidden', 'true');
+        grid.appendChild(empty);
+      }
+    }
   }
 
   window.selectDomain = function (domainName) {
@@ -227,11 +236,7 @@
     const pills = document.querySelectorAll('.cat-pill');
     pills.forEach(pill => {
       const pillCat = pill.getAttribute('data-cat');
-      if (pillCat === category) {
-        pill.className = 'cat-pill px-3 py-1 rounded-[4px] font-semibold bg-indigo-600 border border-indigo-500 text-white shrink-0 transition';
-      } else {
-        pill.className = 'cat-pill px-3 py-1 rounded-[4px] font-medium bg-[#121828] border border-white/[0.08] text-slate-300 hover:border-white/20 hover:text-white shrink-0 transition';
-      }
+      pill.className = pillCat === category ? 'cat-pill active' : 'cat-pill';
     });
     renderDomainCards();
   };
@@ -366,7 +371,14 @@
 
     activeType = 'mcq';
 
-    // Show Exam View
+    // Show Exam View and swap global nav header for proctored exam header
+    const globalHeader = document.getElementById('sb-global-header');
+    if (globalHeader) globalHeader.classList.add('hidden');
+    const examHeader = document.getElementById('exam-header');
+    if (examHeader) examHeader.classList.remove('hidden');
+    const profileWrap = document.getElementById('sb-profile-widget-wrap');
+    if (profileWrap) profileWrap.classList.add('hidden');
+
     document.getElementById('setup-view').classList.add('hidden');
     document.getElementById('result-view').classList.add('hidden');
     document.getElementById('exam-view').classList.remove('hidden');

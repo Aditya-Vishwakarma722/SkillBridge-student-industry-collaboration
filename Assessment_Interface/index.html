@@ -13,16 +13,80 @@
     rel="stylesheet">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
 
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100 select-none">
+<body class="sb-mono-dash min-h-screen flex flex-col relative select-none">
+  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Assessment Global Bar -->
-  <header class="w-full border-b border-white/[0.08] bg-[#080e1c]/95 backdrop-blur-md sticky top-0 z-40">
+  <!-- Minimal Monochrome Global Header (Setup / Catalog View) -->
+  <header id="sb-global-header" data-sb-role="student" data-sb-user="std_rahul" data-sb-page="assessment_interface" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+
+      <!-- Left: Minimal Brand Mark & Wordmark (No role badge) -->
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
+        </a>
+      </div>
+
+      <!-- Center: Airy Typography Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Student_Interface/Portal-Dashboard.html" class="sb-nav-link">
+          <span>Dashboard</span>
+        </a>
+        <a href="../Student_Interface/Skills_Overview.html" class="sb-nav-link">
+          <span>Skill Matrix</span>
+        </a>
+        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-nav-link">
+          <span>Opportunities</span>
+        </a>
+        <a href="../Assessment_Interface/index.html" class="sb-nav-link active">
+          <span>Assessments</span>
+        </a>
+        <a href="../Student_Interface/My_Applications.html" class="sb-nav-link">
+          <span>Applications</span>
+        </a>
+        <a href="../Student_Interface/Activities_Interface.html" class="sb-nav-link">
+          <span>Activities</span>
+        </a>
+      </nav>
+
+      <!-- Right: Clean Exit Action (No photo icon) -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+        </a>
+
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Student_Interface/Portal-Dashboard.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Dashboard</a>
+      <a href="../Student_Interface/Skills_Overview.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Skill Matrix</a>
+      <a href="../Opportunity_Interface/Opportunities_Interface.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Opportunities</a>
+      <a href="../Assessment_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Assessments</a>
+      <a href="../Student_Interface/My_Applications.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Applications</a>
+      <a href="../Student_Interface/Activities_Interface.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Activities</a>
+    </div>
+  </header>
+
+  <!-- Active Exam Global Bar (Shown only during live exam) -->
+  <header id="exam-header" class="hidden w-full border-b border-white/[0.08] bg-[#080e1c]/95 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
 
       <!-- Left: Logo & Selected Skill -->
@@ -72,98 +136,145 @@
   </header>
 
   <!-- Assessment Workspace View -->
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-6 w-full space-y-6">
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-16">
 
-    <!-- Pre-Exam Skill Selector (Visible before starting test) -->
-    <div id="setup-view" class="sb-card p-6 sm:p-8 space-y-6 max-w-4xl mx-auto border-white/[0.08] bg-[#0e1629]">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="sb-badge sb-badge-blue">All-In-One Assessment</span>
-          <span class="sb-badge sb-badge-emerald">Verified Skill Vector</span>
-          <span class="sb-badge sb-badge-purple">20 MCQs + 5 Coding Problems</span>
+    <!-- Pre-Exam Skill Selector (Minimal Monochrome Landing Page) -->
+    <div id="setup-view" class="space-y-16 md:space-y-20">
+
+      <!-- 1. Hero Header Banner -->
+      <section aria-labelledby="asm-hero-title">
+        <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
+
+          <!-- Left-Aligned Hero Header -->
+          <div class="sb-greeting-main-left">
+            <span class="sb-section-kicker">All-In-One Verification</span>
+            <h1 id="asm-hero-title" class="sb-greeting-title-stacked">
+              <span>Assessment</span>
+              <span>&amp; Coding Lab</span>
+            </h1>
+            <div class="sb-greeting-underbar" aria-hidden="true"></div>
+            <p class="sb-greeting-sub">
+              Standardized single-session verification combining 20 theory vector questions and 5 algorithmic coding problems with instant navigation.
+            </p>
+          </div>
+
+          <!-- Right Action Box: Start Assessment -->
+          <button type="button" onclick="startAssessment()" class="sb-greeting-side sb-greeting-side-right w-full cursor-pointer bg-transparent">
+            <span class="sb-side-kicker">60 Min Session</span>
+            <span class="sb-side-title">Start Test</span>
+            <span class="sb-side-bar" aria-hidden="true"></span>
+          </button>
+
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Select Assessment Domain</h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-          Standardized single-session evaluation consisting of <b>20 Theory Vector Questions</b> and 
-          <b>5 Algorithmic Coding Problems</b> curated from real-world engineering standards.
-          An omnipresent Question Navigator sidebar allows you to jump to any question or coding problem at any time.
-        </p>
-      </div>
+      </section>
 
-      <!-- Refined Domain Picker Trigger Card -->
-      <div class="space-y-2">
-        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider">Assessment Domain:</label>
-        <div onclick="openDomainModal()" id="selected-domain-card" class="sb-card-elevated p-4 border border-white/[0.08] hover:border-indigo-400 bg-[#080e1c]/80 hover:bg-[#14203b] cursor-pointer rounded-[6px] transition flex items-center justify-between group">
-          <div class="flex items-center gap-3.5">
-            <div id="selected-domain-icon-wrap" class="w-12 h-12 rounded-[6px] bg-indigo-950/60 text-indigo-400 flex items-center justify-center shrink-0 border border-indigo-500/30 group-hover:scale-105 transition">
+      <!-- 2. Target Assessment Domain Selector -->
+      <section aria-labelledby="domain-section-heading">
+        <div class="sb-section-head">
+          <span class="sb-section-kicker">Target Competency</span>
+          <h2 id="domain-section-heading" class="sb-section-title">Select Assessment Domain</h2>
+          <div class="sb-underbar" aria-hidden="true"></div>
+        </div>
+
+        <div onclick="openDomainModal()" id="selected-domain-card" class="sb-domain-selector" role="button" tabindex="0" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openDomainModal(); }">
+          <div class="flex items-center gap-4">
+            <div id="selected-domain-icon-wrap" class="sb-domain-icon-frame">
               <span class="material-symbols-outlined text-2xl" id="selected-domain-icon">terminal</span>
             </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-sm sm:text-base font-bold text-white" id="selected-domain-name">Java Development</span>
-                <span class="sb-badge sb-badge-blue text-[10px]" id="selected-domain-cat">Languages &amp; Core</span>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="font-display text-lg font-bold tracking-tight" id="selected-domain-name">Java Development</span>
+                <span class="sb-opp-tag" id="selected-domain-cat">Languages &amp; Core</span>
               </div>
-              <p class="text-xs text-slate-400 pt-0.5 line-clamp-1" id="selected-domain-desc">Enterprise OOP, JVM architecture, multithreading, and concurrency</p>
+              <p class="text-xs opacity-60 line-clamp-1" id="selected-domain-desc">Enterprise OOP, JVM architecture, multithreading, and concurrency</p>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 text-xs text-indigo-300 font-semibold px-3 py-1.5 bg-indigo-950/70 border border-indigo-500/40 rounded group-hover:bg-indigo-600 group-hover:text-white transition shrink-0">
-            <span>Browse Domains</span>
-            <span class="material-symbols-outlined text-sm">open_in_new</span>
-          </div>
-        </div>
-      </div>
 
-      <!-- Assessment Structure Overview -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-        <div class="sb-card-elevated p-4 space-y-2 border-white/[0.08] bg-[#080e1c]/80">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-white flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-blue-400 text-base">quiz</span>
-              <span>Section 1: Theory Vectors (Q1 – Q20)</span>
+          <div class="shrink-0">
+            <span class="sb-mono-btn-secondary sb-modal-btn-sm">
+              <span>Browse Domains</span>
+              <span>&rarr;</span>
             </span>
-            <span class="sb-badge sb-badge-blue text-[10px]">20 Questions</span>
           </div>
-          <p class="text-slate-300 text-[11px] leading-relaxed">
-            20 randomized domain-specific questions assessing architecture, thread safety, memory efficiency, and industry design patterns.
-          </p>
+        </div>
+      </section>
+
+      <!-- 3. Evaluation Structure (Paired Monochrome Score-Style Cards) -->
+      <section aria-labelledby="blueprint-section-heading">
+        <div class="sb-section-head">
+          <span class="sb-section-kicker">Evaluation Format</span>
+          <h2 id="blueprint-section-heading" class="sb-section-title">Assessment Blueprint</h2>
+          <div class="sb-underbar" aria-hidden="true"></div>
         </div>
 
-        <div class="sb-card-elevated p-4 space-y-2 border-white/[0.08] bg-[#080e1c]/80">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-white flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-emerald-400 text-base">code</span>
-              <span>Section 2: Coding Lab (P1 – P5)</span>
-            </span>
-            <span class="sb-badge sb-badge-emerald text-[10px]">5 Problems</span>
+        <div class="sb-score-pair">
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Section 01 &bull; Q1 &ndash; Q20</span>
+            <div class="sb-score-num">20</div>
+            <div>
+              <div class="sb-cell-topic text-left mt-3">Theory Vectors</div>
+              <p class="sb-score-meta">
+                Randomized domain questions assessing architecture, thread safety, memory models, and core design patterns.
+              </p>
+            </div>
           </div>
-          <p class="text-slate-300 text-[11px] leading-relaxed">
-            5 domain-specific practical problems with multi-language execution (JavaScript, Python 3, Java 17, C++), visible sample cases, and hidden stress test cases.
-          </p>
+
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Section 02 &bull; P1 &ndash; P5</span>
+            <div class="sb-score-num">05</div>
+            <div>
+              <div class="sb-cell-topic text-left mt-3">Coding Lab Problems</div>
+              <p class="sb-score-meta">
+                Practical multi-language problems (JavaScript, Python 3, Java 17, C++) with sample cases and hidden stress suites.
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Guidelines -->
-      <div class="p-4 bg-[#080e1c]/80 border border-white/[0.08] rounded-[6px] space-y-2 text-xs text-slate-300">
-        <h3 class="font-bold text-white flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-amber-400 text-base">policy</span>
-          <span>Assessment Integrity &amp; Navigation Guidelines</span>
-        </h3>
-        <ul class="space-y-1.5 list-disc list-inside">
-          <li><b>Single Unified Exam:</b> Solve all 20 MCQs and 5 Coding Problems to complete your skill assessment.</li>
-          <li><b>Omnipresent Navigator:</b> Switch between any MCQ and coding problem whenever you want via the sidebar.</li>
-          <li><b>60 Minutes Total:</b> Dedicated dwell timers track active time spent on each individual question and problem.</li>
-          <li><b>Multi-Language Sandbox:</b> Solve coding challenges in Python 3, JavaScript, Java 17, or C++.</li>
-          <li><b>Tab Focus Monitored:</b> Switching away from the exam tab triggers integrity strike warnings (3 strikes terminates attempt).</li>
-          <li><b>Industry Readiness Threshold:</b> Direct corporate profile eligibility benchmark is &ge; 700.</li>
-        </ul>
-      </div>
+      <!-- 4. Session & Integrity Guidelines -->
+      <section aria-labelledby="guidelines-section-heading" class="pb-8">
+        <div class="sb-section-head">
+          <span class="sb-section-kicker">Proctoring Protocol</span>
+          <h2 id="guidelines-section-heading" class="sb-section-title">Integrity &amp; Guidelines</h2>
+          <div class="sb-underbar" aria-hidden="true"></div>
+        </div>
 
-      <div class="pt-2">
-        <button onclick="startAssessment()" class="sb-btn sb-btn-primary py-2.5 px-6 text-sm">
-          <span>Start Assessment &amp; Coding Lab</span>
-          <span class="material-symbols-outlined text-sm">play_arrow</span>
-        </button>
-      </div>
+        <div class="sb-guideline-list">
+          <div class="sb-guideline-row">
+            <span class="sb-guideline-num">01</span>
+            <div class="text-xs leading-relaxed"><strong class="font-display">Single Unified Exam:</strong> <span class="opacity-65">Solve all 20 MCQs and 5 Coding Problems to complete your verified skill calibration.</span></div>
+          </div>
+          <div class="sb-guideline-row">
+            <span class="sb-guideline-num">02</span>
+            <div class="text-xs leading-relaxed"><strong class="font-display">Omnipresent Navigator:</strong> <span class="opacity-65">Jump directly between any theory question or coding problem at any time via the exam sidebar.</span></div>
+          </div>
+          <div class="sb-guideline-row">
+            <span class="sb-guideline-num">03</span>
+            <div class="text-xs leading-relaxed"><strong class="font-display">60 Minutes Total:</strong> <span class="opacity-65">Dedicated dwell timers monitor active focus duration across each question and problem.</span></div>
+          </div>
+          <div class="sb-guideline-row">
+            <span class="sb-guideline-num">04</span>
+            <div class="text-xs leading-relaxed"><strong class="font-display">Multi-Language Sandbox:</strong> <span class="opacity-65">Compile and verify coding problems in Python 3, JavaScript, Java 17, or C++.</span></div>
+          </div>
+          <div class="sb-guideline-row">
+            <span class="sb-guideline-num">05</span>
+            <div class="text-xs leading-relaxed"><strong class="font-display">Tab Focus Monitored:</strong> <span class="opacity-65">Switching away from the examination tab logs an integrity strike; 3 strikes terminate the attempt.</span></div>
+          </div>
+          <div class="sb-guideline-row">
+            <span class="sb-guideline-num">06</span>
+            <div class="text-xs leading-relaxed"><strong class="font-display">Industry Readiness Benchmark:</strong> <span class="opacity-65">Target &ge; 700 calibrated score for Tier-1 corporate eligibility.</span></div>
+          </div>
+        </div>
+
+        <div class="pt-10 flex justify-center">
+          <button type="button" onclick="startAssessment()" class="sb-mono-btn-primary">
+            <span>Start Assessment &amp; Coding Lab</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </section>
+
     </div>
 
     <!-- Active Examination View (Hidden by default) -->
@@ -540,46 +651,43 @@
   </main>
 
   <!-- ======================================================== -->
-  <!-- MODAL: Refined Domain Selection Pop-Up Window            -->
+  <!-- MODAL: Monochrome Domain Selection Pop-Up Window         -->
   <!-- ======================================================== -->
-  <div id="domain-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="sb-card max-w-4xl w-full max-h-[85vh] flex flex-col border border-white/[0.12] shadow-2xl bg-[#0e1629] overflow-hidden rounded-lg animate-in fade-in zoom-in-95 duration-150">
-      
+  <div id="domain-modal" class="hidden sb-modal-backdrop sb-mono-modal" onclick="if (event.target === this) closeDomainModal();">
+    <div class="sb-domain-modal-panel w-full max-h-[85vh] flex flex-col overflow-hidden">
+
       <!-- Modal Header -->
-      <div class="p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#080e1c]/90">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-indigo-400 text-xl">hub</span>
-            <h3 class="text-base sm:text-lg font-bold text-white">Choose Assessment Domain</h3>
-          </div>
-          <p class="text-xs text-slate-400 pt-0.5">Select from 18 standardized domains to evaluate your skills with 20 MCQs &amp; 5 Coding Problems</p>
+      <div class="shrink-0 px-7 py-5 border-b sb-modal-divider flex items-start justify-between gap-4">
+        <div class="space-y-1">
+          <span class="sb-section-kicker">18 Standardized Competency Tracks</span>
+          <h3 class="text-xl font-bold font-display tracking-tight">Choose Assessment Domain</h3>
         </div>
-        <button onclick="closeDomainModal()" class="w-8 h-8 rounded-full text-slate-400 hover:text-white hover:bg-white/[0.08] flex items-center justify-center transition">
-          <span class="material-symbols-outlined text-xl">close</span>
+        <button type="button" onclick="closeDomainModal()" class="p-1 opacity-55 hover:opacity-100 transition-opacity" aria-label="Close modal">
+          <span class="material-symbols-outlined text-lg">close</span>
         </button>
       </div>
 
-      <!-- Category Filter Bar (No search bar needed for 18 domains) -->
-      <div class="p-3.5 border-b border-white/[0.08] bg-[#080e1c]/60">
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs" id="domain-category-pills">
-          <button onclick="setDomainCategory('all')" class="cat-pill px-3 py-1 rounded-[4px] font-semibold bg-indigo-600 border border-indigo-500 text-white shrink-0 transition" data-cat="all">All Domains (18)</button>
-          <button onclick="setDomainCategory('Languages & Core')" class="cat-pill px-3 py-1 rounded-[4px] font-medium bg-[#14203b] border border-white/[0.08] text-slate-300 hover:bg-white/[0.08] hover:text-white shrink-0 transition" data-cat="Languages & Core">Languages &amp; Core</button>
-          <button onclick="setDomainCategory('Web & Fullstack')" class="cat-pill px-3 py-1 rounded-[4px] font-medium bg-[#14203b] border border-white/[0.08] text-slate-300 hover:bg-white/[0.08] hover:text-white shrink-0 transition" data-cat="Web & Fullstack">Web &amp; Fullstack</button>
-          <button onclick="setDomainCategory('Cloud & DevOps')" class="cat-pill px-3 py-1 rounded-[4px] font-medium bg-[#14203b] border border-white/[0.08] text-slate-300 hover:bg-white/[0.08] hover:text-white shrink-0 transition" data-cat="Cloud & DevOps">Cloud &amp; DevOps</button>
-          <button onclick="setDomainCategory('AI & Emerging Tech')" class="cat-pill px-3 py-1 rounded-[4px] font-medium bg-[#14203b] border border-white/[0.08] text-slate-300 hover:bg-white/[0.08] hover:text-white shrink-0 transition" data-cat="AI & Emerging Tech">AI &amp; Emerging</button>
-          <button onclick="setDomainCategory('Systems & Security')" class="cat-pill px-3 py-1 rounded-[4px] font-medium bg-[#14203b] border border-white/[0.08] text-slate-300 hover:bg-white/[0.08] hover:text-white shrink-0 transition" data-cat="Systems & Security">Systems &amp; Security</button>
+      <!-- Flat Thin Boxed Category Filter Bar -->
+      <div class="shrink-0 px-7 py-4 border-b sb-modal-divider">
+        <div class="sb-flat-filter-strip" id="domain-category-pills">
+          <button type="button" onclick="setDomainCategory('all')" class="cat-pill active" data-cat="all">All Domains (18)</button>
+          <button type="button" onclick="setDomainCategory('Languages & Core')" class="cat-pill" data-cat="Languages & Core">Languages &amp; Core</button>
+          <button type="button" onclick="setDomainCategory('Web & Fullstack')" class="cat-pill" data-cat="Web & Fullstack">Web &amp; Fullstack</button>
+          <button type="button" onclick="setDomainCategory('Cloud & DevOps')" class="cat-pill" data-cat="Cloud & DevOps">Cloud &amp; DevOps</button>
+          <button type="button" onclick="setDomainCategory('AI & Emerging Tech')" class="cat-pill" data-cat="AI & Emerging Tech">AI &amp; Emerging</button>
+          <button type="button" onclick="setDomainCategory('Systems & Security')" class="cat-pill" data-cat="Systems & Security">Systems &amp; Security</button>
         </div>
       </div>
 
-      <!-- Domain Cards Grid (Scrollable) -->
-      <div class="p-4 sm:p-5 overflow-y-auto flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 bg-[#0e1629]" id="domain-cards-grid">
+      <!-- Domain Cells Attached Monochrome Grid (Scrollable) -->
+      <div class="overflow-y-auto flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 sb-domain-grid-clean" id="domain-cards-grid">
         <!-- Injected via app.js -->
       </div>
 
       <!-- Modal Footer -->
-      <div class="p-3.5 border-t border-white/[0.08] bg-[#080e1c]/90 flex items-center justify-between text-xs text-slate-400">
-        <span>Corporate live proctored tests will appear directly under your job applications.</span>
-        <button onclick="closeDomainModal()" class="sb-btn sb-btn-secondary text-xs px-3 py-1">
+      <div class="shrink-0 px-7 py-4 border-t sb-modal-divider flex items-center justify-between text-xs">
+        <span class="opacity-50">20 Theory MCQs &amp; 5 Coding Lab Problems per domain.</span>
+        <button type="button" onclick="closeDomainModal()" class="sb-mono-btn-secondary sb-modal-btn-sm">
           <span>Close</span>
         </button>
       </div>
@@ -628,7 +736,17 @@
     </p>
   </div>
 
+  <!-- Floating Student Profile Button (above theme switch) -->
+  <div id="sb-profile-widget-wrap">
+    <a href="../Student_Interface/Profile_Interface.html" id="sb-floating-profile-btn" aria-label="Open Student Profile" title="Student Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">person</span>
+    </a>
+    <div id="sb-profile-tooltip">Student Profile</div>
+  </div>
+
   <script src="../js/store.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
   <script src="questions.js"></script>
   <script src="coding_problems.js"></script>
   <script src="app.js"></script>

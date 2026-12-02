@@ -9,7 +9,79 @@
   const STORAGE_KEY = 'skillbridge_app_state_v5';
   const ASSESSMENT_HISTORY_KEY = 'skillbridge_assessment_history_v5';
 
-  function generatePlatformMetrics(githubUser, repoName, leetcodeUser, hackerrankUser) {
+  function extractHandleFromUrl(url, fallback) {
+    const clean = (url || '').toString().trim().replace(/\/+$/, '');
+    if (!clean) return fallback || 'developer';
+    const noProto = clean.replace(/^https?:\/\/(www\.)?/i, '');
+    const parts = noProto.split('/').filter(Boolean);
+    if (parts.length <= 1) return parts[0] || fallback || 'developer';
+    const last = parts[parts.length - 1];
+    return last.replace(/^@/, '') || fallback || 'developer';
+  }
+
+  function hashString(str) {
+    let hash = 0;
+    const s = String(str || '');
+    for (let i = 0; i < s.length; i++) {
+      hash = ((hash << 5) - hash) + s.charCodeAt(i);
+      hash |= 0;
+    }
+    return Math.abs(hash);
+  }
+
+  function buildCustomPlatformEntry(entry) {
+    const name = (entry && entry.name ? entry.name : 'Coding Platform').toString().trim();
+    const url = (entry && entry.url ? entry.url : '').toString().trim();
+    const handle = extractHandleFromUrl(url, 'rahul_dev');
+    const h = hashString(`${name.toLowerCase()}:${handle}:${url}`);
+
+    const solved = 90 + (h % 260);
+    const contests = 12 + (h % 38);
+    const rating = 1480 + (h % 540);
+    const streak = 18 + (h % 65);
+    const score = Math.round(115 + (solved * 0.24) + (streak * 0.38) + ((rating - 1400) * 0.08));
+
+    const lower = name.toLowerCase();
+    let details;
+    if (lower.includes('codechef')) {
+      const stars = rating >= 1800 ? '4★' : (rating >= 1600 ? '3★' : '2★');
+      details = [
+        { label: 'Division Standing', value: `${stars} (${rating} Rating)` },
+        { label: 'Problems Solved', value: `${solved} Solved` },
+        { label: 'Rated Contests', value: `${contests} Contests` }
+      ];
+    } else if (lower.includes('codeforces')) {
+      const rank = rating >= 1600 ? 'Expert' : (rating >= 1400 ? 'Specialist' : 'Pupil');
+      details = [
+        { label: 'Handle Standing', value: `${rank} (${rating})` },
+        { label: 'Problems Solved', value: `${solved} Accepted` },
+        { label: 'Active Streak', value: `${streak} Days` }
+      ];
+    } else if (lower.includes('interviewbit')) {
+      details = [
+        { label: 'Interview Score', value: `${solved * 48} Pts` },
+        { label: 'Track Progress', value: `${solved} Topics Cleared` },
+        { label: 'Active Streak', value: `${streak} Days` }
+      ];
+    } else {
+      details = [
+        { label: 'Verified Problems', value: `${solved} Completed` },
+        { label: 'Platform Rating', value: `${rating} (Top ${(4 + (h % 8)).toFixed(1)}%)` },
+        { label: 'Activity Cadence', value: `${streak} Day Streak` }
+      ];
+    }
+
+    return {
+      id: entry.id || ('plat_' + hashString(name + url)),
+      name,
+      url,
+      username: handle,
+      score,
+      details
+    };
+  }
+
+  function generatePlatformMetrics(githubUser, repoName, leetcodeUser, hackerrankUser, connectedPlatforms) {
     const gh = (githubUser || 'rahul-sharma').toString().trim()
       .replace(/^https?:\/\/(www\.)?/i, '')
       .replace(/github\.com\/?/i, '')
@@ -30,13 +102,7 @@
       .replace(/github\.com\/[^\/]+\/?/i, '')
       .replace(/\/.*$/, '') || 'microservice-orders';
 
-    let hash = 0;
-    const seed = gh + lc + hr + rep;
-    for (let i = 0; i < seed.length; i++) {
-      hash = ((hash << 5) - hash) + seed.charCodeAt(i);
-      hash |= 0;
-    }
-    const absHash = Math.abs(hash);
+    const absHash = hashString(gh + lc + hr + rep);
 
     const ghStreak = 60 + (absHash % 120);
     const ghPushes = 450 + (absHash % 850);
@@ -55,40 +121,117 @@
     const hrStreak = 25 + (absHash % 50);
     const hrScore = Math.round(100 + (hrSolved * 0.35) + (hrStreak * 0.5));
 
-    const totalScore = ghScore + lcScore + hrScore;
+    const githubObj = {
+      username: gh,
+      featuredRepo: rep,
+      streakDays: ghStreak,
+      pushesThisYear: ghPushes,
+      repoCount: ghRepos,
+      recentPushes: `${12 + (absHash % 15)} commits this week`,
+      topLanguages: ['Java', 'Spring Boot', 'TypeScript', 'SQL'],
+      score: ghScore
+    };
+
+    const leetcodeObj = {
+      username: lc,
+      solved: lcSolved,
+      easy: lcEasy,
+      medium: lcMedium,
+      hard: lcHard,
+      streak: lcStreak,
+      contestRating: lcRating,
+      ranking: `Top ${((absHash % 5) + 3).toFixed(1)}%`,
+      score: lcScore
+    };
+
+    const hackerrankObj = {
+      username: hr,
+      solved: hrSolved,
+      streak: hrStreak,
+      badges: '5★ Problem Solving, 5★ Java, 4★ SQL',
+      rank: 'Gold Specialist',
+      score: hrScore
+    };
+
+    let customEntries = [];
+    let totalScore = ghScore + lcScore + hrScore;
+
+    if (Array.isArray(connectedPlatforms)) {
+      totalScore = ghScore;
+      customEntries = connectedPlatforms
+        .filter(p => p && (p.name || p.url))
+        .map(p => {
+          const lower = (p.name || '').toLowerCase();
+          if (lower === 'leetcode') {
+            totalScore += lcScore;
+            return {
+              id: p.id || 'plat_leetcode',
+              name: 'LeetCode',
+              url: p.url,
+              username: extractHandleFromUrl(p.url, lc),
+              score: lcScore,
+              details: [
+                { label: 'Problems Solved', value: `${lcSolved} Solved` },
+                { label: 'Contest Rating', value: `${lcRating} (${leetcodeObj.ranking})` },
+                { label: 'Active Streak', value: `${lcStreak} Days` }
+              ]
+            };
+          }
+          if (lower === 'hackerrank') {
+            totalScore += hrScore;
+            return {
+              id: p.id || 'plat_hackerrank',
+              name: 'HackerRank',
+              url: p.url,
+              username: extractHandleFromUrl(p.url, hr),
+              score: hrScore,
+              details: [
+                { label: 'Verified Badges', value: hackerrankObj.badges },
+                { label: 'Challenges Solved', value: `${hrSolved} Solved` },
+                { label: 'Rank Standing', value: hackerrankObj.rank }
+              ]
+            };
+          }
+          const built = buildCustomPlatformEntry(p);
+          totalScore += built.score;
+          return built;
+        });
+    } else {
+      customEntries = [
+        {
+          id: 'plat_leetcode',
+          name: 'LeetCode',
+          url: leetcodeUser && leetcodeUser.startsWith('http') ? leetcodeUser : `https://leetcode.com/u/${lc}`,
+          username: lc,
+          score: lcScore,
+          details: [
+            { label: 'Problems Solved', value: `${lcSolved} Solved` },
+            { label: 'Contest Rating', value: `${lcRating} (${leetcodeObj.ranking})` },
+            { label: 'Active Streak', value: `${lcStreak} Days` }
+          ]
+        },
+        {
+          id: 'plat_hackerrank',
+          name: 'HackerRank',
+          url: hackerrankUser && hackerrankUser.startsWith('http') ? hackerrankUser : `https://hackerrank.com/profile/${hr}`,
+          username: hr,
+          score: hrScore,
+          details: [
+            { label: 'Verified Badges', value: hackerrankObj.badges },
+            { label: 'Challenges Solved', value: `${hrSolved} Solved` },
+            { label: 'Rank Standing', value: hackerrankObj.rank }
+          ]
+        }
+      ];
+    }
 
     return {
       totalScore,
       lastSynced: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-      github: {
-        username: gh,
-        featuredRepo: rep,
-        streakDays: ghStreak,
-        pushesThisYear: ghPushes,
-        repoCount: ghRepos,
-        recentPushes: `${12 + (absHash % 15)} commits this week`,
-        topLanguages: ['Java', 'Spring Boot', 'TypeScript', 'SQL'],
-        score: ghScore
-      },
-      leetcode: {
-        username: lc,
-        solved: lcSolved,
-        easy: lcEasy,
-        medium: lcMedium,
-        hard: lcHard,
-        streak: lcStreak,
-        contestRating: lcRating,
-        ranking: `Top ${((absHash % 5) + 3).toFixed(1)}%`,
-        score: lcScore
-      },
-      hackerrank: {
-        username: hr,
-        solved: hrSolved,
-        streak: hrStreak,
-        badges: '5★ Problem Solving, 5★ Java, 4★ SQL',
-        rank: 'Gold Specialist',
-        score: hrScore
-      }
+      github: githubObj,
+      leetcode: leetcodeObj,
+      hackerrank: hackerrankObj,
+      platforms: customEntries
     };
   }
 
@@ -405,7 +548,7 @@
                     std.skills['Spring Boot'] = Math.max(std.skills['Spring Boot'] || 0, 600);
                     std.skills['Git'] = Math.max(std.skills['Git'] || 0, 500);
                   }
-                  const metrics = generatePlatformMetrics(std.github, std.githubRepo, std.leetcode, std.hackerrank);
+                  const metrics = generatePlatformMetrics(std.github, std.githubRepo, std.leetcode, std.hackerrank, std.connectedPlatforms);
                   std.platformActivities = metrics;
                   std.skills['Platform Activities'] = metrics.totalScore;
                 }
@@ -690,22 +833,53 @@
 
       const student = state.students[index];
       let gh = (platforms.github !== undefined ? platforms.github : (student.github || 'https://github.com/rahul-sharma')).toString().trim();
-      let lc = (platforms.leetcode !== undefined ? platforms.leetcode : (student.leetcode || 'https://leetcode.com/u/rahul_sharma')).toString().trim();
-      let hr = (platforms.hackerrank !== undefined ? platforms.hackerrank : (student.hackerrank || 'https://hackerrank.com/profile/rahul_sharma')).toString().trim();
-      let repo = platforms.githubRepo !== undefined ? platforms.githubRepo.toString().trim() : student.githubRepo;
-
-      // Ensure proper full URL prefix
-      if (gh && !gh.startsWith('http://') && !gh.startsWith('https://')) {
+      if (!gh) {
+        return { success: false, message: 'GitHub profile link is required.' };
+      }
+      if (!gh.startsWith('http://') && !gh.startsWith('https://')) {
         gh = `https://github.com/${gh.replace(/^@/, '')}`;
       }
-      if (lc && !lc.startsWith('http://') && !lc.startsWith('https://')) {
-        lc = `https://leetcode.com/u/${lc.replace(/^@/, '')}`;
-      }
-      if (hr && !hr.startsWith('http://') && !hr.startsWith('https://')) {
-        hr = `https://hackerrank.com/profile/${hr.replace(/^@/, '')}`;
+
+      let repo = platforms.githubRepo !== undefined ? platforms.githubRepo.toString().trim() : student.githubRepo;
+
+      let connectedList = null;
+      let lc = student.leetcode || 'https://leetcode.com/u/rahul_sharma';
+      let hr = student.hackerrank || 'https://hackerrank.com/profile/rahul_sharma';
+
+      if (Array.isArray(platforms.platforms)) {
+        connectedList = platforms.platforms
+          .map(p => ({
+            id: p.id || ('plat_' + hashString((p.name || '') + (p.url || ''))),
+            name: (p.name || '').toString().trim(),
+            url: (p.url || '').toString().trim()
+          }))
+          .filter(p => p.name && p.url)
+          .map(p => ({
+            id: p.id,
+            name: p.name,
+            url: (!p.url.startsWith('http://') && !p.url.startsWith('https://')) ? `https://${p.url}` : p.url
+          }));
+
+        const lcEntry = connectedList.find(p => p.name.toLowerCase() === 'leetcode');
+        const hrEntry = connectedList.find(p => p.name.toLowerCase() === 'hackerrank');
+        if (lcEntry) lc = lcEntry.url;
+        if (hrEntry) hr = hrEntry.url;
+        student.connectedPlatforms = connectedList;
+      } else {
+        lc = (platforms.leetcode !== undefined ? platforms.leetcode : lc).toString().trim();
+        hr = (platforms.hackerrank !== undefined ? platforms.hackerrank : hr).toString().trim();
+        if (lc && !lc.startsWith('http://') && !lc.startsWith('https://')) {
+          lc = `https://leetcode.com/u/${lc.replace(/^@/, '')}`;
+        }
+        if (hr && !hr.startsWith('http://') && !hr.startsWith('https://')) {
+          hr = `https://hackerrank.com/profile/${hr.replace(/^@/, '')}`;
+        }
+        if (Array.isArray(student.connectedPlatforms)) {
+          connectedList = student.connectedPlatforms;
+        }
       }
 
-      const metrics = generatePlatformMetrics(gh, repo, lc, hr);
+      const metrics = generatePlatformMetrics(gh, repo, lc, hr, connectedList);
 
       student.github = gh;
       student.githubRepo = repo;
