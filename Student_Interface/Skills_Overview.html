@@ -83,24 +83,17 @@
   <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-20 md:space-y-24">
 
     <!-- ================================================================== -->
-    <!-- 1. HERO MATRIX BANNER (Focal Section Matching Dashboard)           -->
+    <!-- 1. HERO MATRIX BANNER (Left-Aligned Skill Vector + Right CTA)      -->
     <!-- ================================================================== -->
     <section aria-labelledby="matrix-hero-title">
-      <div class="sb-greeting-strip">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
 
-        <!-- Left Action: Dashboard Overview -->
-        <a href="Portal-Dashboard.html" class="sb-greeting-side sb-greeting-side-left">
-          <span class="sb-side-kicker">Overview</span>
-          <span class="sb-side-title">Dashboard</span>
-          <span class="sb-side-bar" aria-hidden="true"></span>
-        </a>
-
-        <!-- Center: Focused Matrix Title + Prominent Under-Bar -->
-        <div class="sb-greeting-center">
-          <span class="sb-hero-pill">Skill Vector System</span>
-          <span class="sb-section-kicker mt-1">Verified Competency Matrix</span>
-          <h1 id="matrix-hero-title" class="sb-greeting-title">
-            Skill Matrix
+        <!-- Left-Aligned Hero Header: Stacked Skill / Vector -->
+        <div class="sb-greeting-main-left">
+          <span class="sb-section-kicker">Verified Competency Matrix</span>
+          <h1 id="matrix-hero-title" class="sb-greeting-title-stacked">
+            <span>Skill</span>
+            <span>Vector</span>
           </h1>
           <div class="sb-greeting-underbar" aria-hidden="true"></div>
           <p class="sb-greeting-sub">
@@ -108,7 +101,7 @@
           </p>
         </div>
 
-        <!-- Right Action: Take Assessment -->
+        <!-- Right Action: Take Assessment (Same Size & Location) -->
         <a href="../Assessment_Interface/index.html" class="sb-greeting-side sb-greeting-side-right">
           <span class="sb-side-kicker">Calibration</span>
           <span class="sb-side-title">Take Assessment</span>
@@ -236,24 +229,87 @@
     <div id="sb-profile-tooltip">Student Profile</div>
   </div>
 
+  <!-- Corporate Role Detail & Skill Inefficiency Modal -->
+  <div id="role-gate-modal" class="sb-modal-backdrop sb-mono-modal hidden" role="dialog" aria-modal="true" aria-labelledby="role-modal-title" onclick="if (event.target === this) closeRoleGateModal();">
+    <div class="sb-modal-content p-7 sm:p-9 space-y-7">
+      <div class="flex items-start justify-between gap-6 border-b sb-modal-divider pb-5">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span id="role-modal-status" class="sb-opp-tag">Skill Deficit</span>
+            <span id="role-modal-company" class="sb-section-kicker">ABC Tech Corp</span>
+            <span class="opacity-30">&bull;</span>
+            <span id="role-modal-meta" class="text-[11px] opacity-55">Full-Time &bull; Remote</span>
+          </div>
+          <h3 id="role-modal-title" class="text-xl sm:text-2xl font-bold font-display tracking-tight pt-1">Role Title</h3>
+        </div>
+        <button type="button" onclick="closeRoleGateModal()" class="p-1 opacity-55 hover:opacity-100 transition-opacity" aria-label="Close modal">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Metrics & Concise Brief -->
+        <div class="md:col-span-5 space-y-5">
+          <div id="role-modal-metrics" class="sb-modal-metrics"></div>
+          <p id="role-modal-summary" class="text-xs opacity-65 leading-relaxed"></p>
+        </div>
+
+        <!-- Right Column: Minimal Skill Inefficiency Rows -->
+        <div class="md:col-span-7 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="sb-section-kicker">Skill Inefficiency Breakdown</span>
+            <span class="text-[10px] font-mono opacity-45">Benchmark Scale</span>
+          </div>
+          <div id="role-modal-skills" class="sb-modal-skill-list"></div>
+        </div>
+      </div>
+
+      <div class="pt-5 border-t sb-modal-divider flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <span id="role-modal-verdict-note" class="text-[11px] opacity-55"></span>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" onclick="closeRoleGateModal()" class="sb-mono-btn-secondary sb-modal-btn-sm">Close</button>
+          <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-mono-btn-primary sb-modal-btn-sm">
+            <span>Browse Roles</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/mono-bg.js"></script>
   <script>
     const ROLE_GATES = [
       {
+        id: 'gate_java',
         role: 'Java Backend Engineer',
         company: 'ABC Tech Corp',
+        type: 'Full-Time',
+        location: 'Hyderabad / Remote',
+        compensation: '9.0 LPA',
+        summary: 'Design distributed enterprise microservices, optimize transactional relational schemas, and build resilient REST APIs with Java 17 and Spring Boot.',
         thresholds: { 'Java Development': 700, 'SQL': 600 }
       },
       {
+        id: 'gate_react',
         role: 'Full Stack React Developer',
         company: 'Global Dynamics',
+        type: 'Full-Time',
+        location: 'Bengaluru / Hybrid',
+        compensation: '8.5 LPA',
+        summary: 'Architect component-driven React interfaces and full-stack web workflows backed by clean API contracts and modern browser engineering standards.',
         thresholds: { 'React': 700, 'Web Development': 650 }
       },
       {
+        id: 'gate_data',
         role: 'Data & SQL Analyst',
         company: 'Apex Labs',
+        type: 'Internship / PPO',
+        location: 'Remote',
+        compensation: '₹32,000 / mo',
+        summary: 'Analyze high-volume operational telemetry, write analytical SQL pipelines, and automate Python data quality and forecasting workflows.',
         thresholds: { 'SQL': 700, 'Python Development': 650 }
       }
     ];
@@ -347,16 +403,13 @@
 
         let reqRows = '';
         for (const [sName, minSc] of Object.entries(gate.thresholds)) {
-          let cur = rawSkills[sName];
-          if (cur === undefined) cur = rawSkills[sName.replace(' Development', '')];
-          if (cur === undefined) cur = rawSkills[sName + ' Development'];
-
+          const cur = resolveSkillScore(rawSkills, sName);
           const evaluated = cur !== undefined && typeof cur === 'number';
           const met = evaluated && cur >= minSc;
 
           let scoreDisplay = '';
           if (!evaluated) {
-            scoreDisplay = `<a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(sName)}" class="sb-gate-link">Assess &rarr;</a>`;
+            scoreDisplay = `<a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(sName)}" onclick="event.stopPropagation()" class="sb-gate-link">Assess &rarr;</a>`;
           } else if (met) {
             scoreDisplay = `<span class="sb-gate-score">${cur} / ${minSc} &check;</span>`;
           } else {
@@ -372,7 +425,7 @@
         }
 
         gatesHtml += `
-          <div class="sb-attached-cell sb-gate-cell">
+          <div class="sb-attached-cell sb-gate-cell sb-gate-cell-clickable" role="button" tabindex="0" onclick="openRoleGateModal('${gate.id}')" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openRoleGateModal('${gate.id}'); }">
             <div class="sb-gate-header">
               <span class="sb-opp-tag ${isElig ? 'sb-opp-tag-strong' : ''}">${isElig ? 'Eligible' : 'Skill Deficit'}</span>
               <h3 class="sb-gate-title">${gate.role}</h3>
@@ -381,12 +434,117 @@
             <div class="sb-gate-rows">
               ${reqRows}
             </div>
+            <div class="sb-gate-footer">
+              <span class="text-[10px] font-mono opacity-45">${gate.compensation}</span>
+              <span class="sb-gate-inspect-btn">Role Details &rarr;</span>
+            </div>
           </div>
         `;
       });
 
       gatesContainer.innerHTML = gatesHtml;
     }
+
+    function resolveSkillScore(rawSkills, skillName) {
+      if (rawSkills[skillName] !== undefined) return rawSkills[skillName];
+      const stripped = skillName.replace(' Development', '');
+      if (rawSkills[stripped] !== undefined) return rawSkills[stripped];
+      const withDev = `${skillName} Development`;
+      if (rawSkills[withDev] !== undefined) return rawSkills[withDev];
+      return undefined;
+    }
+
+    function openRoleGateModal(gateId) {
+      const gate = ROLE_GATES.find(g => g.id === gateId);
+      const student = window.SkillBridgeStore ? window.SkillBridgeStore.getCurrentStudent() : null;
+      if (!gate || !student) return;
+
+      const rawSkills = student.skills || {};
+      const entries = Object.entries(gate.thresholds);
+      let metCount = 0;
+      let totalDeficit = 0;
+      let rowsHtml = '';
+
+      entries.forEach(([skillName, requiredScore]) => {
+        const cur = resolveSkillScore(rawSkills, skillName);
+        const evaluated = cur !== undefined && typeof cur === 'number';
+        const met = evaluated && cur >= requiredScore;
+        const deficit = evaluated ? Math.max(0, requiredScore - cur) : requiredScore;
+        const pct = evaluated ? Math.min(100, Math.round((cur / requiredScore) * 100)) : 0;
+
+        if (met) {
+          metCount++;
+        } else {
+          totalDeficit += deficit;
+        }
+
+        const efficiencyNote = met
+          ? `100% gate efficiency (+${cur - requiredScore} pts surplus)`
+          : (evaluated ? `${pct}% efficiency \u2022 -${deficit} pts inefficiency` : `0% efficiency \u2022 Unevaluated domain`);
+
+        const scoreHtml = met
+          ? `<span class="font-mono text-xs font-bold">${cur} / ${requiredScore} &check;</span>`
+          : (evaluated
+            ? `<span class="font-mono text-xs font-bold opacity-85">${cur} / ${requiredScore} <span class="opacity-55">(-${deficit})</span></span>`
+            : `<span class="font-mono text-xs opacity-60">&mdash; / ${requiredScore}</span>`);
+
+        const actionHtml = !met
+          ? `<a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(skillName)}" class="sb-gate-link shrink-0">${evaluated ? 'Calibrate' : 'Assess'} &rarr;</a>`
+          : `<span class="text-[10px] font-mono uppercase tracking-widest opacity-55">Cleared</span>`;
+
+        rowsHtml += `
+          <div class="sb-modal-skill-row">
+            <div>
+              <div class="font-display font-bold text-sm tracking-wide">${skillName}</div>
+              <div class="text-[11px] opacity-50 mt-0.5">${efficiencyNote}</div>
+            </div>
+            <div class="sm:text-right">${scoreHtml}</div>
+            <div class="sm:text-right">${actionHtml}</div>
+          </div>
+        `;
+      });
+
+      const isEligible = metCount === entries.length;
+      const statusEl = document.getElementById('role-modal-status');
+      statusEl.textContent = isEligible ? 'Eligible' : 'Skill Deficit';
+      statusEl.className = `sb-opp-tag ${isEligible ? 'sb-opp-tag-strong' : ''}`;
+
+      document.getElementById('role-modal-company').textContent = gate.company;
+      document.getElementById('role-modal-title').textContent = gate.role;
+      document.getElementById('role-modal-meta').textContent = `${gate.type} \u2022 ${gate.location} \u2022 ${gate.compensation}`;
+      document.getElementById('role-modal-summary').textContent = gate.summary;
+
+      document.getElementById('role-modal-metrics').innerHTML = `
+        <div class="sb-modal-metric-cell">
+          <div class="sb-modal-metric-label">Gates Passed</div>
+          <div class="sb-modal-metric-val">${metCount} / ${entries.length}</div>
+        </div>
+        <div class="sb-modal-metric-cell">
+          <div class="sb-modal-metric-label">Total Deficit</div>
+          <div class="sb-modal-metric-val">${totalDeficit > 0 ? `-${totalDeficit} pts` : '0 pts'}</div>
+        </div>
+        <div class="sb-modal-metric-cell">
+          <div class="sb-modal-metric-label">Role Verdict</div>
+          <div class="sb-modal-metric-val">${isEligible ? 'Unlocked' : 'Locked'}</div>
+        </div>
+      `;
+
+      document.getElementById('role-modal-skills').innerHTML = rowsHtml;
+      document.getElementById('role-modal-verdict-note').textContent = isEligible
+        ? 'All skill vector thresholds met. You qualify directly for this corporate role.'
+        : 'Remediate highlighted skill inefficiencies via adaptive assessments to unlock this role.';
+
+      document.getElementById('role-gate-modal').classList.remove('hidden');
+    }
+
+    function closeRoleGateModal() {
+      const modal = document.getElementById('role-gate-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeRoleGateModal();
+    });
 
     let skillsRenderScheduled = false;
     function scheduleSkillsRender() {
