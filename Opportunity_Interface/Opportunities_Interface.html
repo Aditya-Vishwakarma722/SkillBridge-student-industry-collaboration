@@ -8,348 +8,487 @@
 
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="student" data-sb-user="std_rahul" data-sb-page="opportunities_interface.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+  <!-- Minimal Monochrome Global Header -->
+  <header id="sb-global-header" data-sb-role="student" data-sb-user="std_rahul" data-sb-page="opportunities_interface.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+
+      <!-- Left: Minimal Brand Mark & Wordmark (No role badge) -->
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-blue text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Student</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Student_Interface/Portal-Dashboard.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">space_dashboard</span>
+      <!-- Center: Airy Typography Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Student_Interface/Portal-Dashboard.html" class="sb-nav-link">
           <span>Dashboard</span>
         </a>
-        <a href="../Student_Interface/Skills_Overview.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">psychology</span>
+        <a href="../Student_Interface/Skills_Overview.html" class="sb-nav-link">
           <span>Skill Matrix</span>
         </a>
-        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-nav-link active flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-indigo-200 bg-indigo-500/15 border border-indigo-500/40 font-semibold rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-indigo-400">work</span>
+        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-nav-link active">
           <span>Opportunities</span>
         </a>
-        <a href="../Assessment_Interface/index.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">quiz</span>
+        <a href="../Assessment_Interface/index.html" class="sb-nav-link">
           <span>Assessments</span>
         </a>
-        <a href="../Student_Interface/My_Applications.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">assignment</span>
+        <a href="../Student_Interface/My_Applications.html" class="sb-nav-link">
           <span>Applications</span>
         </a>
-        <a href="../Student_Interface/Activities_Interface.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">code_blocks</span>
+        <a href="../Student_Interface/Activities_Interface.html" class="sb-nav-link">
           <span>Activities</span>
         </a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Student_Interface/Profile_Interface.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (Rahul Sharma)">
-          <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=300&auto=format&fit=crop&q=80" alt="Rahul Sharma" width="24" height="24" loading="eager" class="w-6 h-6 object-cover rounded-[3px] border border-white/[0.1] group-hover:border-indigo-400/60">
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">Rahul Sharma</span>
+      <!-- Right: Clean Exit Action (No photo icon) -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
 
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Student_Interface/Portal-Dashboard.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Dashboard</a>
+      <a href="../Student_Interface/Skills_Overview.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Skill Matrix</a>
+      <a href="../Opportunity_Interface/Opportunities_Interface.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Opportunities</a>
+      <a href="../Assessment_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Assessments</a>
+      <a href="../Student_Interface/My_Applications.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Applications</a>
+      <a href="../Student_Interface/Activities_Interface.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Activities</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+  <!-- Main Minimal Editorial Opportunities Catalog -->
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-16 md:space-y-20">
 
-    <!-- Header Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-white/[0.08]">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="sb-badge sb-badge-blue">Skill-Gated Roles</span>
-          <span class="sb-badge sb-badge-emerald">Transparent Requirements</span>
+    <!-- ================================================================== -->
+    <!-- 1. HERO OPPORTUNITIES BANNER (Left-Aligned + Vertical Right Rail)  -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="opp-hero-title">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
+
+        <!-- Left-Aligned Hero Header: Industry Opportunities Catalog -->
+        <div class="sb-greeting-main-left">
+          <span class="sb-section-kicker">Skill-Gated Catalog</span>
+          <h1 id="opp-hero-title" class="sb-greeting-title-stacked">
+            <span>Industry Opportunities</span>
+            <span>Catalog</span>
+          </h1>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Roles enforce transparent skill thresholds. Apply directly when qualified, or bridge skill deficits to unlock eligibility.
+          </p>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Industry Opportunities Catalog</h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-          Opportunities specify minimum skill score thresholds. Apply directly when eligible, or view targeted gap roadmaps to qualify.
-        </p>
+
+        <!-- Right Vertical Stack: Career Tracks + My Applications -->
+        <div class="sb-greeting-side-stack">
+          <a href="index.html" class="sb-greeting-side sb-greeting-side-half">
+            <span class="sb-side-kicker">Explore</span>
+            <span class="sb-side-title">Career Tracks</span>
+            <span class="sb-side-bar" aria-hidden="true"></span>
+          </a>
+          <a href="../Student_Interface/My_Applications.html" class="sb-greeting-side sb-greeting-side-half">
+            <span class="sb-side-kicker">Tracking</span>
+            <span class="sb-side-title">My Applications</span>
+            <span class="sb-side-bar" aria-hidden="true"></span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 2. FILTER SECTION (Full-Width Search Row + Small Flat Thin Boxes)  -->
+    <!-- ================================================================== -->
+    <section aria-label="Filter Roles" class="space-y-3.5">
+      <!-- Row 1: Search Bar Taking Full Row -->
+      <div class="sb-mono-search-wrap">
+        <span class="material-symbols-outlined sb-mono-search-icon">search</span>
+        <input type="text" id="opp-search" oninput="filterOpportunities()" class="sb-mono-search-input" placeholder="Search by role, company, or required skill...">
       </div>
 
-      <div class="flex items-center gap-2.5">
-        <a href="index.html" class="sb-btn sb-btn-secondary">
-          <span class="material-symbols-outlined text-[16px]">work</span>
-          <span>Career Tracks</span>
-        </a>
-        <a href="../Student_Interface/My_Applications.html" class="sb-btn sb-btn-primary">
-          <span class="material-symbols-outlined text-[16px]">assignment</span>
-          <span>My Applications</span>
-        </a>
+      <!-- Row 2: Small Flat Thin Boxed Category Filters -->
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div class="sb-flat-filter-strip" role="tablist" aria-label="Role category filters">
+          <button type="button" onclick="setCategory('all')" class="sb-flat-filter-btn active" data-cat="all">All Roles</button>
+          <button type="button" onclick="setCategory('internships')" class="sb-flat-filter-btn" data-cat="internships">Internships</button>
+          <button type="button" onclick="setCategory('jobs')" class="sb-flat-filter-btn" data-cat="jobs">Full-Time Jobs</button>
+          <button type="button" onclick="setCategory('workshops')" class="sb-flat-filter-btn" data-cat="workshops">Workshops</button>
+        </div>
+        <span id="opp-filter-meta" class="text-[10px] font-mono uppercase tracking-[0.2em] opacity-45">4 Matching Roles</span>
       </div>
-    </div>
+    </section>
 
-    <!-- Search & Filter Controls -->
-    <div class="sb-card p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="relative w-full sm:w-80">
-        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
-        <input type="text" id="opp-search" oninput="filterOpportunities()" class="sb-input pl-9 text-xs" placeholder="Search by role, company, or skill...">
+    <!-- ================================================================== -->
+    <!-- 3. JOBS & ALL ROLES (Same Style as Corporate Role Eligibility Gates) -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="roles-section-heading" class="pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker" id="opp-result-kicker">Eligibility &amp; Requirements</span>
+        <h2 id="roles-section-heading" class="sb-section-title">Jobs &amp; Open Roles</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
       </div>
 
-      <!-- Category Filter Pills -->
-      <div class="flex items-center gap-1.5 self-start sm:self-auto flex-wrap">
-        <button onclick="setCategory('all')" class="cat-pill sb-badge sb-badge-blue cursor-pointer px-3 py-1.5 font-medium" data-cat="all">All Opportunities</button>
-        <button onclick="setCategory('internships')" class="cat-pill sb-badge sb-badge-muted cursor-pointer px-3 py-1.5 font-medium" data-cat="internships">Internships</button>
-        <button onclick="setCategory('jobs')" class="cat-pill sb-badge sb-badge-muted cursor-pointer px-3 py-1.5 font-medium" data-cat="jobs">Full-Time Jobs</button>
-        <button onclick="setCategory('workshops')" class="cat-pill sb-badge sb-badge-muted cursor-pointer px-3 py-1.5 font-medium" data-cat="workshops">Workshops</button>
+      <div id="opportunities-grid" class="sb-matrix-grid">
+        <!-- Populated dynamically via renderOpportunities() -->
       </div>
-    </div>
-
-    <!-- Opportunities Listings Grid -->
-    <div id="opportunities-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Populated via script -->
-    </div>
+    </section>
 
   </main>
 
-  <!-- Skill Deficit Remediator Modal -->
-  <div id="gap-modal" class="sb-modal-backdrop hidden">
-    <div class="sb-modal-content p-6 sm:p-8 space-y-5">
-      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <div>
-          <h3 class="text-base font-bold text-white" id="gap-modal-title">Skill Gap Analysis</h3>
-          <p class="text-xs text-slate-400">Deficits preventing application eligibility.</p>
+  <!-- Floating Student Profile Button (above theme switch) -->
+  <div id="sb-profile-widget-wrap">
+    <a href="../Student_Interface/Profile_Interface.html" id="sb-floating-profile-btn" aria-label="Open Student Profile" title="Student Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">person</span>
+    </a>
+    <div id="sb-profile-tooltip">Student Profile</div>
+  </div>
+
+  <!-- Widescreen Minimal Role Detail & Skill Inefficiency Modal -->
+  <div id="role-gate-modal" class="sb-modal-backdrop sb-mono-modal hidden" role="dialog" aria-modal="true" aria-labelledby="role-modal-title" onclick="if (event.target === this) closeRoleModal();">
+    <div class="sb-modal-content p-7 sm:p-9 space-y-7">
+      <div class="flex items-start justify-between gap-6 border-b sb-modal-divider pb-5">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span id="role-modal-status" class="sb-opp-tag">Skill Deficit</span>
+            <span id="role-modal-company" class="sb-section-kicker">ABC Tech</span>
+            <span class="opacity-30">&bull;</span>
+            <span id="role-modal-meta" class="text-[11px] opacity-55">Internship &bull; Remote</span>
+          </div>
+          <h3 id="role-modal-title" class="text-xl sm:text-2xl font-bold font-display tracking-tight pt-1">Role Title</h3>
         </div>
-        <button onclick="closeGapModal()" class="text-slate-400 hover:text-slate-200">
+        <button type="button" onclick="closeRoleModal()" class="p-1 opacity-55 hover:opacity-100 transition-opacity" aria-label="Close modal">
           <span class="material-symbols-outlined text-lg">close</span>
         </button>
       </div>
 
-      <div id="gap-modal-body" class="space-y-3">
-        <!-- Injected dynamically -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Metrics & Concise Role Brief -->
+        <div class="md:col-span-5 space-y-5">
+          <div id="role-modal-metrics" class="sb-modal-metrics"></div>
+          <p id="role-modal-summary" class="text-xs opacity-65 leading-relaxed"></p>
+        </div>
+
+        <!-- Right Column: Minimal Skill Inefficiency Rows -->
+        <div class="md:col-span-7 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="sb-section-kicker">Skill Inefficiency Breakdown</span>
+            <span class="text-[10px] font-mono opacity-45">Benchmark Scale</span>
+          </div>
+          <div id="role-modal-skills" class="sb-modal-skill-list"></div>
+        </div>
       </div>
 
-      <div class="pt-3 border-t border-white/[0.08] flex justify-end">
-        <button onclick="closeGapModal()" class="sb-btn sb-btn-secondary">Close Analysis</button>
+      <div class="pt-5 border-t sb-modal-divider flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <span id="role-modal-verdict-note" class="text-[11px] opacity-55"></span>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" onclick="closeRoleModal()" class="sb-mono-btn-secondary sb-modal-btn-sm">Close</button>
+          <a id="role-modal-details-link" href="#" class="sb-mono-btn-secondary sb-modal-btn-sm">Full Listing</a>
+          <button type="button" id="role-modal-apply-btn" class="sb-mono-btn-primary sb-modal-btn-sm hidden">
+            <span>Apply Now</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
   <script>
     let activeCategory = 'all';
 
+    function resolveSkillScore(rawSkills, skillName) {
+      if (!rawSkills) return undefined;
+      if (rawSkills[skillName] !== undefined) return rawSkills[skillName];
+      const stripped = skillName.replace(' Development', '');
+      if (rawSkills[stripped] !== undefined) return rawSkills[stripped];
+      const withDev = `${skillName} Development`;
+      if (rawSkills[withDev] !== undefined) return rawSkills[withDev];
+      return undefined;
+    }
+
     function setCategory(cat) {
       activeCategory = cat;
-      document.querySelectorAll('.cat-pill').forEach(btn => {
-        if (btn.dataset.cat === cat) {
-          btn.className = 'cat-pill sb-badge sb-badge-blue cursor-pointer px-3 py-1.5 font-medium';
-        } else {
-          btn.className = 'cat-pill sb-badge sb-badge-muted cursor-pointer px-3 py-1.5 font-medium';
-        }
+      document.querySelectorAll('.sb-flat-filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
       });
-      renderOpportunities(true);
+      renderOpportunities();
     }
 
     function filterOpportunities() {
-      renderOpportunities(true);
+      renderOpportunities();
     }
 
-    function renderOpportunities(animate) {
+    function renderOpportunities() {
       if (!window.SkillBridgeStore) return;
       const state = window.SkillBridgeStore.getState();
       const student = window.SkillBridgeStore.getCurrentStudent();
-      const skills = (student && student.skills) || {};
+      const rawSkills = (student && student.skills) || {};
 
-      const query = (document.getElementById('opp-search').value || '').toLowerCase();
+      const searchEl = document.getElementById('opp-search');
+      const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
       const opps = state.opportunities || [];
 
       const filtered = opps.filter(o => {
-        const matchesCat = activeCategory === 'all' || 
+        const matchesCat = activeCategory === 'all' ||
           (activeCategory === 'internships' && o.type === 'Internship') ||
           (activeCategory === 'jobs' && o.type === 'Job') ||
           (activeCategory === 'workshops' && (o.type === 'Workshop' || o.type === 'Hackathon'));
 
-        const matchesQuery = !query || 
-          o.title.toLowerCase().includes(query) || 
+        const matchesQuery = !query ||
+          o.title.toLowerCase().includes(query) ||
           o.companyName.toLowerCase().includes(query) ||
+          (o.location || '').toLowerCase().includes(query) ||
           Object.keys(o.requiredSkills || {}).some(s => s.toLowerCase().includes(query));
 
         return matchesCat && matchesQuery;
       });
 
-      const container = document.getElementById('opportunities-grid');
-      if (animate) {
-        container.classList.remove('sb-filter-fade');
-        void container.offsetWidth;
-        container.classList.add('sb-filter-fade');
+      const metaEl = document.getElementById('opp-filter-meta');
+      if (metaEl) {
+        metaEl.textContent = `${filtered.length} Matching Role${filtered.length === 1 ? '' : 's'}`;
       }
-      container.innerHTML = '';
+
+      const container = document.getElementById('opportunities-grid');
+      if (!container) return;
 
       if (filtered.length === 0) {
+        container.className = '';
         container.innerHTML = `
-          <div class="col-span-full sb-card p-12 text-center space-y-3">
-            <span class="material-symbols-outlined text-4xl text-slate-400">search_off</span>
-            <h3 class="text-base font-bold text-white">No Matching Opportunities</h3>
-            <p class="text-xs text-slate-400 max-w-sm mx-auto">Try adjusting your search terms or category filters.</p>
+          <div class="sb-empty-state-box space-y-2.5">
+            <span class="material-symbols-outlined text-3xl opacity-45">search_off</span>
+            <h3 class="font-display text-lg font-bold">No Matching Roles</h3>
+            <p class="text-xs opacity-55 max-w-sm mx-auto">Adjust your search keywords or select another role category above.</p>
           </div>
         `;
         return;
       }
 
-      filtered.forEach(opp => {
-        const evalRes = window.SkillBridgeStore.evaluateEligibility(skills, opp.requiredSkills);
+      if (filtered.length === 1) {
+        container.className = 'sb-matrix-grid sb-matrix-grid-1 max-w-xl mx-auto';
+      } else if (filtered.length % 3 === 0) {
+        container.className = 'sb-matrix-grid';
+      } else {
+        container.className = 'sb-matrix-grid sb-matrix-grid-2';
+      }
 
-        let skillBadges = '';
-        for (const [sk, req] of Object.entries(opp.requiredSkills || {})) {
-          const userScore = skills[sk] || 0;
-          const met = userScore >= req;
-          skillBadges += `
-            <span class="text-[10px] px-2 py-0.5 ${met ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-200' : 'bg-[#0e1629] text-slate-300 border border-white/[0.08]'}">
-              ${sk}: ${req} ${met ? '✓' : ''}
-            </span>
+      let gridHtml = '';
+
+      filtered.forEach(opp => {
+        const evalRes = window.SkillBridgeStore.evaluateEligibility(rawSkills, opp.requiredSkills);
+        const isElig = evalRes && (evalRes.isEligible || evalRes.eligible);
+
+        let reqRows = '';
+        for (const [sName, minSc] of Object.entries(opp.requiredSkills || {})) {
+          const cur = resolveSkillScore(rawSkills, sName);
+          const evaluated = cur !== undefined && typeof cur === 'number' && cur > 0;
+          const met = evaluated && cur >= minSc;
+
+          let scoreDisplay = '';
+          if (!evaluated) {
+            scoreDisplay = `<a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(sName)}" onclick="event.stopPropagation()" class="sb-gate-link">Assess &rarr;</a>`;
+          } else if (met) {
+            scoreDisplay = `<span class="sb-gate-score">${cur} / ${minSc} &check;</span>`;
+          } else {
+            scoreDisplay = `<span class="sb-gate-score sb-gate-score-muted">${cur} / ${minSc} (-${minSc - cur})</span>`;
+          }
+
+          reqRows += `
+            <div class="sb-gate-row">
+              <span class="sb-gate-skill">${sName}</span>
+              ${scoreDisplay}
+            </div>
           `;
         }
 
-        const card = document.createElement('div');
-        card.className = 'sb-card p-6 flex flex-col justify-between space-y-4 sb-card-interactive';
-        card.innerHTML = `
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <span class="sb-badge sb-badge-muted text-[10px]">${opp.type}</span>
-                <h3 class="text-base font-bold text-white mt-1">${opp.title}</h3>
-                <p class="text-xs text-slate-400">${opp.companyName} &bull; ${opp.location}</p>
+        const primaryAction = isElig
+          ? `<button type="button" onclick="event.stopPropagation(); applyDirect('${opp.id}')" class="sb-gate-inspect-btn">Apply Now &rarr;</button>`
+          : `<span class="sb-gate-inspect-btn">Role Details &rarr;</span>`;
+
+        gridHtml += `
+          <div class="sb-matrix-cell sb-gate-cell sb-gate-cell-clickable" role="button" tabindex="0" onclick="openRoleModal('${opp.id}')" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openRoleModal('${opp.id}'); }">
+            <div class="sb-gate-header">
+              <div class="flex items-center justify-center gap-2 flex-wrap">
+                <span class="sb-opp-tag ${isElig ? 'sb-opp-tag-strong' : ''}">${isElig ? 'Eligible' : 'Skill Deficit'}</span>
+                <span class="sb-opp-tag">${opp.type}</span>
               </div>
-              <div class="text-right">
-                <span class="text-xs font-bold text-white">${opp.stipend}</span>
-                <div class="text-[11px] font-semibold ${evalRes.eligible ? 'text-emerald-400' : 'text-amber-400'} mt-0.5">
-                  ${evalRes.matchScore}% Match
-                </div>
-              </div>
+              <h3 class="sb-gate-title">${opp.title}</h3>
+              <span class="sb-gate-company">${opp.companyName} &bull; ${opp.location}</span>
             </div>
-
-            <p class="text-xs text-slate-300 leading-relaxed">${opp.description}</p>
-
-            <div class="space-y-1.5 pt-2 border-t border-white/[0.08]">
-              <span class="text-[11px] text-slate-400 font-medium">Required Skill Thresholds:</span>
-              <div class="flex flex-wrap gap-1 pt-0.5">
-                ${skillBadges}
-              </div>
+            <div class="sb-gate-rows">
+              ${reqRows}
             </div>
-          </div>
-
-          <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
-            <span class="text-slate-400 text-[11px]">${opp.openings} Openings &bull; ${opp.deadline}</span>
-            <div class="flex items-center gap-2">
-              <a href="opportunity-details.html?id=${opp.id}" class="sb-btn sb-btn-secondary text-xs px-2.5 py-1">Details</a>
-              ${evalRes.eligible 
-                ? `<button onclick="applyDirect('${opp.id}', '${opp.title}')" class="sb-btn sb-btn-primary text-xs px-2.5 py-1">Apply</button>`
-                : `<button onclick="showGapModal('${opp.id}')" class="sb-btn sb-btn-secondary text-xs px-2.5 py-1 text-amber-400 hover:text-amber-300">Skill Gap</button>`
-              }
+            <div class="sb-gate-footer">
+              <span class="text-[10px] font-mono opacity-45">${opp.stipend}</span>
+              ${primaryAction}
             </div>
           </div>
         `;
-        container.appendChild(card);
       });
+
+      if (filtered.length > 2 && filtered.length % 3 !== 0 && filtered.length % 2 !== 0) {
+        gridHtml += `<div class="sb-matrix-cell sb-matrix-cell-empty hidden md:flex" aria-hidden="true"></div>`;
+      }
+
+      container.innerHTML = gridHtml;
     }
 
-    function applyDirect(oppId, title) {
-      const student = window.SkillBridgeStore.getCurrentStudent();
-      if (!student) return;
+    function applyDirect(oppId) {
+      const state = window.SkillBridgeStore.getState();
+      const opp = (state.opportunities || []).find(o => o.id === oppId);
+      if (!opp) return;
 
-      const success = window.SkillBridgeStore.applyToOpportunity(oppId);
-      if (success) {
-        alert(`Application submitted successfully for ${title}! Proceed to My Applications to complete proctored screening.`);
+      const res = window.SkillBridgeStore.applyToOpportunity(oppId);
+      if (res && res.success) {
+        alert(`Application submitted successfully for ${opp.title}! Proceed to My Applications to complete proctored screening.`);
         window.location.href = '../Student_Interface/My_Applications.html';
       } else {
-        alert('You have already applied to this position.');
+        alert((res && res.message) || 'You have already applied to this position.');
       }
     }
 
-    function showGapModal(oppId) {
+    function openRoleModal(oppId) {
+      if (!window.SkillBridgeStore) return;
       const state = window.SkillBridgeStore.getState();
-      const opp = state.opportunities.find(o => o.id === oppId);
       const student = window.SkillBridgeStore.getCurrentStudent();
+      const opp = (state.opportunities || []).find(o => o.id === oppId);
       if (!opp || !student) return;
 
-      const evalRes = window.SkillBridgeStore.evaluateEligibility(student.skills, opp.requiredSkills);
-      document.getElementById('gap-modal-title').innerText = `Skill Gap: ${opp.title}`;
-      const body = document.getElementById('gap-modal-body');
-      body.innerHTML = '';
+      const rawSkills = student.skills || {};
+      const entries = Object.entries(opp.requiredSkills || {});
+      let metCount = 0;
+      let totalDeficit = 0;
+      let rowsHtml = '';
 
-      evalRes.gaps.forEach(gap => {
-        const div = document.createElement('div');
-        div.className = 'p-3 border border-white/[0.08] bg-[#0c1220]/70 space-y-2';
-        div.innerHTML = `
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-semibold text-white">${gap.skill}</span>
-            <span class="text-amber-400 font-mono font-medium">Deficit: -${gap.gap}</span>
-          </div>
-          <div class="flex items-center justify-between text-[11px] text-slate-400">
-            <span>Your Score: <strong class="text-slate-100">${gap.currentScore}</strong></span>
-            <span>Required Threshold: <strong class="text-emerald-400">${gap.requiredScore}</strong></span>
-          </div>
-          <div class="text-[11px] text-slate-300 bg-[#080e1c] p-2 border border-white/[0.08] space-y-1">
-            <p>Complete the assessment for ${gap.skill} to meet this threshold.</p>
-            <a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(gap.skill)}" class="text-indigo-400 hover:underline font-medium inline-block">
-              Launch ${gap.skill} Assessment &rarr;
-            </a>
+      entries.forEach(([skillName, requiredScore]) => {
+        const cur = resolveSkillScore(rawSkills, skillName);
+        const evaluated = cur !== undefined && typeof cur === 'number' && cur > 0;
+        const met = evaluated && cur >= requiredScore;
+        const deficit = evaluated ? Math.max(0, requiredScore - cur) : requiredScore;
+        const pct = evaluated ? Math.min(100, Math.round((cur / requiredScore) * 100)) : 0;
+
+        if (met) {
+          metCount++;
+        } else {
+          totalDeficit += deficit;
+        }
+
+        const efficiencyNote = met
+          ? `100% gate efficiency (+${cur - requiredScore} pts surplus)`
+          : (evaluated ? `${pct}% efficiency \u2022 -${deficit} pts inefficiency` : `0% efficiency \u2022 Unevaluated domain`);
+
+        const scoreHtml = met
+          ? `<span class="font-mono text-xs font-bold">${cur} / ${requiredScore} &check;</span>`
+          : (evaluated
+            ? `<span class="font-mono text-xs font-bold opacity-85">${cur} / ${requiredScore} <span class="opacity-55">(-${deficit})</span></span>`
+            : `<span class="font-mono text-xs opacity-60">&mdash; / ${requiredScore}</span>`);
+
+        const actionHtml = !met
+          ? `<a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(skillName)}" class="sb-gate-link shrink-0">${evaluated ? 'Calibrate' : 'Assess'} &rarr;</a>`
+          : `<span class="text-[10px] font-mono uppercase tracking-widest opacity-55">Cleared</span>`;
+
+        rowsHtml += `
+          <div class="sb-modal-skill-row">
+            <div>
+              <div class="font-display font-bold text-sm tracking-wide">${skillName}</div>
+              <div class="text-[11px] opacity-50 mt-0.5">${efficiencyNote}</div>
+            </div>
+            <div class="sm:text-right">${scoreHtml}</div>
+            <div class="sm:text-right">${actionHtml}</div>
           </div>
         `;
-        body.appendChild(div);
       });
 
-      document.getElementById('gap-modal').classList.remove('hidden');
+      const isEligible = entries.length > 0 && metCount === entries.length;
+      const statusEl = document.getElementById('role-modal-status');
+      statusEl.textContent = isEligible ? 'Eligible' : 'Skill Deficit';
+      statusEl.className = `sb-opp-tag ${isEligible ? 'sb-opp-tag-strong' : ''}`;
+
+      document.getElementById('role-modal-company').textContent = opp.companyName;
+      document.getElementById('role-modal-title').textContent = opp.title;
+      document.getElementById('role-modal-meta').textContent = `${opp.type} \u2022 ${opp.location} \u2022 ${opp.stipend} \u2022 ${opp.openings} Openings`;
+      document.getElementById('role-modal-summary').textContent = opp.description || '';
+
+      document.getElementById('role-modal-metrics').innerHTML = `
+        <div class="sb-modal-metric-cell">
+          <div class="sb-modal-metric-label">Gates Passed</div>
+          <div class="sb-modal-metric-val">${metCount} / ${entries.length}</div>
+        </div>
+        <div class="sb-modal-metric-cell">
+          <div class="sb-modal-metric-label">Total Deficit</div>
+          <div class="sb-modal-metric-val">${totalDeficit > 0 ? `-${totalDeficit} pts` : '0 pts'}</div>
+        </div>
+        <div class="sb-modal-metric-cell">
+          <div class="sb-modal-metric-label">Role Verdict</div>
+          <div class="sb-modal-metric-val">${isEligible ? 'Unlocked' : 'Locked'}</div>
+        </div>
+      `;
+
+      document.getElementById('role-modal-skills').innerHTML = rowsHtml;
+      document.getElementById('role-modal-verdict-note').textContent = isEligible
+        ? `Deadline: ${opp.deadline || 'Open'} \u2022 All skill vector thresholds satisfied.`
+        : `Deadline: ${opp.deadline || 'Open'} \u2022 Bridge highlighted skill inefficiencies to qualify.`;
+
+      document.getElementById('role-modal-details-link').href = `opportunity-details.html?id=${opp.id}`;
+
+      const applyBtn = document.getElementById('role-modal-apply-btn');
+      if (isEligible) {
+        applyBtn.classList.remove('hidden');
+        applyBtn.onclick = () => applyDirect(opp.id);
+      } else {
+        applyBtn.classList.add('hidden');
+        applyBtn.onclick = null;
+      }
+
+      document.getElementById('role-gate-modal').classList.remove('hidden');
     }
 
-    function closeGapModal() {
-      document.getElementById('gap-modal').classList.add('hidden');
+    function closeRoleModal() {
+      const modal = document.getElementById('role-gate-modal');
+      if (modal) modal.classList.add('hidden');
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeRoleModal();
+    });
 
     let renderScheduled = false;
-    function scheduleRender(animate) {
+    function scheduleRender() {
       if (renderScheduled) return;
       renderScheduled = true;
       requestAnimationFrame(() => {
-        renderOpportunities(animate);
+        renderOpportunities();
         renderScheduled = false;
       });
     }
 
-    scheduleRender(false);
-    window.addEventListener('skillbridge-state-change', () => scheduleRender(false));
-    window.addEventListener('skillbridge:update', () => scheduleRender(false));
-    document.addEventListener('DOMContentLoaded', () => scheduleRender(false));
+    scheduleRender();
+    window.addEventListener('skillbridge-state-change', scheduleRender);
+    window.addEventListener('skillbridge:update', scheduleRender);
+    document.addEventListener('DOMContentLoaded', scheduleRender);
   </script>
 </body>
 </html>
-
-

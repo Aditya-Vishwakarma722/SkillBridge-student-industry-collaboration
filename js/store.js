@@ -259,6 +259,83 @@
         location: 'Virtual', postedDate: '5 days ago', deadline: '10 Nov 2026',
         description: 'Intensive industry workshop on container orchestration, CI/CD pipeline automation, and cloud security.',
         requiredSkills: { 'Git': 600, 'Python': 500 }, openings: 25, category: 'workshops'
+      },
+      {
+        id: 'opp_5', companyId: 'comp_abc', companyName: 'Vanguard FinTech', companyLogo: 'account_balance',
+        title: 'Core Java Developer Intern', type: 'Internship', stipend: '₹30,000 / mo', duration: '6 Months',
+        location: 'Mumbai / Hybrid', postedDate: '1 day ago', deadline: '28 Nov 2026',
+        description: 'Build low-latency ledger services, concurrency-safe settlement engines, and clean JDBC persistence modules.',
+        requiredSkills: { 'Java': 750, 'SQL': 600, 'Git': 650 }, openings: 6, category: 'internships'
+      },
+      {
+        id: 'opp_6', companyId: 'comp_cyber', companyName: 'NovaCloud Infrastructure', companyLogo: 'web',
+        title: 'Frontend React Engineering Intern', type: 'Internship', stipend: '₹22,000 / mo', duration: '4 Months',
+        location: 'Remote', postedDate: '2 days ago', deadline: '30 Nov 2026',
+        description: 'Craft high-throughput cloud telemetry consoles, accessible design systems, and state-driven UI modules in React.',
+        requiredSkills: { 'React': 600, 'Git': 600 }, openings: 5, category: 'internships'
+      },
+      {
+        id: 'opp_7', companyId: 'comp_abc', companyName: 'Apex Labs', companyLogo: 'science',
+        title: 'Python Automation & QA Intern', type: 'Internship', stipend: '₹18,000 / mo', duration: '3 Months',
+        location: 'Pune / Hybrid', postedDate: '4 days ago', deadline: '02 Dec 2026',
+        description: 'Develop automated API regression harnesses, data validation scripts, and SQL integrity verification pipelines.',
+        requiredSkills: { 'Python': 650, 'Git': 600, 'SQL': 550 }, openings: 4, category: 'internships'
+      },
+      {
+        id: 'opp_8', companyId: 'comp_abc', companyName: 'ABC Tech', companyLogo: 'dns',
+        title: 'Microservices Spring Intern', type: 'Internship', stipend: '₹28,000 / mo', duration: '6 Months',
+        location: 'Bangalore / On-site', postedDate: '3 days ago', deadline: '05 Dec 2026',
+        description: 'Implement service discovery, distributed tracing, and Spring Boot REST endpoints for high-scale retail systems.',
+        requiredSkills: { 'Java': 700, 'Spring Boot': 650, 'SQL': 600 }, openings: 3, category: 'internships'
+      },
+      {
+        id: 'opp_9', companyId: 'comp_abc', companyName: 'ABC Tech', companyLogo: 'code',
+        title: 'Junior Software Engineer (Java)', type: 'Job', stipend: '7.5 LPA', duration: 'Full-Time',
+        location: 'Hyderabad', postedDate: '2 days ago', deadline: '10 Dec 2026',
+        description: 'Own backend feature delivery across core identity and order workflows using Java 17, PostgreSQL, and Git.',
+        requiredSkills: { 'Java': 750, 'SQL': 650, 'Git': 700 }, openings: 8, category: 'jobs'
+      },
+      {
+        id: 'opp_10', companyId: 'comp_cyber', companyName: 'NovaCloud Infrastructure', companyLogo: 'cloud',
+        title: 'Backend Platform Developer', type: 'Job', stipend: '11.0 LPA', duration: 'Full-Time',
+        location: 'Bangalore / Hybrid', postedDate: '5 days ago', deadline: '12 Dec 2026',
+        description: 'Architect fault-tolerant Spring Boot microservices, event buses, and high-availability relational data tiers.',
+        requiredSkills: { 'Java': 750, 'Spring Boot': 700, 'SQL': 650, 'Git': 700 }, openings: 4, category: 'jobs'
+      },
+      {
+        id: 'opp_11', companyId: 'comp_cyber', companyName: 'CyberDynamics Systems', companyLogo: 'devices',
+        title: 'UI & React Systems Engineer', type: 'Job', stipend: '9.2 LPA', duration: 'Full-Time',
+        location: 'Remote', postedDate: '6 days ago', deadline: '14 Dec 2026',
+        description: 'Lead frontend architecture, client-side performance profiling, and modular React component libraries.',
+        requiredSkills: { 'React': 700, 'Web Development': 650, 'Git': 650 }, openings: 3, category: 'jobs'
+      },
+      {
+        id: 'opp_12', companyId: 'comp_abc', companyName: 'QuantEdge Analytics', companyLogo: 'analytics',
+        title: 'Applied Data & BI Engineer', type: 'Job', stipend: '10.5 LPA', duration: 'Full-Time',
+        location: 'Gurgaon / Hybrid', postedDate: '1 week ago', deadline: '18 Dec 2026',
+        description: 'Design dimensional warehouse schemas, Python ETL jobs, and real-time executive scoring pipelines.',
+        requiredSkills: { 'SQL': 700, 'Python': 650 }, openings: 5, category: 'jobs'
+      },
+      {
+        id: 'opp_13', companyId: 'comp_abc', companyName: 'Vanguard FinTech', companyLogo: 'storage',
+        title: 'Enterprise Database Engineer', type: 'Job', stipend: '8.0 LPA', duration: 'Full-Time',
+        location: 'Chennai / On-site', postedDate: '4 days ago', deadline: '20 Dec 2026',
+        description: 'Tune high-concurrency SQL query execution plans, partitioning schemes, and automated schema migrations.',
+        requiredSkills: { 'SQL': 650, 'Git': 650 }, openings: 4, category: 'jobs'
+      },
+      {
+        id: 'opp_14', companyId: 'comp_cyber', companyName: 'NovaCloud Infrastructure', companyLogo: 'architecture',
+        title: 'Distributed Systems Architecture Lab', type: 'Workshop', stipend: '₹10,000 Stipend', duration: '2 Weeks',
+        location: 'Virtual', postedDate: '2 days ago', deadline: '08 Dec 2026',
+        description: 'Hands-on technical fellowship covering Java concurrency primitives, consensus protocols, and service resilience.',
+        requiredSkills: { 'Java': 700, 'Git': 650 }, openings: 30, category: 'workshops'
+      },
+      {
+        id: 'opp_15', companyId: 'comp_abc', companyName: 'Apex Labs', companyLogo: 'model_training',
+        title: 'AI & Python Pipeline Bootcamp', type: 'Workshop', stipend: 'Certificate + PPO Track', duration: '3 Weeks',
+        location: 'Bengaluru / Hybrid', postedDate: '3 days ago', deadline: '15 Dec 2026',
+        description: 'Intensive engineering workshop building reproducible Python feature stores and SQL analytical benchmarks.',
+        requiredSkills: { 'Python': 650, 'SQL': 600 }, openings: 20, category: 'workshops'
       }
     ],
     applications: [
@@ -288,6 +365,14 @@
           const parsed = JSON.parse(existing);
           if (parsed && typeof parsed === 'object') {
             stateToSave = Object.assign({}, defaultState, parsed);
+            const currentOpps = Array.isArray(stateToSave.opportunities) ? stateToSave.opportunities : [];
+            const existingOppIds = new Set(currentOpps.map(o => o.id));
+            defaultState.opportunities.forEach(defOpp => {
+              if (!existingOppIds.has(defOpp.id)) {
+                currentOpps.push(JSON.parse(JSON.stringify(defOpp)));
+              }
+            });
+            stateToSave.opportunities = currentOpps;
             if (Array.isArray(stateToSave.students)) {
               stateToSave.students = stateToSave.students.map(std => {
                 if (std.skills) {
