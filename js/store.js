@@ -120,7 +120,7 @@
         skills: {
           'Java Development': 780,
           'SQL': 650,
-          'Spring Boot': 420,
+          'Spring Boot': 600,
           'Git': 720,
           'Python Development': 550,
           'React': 600,
@@ -388,6 +388,9 @@
                       std.skills[k] = std.skills[k] * 10;
                     }
                   }
+                  if (!parsed._sbSpringMatch600 && std.id === 'std_rahul' && (std.skills['Spring Boot'] || 0) < 600) {
+                    std.skills['Spring Boot'] = 600;
+                  }
                   if (std.skills['Java'] !== undefined && std.skills['Java Development'] === undefined) {
                     std.skills['Java Development'] = std.skills['Java'];
                     delete std.skills['Java'];
@@ -396,6 +399,12 @@
                     std.skills['Python Development'] = std.skills['Python'];
                     delete std.skills['Python'];
                   }
+                  if (!parsed._sbTestJavaBackend700 && std.id === 'std_rahul') {
+                    std.skills['Java Development'] = Math.max(std.skills['Java Development'] || 0, 700);
+                    std.skills['SQL'] = Math.max(std.skills['SQL'] || 0, 500);
+                    std.skills['Spring Boot'] = Math.max(std.skills['Spring Boot'] || 0, 600);
+                    std.skills['Git'] = Math.max(std.skills['Git'] || 0, 500);
+                  }
                   const metrics = generatePlatformMetrics(std.github, std.githubRepo, std.leetcode, std.hackerrank);
                   std.platformActivities = metrics;
                   std.skills['Platform Activities'] = metrics.totalScore;
@@ -403,6 +412,8 @@
                 return std;
               });
             }
+            stateToSave._sbSpringMatch600 = true;
+            stateToSave._sbTestJavaBackend700 = true;
           }
         }
       } catch (e) {

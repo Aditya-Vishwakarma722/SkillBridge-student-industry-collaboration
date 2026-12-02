@@ -302,7 +302,9 @@
         const isElig = evalRes && (evalRes.isEligible || evalRes.eligible);
 
         let reqRows = '';
-        for (const [sName, minSc] of Object.entries(opp.requiredSkills || {})) {
+        const reqEntries = Object.entries(opp.requiredSkills || {});
+        const maxVisibleSkills = 3;
+        reqEntries.slice(0, maxVisibleSkills).forEach(([sName, minSc]) => {
           const cur = resolveSkillScore(rawSkills, sName);
           const evaluated = cur !== undefined && typeof cur === 'number' && cur > 0;
           const met = evaluated && cur >= minSc;
@@ -322,6 +324,11 @@
               ${scoreDisplay}
             </div>
           `;
+        });
+
+        if (reqEntries.length > maxVisibleSkills) {
+          const extra = reqEntries.length - maxVisibleSkills;
+          reqRows += `<div class="sb-gate-more">and ${extra} more</div>`;
         }
 
         const primaryAction = isElig
@@ -369,6 +376,8 @@
         alert((res && res.message) || 'You have already applied to this position.');
       }
     }
+
+    let savedModalScrollY = 0;
 
     function openRoleModal(oppId) {
       if (!window.SkillBridgeStore) return;
@@ -447,7 +456,9 @@
         </div>
       `;
 
-      document.getElementById('role-modal-skills').innerHTML = rowsHtml;
+      const skillListEl = document.getElementById('role-modal-skills');
+      skillListEl.innerHTML = rowsHtml;
+      skillListEl.scrollTop = 0;
       document.getElementById('role-modal-verdict-note').textContent = isEligible
         ? `Deadline: ${opp.deadline || 'Open'} \u2022 All skill vector thresholds satisfied.`
         : `Deadline: ${opp.deadline || 'Open'} \u2022 Bridge highlighted skill inefficiencies to qualify.`;
@@ -463,12 +474,24 @@
         applyBtn.onclick = null;
       }
 
+      if (!document.documentElement.classList.contains('sb-modal-open')) {
+        savedModalScrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.classList.add('sb-modal-open');
+        document.body.classList.add('sb-modal-open');
+        document.body.style.top = `-${savedModalScrollY}px`;
+      }
       document.getElementById('role-gate-modal').classList.remove('hidden');
     }
 
     function closeRoleModal() {
       const modal = document.getElementById('role-gate-modal');
       if (modal) modal.classList.add('hidden');
+      if (document.documentElement.classList.contains('sb-modal-open')) {
+        document.documentElement.classList.remove('sb-modal-open');
+        document.body.classList.remove('sb-modal-open');
+        document.body.style.top = '';
+        window.scrollTo(0, savedModalScrollY);
+      }
     }
 
     document.addEventListener('keydown', (e) => {

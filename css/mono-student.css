@@ -433,6 +433,8 @@ body.sb-mono-dash #sb-global-header .sb-logout-btn:hover {
 
 .sb-greeting-side-right {
   border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-right: none;
+  border-bottom: none;
 }
 
 .sb-greeting-side-stack {
@@ -965,6 +967,19 @@ body.sb-mono-dash #sb-global-header .sb-logout-btn:hover {
   gap: 0.7rem;
 }
 
+.sb-gate-more {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  padding-top: 0.25rem;
+}
+
+[data-theme="light"] .sb-gate-more {
+  color: rgba(0, 0, 0, 0.45);
+}
+
 .sb-gate-row {
   display: flex;
   align-items: baseline;
@@ -1173,9 +1188,32 @@ body.sb-mono-dash .sb-mono-modal .sb-modal-content * {
   border-radius: 0 !important;
 }
 
+body.sb-mono-dash .sb-mono-modal {
+  overscroll-behavior: contain;
+}
+
+html.sb-modal-open {
+  overflow: hidden !important;
+  height: 100% !important;
+  overscroll-behavior: none !important;
+}
+
+body.sb-mono-dash.sb-modal-open {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
 body.sb-mono-dash .sb-mono-modal .sb-modal-content {
   width: min(92vw, 960px) !important;
   max-width: 960px !important;
+  max-height: calc(100vh - 2.5rem) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
   background: #0a0a0c !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   box-shadow: 0 32px 84px -16px rgba(0, 0, 0, 0.92) !important;
@@ -1253,8 +1291,37 @@ body.sb-mono-dash .sb-mono-modal .sb-modal-content {
   border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
+.sb-mono-modal .sb-modal-skill-list {
+  max-height: min(36vh, 240px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.45rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+.sb-mono-modal .sb-modal-skill-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sb-mono-modal .sb-modal-skill-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sb-mono-modal .sb-modal-skill-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+}
+
 [data-theme="light"] .sb-modal-skill-list {
   border-top-color: rgba(0, 0, 0, 0.16);
+}
+
+[data-theme="light"] .sb-mono-modal .sb-modal-skill-list {
+  scrollbar-color: rgba(0, 0, 0, 0.25) transparent;
+}
+
+[data-theme="light"] .sb-mono-modal .sb-modal-skill-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
 }
 
 .sb-modal-skill-row {

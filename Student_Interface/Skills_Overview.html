@@ -454,6 +454,8 @@
       return undefined;
     }
 
+    let savedModalScrollY = 0;
+
     function openRoleGateModal(gateId) {
       const gate = ROLE_GATES.find(g => g.id === gateId);
       const student = window.SkillBridgeStore ? window.SkillBridgeStore.getCurrentStudent() : null;
@@ -529,17 +531,31 @@
         </div>
       `;
 
-      document.getElementById('role-modal-skills').innerHTML = rowsHtml;
+      const skillListEl = document.getElementById('role-modal-skills');
+      skillListEl.innerHTML = rowsHtml;
+      skillListEl.scrollTop = 0;
       document.getElementById('role-modal-verdict-note').textContent = isEligible
         ? 'All skill vector thresholds met. You qualify directly for this corporate role.'
         : 'Remediate highlighted skill inefficiencies via adaptive assessments to unlock this role.';
 
+      if (!document.documentElement.classList.contains('sb-modal-open')) {
+        savedModalScrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.classList.add('sb-modal-open');
+        document.body.classList.add('sb-modal-open');
+        document.body.style.top = `-${savedModalScrollY}px`;
+      }
       document.getElementById('role-gate-modal').classList.remove('hidden');
     }
 
     function closeRoleGateModal() {
       const modal = document.getElementById('role-gate-modal');
       if (modal) modal.classList.add('hidden');
+      if (document.documentElement.classList.contains('sb-modal-open')) {
+        document.documentElement.classList.remove('sb-modal-open');
+        document.body.classList.remove('sb-modal-open');
+        document.body.style.top = '';
+        window.scrollTo(0, savedModalScrollY);
+      }
     }
 
     document.addEventListener('keydown', (e) => {
