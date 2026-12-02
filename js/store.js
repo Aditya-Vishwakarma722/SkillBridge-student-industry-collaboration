@@ -240,6 +240,13 @@
         requiredSkills: { 'Java': 700, 'SQL': 500, 'Spring Boot': 600, 'Git': 500 }, openings: 5, category: 'internships'
       },
       {
+        id: 'opp_16', companyId: 'comp_abc', companyName: 'ABC Tech', companyLogo: 'layers',
+        title: 'Associate Full-Stack Engineer', type: 'Job', stipend: '8.8 LPA', duration: 'Full-Time',
+        location: 'Hyderabad / Remote', postedDate: 'Just now', deadline: '22 Dec 2026',
+        description: 'Full-stack product engineering across Java services, React frontends, SQL schemas, Python tooling, and Spring Boot APIs.',
+        requiredSkills: { 'Java': 750, 'SQL': 650, 'Git': 700, 'React': 600, 'Python': 550, 'Spring Boot': 400 }, openings: 4, category: 'jobs'
+      },
+      {
         id: 'opp_2', companyId: 'comp_cyber', companyName: 'CyberDynamics Systems', companyLogo: 'security',
         title: 'Full Stack Engineer', type: 'Job', stipend: '8.5 LPA', duration: 'Full-Time',
         location: 'Hyderabad / Hybrid', postedDate: '1 week ago', deadline: '20 Nov 2026',

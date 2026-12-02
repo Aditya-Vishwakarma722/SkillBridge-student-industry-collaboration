@@ -1433,6 +1433,117 @@ body.sb-mono-dash .sb-mono-modal .sb-modal-content {
 }
 
 /* ======================================================================
+   MY APPLICATIONS (Blank Open Empty State + Flat Long Horizontal Boxes)
+   ====================================================================== */
+.sb-empty-open {
+  padding: 5.5rem 1rem;
+  text-align: center;
+}
+
+.sb-empty-open-title {
+  font-family: 'Outfit', 'Space Grotesk', sans-serif;
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+[data-theme="light"] .sb-empty-open-title {
+  color: rgba(0, 0, 0, 0.42);
+}
+
+.sb-app-flat-box {
+  position: relative;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background-color: rgba(8, 8, 10, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 1.35rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .sb-app-flat-box {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.sb-app-flat-box::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: #ffffff;
+  transform: scaleY(0);
+  transition: transform 0.35s var(--sb-ease-fluent);
+}
+
+.sb-app-flat-box:hover::before {
+  transform: scaleY(1);
+}
+
+.sb-app-flat-box:hover {
+  background-color: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+[data-theme="light"] .sb-app-flat-box {
+  border-color: rgba(0, 0, 0, 0.18);
+  background-color: rgba(246, 248, 251, 0.84);
+}
+
+[data-theme="light"] .sb-app-flat-box::before {
+  background-color: #000000;
+}
+
+[data-theme="light"] .sb-app-flat-box:hover {
+  background-color: rgba(255, 255, 255, 0.78);
+  border-color: rgba(0, 0, 0, 0.36);
+}
+
+.sb-app-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .sb-app-title {
+  color: #000000 !important;
+}
+
+.sb-app-meta {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 0.35rem;
+}
+
+[data-theme="light"] .sb-app-meta {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.sb-app-score-val {
+  font-family: 'Outfit', monospace;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+[data-theme="light"] .sb-app-score-val {
+  color: #000000;
+}
+
+/* ======================================================================
    MINIMAL SHARP-EDGED MONOCHROME THEME SWITCH & FLOATING PROFILE BUTTONS
    ====================================================================== */
 body.sb-mono-dash #sb-theme-widget-wrap {
