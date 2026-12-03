@@ -17,6 +17,8 @@
     rel="stylesheet">
   <link rel="stylesheet" href="../css/design-system.css">
   <link rel="stylesheet" href="../css/mono-student.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/hint/show-hint.min.css">
   <script src="../js/theme.js"></script>
 </head>
 
@@ -421,13 +423,17 @@
               </div>
             </div>
 
-            <div class="relative flex-1 flex flex-col min-h-[430px]">
+            <div class="sb-ide-wrap">
               <textarea id="code-editor" spellcheck="false" class="w-full flex-1 bg-transparent font-mono text-xs leading-6 p-4 border-0 focus:ring-0 resize-none outline-none overflow-y-auto" placeholder="// Write your solution here..."></textarea>
             </div>
 
-            <div class="sb-code-topbar px-4 py-2 flex items-center justify-between text-[11px] font-mono opacity-60">
-              <span id="editor-char-count">0 lines</span>
-              <span>3 Example + 3 Hidden Test Cases</span>
+            <div class="sb-code-topbar px-4 py-2 flex items-center justify-between text-[11px] font-mono opacity-65 flex-wrap gap-2">
+              <div class="flex items-center gap-3">
+                <span id="editor-char-count">0 lines</span>
+                <span class="opacity-45">&bull;</span>
+                <span id="editor-cursor-pos">Ln 1, Col 1</span>
+              </div>
+              <span class="opacity-70">Auto-Close Brackets &bull; Ctrl+Space Hints &bull; Ctrl+/ Comment</span>
             </div>
           </div>
         </div>
@@ -626,6 +632,16 @@
   <script src="coding_problems.js"></script>
   <script src="sandbox_runner.js"></script>
   <script src="assessment_engine.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/mode/clike/clike.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/mode/python/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/edit/closebrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/edit/matchbrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/selection/active-line.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/comment/comment.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/hint/show-hint.min.js"></script>
+  <script src="code_ide.js"></script>
   <script src="app.js"></script>
 </body>
 

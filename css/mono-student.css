@@ -2840,3 +2840,157 @@ body.sb-mono-dash .sb-flat-filter-strip .cat-pill.bg-indigo-600 {
   border-color: rgba(225, 29, 72, 0.65);
   background: rgba(225, 29, 72, 0.06);
 }
+
+/* ==========================================================================
+   SkillBridge Integrated Code IDE (CodeMirror 5 Dark & Light Theme)
+   ========================================================================== */
+.sb-ide-wrap {
+  position: relative;
+  flex: 1 1 0%;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sb-ide-wrap .CodeMirror {
+  flex: 1 1 0%;
+  height: 100%;
+  min-height: 440px;
+  font-family: 'JetBrains Mono', 'Space Mono', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  background: #0a0a0d;
+  color: #e4e4e7;
+}
+
+.sb-ide-wrap .CodeMirror-gutters {
+  background: #08080b;
+  border-right: 1px solid rgba(255, 255, 255, 0.10);
+  padding-right: 6px;
+}
+
+.sb-ide-wrap .CodeMirror-linenumber {
+  color: rgba(255, 255, 255, 0.34);
+  font-size: 11px;
+  padding: 0 8px 0 10px;
+}
+
+.sb-ide-wrap .CodeMirror-activeline-background {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.sb-ide-wrap .CodeMirror-cursor {
+  border-left: 2px solid #ffffff;
+}
+
+.sb-ide-wrap .CodeMirror-selected {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+.sb-ide-wrap .CodeMirror-matchingbracket {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.18);
+  outline: 1px solid rgba(255, 255, 255, 0.45);
+  font-weight: 700;
+}
+
+/* Dark Syntax Palette */
+.cm-s-skillbridge .cm-keyword { color: #c084fc; font-weight: 600; }
+.cm-s-skillbridge .cm-def { color: #60a5fa; }
+.cm-s-skillbridge .cm-variable { color: #e4e4e7; }
+.cm-s-skillbridge .cm-variable-2 { color: #93c5fd; }
+.cm-s-skillbridge .cm-variable-3, .cm-s-skillbridge .cm-type { color: #34d399; }
+.cm-s-skillbridge .cm-property { color: #a5f3fc; }
+.cm-s-skillbridge .cm-string, .cm-s-skillbridge .cm-string-2 { color: #fde047; }
+.cm-s-skillbridge .cm-number { color: #fb923c; }
+.cm-s-skillbridge .cm-comment { color: rgba(255, 255, 255, 0.38); font-style: italic; }
+.cm-s-skillbridge .cm-operator { color: #a1a1aa; }
+.cm-s-skillbridge .cm-meta { color: #38bdf8; }
+.cm-s-skillbridge .cm-builtin { color: #38bdf8; }
+.cm-s-skillbridge .cm-atom { color: #fb923c; }
+
+/* Light Mode IDE Overrides */
+[data-theme="light"] .sb-ide-wrap .CodeMirror {
+  background: #fafafa;
+  color: #18181b;
+}
+
+[data-theme="light"] .sb-ide-wrap .CodeMirror-gutters {
+  background: #f4f4f5;
+  border-right-color: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] .sb-ide-wrap .CodeMirror-linenumber {
+  color: rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="light"] .sb-ide-wrap .CodeMirror-activeline-background {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .sb-ide-wrap .CodeMirror-cursor {
+  border-left-color: #000000;
+}
+
+[data-theme="light"] .sb-ide-wrap .CodeMirror-selected {
+  background: rgba(0, 0, 0, 0.12) !important;
+}
+
+[data-theme="light"] .sb-ide-wrap .CodeMirror-matchingbracket {
+  color: #000000 !important;
+  background: rgba(0, 0, 0, 0.10);
+  outline-color: rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] .cm-s-skillbridge .cm-keyword { color: #7e22ce; font-weight: 600; }
+[data-theme="light"] .cm-s-skillbridge .cm-def { color: #1d4ed8; }
+[data-theme="light"] .cm-s-skillbridge .cm-variable { color: #18181b; }
+[data-theme="light"] .cm-s-skillbridge .cm-variable-2 { color: #0369a1; }
+[data-theme="light"] .cm-s-skillbridge .cm-variable-3,
+[data-theme="light"] .cm-s-skillbridge .cm-type { color: #047857; }
+[data-theme="light"] .cm-s-skillbridge .cm-property { color: #0f766e; }
+[data-theme="light"] .cm-s-skillbridge .cm-string,
+[data-theme="light"] .cm-s-skillbridge .cm-string-2 { color: #b45309; }
+[data-theme="light"] .cm-s-skillbridge .cm-number { color: #c2410c; }
+[data-theme="light"] .cm-s-skillbridge .cm-comment { color: rgba(0, 0, 0, 0.42); }
+[data-theme="light"] .cm-s-skillbridge .cm-meta,
+[data-theme="light"] .cm-s-skillbridge .cm-builtin { color: #0284c7; }
+
+/* Autocomplete Dropdown Styling */
+ul.CodeMirror-hints {
+  background: #0d0d12 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 0 !important;
+  padding: 4px 0 !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75) !important;
+  z-index: 80 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+}
+
+li.CodeMirror-hint {
+  color: rgba(255, 255, 255, 0.78) !important;
+  padding: 5px 12px !important;
+  border-radius: 0 !important;
+}
+
+li.CodeMirror-hint-active {
+  background: #ffffff !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="light"] ul.CodeMirror-hints {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="light"] li.CodeMirror-hint {
+  color: rgba(0, 0, 0, 0.78) !important;
+}
+
+[data-theme="light"] li.CodeMirror-hint-active {
+  background: #000000 !important;
+  color: #ffffff !important;
+}

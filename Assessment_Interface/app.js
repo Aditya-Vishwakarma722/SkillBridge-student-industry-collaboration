@@ -123,22 +123,26 @@
     renderDomainCards();
     renderBanStatusBanner();
 
-    const editorEl = document.getElementById('code-editor');
-    if (editorEl) {
-      editorEl.addEventListener('input', () => {
-        saveCurrentEditorCode();
-        updateEditorLineCount();
-      });
-      editorEl.addEventListener('keydown', function (e) {
-        if (e.key === 'Tab') {
-          e.preventDefault();
-          const start = this.selectionStart;
-          const end = this.selectionEnd;
-          this.value = this.value.substring(0, start) + '    ' + this.value.substring(end);
-          this.selectionStart = this.selectionEnd = start + 4;
+    if (window.SkillBridgeIDE) {
+      window.SkillBridgeIDE.init('code-editor', {
+        language: currentLanguage,
+        onChange: () => {
           saveCurrentEditorCode();
+          updateEditorLineCount();
+        },
+        onCursor: (ln, col) => {
+          const curEl = document.getElementById('editor-cursor-pos');
+          if (curEl) curEl.textContent = `Ln ${ln}, Col ${col}`;
         }
       });
+    } else {
+      const editorEl = document.getElementById('code-editor');
+      if (editorEl) {
+        editorEl.addEventListener('input', () => {
+          saveCurrentEditorCode();
+          updateEditorLineCount();
+        });
+      }
     }
 
     window.addEventListener('skillbridge-state-change', renderBanStatusBanner);
@@ -735,11 +739,16 @@
 
     const langSelect = document.getElementById('code-lang-selector');
     if (langSelect) langSelect.value = currentLanguage;
-    const editorEl = document.getElementById('code-editor');
-    if (editorEl) {
-      editorEl.value = (userCodingCode[currentProblemIndex] && userCodingCode[currentProblemIndex][currentLanguage]) || '';
-      updateEditorLineCount();
+    const activeCode = (userCodingCode[currentProblemIndex] && userCodingCode[currentProblemIndex][currentLanguage]) || '';
+    if (window.SkillBridgeIDE) {
+      window.SkillBridgeIDE.setLanguage(currentLanguage);
+      window.SkillBridgeIDE.setValue(activeCode);
+      window.SkillBridgeIDE.refresh();
+    } else {
+      const editorEl = document.getElementById('code-editor');
+      if (editorEl) editorEl.value = activeCode;
     }
+    updateEditorLineCount();
 
     const prevProbBtn = document.getElementById('btn-prev-prob');
     const prevLbl = document.getElementById('btn-prev-prob-label');
@@ -774,17 +783,17 @@
   };
 
   function saveCurrentEditorCode() {
-    const editor = document.getElementById('code-editor');
-    if (!editor || currentProblemIndex < 0) return;
+    if (currentProblemIndex < 0) return;
+    const val = window.SkillBridgeIDE ? window.SkillBridgeIDE.getValue() : ((document.getElementById('code-editor') || {}).value || '');
     if (!userCodingCode[currentProblemIndex]) userCodingCode[currentProblemIndex] = {};
-    userCodingCode[currentProblemIndex][currentLanguage] = editor.value;
+    userCodingCode[currentProblemIndex][currentLanguage] = val;
   }
 
   function updateEditorLineCount() {
-    const editor = document.getElementById('code-editor');
     const counter = document.getElementById('editor-char-count');
-    if (!editor || !counter) return;
-    const lines = editor.value ? editor.value.split('\n').length : 0;
+    if (!counter) return;
+    const val = window.SkillBridgeIDE ? window.SkillBridgeIDE.getValue() : ((document.getElementById('code-editor') || {}).value || '');
+    const lines = val ? val.split('\n').length : 0;
     counter.textContent = `${lines} lines`;
   }
 
@@ -792,35 +801,44 @@
     saveCurrentEditorCode();
     const sel = document.getElementById('code-lang-selector');
     currentLanguage = sel ? sel.value : 'javascript';
-    const editor = document.getElementById('code-editor');
-    if (editor && userCodingCode[currentProblemIndex]) {
-      editor.value = userCodingCode[currentProblemIndex][currentLanguage] || '';
-      updateEditorLineCount();
+    const nextCode = (userCodingCode[currentProblemIndex] && userCodingCode[currentProblemIndex][currentLanguage]) || '';
+    if (window.SkillBridgeIDE) {
+      window.SkillBridgeIDE.setLanguage(currentLanguage);
+      window.SkillBridgeIDE.setValue(nextCode);
+    } else {
+      const editor = document.getElementById('code-editor');
+      if (editor) editor.value = nextCode;
     }
+    updateEditorLineCount();
   };
 
   window.loadSampleSolution = function () {
     const prob = codingProblems[currentProblemIndex];
     if (!prob || !prob.solutionCode) return;
     const sol = prob.solutionCode[currentLanguage] || '';
-    const editor = document.getElementById('code-editor');
-    if (editor && sol) {
-      editor.value = sol;
-      saveCurrentEditorCode();
-      updateEditorLineCount();
+    if (!sol) return;
+    if (window.SkillBridgeIDE) {
+      window.SkillBridgeIDE.setValue(sol);
+    } else {
+      const editor = document.getElementById('code-editor');
+      if (editor) editor.value = sol;
     }
+    saveCurrentEditorCode();
+    updateEditorLineCount();
   };
 
   window.resetCurrentCode = function () {
     const prob = codingProblems[currentProblemIndex];
     if (!prob || !prob.starterCode) return;
     const starter = prob.starterCode[currentLanguage] || '';
-    const editor = document.getElementById('code-editor');
-    if (editor) {
-      editor.value = starter;
-      saveCurrentEditorCode();
-      updateEditorLineCount();
+    if (window.SkillBridgeIDE) {
+      window.SkillBridgeIDE.setValue(starter);
+    } else {
+      const editor = document.getElementById('code-editor');
+      if (editor) editor.value = starter;
     }
+    saveCurrentEditorCode();
+    updateEditorLineCount();
   };
 
   window.prevProblemNav = function () {
