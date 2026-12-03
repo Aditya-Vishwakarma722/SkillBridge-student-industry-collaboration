@@ -1,6 +1,8 @@
 /**
- * ReactBits Squares Background (Optimized Batched Canvas + Modal Scroll Lock)
- * Uses a single batched path per frame and pauses automatically when occluded.
+ * ReactBits Squares Background (Scroll-Yielding Batched Canvas + Modal Lock)
+ * - Throttled to ~28 FPS cleanly without full-viewport radial gradient fillRect per frame
+ * - Automatically pauses during active scroll/wheel gestures so scrolling stays locked at native 60/120 FPS
+ * - Pauses when tab is hidden or any modal is open
  */
 (function initReactBitsSquares() {
   const canvas = document.getElementById('rb-squares-bg');
@@ -9,40 +11,38 @@
   );
 
   if (canvas) {
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (ctx) {
       const squareSize = 52;
-      const speed = 0.25;
+      const speed = 0.4;
+      const frameIntervalMs = 34; // ~30fps smooth ambient drift without starving scroll compositor
       let offsetX = 0;
       let offsetY = 0;
       let viewW = window.innerWidth;
       let viewH = window.innerHeight;
       let lightTheme = document.documentElement.getAttribute('data-theme') === 'light';
-      let cachedGradient = null;
+      let strokeColor = lightTheme ? 'rgba(0, 0, 0, 0.055)' : 'rgba(255, 255, 255, 0.055)';
       let pointerX = -9999;
       let pointerY = -9999;
       let pointerActive = false;
       let rafId = null;
+      let lastDrawTs = 0;
+      let isScrolling = false;
+      let scrollResumeTimer = null;
 
-      function rebuildGradient() {
+      function updateThemeColors() {
         lightTheme = document.documentElement.getAttribute('data-theme') === 'light';
-        const grad = ctx.createRadialGradient(
-          viewW / 2, viewH / 2, 0,
-          viewW / 2, viewH / 2, Math.hypot(viewW, viewH) / 2
-        );
-        grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
-        grad.addColorStop(1, lightTheme ? 'rgba(220, 226, 234, 0.72)' : 'rgba(0, 0, 0, 0.78)');
-        cachedGradient = grad;
+        strokeColor = lightTheme ? 'rgba(0, 0, 0, 0.055)' : 'rgba(255, 255, 255, 0.055)';
       }
 
       function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         viewW = window.innerWidth;
         viewH = window.innerHeight;
-        canvas.width = Math.round(viewW * dpr);
-        canvas.height = Math.round(viewH * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        rebuildGradient();
+        // 1x CSS pixel grid keeps 1px crisp strokes with 55%+ less GPU texture bandwidth
+        canvas.width = viewW;
+        canvas.height = viewH;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        updateThemeColors();
         drawGrid();
       }
 
@@ -52,14 +52,13 @@
         const shiftX = ((offsetX % squareSize) + squareSize) % squareSize;
         const shiftY = ((offsetY % squareSize) + squareSize) % squareSize;
 
-        if (pointerActive && !document.body.classList.contains('sb-modal-open')) {
+        if (pointerActive && !isScrolling && !document.body.classList.contains('sb-modal-open')) {
           const hx = Math.floor((pointerX + shiftX) / squareSize) * squareSize - shiftX;
           const hy = Math.floor((pointerY + shiftY) / squareSize) * squareSize - shiftY;
           ctx.fillStyle = lightTheme ? 'rgba(0, 0, 0, 0.045)' : 'rgba(255, 255, 255, 0.05)';
           ctx.fillRect(hx, hy, squareSize, squareSize);
         }
 
-        // Single batched stroke for all vertical and horizontal grid lines
         ctx.beginPath();
         for (let x = -shiftX; x < viewW + squareSize; x += squareSize) {
           const px = Math.floor(x) + 0.5;
@@ -72,32 +71,30 @@
           ctx.lineTo(viewW, py);
         }
         ctx.lineWidth = 1;
-        ctx.strokeStyle = lightTheme ? 'rgba(0, 0, 0, 0.055)' : 'rgba(255, 255, 255, 0.055)';
+        ctx.strokeStyle = strokeColor;
         ctx.stroke();
-
-        if (cachedGradient) {
-          ctx.fillStyle = cachedGradient;
-          ctx.fillRect(0, 0, viewW, viewH);
-        }
       }
 
-      function tick() {
+      function tick(now) {
         rafId = null;
-        if (document.hidden || document.body.classList.contains('sb-modal-open')) {
+        if (document.hidden || isScrolling || document.body.classList.contains('sb-modal-open')) {
           return;
         }
-        if (!prefersReducedMotion) {
-          offsetX = (offsetX + speed) % squareSize;
-          offsetY = (offsetY + speed) % squareSize;
+        if (now - lastDrawTs >= frameIntervalMs) {
+          lastDrawTs = now;
+          if (!prefersReducedMotion) {
+            offsetX = (offsetX + speed) % squareSize;
+            offsetY = (offsetY + speed) % squareSize;
+          }
+          drawGrid();
         }
-        drawGrid();
         if (!prefersReducedMotion) {
           rafId = requestAnimationFrame(tick);
         }
       }
 
       function startLoop() {
-        if (rafId !== null) return;
+        if (rafId !== null || document.hidden || isScrolling) return;
         if (prefersReducedMotion) {
           drawGrid();
           return;
@@ -105,6 +102,17 @@
         rafId = requestAnimationFrame(tick);
       }
 
+      function pauseDuringScroll() {
+        isScrolling = true;
+        if (scrollResumeTimer) clearTimeout(scrollResumeTimer);
+        scrollResumeTimer = setTimeout(() => {
+          isScrolling = false;
+          startLoop();
+        }, 120);
+      }
+
+      window.addEventListener('scroll', pauseDuringScroll, { passive: true });
+      window.addEventListener('wheel', pauseDuringScroll, { passive: true });
       window.addEventListener('resize', resizeCanvas, { passive: true });
       window.addEventListener('mousemove', (e) => {
         pointerX = e.clientX;
@@ -113,7 +121,7 @@
       }, { passive: true });
       window.addEventListener('mouseleave', () => { pointerActive = false; }, { passive: true });
       window.addEventListener('skillbridge-theme-change', () => {
-        rebuildGradient();
+        updateThemeColors();
         drawGrid();
       });
       document.addEventListener('visibilitychange', () => {
@@ -126,7 +134,6 @@
     }
   }
 
-  // Universal background scroll lock whenever any .sb-modal-backdrop is visible
   function syncModalBodyScrollLock() {
     const anyOpen = Array.from(document.querySelectorAll('.sb-modal-backdrop'))
       .some(el => !el.classList.contains('hidden'));

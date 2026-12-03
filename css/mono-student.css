@@ -2543,10 +2543,8 @@ body.sb-mono-dash .sb-flat-filter-strip .cat-pill.bg-indigo-600 {
    ========================================================================== */
 
 .sb-exam-topbar {
-  background: rgba(6, 6, 8, 0.94);
+  background: rgba(6, 6, 8, 0.97);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 [data-theme="light"] .sb-exam-topbar {

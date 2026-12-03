@@ -377,18 +377,17 @@
           return;
         }
 
-        // Instant active tab visual response
-        header.querySelectorAll('nav a').forEach(other => {
-          other.classList.remove('active', 'bg-indigo-500/15', 'border-indigo-500/40', 'font-semibold', 'text-indigo-200');
-          other.classList.add('text-slate-400', 'border-transparent', 'font-medium');
-        });
-        link.classList.add('active', 'bg-indigo-500/15', 'border-indigo-500/40', 'font-semibold', 'text-indigo-200');
-        link.classList.remove('text-slate-400', 'border-transparent');
-
-        // Smooth exit transition on main
-        const main = document.querySelector('main');
-        if (main) {
-          main.classList.add('sb-page-exit');
+        // Instant active tab visual response without redundant blur/exit flicker
+        if (isMonoDash) {
+          header.querySelectorAll('nav a').forEach(other => other.classList.remove('active'));
+          link.classList.add('active');
+        } else {
+          header.querySelectorAll('nav a').forEach(other => {
+            other.classList.remove('active', 'bg-indigo-500/15', 'border-indigo-500/40', 'font-semibold', 'text-indigo-200');
+            other.classList.add('text-slate-400', 'border-transparent', 'font-medium');
+          });
+          link.classList.add('active', 'bg-indigo-500/15', 'border-indigo-500/40', 'font-semibold', 'text-indigo-200');
+          link.classList.remove('text-slate-400', 'border-transparent');
         }
       });
     });

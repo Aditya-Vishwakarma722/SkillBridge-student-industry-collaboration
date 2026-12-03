@@ -523,7 +523,7 @@
               }
             });
             stateToSave.opportunities = currentOpps;
-            if (Array.isArray(stateToSave.students)) {
+            if (Array.isArray(stateToSave.students) && (!parsed._sbSpringMatch600 || !parsed._sbTestJavaBackend700 || !parsed._sbPlatformSchemaV3)) {
               stateToSave.students = stateToSave.students.map(std => {
                 if (std.skills) {
                   for (const k in std.skills) {
@@ -554,9 +554,13 @@
                 }
                 return std;
               });
+              stateToSave._sbSpringMatch600 = true;
+              stateToSave._sbTestJavaBackend700 = true;
+              stateToSave._sbPlatformSchemaV3 = true;
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave)); } catch(e) {}
+            } else {
+              stateToSave = null; // Already migrated — skip redundant synchronous localStorage write!
             }
-            stateToSave._sbSpringMatch600 = true;
-            stateToSave._sbTestJavaBackend700 = true;
           }
         }
       } catch (e) {
