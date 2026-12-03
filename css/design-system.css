@@ -492,14 +492,17 @@ input[type="checkbox"] {
 .sb-modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(3, 6, 14, 0.8) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  background-color: rgba(3, 6, 14, 0.85) !important;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 100;
   padding: 1rem;
+}
+
+.hidden,
+.sb-modal-backdrop.hidden {
+  display: none !important;
 }
 
 .sb-modal-content {

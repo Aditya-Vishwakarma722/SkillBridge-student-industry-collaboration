@@ -309,7 +309,18 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const ext = path.extname(resolved).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+    const etag = `"${stat.size}-${Math.trunc(stat.mtimeMs)}"`;
+    const cacheHeader = ext === '.html' ? 'public, max-age=5, must-revalidate' : 'public, max-age=15, must-revalidate';
+    if (req.headers['if-none-match'] === etag) {
+      res.writeHead(304, { 'Cache-Control': cacheHeader, 'ETag': etag });
+      res.end();
+      return;
+    }
+    res.writeHead(200, {
+      'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+      'Cache-Control': cacheHeader,
+      'ETag': etag
+    });
     fs.createReadStream(resolved).pipe(res);
   });
 });

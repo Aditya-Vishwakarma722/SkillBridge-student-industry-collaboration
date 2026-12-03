@@ -366,6 +366,23 @@
       if (link._hasTransitionHandler) return;
       link._hasTransitionHandler = true;
 
+      // Prefetch target HTML on hover/pointerenter for instant navigation
+      link.addEventListener('pointerenter', () => {
+        const targetHref = link.getAttribute('href');
+        if (!targetHref || targetHref === '#' || targetHref.startsWith('javascript:') || checkIsCurrent(targetHref, currentPath)) return;
+        if (!window._sbPrefetchedUrls) window._sbPrefetchedUrls = new Set();
+        const absUrl = new URL(targetHref, window.location.href).href;
+        if (window._sbPrefetchedUrls.has(absUrl)) return;
+        window._sbPrefetchedUrls.add(absUrl);
+        if (window.location.protocol.startsWith('http')) {
+          const pf = document.createElement('link');
+          pf.rel = 'prefetch';
+          pf.as = 'document';
+          pf.href = absUrl;
+          document.head.appendChild(pf);
+        }
+      }, { passive: true });
+
       link.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === '_blank') return;
         const targetHref = link.getAttribute('href');

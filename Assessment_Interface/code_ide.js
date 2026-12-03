@@ -59,6 +59,57 @@
   let onChangeHandler = null;
   let onCursorHandler = null;
   let isSyncingProgrammatic = false;
+  let cmLoadPromise = null;
+  let pendingTextareaId = null;
+
+  const CM_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/';
+  const CM_SCRIPTS = [
+    CM_BASE + 'codemirror.min.js',
+    CM_BASE + 'mode/clike/clike.min.js',
+    CM_BASE + 'mode/javascript/javascript.min.js',
+    CM_BASE + 'mode/python/python.min.js',
+    CM_BASE + 'addon/edit/closebrackets.min.js',
+    CM_BASE + 'addon/edit/matchbrackets.min.js',
+    CM_BASE + 'addon/selection/active-line.min.js',
+    CM_BASE + 'addon/comment/comment.min.js',
+    CM_BASE + 'addon/hint/show-hint.min.js'
+  ];
+
+  function loadScriptSeq(urls) {
+    return urls.reduce((p, src) => p.then(() => new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = false;
+      s.onload = () => resolve();
+      s.onerror = () => resolve();
+      document.head.appendChild(s);
+    })), Promise.resolve());
+  }
+
+  function ensureCodeMirrorLoaded() {
+    if (global.CodeMirror) return Promise.resolve(true);
+    if (cmLoadPromise) return cmLoadPromise;
+    cmLoadPromise = loadScriptSeq(CM_SCRIPTS).then(() => {
+      if (global.CodeMirror && pendingTextareaId && !cmInstance) {
+        const ta = document.getElementById(pendingTextareaId);
+        if (ta) upgradeTextareaToCodeMirror(ta);
+      }
+      return Boolean(global.CodeMirror);
+    });
+    return cmLoadPromise;
+  }
+
+  if (typeof window !== 'undefined') {
+    const startWarm = () => {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(() => ensureCodeMirrorLoaded(), { timeout: 1500 });
+      } else {
+        setTimeout(() => ensureCodeMirrorLoaded(), 400);
+      }
+    };
+    if (document.readyState === 'complete') startWarm();
+    else window.addEventListener('load', startWarm, { once: true });
+  }
   let fallbackWired = false;
 
   const PAIR_MAP = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'" };
@@ -205,16 +256,22 @@
     onChangeHandler = opts.onChange || null;
     onCursorHandler = opts.onCursor || null;
     activeLang = opts.language || 'javascript';
+    pendingTextareaId = textareaId;
 
     const textarea = document.getElementById(textareaId);
     if (!textarea) return;
 
     if (!global.CodeMirror) {
       initFallbackIde(textarea);
+      ensureCodeMirrorLoaded();
       return;
     }
 
-    if (cmInstance) return;
+    upgradeTextareaToCodeMirror(textarea);
+  }
+
+  function upgradeTextareaToCodeMirror(textarea) {
+    if (!global.CodeMirror || cmInstance) return;
 
     cmInstance = global.CodeMirror.fromTextArea(textarea, {
       mode: MODE_MAP[activeLang] || 'javascript',
