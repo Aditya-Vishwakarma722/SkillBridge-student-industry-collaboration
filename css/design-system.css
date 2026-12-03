@@ -500,7 +500,6 @@ input[type="checkbox"] {
   padding: 1rem;
 }
 
-.hidden,
 .sb-modal-backdrop.hidden {
   display: none !important;
 }
