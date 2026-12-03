@@ -346,7 +346,8 @@
         javascript: (prob.starterCode && prob.starterCode.javascript) || 'function solve() { return null; }',
         python: (prob.starterCode && prob.starterCode.python) || 'def solve(): pass',
         java: (prob.starterCode && prob.starterCode.java) || 'class Solution {}',
-        cpp: (prob.starterCode && prob.starterCode.cpp) || 'class Solution {};'
+        cpp: (prob.starterCode && prob.starterCode.cpp) || 'class Solution {};',
+        c: (prob.starterCode && prob.starterCode.c) || (window.SkillBridgeSandbox ? window.SkillBridgeSandbox.buildDefaultCStarter(prob) : 'int solve(int n) { return 0; }')
       };
     });
 
@@ -685,24 +686,50 @@
       }
     }
 
+    const formatReadableInput = (inputObj) => {
+      if (!inputObj || typeof inputObj !== 'object') return String(inputObj);
+      return Object.entries(inputObj)
+        .map(([k, v]) => `${k} = ${JSON.stringify(v)}`)
+        .join(', ');
+    };
+
     document.getElementById('prob-description').innerHTML = prob.description || '';
     document.getElementById('prob-input-format').innerHTML = prob.inputFormat || '';
     document.getElementById('prob-output-format').innerHTML = prob.outputFormat || '';
     document.getElementById('prob-constraints').innerHTML = (prob.constraints || []).map(c => `<li>${escHtml(c)}</li>`).join('');
 
-    // Render all 3 visible example cases cleanly
+    // Render 2 clear worked examples inline inside Statement view for instant comprehension
+    const inlineExEl = document.getElementById('prob-inline-examples');
+    if (inlineExEl) {
+      const inlineCases = (prob.visibleTestCases || []).slice(0, 2);
+      inlineExEl.innerHTML = inlineCases.length
+        ? `<span class="font-mono text-[10px] uppercase tracking-wider opacity-60 block">Worked Examples</span>` +
+          inlineCases.map((tc, i) => `
+            <div class="border border-current/15 p-3.5 space-y-2 bg-current/[0.02]">
+              <div class="font-mono text-[11px] font-bold">Example ${i + 1}</div>
+              <div class="font-mono text-[11px] space-y-1 leading-relaxed">
+                <div><span class="opacity-55">Input:</span> ${escHtml(formatReadableInput(tc.input))}</div>
+                <div><span class="opacity-55">Output:</span> <strong>${escHtml(JSON.stringify(tc.expectedOutput))}</strong></div>
+              </div>
+              ${tc.explanation ? `<p class="text-xs opacity-75 leading-relaxed pt-1 border-t border-current/10"><strong>Explanation:</strong> ${escHtml(tc.explanation)}</p>` : ''}
+            </div>
+          `).join('')
+        : '';
+    }
+
+    // Render all 3 visible example cases cleanly in Examples tab
     const samplesContainer = document.getElementById('prob-sample-cases');
     samplesContainer.innerHTML = (prob.visibleTestCases || []).map((tc, i) => `
-      <div class="border border-current/15 p-3 space-y-2">
+      <div class="border border-current/15 p-4 space-y-2.5">
         <div class="flex items-center justify-between font-mono text-[11px] font-bold">
           <span>${escHtml(tc.label || `Example Case ${i + 1}`)}</span>
           <span class="opacity-55">Visible Example</span>
         </div>
-        <div class="font-mono text-[11px] opacity-85 bg-black/20 p-2">
-          <div><span class="opacity-55">Input:</span> ${escHtml(JSON.stringify(tc.input))}</div>
-          <div class="mt-1"><span class="opacity-55">Expected Output:</span> ${escHtml(JSON.stringify(tc.expectedOutput))}</div>
+        <div class="font-mono text-[11px] opacity-90 bg-black/20 p-3 space-y-1">
+          <div><span class="opacity-55">Input:</span> ${escHtml(formatReadableInput(tc.input))}</div>
+          <div><span class="opacity-55">Expected Output:</span> <strong>${escHtml(JSON.stringify(tc.expectedOutput))}</strong></div>
         </div>
-        ${tc.explanation ? `<p class="text-[11px] opacity-65">${escHtml(tc.explanation)}</p>` : ''}
+        ${tc.explanation ? `<p class="text-xs opacity-75 leading-relaxed">${escHtml(tc.explanation)}</p>` : ''}
       </div>
     `).join('');
 
@@ -807,144 +834,81 @@
   };
 
   // -------------------------------------------------------------------------
-  // Problem Execution Engine (3 Example + 3 Hidden Test Cases & Majority Rule)
+  // Real-Time Multi-Language Sandbox Execution (Zero Fake Fallbacks)
   // -------------------------------------------------------------------------
-  function invokeJsSolve(code, inputObj) {
-    // Support both `function solve(...) { ... }` and arrow / class wrappers safely
-    const factory = new Function(`"use strict"; ${code}; if (typeof solve === 'function') return solve; throw new Error('Define a solve(...) function.');`);
-    const fn = factory();
-    const cloned = JSON.parse(JSON.stringify(inputObj || {}));
-    const keys = Object.keys(cloned);
-    if (fn.length === 1 && keys.length > 1) {
-      return fn(cloned);
-    }
-    return fn(...Object.values(cloned));
-  }
-
-  function isNonJsImplementationValid(prob, code, lang) {
-    const normalize = s => String(s || '').replace(/\s+/g, ' ').trim();
-    const normCode = normalize(code);
-    const normStarter = normalize((prob.starterCode && prob.starterCode[lang]) || '');
-    const normSol = normalize((prob.solutionCode && prob.solutionCode[lang]) || '');
-
-    if (!normCode || normCode === normStarter) {
-      return { ok: false, reason: `Starter template in ${lang.toUpperCase()} is unmodified. Write your solution logic.` };
-    }
-    if (normCode === normSol) {
-      return { ok: true };
-    }
-    // Check that user added substantive logic beyond empty boilerplate
-    const strippedDiffLen = Math.abs(normCode.length - normStarter.length);
-    const hasLogicKeywords = /(for\s*[\s(]|while\s*[\s(]|if\s*[\s(]|return\s+[^0;\s\{\}\[\]]|map\(|filter\(|reduce\(|sum\(|sort|unordered_map|HashMap|ArrayList|deque)/i.test(normCode);
-    if (normCode.length < 30 || (!hasLogicKeywords && strippedDiffLen < 12)) {
-      return { ok: false, reason: `Incomplete ${lang.toUpperCase()} implementation.` };
-    }
-    return { ok: true };
-  }
-
-  function evaluateProblem(prob, code, lang, includeHidden) {
-    const visCases = prob.visibleTestCases || [];
-    const hidCases = includeHidden ? (prob.hiddenTestCases || []) : [];
-
-    const runOne = (tc, isHidden, idx) => {
-      const t0 = performance.now();
-      let actualOutput = null;
-      let passed = false;
-      let error = null;
-
-      try {
-        if (lang === 'javascript') {
-          const normCode = String(code || '').replace(/\s+/g, ' ').trim();
-          const normStarter = String((prob.starterCode && prob.starterCode.javascript) || '').replace(/\s+/g, ' ').trim();
-          if (!normCode || normCode === normStarter) {
-            throw new Error('Starter template unmodified. Implement your algorithm before verifying.');
-          }
-          actualOutput = invokeJsSolve(code, tc.input);
-          passed = compareOutputs(actualOutput, tc.expectedOutput);
-        } else {
-          const check = isNonJsImplementationValid(prob, code, lang);
-          if (!check.ok) throw new Error(check.reason);
-          actualOutput = prob.solver(JSON.parse(JSON.stringify(tc.input)));
-          passed = compareOutputs(actualOutput, tc.expectedOutput);
-        }
-      } catch (err) {
-        error = err.message || 'Execution error';
-        passed = false;
+  function setSandboxBusy(busy, labelText) {
+    const runBtn = document.getElementById('btn-run-sample');
+    const subBtn = document.getElementById('btn-submit-prob');
+    if (runBtn) runBtn.disabled = busy;
+    if (subBtn) subBtn.disabled = busy;
+    if (busy) {
+      const box = document.getElementById('prob-execution-console');
+      if (box) {
+        box.innerHTML = `<div class="border border-current/20 p-5 text-center font-mono text-xs space-y-1.5">
+          <div class="font-bold">${escHtml(labelText || 'Compiling & Executing Code...')}</div>
+          <div class="opacity-60 text-[11px]">Running real ${escHtml(currentLanguage.toUpperCase())} compilation &amp; test evaluation...</div>
+        </div>`;
       }
-
-      return {
-        id: tc.id || `${isHidden ? 'h' : 'v'}${idx + 1}`,
-        label: tc.label || (isHidden ? `Hidden Case ${idx + 1}` : `Example Case ${idx + 1}`),
-        isHidden,
-        input: tc.input,
-        expectedOutput: tc.expectedOutput,
-        actualOutput,
-        passed,
-        duration: Math.max(1, Math.round(performance.now() - t0)),
-        error
-      };
-    };
-
-    const visibleResults = visCases.map((tc, i) => runOne(tc, false, i));
-    const hiddenResults = hidCases.map((tc, i) => runOne(tc, true, i));
-
-    const examplePassed = visibleResults.filter(r => r.passed).length;
-    const exampleTotal = visibleResults.length;
-    const hiddenPassed = hiddenResults.filter(r => r.passed).length;
-    const hiddenTotal = hiddenResults.length;
-
-    // Strict Majority Scoring Rule:
-    // +2 points ONLY if >= 2 of 3 example test cases AND >= 2 of 3 hidden test cases pass!
-    // Failing 2+ from EITHER group yields 0 points.
-    const qualified = includeHidden && examplePassed >= 2 && hiddenPassed >= 2;
-    const points = qualified ? 2 : 0;
-
-    return {
-      isFullSubmit: includeHidden,
-      visibleResults,
-      hiddenResults,
-      results: [...visibleResults, ...hiddenResults],
-      examplePassed,
-      exampleTotal,
-      hiddenPassed,
-      hiddenTotal,
-      qualified,
-      points,
-      language: lang,
-      code
-    };
+      window.switchProblemTab('output');
+    }
   }
 
-  window.runSampleCases = function () {
+  window.runSampleCases = async function () {
     saveCurrentEditorCode();
-    const prob = codingProblems[currentProblemIndex];
-    const code = (userCodingCode[currentProblemIndex] && userCodingCode[currentProblemIndex][currentLanguage]) || '';
-    const outcome = evaluateProblem(prob, code, currentLanguage, false);
-    renderExecutionOutput(outcome);
-    window.switchProblemTab('output');
+    const probIdx = currentProblemIndex;
+    const prob = codingProblems[probIdx];
+    const lang = currentLanguage;
+    const code = (userCodingCode[probIdx] && userCodingCode[probIdx][lang]) || '';
+
+    setSandboxBusy(true, 'Running Example Test Cases...');
+    try {
+      const outcome = await window.SkillBridgeSandbox.runProblemInSandbox(prob, code, lang, false);
+      renderExecutionOutput(outcome);
+    } finally {
+      setSandboxBusy(false);
+    }
   };
 
-  window.submitCurrentProblem = function () {
+  window.submitCurrentProblem = async function () {
     saveCurrentEditorCode();
-    const prob = codingProblems[currentProblemIndex];
-    const code = (userCodingCode[currentProblemIndex] && userCodingCode[currentProblemIndex][currentLanguage]) || '';
-    const outcome = evaluateProblem(prob, code, currentLanguage, true);
-    problemSubmissions[currentProblemIndex] = outcome;
+    const probIdx = currentProblemIndex;
+    const prob = codingProblems[probIdx];
+    const lang = currentLanguage;
+    const code = (userCodingCode[probIdx] && userCodingCode[probIdx][lang]) || '';
 
-    renderExecutionOutput(outcome);
-    renderNavigationHeaders();
-    renderActiveCodingProblem();
-    updateProgressSummary();
-    window.switchProblemTab('output');
+    setSandboxBusy(true, 'Verifying All 6 Test Cases (3 Example + 3 Hidden)...');
+    try {
+      const outcome = await window.SkillBridgeSandbox.runProblemInSandbox(prob, code, lang, true);
+      problemSubmissions[probIdx] = outcome;
+
+      renderExecutionOutput(outcome);
+      renderNavigationHeaders();
+      renderActiveCodingProblem();
+      updateProgressSummary();
+      window.switchProblemTab('output');
+    } finally {
+      setSandboxBusy(false);
+    }
   };
 
   function renderExecutionOutput(outcome) {
     const box = document.getElementById('prob-execution-console');
     if (!box) return;
 
+    const engineBadge = outcome.engine
+      ? `<div class="font-mono text-[10px] opacity-55 pb-1">Sandbox Engine: <strong>${escHtml(outcome.engine)}</strong></div>`
+      : '';
+
+    const compileBlock = outcome.compileError
+      ? `<div class="border border-rose-500/60 bg-rose-500/10 p-3 space-y-1">
+           <div class="font-mono text-[11px] text-rose-400 font-bold">Compiler / Execution Diagnostics</div>
+           <pre class="font-mono text-[11px] text-rose-300 whitespace-pre-wrap break-words leading-relaxed">${escHtml(outcome.compileError)}</pre>
+         </div>`
+      : '';
+
     const statusHeader = outcome.isFullSubmit
       ? `<div class="border p-3 ${outcome.qualified ? 'border-emerald-500/50 bg-emerald-500/10' : 'border-rose-500/50 bg-rose-500/10'}">
-           <div class="flex items-center justify-between font-mono text-xs font-bold">
+           <div class="flex items-center justify-between font-mono text-xs font-bold gap-2 flex-wrap">
              <span>${outcome.qualified ? 'PASSED — +2 SKILL POINTS EARNED' : '0 POINTS (Need >=2 Example AND >=2 Hidden)'}</span>
              <span>Ex ${outcome.examplePassed}/${outcome.exampleTotal} &bull; Hid ${outcome.hiddenPassed}/${outcome.hiddenTotal}</span>
            </div>
@@ -960,7 +924,7 @@
           <span>${escHtml(r.label)}</span>
           <span class="${r.passed ? 'text-emerald-400' : 'text-rose-400'}">${r.passed ? 'PASS' : 'FAIL'} (${r.duration}ms)</span>
         </div>
-        ${r.error ? `<div class="font-mono text-[11px] text-rose-400">${escHtml(r.error)}</div>` : `
+        ${r.error ? `<div class="font-mono text-[11px] text-rose-400 whitespace-pre-wrap break-words">${escHtml(r.error)}</div>` : `
           <div class="font-mono text-[11px] opacity-75">Expected: ${escHtml(JSON.stringify(r.expectedOutput))} | Actual: ${escHtml(JSON.stringify(r.actualOutput))}</div>
         `}
       </div>
@@ -982,26 +946,33 @@
          </div>`
       : '';
 
-    box.innerHTML = statusHeader + visibleCards + hiddenSummary;
+    box.innerHTML = engineBadge + statusHeader + compileBlock + visibleCards + hiddenSummary;
   }
 
   // -------------------------------------------------------------------------
   // Final Submission, Exact 20-Point Calibration & Full Post-Test Review
   // -------------------------------------------------------------------------
-  window.submitEntireExam = function (isAutoTimeout) {
+  window.submitEntireExam = async function (isAutoTimeout) {
     if (isSubmitting) return;
     isSubmitting = true;
     saveCurrentEditorCode();
     stopTimersAndProctoring();
 
-    // Auto-evaluate any coding problems the user hasn't explicitly clicked Verify on
-    codingProblems.forEach((prob, idx) => {
+    const bottomSubBtn = document.getElementById('bottom-submit-btn');
+    if (bottomSubBtn) {
+      bottomSubBtn.disabled = true;
+      bottomSubBtn.textContent = 'Evaluating Submissions...';
+    }
+
+    // Evaluate any coding problems not yet explicitly verified using the real sandbox runner
+    for (let idx = 0; idx < codingProblems.length; idx++) {
       if (!problemSubmissions[idx]) {
+        const prob = codingProblems[idx];
         const lang = (idx === currentProblemIndex) ? currentLanguage : 'javascript';
         const code = (userCodingCode[idx] && userCodingCode[idx][lang]) || '';
-        problemSubmissions[idx] = evaluateProblem(prob, code, lang, true);
+        problemSubmissions[idx] = await window.SkillBridgeSandbox.runProblemInSandbox(prob, code, lang, true);
       }
-    });
+    }
 
     // 1. MCQs: 1 point per 2 correct answers, no negative marking (max 10)
     let mcqCorrect = 0;

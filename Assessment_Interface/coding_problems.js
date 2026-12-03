@@ -839,12 +839,7 @@ Sum the score contributions and multiply by 2.5 to get the overall SUS score out
         platform: 'AppSec & Cryptographic Primitives',
         difficulty: 'Easy',
         category: 'Password Security',
-        description: `Given a password string <code>password</code>, calculate its character pool size $R$:
-- Lowercase letters: +26
-- Uppercase letters: +26
-- Digits: +10
-- Symbols (any non-alphanumeric): +32
-If length is 0, return 0. Otherwise, calculate entropy $E = \text{round}(L \times \log_2(R))$ where $L$ is password length. Return $E$.`,
+        description: `<p>Given a password string <code>password</code>, determine the size of its character pool <code>R</code> by adding points for each character type present at least once:</p><ul class="list-disc list-inside space-y-1 opacity-85"><li>Contains any lowercase letter (a–z): <strong>+26</strong></li><li>Contains any uppercase letter (A–Z): <strong>+26</strong></li><li>Contains any digit (0–9): <strong>+10</strong></li><li>Contains any symbol (non-alphanumeric character): <strong>+32</strong></li></ul><p>If <code>password</code> is empty (length <code>0</code>), return <code>0</code>. Otherwise compute entropy as <code>Math.round(password.length * Math.log2(R))</code>.</p>`,
         inputFormat: `The parameter <code>password</code> is a string.`,
         outputFormat: `Return an integer representing calculated Shannon entropy.`,
         constraints: ['0 <= password.length <= 1000'],
