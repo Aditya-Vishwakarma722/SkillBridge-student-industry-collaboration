@@ -87,7 +87,10 @@
         if (document.body) document.body.prepend(headerEl);
       } else {
         headerEl.id = 'sb-global-header';
-        headerEl.classList.add('sticky', 'top-0', 'z-50', 'w-full', 'h-16');
+        headerEl.classList.add('sticky', 'top-0', 'z-50', 'w-full');
+        if (!document.body || !document.body.classList.contains('sb-mono-dash')) {
+          headerEl.classList.add('h-16');
+        }
       }
 
       const rootPath = getRootPath();
@@ -369,18 +372,9 @@
       // Prefetch target HTML on hover/pointerenter for instant navigation
       link.addEventListener('pointerenter', () => {
         const targetHref = link.getAttribute('href');
-        if (!targetHref || targetHref === '#' || targetHref.startsWith('javascript:') || checkIsCurrent(targetHref, currentPath)) return;
-        if (!window._sbPrefetchedUrls) window._sbPrefetchedUrls = new Set();
+        if (!targetHref || targetHref === '#' || targetHref.startsWith('javascript:') || checkIsCurrent(targetHref, window.location.pathname.toLowerCase().replace(/\\/g, '/'))) return;
         const absUrl = new URL(targetHref, window.location.href).href;
-        if (window._sbPrefetchedUrls.has(absUrl)) return;
-        window._sbPrefetchedUrls.add(absUrl);
-        if (window.location.protocol.startsWith('http')) {
-          const pf = document.createElement('link');
-          pf.rel = 'prefetch';
-          pf.as = 'document';
-          pf.href = absUrl;
-          document.head.appendChild(pf);
-        }
+        prefetchUrl(absUrl);
       }, { passive: true });
 
       link.addEventListener('click', (e) => {
@@ -389,7 +383,8 @@
         if (!targetHref || targetHref === '#' || targetHref.startsWith('javascript:')) return;
 
         // If clicking the current tab, ignore to prevent redundant reload/flicker
-        if (checkIsCurrent(targetHref, currentPath)) {
+        const activePath = window.location.pathname.toLowerCase().replace(/\\/g, '/');
+        if (checkIsCurrent(targetHref, activePath)) {
           e.preventDefault();
           return;
         }
@@ -410,9 +405,404 @@
     });
   }
 
+  // =========================================================================
+  // UNIFIED PERSISTENT HEADER SOFT-ROUTER (MONOCHROME STUDENT PORTAL)
+  // Keeps #sb-global-header, #rb-squares-bg & floating widgets stationary
+  // while smoothly transitioning <main> & modals across Student pages.
+  // =========================================================================
+  const MONO_STUDENT_PAGES = new Set([
+    '/student_interface/portal-dashboard.html',
+    '/student_interface/skills_overview.html',
+    '/student_interface/my_applications.html',
+    '/student_interface/activities_interface.html',
+    '/student_interface/profile_interface.html',
+    '/opportunity_interface/opportunities_interface.html',
+    '/opportunity_interface/opportunity-details.html',
+    '/assessment_interface/index.html'
+  ]);
+
+  const htmlFetchCache = new Map();
+  const knownCssUrls = new Set();
+  const knownScriptUrls = new Set();
+  const pageCleanups = new Set();
+  let pageAbortController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  let activeNavSeq = 0;
+  let activeLeaveAnim = null;
+  let activeEnterAnim = null;
+  let softRouterBooted = false;
+
+  function normalizeMonoPath(pathname) {
+    let p = String(pathname || '').toLowerCase().replace(/\\/g, '/');
+    if (p.endsWith('/assessment_interface') || p.endsWith('/assessment_interface/')) {
+      return '/assessment_interface/index.html';
+    }
+    return p;
+  }
+
+  function isMonoStudentUrl(urlObj) {
+    if (!urlObj || !window.location.protocol.startsWith('http')) return false;
+    if (urlObj.origin !== window.location.origin) return false;
+    if (!document.body || !document.body.classList.contains('sb-mono-dash')) return false;
+    return MONO_STUDENT_PAGES.has(normalizeMonoPath(urlObj.pathname));
+  }
+
+  function seedKnownAssets() {
+    document.querySelectorAll('link[rel="stylesheet"][href]').forEach(el => {
+      try { knownCssUrls.add(new URL(el.getAttribute('href'), window.location.href).href); } catch (_) {}
+    });
+    document.querySelectorAll('script[src]').forEach(el => {
+      try { knownScriptUrls.add(new URL(el.getAttribute('src'), window.location.href).href); } catch (_) {}
+    });
+  }
+
+  function fetchPageHtml(absUrl) {
+    if (htmlFetchCache.has(absUrl)) return htmlFetchCache.get(absUrl);
+    const p = fetch(absUrl, { credentials: 'same-origin' }).then(res => {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).catch(err => {
+      htmlFetchCache.delete(absUrl);
+      throw err;
+    });
+    htmlFetchCache.set(absUrl, p);
+    return p;
+  }
+
+  function prefetchUrl(absUrl) {
+    try {
+      const u = new URL(absUrl, window.location.href);
+      if (isMonoStudentUrl(u)) {
+        fetchPageHtml(u.href).catch(() => {});
+        return;
+      }
+      if (!window._sbPrefetchedUrls) window._sbPrefetchedUrls = new Set();
+      if (window._sbPrefetchedUrls.has(u.href)) return;
+      window._sbPrefetchedUrls.add(u.href);
+      if (window.location.protocol.startsWith('http')) {
+        const pf = document.createElement('link');
+        pf.rel = 'prefetch';
+        pf.as = 'document';
+        pf.href = u.href;
+        document.head.appendChild(pf);
+      }
+    } catch (_) {}
+  }
+
+  function isChromeOrAssetNode(node) {
+    if (!node || node.nodeType !== 1) return true;
+    const tag = node.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK') return true;
+    const id = node.id;
+    return id === 'rb-squares-bg' ||
+           id === 'sb-global-header' ||
+           id === 'sb-profile-widget-wrap' ||
+           id === 'sb-theme-widget-wrap' ||
+           id === 'sb-role-modal';
+  }
+
+  function ensureViewStage() {
+    let stage = document.getElementById('sb-view-stage');
+    if (stage) return stage;
+    const header = document.getElementById('sb-global-header');
+    if (!document.body || !header) return null;
+
+    stage = document.createElement('div');
+    stage.id = 'sb-view-stage';
+    stage.className = 'sb-view-stage';
+
+    const toMove = [];
+    Array.from(document.body.children).forEach(child => {
+      if (!isChromeOrAssetNode(child)) toMove.push(child);
+    });
+    header.insertAdjacentElement('afterend', stage);
+    toMove.forEach(el => stage.appendChild(el));
+    return stage;
+  }
+
+  function syncPersistentChrome(targetUrl, targetTitle) {
+    if (targetTitle) document.title = targetTitle;
+    const header = document.getElementById('sb-global-header');
+    const targetPath = normalizeMonoPath(targetUrl.pathname);
+    const targetFile = targetPath.split('/').pop() || 'index.html';
+
+    if (header) {
+      header.classList.remove('hidden');
+      header.setAttribute('data-sb-page', targetFile);
+      header.querySelectorAll('nav a.sb-nav-link').forEach(link => {
+        const href = link.getAttribute('href') || '';
+        link.classList.toggle('active', checkIsCurrent(href, targetPath));
+      });
+    }
+
+    const mobileMenu = document.getElementById('sb-mobile-menu');
+    if (mobileMenu) {
+      mobileMenu.classList.add('hidden');
+      mobileMenu.querySelectorAll('a').forEach(a => {
+        const isCurr = checkIsCurrent(a.getAttribute('href') || '', targetPath);
+        a.classList.toggle('font-bold', isCurr);
+        a.classList.toggle('text-white', isCurr);
+        a.classList.toggle('text-white/60', !isCurr);
+      });
+    }
+
+    const floatingProfile = document.getElementById('sb-floating-profile-btn');
+    if (floatingProfile) {
+      floatingProfile.classList.toggle('active', targetPath.includes('/profile_interface.html'));
+    }
+  }
+
+  function loadMissingStylesheets(parsedDoc, targetHref) {
+    parsedDoc.head.querySelectorAll('link[rel="stylesheet"][href]').forEach(linkEl => {
+      try {
+        const abs = new URL(linkEl.getAttribute('href'), targetHref).href;
+        if (knownCssUrls.has(abs)) return;
+        knownCssUrls.add(abs);
+        const clone = document.createElement('link');
+        clone.rel = 'stylesheet';
+        clone.href = abs;
+        if (linkEl.getAttribute('media') === 'print') {
+          clone.media = 'print';
+          clone.onload = function () { this.media = 'all'; };
+        }
+        document.head.appendChild(clone);
+      } catch (_) {}
+    });
+  }
+
+  function loadScriptsSequential(urls) {
+    return Promise.all(urls.map(src => new Promise(resolve => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = false;
+      s.onload = () => resolve();
+      s.onerror = () => resolve();
+      document.body.appendChild(s);
+    })));
+  }
+
+  async function executeTargetScripts(parsedDoc, targetUrl) {
+    document.querySelectorAll('script[data-sb-dynamic-script]').forEach(el => el.remove());
+
+    const externalToLoad = [];
+    let hasAssessmentApp = false;
+    parsedDoc.body.querySelectorAll('script[src]').forEach(s => {
+      try {
+        const abs = new URL(s.getAttribute('src'), targetUrl.href).href;
+        if (abs.toLowerCase().endsWith('/assessment_interface/app.js')) {
+          hasAssessmentApp = true;
+        }
+        if (!knownScriptUrls.has(abs)) {
+          knownScriptUrls.add(abs);
+          externalToLoad.push(abs);
+        }
+      } catch (_) {}
+    });
+
+    if (externalToLoad.length > 0) {
+      await loadScriptsSequential(externalToLoad);
+    }
+
+    const inlineScripts = Array.from(parsedDoc.body.querySelectorAll('script:not([src])'));
+    inlineScripts.forEach(srcScript => {
+      const s = document.createElement('script');
+      s.dataset.sbDynamicScript = '1';
+      s.textContent = srcScript.textContent;
+      document.body.appendChild(s);
+    });
+
+    if (hasAssessmentApp && externalToLoad.length === 0 && typeof window.SkillBridgeAssessmentInit === 'function') {
+      window.SkillBridgeAssessmentInit();
+    }
+  }
+
+  async function softNavigate(rawUrl, opts) {
+    opts = opts || {};
+    let targetUrl;
+    try {
+      targetUrl = new URL(rawUrl, window.location.href);
+    } catch (_) {
+      window.location.href = rawUrl;
+      return;
+    }
+
+    if (!isMonoStudentUrl(targetUrl)) {
+      window.location.href = targetUrl.href;
+      return;
+    }
+
+    const stage = ensureViewStage();
+    if (!stage) {
+      window.location.href = targetUrl.href;
+      return;
+    }
+
+    const navSeq = ++activeNavSeq;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Immediately update shared header active indicator cleanly on click
+    syncPersistentChrome(targetUrl, null);
+
+    // Cancel any in-flight animations cleanly before starting smooth exit
+    if (activeEnterAnim) { try { activeEnterAnim.cancel(); } catch (_) {} activeEnterAnim = null; }
+    if (activeLeaveAnim) { try { activeLeaveAnim.cancel(); } catch (_) {} activeLeaveAnim = null; }
+
+    let exitFinished = Promise.resolve();
+    if (!reducedMotion && typeof stage.animate === 'function') {
+      activeLeaveAnim = stage.animate([
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+        { opacity: 0, transform: 'translate3d(0, -10px, 0)' }
+      ], {
+        duration: 165,
+        easing: 'cubic-bezier(0.4, 0, 1, 1)',
+        fill: 'forwards'
+      });
+      exitFinished = activeLeaveAnim.finished.catch(() => {});
+    } else {
+      stage.style.opacity = '0';
+    }
+
+    let htmlText;
+    try {
+      const [fetchedHtml] = await Promise.all([fetchPageHtml(targetUrl.href), exitFinished]);
+      htmlText = fetchedHtml;
+    } catch (_) {
+      if (activeLeaveAnim) { try { activeLeaveAnim.cancel(); } catch (_) {} activeLeaveAnim = null; }
+      stage.style.opacity = '';
+      window.location.href = targetUrl.href;
+      return;
+    }
+
+    if (navSeq !== activeNavSeq) return;
+
+    const parser = new DOMParser();
+    const parsedDoc = parser.parseFromString(htmlText, 'text/html');
+
+    // Run cleanup hooks & abort old page listeners before removing old DOM
+    pageCleanups.forEach(fn => { try { fn(); } catch (_) {} });
+    pageCleanups.clear();
+    if (pageAbortController) pageAbortController.abort();
+    pageAbortController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    if (typeof window.SkillBridgeAssessmentCleanup === 'function') {
+      try { window.SkillBridgeAssessmentCleanup(); } catch (_) {}
+    }
+    if (window.SkillBridgeIDE && typeof window.SkillBridgeIDE.destroy === 'function') {
+      try { window.SkillBridgeIDE.destroy(); } catch (_) {}
+    }
+
+    // Unlock scroll if any modal was open on the previous view
+    document.documentElement.classList.remove('sb-modal-open');
+    document.body.classList.remove('sb-modal-open');
+    document.body.style.top = '';
+
+    // Reset scroll while view stage is invisible so sticky header stays rock-solid at y=0
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    // Push URL BEFORE running scripts so URLSearchParams / relative links match destination
+    if (opts.pushState !== false) {
+      window.history.pushState({ sbSoftNav: true, url: targetUrl.href }, '', targetUrl.href);
+    }
+
+    syncPersistentChrome(targetUrl, parsedDoc.title);
+    loadMissingStylesheets(parsedDoc, targetUrl.href);
+
+    // Build replacement view nodes while hidden
+    const incomingNodes = [];
+    Array.from(parsedDoc.body.children).forEach(child => {
+      if (!isChromeOrAssetNode(child)) {
+        incomingNodes.push(document.importNode(child, true));
+      }
+    });
+
+    stage.replaceChildren(...incomingNodes);
+
+    await executeTargetScripts(parsedDoc, targetUrl);
+    if (navSeq !== activeNavSeq) return;
+
+    // Smoothly fade + slide in hydrated new section on next paint frame
+    requestAnimationFrame(() => {
+      if (navSeq !== activeNavSeq) return;
+      if (activeLeaveAnim) { try { activeLeaveAnim.cancel(); } catch (_) {} activeLeaveAnim = null; }
+      stage.style.opacity = '';
+
+      if (!reducedMotion && typeof stage.animate === 'function') {
+        activeEnterAnim = stage.animate([
+          { opacity: 0, transform: 'translate3d(0, 22px, 0)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+        ], {
+          duration: 380,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          fill: 'none'
+        });
+        activeEnterAnim.finished.then(() => {
+          if (navSeq === activeNavSeq) activeEnterAnim = null;
+        }).catch(() => {});
+      }
+    });
+  }
+
+  function bootSoftRouter() {
+    if (softRouterBooted) return;
+    softRouterBooted = true;
+    if (!document.body || !document.body.classList.contains('sb-mono-dash')) return;
+
+    seedKnownAssets();
+    ensureViewStage();
+
+    if (window.location.protocol.startsWith('http') && window.history && window.history.replaceState) {
+      window.history.replaceState({ sbSoftNav: true, url: window.location.href }, '', window.location.href);
+    }
+
+    document.addEventListener('pointerenter', (e) => {
+      const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link) return;
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
+      prefetchUrl(new URL(href, window.location.href).href);
+    }, { capture: true, passive: true });
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('mailto:')) return;
+
+      const examView = document.getElementById('exam-view');
+      if (examView && !examView.classList.contains('hidden')) return;
+
+      let targetUrl;
+      try { targetUrl = new URL(href, window.location.href); } catch (_) { return; }
+      if (!isMonoStudentUrl(targetUrl)) return;
+
+      e.preventDefault();
+      if (targetUrl.href === window.location.href) return;
+      softNavigate(targetUrl.href, { pushState: true });
+    });
+
+    window.addEventListener('popstate', () => {
+      if (!document.body || !document.body.classList.contains('sb-mono-dash')) return;
+      const targetUrl = new URL(window.location.href);
+      if (isMonoStudentUrl(targetUrl)) {
+        softNavigate(targetUrl.href, { pushState: false });
+      } else {
+        window.location.reload();
+      }
+    });
+  }
+
   window.SkillBridgeNav = {
     init: initHeader,
     getBrandLogoSvg: getBrandLogoSvg,
+    getPageSignal: function () {
+      return pageAbortController ? pageAbortController.signal : undefined;
+    },
+    onPageLeave: function (fn) {
+      if (typeof fn === 'function') pageCleanups.add(fn);
+    },
+    navigateTo: function (url) {
+      softNavigate(url, { pushState: true });
+    },
     openSwitcher: function () {
       const modal = document.getElementById('sb-role-modal');
       if (modal) modal.classList.remove('hidden');
@@ -432,8 +822,12 @@
   // Initialize immediately if body is ready to avoid layout shift, fallback to DOMContentLoaded
   if (document.body) {
     initHeader();
+    bootSoftRouter();
   } else {
-    document.addEventListener('DOMContentLoaded', initHeader);
+    document.addEventListener('DOMContentLoaded', () => {
+      initHeader();
+      bootSoftRouter();
+    });
   }
   window.addEventListener('skillbridge-state-change', initHeader);
   window.addEventListener('skillbridge:update', initHeader);

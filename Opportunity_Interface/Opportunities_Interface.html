@@ -211,7 +211,10 @@
   <script src="../js/nav.js"></script>
   <script src="../js/mono-bg.js"></script>
   <script>
-    let activeCategory = 'all';
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+      let activeCategory = 'all';
 
     function resolveSkillScore(rawSkills, skillName) {
       if (!rawSkills) return undefined;
@@ -364,7 +367,11 @@
       const res = window.SkillBridgeStore.applyToOpportunity(oppId);
       if (res && res.success) {
         alert(`Application submitted successfully for ${opp.title}! Proceed to My Applications to complete proctored screening.`);
-        window.location.href = '../Student_Interface/My_Applications.html';
+        if (window.SkillBridgeNav && window.SkillBridgeNav.navigateTo) {
+          window.SkillBridgeNav.navigateTo('../Student_Interface/My_Applications.html');
+        } else {
+          window.location.href = '../Student_Interface/My_Applications.html';
+        }
       } else {
         alert((res && res.message) || 'You have already applied to this position.');
       }
@@ -458,8 +465,9 @@
 
       document.getElementById('role-modal-details-link').href = `opportunity-details.html?id=${opp.id}`;
 
+      const alreadyApplied = (state.applications || []).some(a => a.studentId === student.id && a.opportunityId === opp.id);
       const applyBtn = document.getElementById('role-modal-apply-btn');
-      if (isEligible) {
+      if (isEligible && !alreadyApplied) {
         applyBtn.classList.remove('hidden');
         applyBtn.onclick = () => applyDirect(opp.id);
       } else {
@@ -487,9 +495,15 @@
       }
     }
 
+    window.setCategory = setCategory;
+    window.filterOpportunities = filterOpportunities;
+    window.applyDirect = applyDirect;
+    window.openRoleModal = openRoleModal;
+    window.closeRoleModal = closeRoleModal;
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeRoleModal();
-    });
+    }, sig ? { signal: sig } : undefined);
 
     let renderScheduled = false;
     function scheduleRender() {
@@ -502,9 +516,12 @@
     }
 
     scheduleRender();
-    window.addEventListener('skillbridge-state-change', scheduleRender);
-    window.addEventListener('skillbridge:update', scheduleRender);
-    document.addEventListener('DOMContentLoaded', scheduleRender);
+    window.addEventListener('skillbridge-state-change', scheduleRender, sig ? { signal: sig } : undefined);
+    window.addEventListener('skillbridge:update', scheduleRender, sig ? { signal: sig } : undefined);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', scheduleRender, sig ? { signal: sig } : undefined);
+    }
+    })();
   </script>
 </body>
 </html>

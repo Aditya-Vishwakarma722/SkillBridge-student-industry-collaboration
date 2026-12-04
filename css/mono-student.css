@@ -3,6 +3,11 @@
 }
 
 /* Monochrome Canvas Matching Main Login Page */
+html:has(body.sb-mono-dash) {
+  overflow-y: scroll !important;
+  scrollbar-gutter: stable !important;
+}
+
 html,
 body.sb-mono-dash {
   background-color: #000000 !important;
@@ -53,6 +58,12 @@ body.sb-mono-dash #sb-global-header .sb-header-brand-mark {
    ====================================================================== */
 body.sb-mono-dash #sb-global-header,
 body.sb-mono-dash header#sb-global-header {
+  height: 72px !important;
+  min-height: 72px !important;
+  max-height: 72px !important;
+  width: 100% !important;
+  overflow-anchor: none;
+  background: rgba(4, 4, 6, 0.94) !important;
   height: 72px !important;
   min-height: 72px !important;
   max-height: 72px !important;
@@ -158,7 +169,8 @@ body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active {
   background: transparent !important;
   border: 0 solid transparent !important;
   box-shadow: none !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
+  text-shadow: 0 0 0.4px rgba(255, 255, 255, 0.7);
 }
 
 :root:not([data-theme="light"]) body.sb-mono-dash #sb-global-header nav a.sb-nav-link.active span,
@@ -1251,7 +1263,10 @@ body.sb-mono-dash .sb-modal-backdrop {
   -webkit-backdrop-filter: none !important;
 }
 
-body.sb-mono-dash .sb-modal-backdrop.hidden {
+body.sb-mono-dash .sb-modal-backdrop.hidden,
+.hidden:not([class*=":flex"]):not([class*=":block"]):not([class*=":grid"]):not([class*=":inline"]),
+.sb-mono-btn-primary.hidden,
+.sb-mono-btn-secondary.hidden {
   display: none !important;
 }
 
@@ -3088,4 +3103,39 @@ body.sb-mono-dash #sb-floating-profile-btn.active {
   background: #000000 !important;
   color: #ffffff !important;
   border-color: #000000 !important;
+}
+
+/* ======================================================================
+   PERSISTENT HEADER SOFT-NAVIGATION STAGE TRANSITIONS
+   ====================================================================== */
+.sb-view-stage {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  opacity: 1;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sb-view-stage.sb-view-leaving {
+  opacity: 0;
+  transform: translateY(7px);
+  transition-duration: 0.13s;
+  pointer-events: none;
+}
+
+.sb-view-stage.sb-view-entering {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-view-stage,
+  .sb-view-stage.sb-view-leaving,
+  .sb-view-stage.sb-view-entering {
+    transition: none !important;
+    transform: none !important;
+  }
 }

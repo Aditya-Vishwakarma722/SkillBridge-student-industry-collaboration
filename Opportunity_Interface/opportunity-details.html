@@ -181,7 +181,10 @@
   <script src="../js/nav.js"></script>
   <script src="../js/mono-bg.js"></script>
   <script>
-    function resolveSkillScore(rawSkills, skillName) {
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+      function resolveSkillScore(rawSkills, skillName) {
       if (!rawSkills) return undefined;
       if (rawSkills[skillName] !== undefined) return rawSkills[skillName];
       const stripped = skillName.replace(' Development', '');
@@ -322,11 +325,17 @@
       const res = window.SkillBridgeStore.applyToOpportunity(oppId);
       if (res && res.success) {
         alert('Application submitted! Proceeding to My Applications.');
-        window.location.href = '../Student_Interface/My_Applications.html';
+        if (window.SkillBridgeNav && window.SkillBridgeNav.navigateTo) {
+          window.SkillBridgeNav.navigateTo('../Student_Interface/My_Applications.html');
+        } else {
+          window.location.href = '../Student_Interface/My_Applications.html';
+        }
       } else {
         alert((res && res.message) || 'Unable to apply right now.');
       }
     }
+
+    window.applyNow = applyNow;
 
     let detailsRenderScheduled = false;
     function scheduleDetailsRender() {
@@ -339,10 +348,13 @@
     }
 
     scheduleDetailsRender();
-    window.addEventListener('skillbridge-state-change', scheduleDetailsRender);
-    window.addEventListener('skillbridge:update', scheduleDetailsRender);
-    window.addEventListener('skillbridge-theme-change', applyLightPanelTheme);
-    document.addEventListener('DOMContentLoaded', scheduleDetailsRender);
+    window.addEventListener('skillbridge-state-change', scheduleDetailsRender, sig ? { signal: sig } : undefined);
+    window.addEventListener('skillbridge:update', scheduleDetailsRender, sig ? { signal: sig } : undefined);
+    window.addEventListener('skillbridge-theme-change', applyLightPanelTheme, sig ? { signal: sig } : undefined);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', scheduleDetailsRender, sig ? { signal: sig } : undefined);
+    }
+    })();
   </script>
 </body>
 </html>

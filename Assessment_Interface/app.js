@@ -107,6 +107,14 @@
   // Initialization & Pre-Exam Ban Status Guard
   // -------------------------------------------------------------------------
   function init() {
+    isExamActive = false;
+    isSubmitting = false;
+    isExiting = false;
+    stopTimersAndProctoring();
+    if (window.SkillBridgeIDE && typeof window.SkillBridgeIDE.destroy === 'function') {
+      window.SkillBridgeIDE.destroy();
+    }
+
     const urlParams = new URLSearchParams(window.location.search);
     const skillParam = urlParams.get('skill');
     if (skillParam) {
@@ -145,6 +153,7 @@
       }
     }
 
+    window.removeEventListener('skillbridge-state-change', renderBanStatusBanner);
     window.addEventListener('skillbridge-state-change', renderBanStatusBanner);
   }
 
@@ -529,15 +538,11 @@
         const statusTxt = sub
           ? (isSolved ? `Passed +2 pts` : `${sub.examplePassed}/3 Ex • ${sub.hiddenPassed}/3 Hid`)
           : 'Not verified';
-        const diffCls = prob.difficulty === 'Hard'
-          ? 'text-rose-400'
-          : (prob.difficulty === 'Medium' ? 'text-amber-400' : 'text-emerald-400');
 
         return `
           <button type="button" onclick="jumpToProblem(${i})" class="sb-coding-tab ${isCurrent ? 'is-active' : (isSolved ? 'is-solved' : '')}">
             <div class="flex items-center justify-between gap-2 w-full">
               <span class="font-mono font-bold text-xs">P${i + 1}</span>
-              <span class="font-mono text-[10px] uppercase tracking-wider ${isCurrent ? 'opacity-85' : diffCls}">${prob.difficulty}</span>
             </div>
             <div class="text-xs font-medium truncate w-full opacity-90">${escHtml(prob.title)}</div>
             <div class="font-mono text-[10px] opacity-60">${statusTxt}</div>
@@ -671,7 +676,6 @@
 
     document.getElementById('prob-num-pill').textContent = `PROBLEM ${currentProblemIndex + 1} OF ${codingProblems.length}`;
     document.getElementById('prob-platform-tag').textContent = prob.platform || 'SkillBridge Lab';
-    document.getElementById('prob-difficulty-badge').textContent = prob.difficulty;
     document.getElementById('prob-title').textContent = prob.title;
     document.getElementById('problem-dwell-timer-inline').textContent = formatDuration(problemDwellTimes[currentProblemIndex] || 0);
 
@@ -1159,7 +1163,6 @@
             <div class="flex items-center justify-between gap-3 flex-wrap border-b border-current/12 pb-3">
               <div class="flex items-center gap-2.5 flex-wrap">
                 <span class="font-mono font-bold text-xs">CODING P${prob.index}</span>
-                <span class="sb-opp-tag">${escHtml(prob.difficulty)}</span>
                 <span class="font-display font-bold text-sm">${escHtml(prob.title)}</span>
               </div>
               <span class="font-mono text-xs font-bold ${prob.qualified ? 'text-emerald-400' : 'text-rose-400'}">
@@ -1215,5 +1218,12 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
-  document.addEventListener('DOMContentLoaded', init);
+  window.SkillBridgeAssessmentInit = init;
+  window.SkillBridgeAssessmentCleanup = stopTimersAndProctoring;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();

@@ -349,7 +349,10 @@
   <script src="../js/nav.js"></script>
   <script src="../js/mono-bg.js"></script>
   <script>
-    let lastRenderedKey = null;
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+      let lastRenderedKey = null;
 
     function escapeHtml(str) {
       return String(str || '')
@@ -637,12 +640,15 @@
       document.body.classList.remove('sb-modal-open');
     }
 
+    window.openEditProfileModal = openEditProfileModal;
+    window.closeEditProfileModal = closeEditProfileModal;
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         const modal = document.getElementById('edit-profile-modal');
         if (modal && !modal.classList.contains('hidden')) closeEditProfileModal();
       }
-    });
+    }, sig ? { signal: sig } : undefined);
 
     document.getElementById('edit-profile-form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -671,9 +677,12 @@
       showProfileToast('Student profile record updated and saved.');
     });
 
-    window.addEventListener('skillbridge-state-change', renderProfile);
-    window.addEventListener('skillbridge:update', renderProfile);
-    document.addEventListener('DOMContentLoaded', renderProfile);
+    window.addEventListener('skillbridge-state-change', renderProfile, sig ? { signal: sig } : undefined);
+    window.addEventListener('skillbridge:update', renderProfile, sig ? { signal: sig } : undefined);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderProfile, sig ? { signal: sig } : undefined);
+    }
+    })();
   </script>
 </body>
 </html>

@@ -844,7 +844,7 @@
           return {
             id,
             title: `${cleanDom}: Contiguous Subarray Target Sum Counter (#${k})`,
-            platform: 'LeetCode Medium #560 Variant',
+            platform: 'LeetCode #560 Variant',
             difficulty: 'Medium',
             category: `Prefix Sums & HashMaps`,
             description: `<p>You are given an integer array <code>nums</code> (which may contain negative numbers and zeros) and an integer <code>target</code>. First, add <code>${targetBonus}</code> to <code>target</code> to get the goal sum: <code>goal = target + ${targetBonus}</code>.</p><p>Count the total number of <strong>contiguous subarrays</strong> (continuous, unbroken slices of elements sitting side-by-side) whose sum equals <code>goal</code>.</p><p><strong>Tip:</strong> A single element can be a subarray of length 1, and negative/zero values allow multiple overlapping slices to sum to the exact same <code>goal</code>. Use a running prefix sum + hash map to count them in <code>O(N)</code> time.</p>`,
@@ -993,7 +993,7 @@
         return {
           id,
           title: `${cleanDom}: Sliding Window Peak Telemetry Maximum (#${k})`,
-          platform: 'LeetCode Hard #239 / Deque',
+          platform: 'LeetCode #239 / Deque',
           difficulty: 'Hard',
           category: `Monotonic Deque Optimization`,
           description: `<p>You are given a list of integers <code>nums</code> and a window size <code>k</code>. Imagine a sliding frame of width <code>k</code> starting at the first <code>k</code> elements and moving one position right until it reaches the end.</p><p>At each step of the sliding frame, find the <strong>largest number</strong> currently inside the frame and append it to your answer array. Return that list of maxima.</p><p><strong>Efficiency Note:</strong> Notice there are <code>nums.length - k + 1</code> windows in total. Use a deque storing indices in decreasing value order so each element enters and leaves at most once (<code>O(N)</code>).</p>`,
@@ -1041,7 +1041,7 @@
         return {
           id,
           title: `${cleanDom}: Minimum Levenshtein Schema/String Edit Distance (#${k})`,
-          platform: 'LeetCode Hard #72 / Dynamic Programming',
+          platform: 'LeetCode #72 / Dynamic Programming',
           difficulty: 'Hard',
           category: `2D Dynamic Programming`,
           description: `<p>You are given two text strings, <code>word1</code> and <code>word2</code>. You want to convert <code>word1</code> into <code>word2</code> using the fewest possible single-character edits.</p><p>You are allowed three operations (each costs <strong>1 edit</strong>):</p><ul class="list-disc list-inside space-y-1 opacity-85"><li><strong>Insert</strong> a new character at any position</li><li><strong>Delete</strong> any existing character</li><li><strong>Replace</strong> one character with another</li></ul><p>Return the minimum total number of edits needed. If the strings are already identical, return <code>0</code>.</p>`,
@@ -1091,7 +1091,7 @@
         return {
           id,
           title: `${cleanDom}: Buffer Capacity / Elevation Rainwater Collector (#${k})`,
-          platform: 'LeetCode Hard #42 / Two Pointers',
+          platform: 'LeetCode #42 / Two Pointers',
           difficulty: 'Hard',
           category: `Two Pointers O(1) Space`,
           description: `<p>You are given an elevation map array <code>height</code> where each integer represents the height of a vertical wall of width <code>1</code> standing side-by-side.</p><p>If water fills all the valleys trapped <strong>between taller walls on both left and right</strong>, calculate how many total <code>1x1</code> units of water can be held without spilling over the sides.</p><p><strong>Hint:</strong> At any index <code>i</code>, water can rise up to <code>min(tallestWallToLeft, tallestWallToRight) - height[i]</code> (or 0 if negative). Two pointers from both ends solve this in <code>O(N)</code> time and <code>O(1)</code> space.</p>`,
@@ -1194,7 +1194,7 @@
         return {
           id,
           title: `${cleanDom}: Weighted Scheduling Max Profit Job Planner (#${k})`,
-          platform: 'LeetCode Hard #1235 / Binary Search DP',
+          platform: 'LeetCode #1235 / Binary Search DP',
           difficulty: 'Hard',
           category: `Interval Scheduling DP`,
           description: `<p>You have <code>n</code> tasks/jobs. Job <code>i</code> starts at time <code>startTime[i]</code>, ends at time <code>endTime[i]</code>, and pays <code>profit[i]</code> if completed.</p><p>Choose a subset of jobs that <strong>never overlap in time</strong> so you earn the <strong>highest total profit</strong>. Note: if one job finishes at time <code>t</code>, you are allowed to start another job at the exact same time <code>t</code>.</p>`,

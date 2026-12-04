@@ -208,7 +208,10 @@
   <script src="../js/nav.js"></script>
   <script src="../js/mono-bg.js"></script>
   <script>
-    let activeScreeningAppId = null;
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+      let activeScreeningAppId = null;
 
     function renderApplications() {
       if (!window.SkillBridgeStore) return;
@@ -293,9 +296,12 @@
       activeScreeningAppId = null;
     }
 
+    window.launchScreening = launchScreening;
+    window.closeScreeningModal = closeScreeningModal;
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeScreeningModal();
-    });
+    }, sig ? { signal: sig } : undefined);
 
     document.getElementById('screening-form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -319,9 +325,12 @@
     }
 
     scheduleAppsRender();
-    window.addEventListener('skillbridge-state-change', scheduleAppsRender);
-    window.addEventListener('skillbridge:update', scheduleAppsRender);
-    document.addEventListener('DOMContentLoaded', scheduleAppsRender);
+    window.addEventListener('skillbridge-state-change', scheduleAppsRender, sig ? { signal: sig } : undefined);
+    window.addEventListener('skillbridge:update', scheduleAppsRender, sig ? { signal: sig } : undefined);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', scheduleAppsRender, sig ? { signal: sig } : undefined);
+    }
+    })();
   </script>
 </body>
 </html>

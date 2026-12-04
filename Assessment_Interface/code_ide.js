@@ -361,11 +361,21 @@
     if (cmInstance) cmInstance.refresh();
   }
 
+  function destroy() {
+    if (cmInstance) {
+      try { cmInstance.toTextArea(); } catch (_) {}
+      cmInstance = null;
+    }
+    fallbackWired = false;
+    pendingTextareaId = null;
+  }
+
   global.SkillBridgeIDE = {
     init,
     setLanguage,
     getValue,
     setValue,
-    refresh
+    refresh,
+    destroy
   };
 })(typeof window !== 'undefined' ? window : global);

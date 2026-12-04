@@ -281,7 +281,10 @@
   <script src="../js/nav.js"></script>
   <script src="../js/mono-bg.js"></script>
   <script>
-    const ROLE_GATES = [
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+      const ROLE_GATES = [
       {
         id: 'gate_java',
         role: 'Java Backend Engineer',
@@ -558,9 +561,12 @@
       }
     }
 
+    window.openRoleGateModal = openRoleGateModal;
+    window.closeRoleGateModal = closeRoleGateModal;
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeRoleGateModal();
-    });
+    }, sig ? { signal: sig } : undefined);
 
     let skillsRenderScheduled = false;
     function scheduleSkillsRender() {
@@ -573,9 +579,12 @@
     }
 
     renderSkills();
-    window.addEventListener('skillbridge-state-change', scheduleSkillsRender);
-    window.addEventListener('skillbridge:update', scheduleSkillsRender);
-    document.addEventListener('DOMContentLoaded', scheduleSkillsRender);
+    window.addEventListener('skillbridge-state-change', scheduleSkillsRender, sig ? { signal: sig } : undefined);
+    window.addEventListener('skillbridge:update', scheduleSkillsRender, sig ? { signal: sig } : undefined);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', scheduleSkillsRender, sig ? { signal: sig } : undefined);
+    }
+    })();
   </script>
 </body>
 </html>

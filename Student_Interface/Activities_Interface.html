@@ -212,7 +212,10 @@
   <script src="../js/nav.js"></script>
   <script src="../js/mono-bg.js"></script>
   <script>
-    let draftPlatforms = null;
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+      let draftPlatforms = null;
 
     function escapeHtml(str) {
       return String(str || '')
@@ -450,6 +453,10 @@
       });
     }
 
+    window.addPlatformRow = addPlatformRow;
+    window.updateDraftPlatform = updateDraftPlatform;
+    window.removePlatformRow = removePlatformRow;
+
     let actRenderScheduled = false;
     function scheduleActivitiesRender() {
       if (actRenderScheduled) return;
@@ -464,12 +471,15 @@
     window.addEventListener('skillbridge-state-change', () => {
       draftPlatforms = null;
       scheduleActivitiesRender();
-    });
+    }, sig ? { signal: sig } : undefined);
     window.addEventListener('skillbridge:update', () => {
       draftPlatforms = null;
       scheduleActivitiesRender();
-    });
-    document.addEventListener('DOMContentLoaded', scheduleActivitiesRender);
+    }, sig ? { signal: sig } : undefined);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', scheduleActivitiesRender, sig ? { signal: sig } : undefined);
+    }
+    })();
   </script>
 </body>
 </html>
