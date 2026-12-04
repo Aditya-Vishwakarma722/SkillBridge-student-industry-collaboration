@@ -15,14 +15,10 @@
   <script src="../js/theme.js"></script>
 </head>
 <body class="sb-mono-dash min-h-screen flex flex-col relative">
-  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
   <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Minimal Monochrome Global Header -->
   <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="students.html" class="sticky top-0 z-50 w-full">
     <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
-
-      <!-- Left: Minimal Brand Mark & Wordmark -->
       <div class="flex items-center flex-shrink-0">
         <a href="../index.html" class="sb-brand-link flex items-center gap-3">
           <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -34,7 +30,6 @@
         </a>
       </div>
 
-      <!-- Center: Airy Typography Navigation Links -->
       <nav class="hidden md:flex items-center gap-6 lg:gap-9">
         <a href="../Institute_Interface/index.html" class="sb-nav-link">
           <span>Overview</span>
@@ -53,19 +48,16 @@
         </a>
       </nav>
 
-      <!-- Right: Clean Exit Action -->
       <div class="flex items-center gap-2 flex-shrink-0">
         <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
           <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
-
         <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
     <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
       <a href="../Institute_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Overview</a>
       <a href="../Institute_Interface/students.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Student Cohort</a>
@@ -75,15 +67,11 @@
     </div>
   </header>
 
-  <!-- Main Minimal Editorial Student Cohort View -->
   <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-16 md:space-y-20">
 
-    <!-- ================================================================== -->
-    <!-- 1. HERO COHORT HEADER                                              -->
-    <!-- ================================================================== -->
+    <!-- 1. HERO COHORT HEADER -->
     <section aria-labelledby="cohort-hero-title">
       <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
-
         <div class="sb-greeting-main-left">
           <span class="sb-section-kicker">Verified Vectors &amp; Governance</span>
           <h1 id="cohort-hero-title" class="sb-greeting-title-stacked">
@@ -92,7 +80,7 @@
           </h1>
           <div class="sb-greeting-underbar" aria-hidden="true"></div>
           <p class="sb-greeting-sub">
-            Directory of enrolled students, mean assessment scores, verified coding footprints, and integrity restriction governance.
+            Inspect verified skill vectors, assign targeted training interventions, and manage assessment integrity suspensions across your enrolled roster.
           </p>
         </div>
 
@@ -101,33 +89,34 @@
           <span class="sb-side-title">Skill Analytics</span>
           <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
-
       </div>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- 2. SEARCH & FILTER STRIP                                           -->
-    <!-- ================================================================== -->
+    <!-- 2. SEARCH & FILTER STRIP -->
     <section aria-label="Filter Student Cohort" class="space-y-3.5">
       <div class="sb-mono-search-wrap">
         <span class="material-symbols-outlined sb-mono-search-icon">search</span>
-        <input type="text" id="cohort-search" oninput="filterCohortSearch()" class="sb-mono-search-input" placeholder="Search enrolled students by name, department, or status...">
+        <input type="text" id="cohort-search" oninput="filterCohortSearch()" class="sb-mono-search-input" placeholder="Search enrolled students by name, branch, skill, or moderation status...">
       </div>
 
       <div class="flex items-center justify-between flex-wrap gap-3">
         <div class="sb-flat-filter-strip" role="tablist" aria-label="Department filters">
-          <button type="button" onclick="filterDept('all')" class="sb-flat-filter-btn active" data-dept="all">All Departments</button>
-          <button type="button" onclick="filterDept('CSE')" class="sb-flat-filter-btn" data-dept="CSE">Computer Science (CSE)</button>
-          <button type="button" onclick="filterDept('ECE')" class="sb-flat-filter-btn" data-dept="ECE">Electronics (ECE)</button>
+          <button type="button" onclick="filterDept('all')" class="sb-flat-filter-btn active" data-dept="all">All Branches</button>
+          <button type="button" onclick="filterDept('CSE')" class="sb-flat-filter-btn" data-dept="CSE">CSE</button>
+          <button type="button" onclick="filterDept('IT')" class="sb-flat-filter-btn" data-dept="IT">IT</button>
+          <button type="button" onclick="filterDept('ECE')" class="sb-flat-filter-btn" data-dept="ECE">ECE</button>
+          <button type="button" onclick="filterDept('AI/ML')" class="sb-flat-filter-btn" data-dept="AI/ML">AI/ML</button>
           <button type="button" onclick="filterDept('violations')" class="sb-flat-filter-btn" data-dept="violations">Integrity Flags</button>
         </div>
-        <span class="text-[10px] font-mono uppercase tracking-[0.2em] opacity-45" id="cohort-count-text">Loading students...</span>
+
+        <div class="flex items-center gap-4">
+          <span class="text-[10px] font-mono uppercase tracking-[0.2em] opacity-45" id="cohort-count-text">Loading students...</span>
+          <button type="button" onclick="exportCohortCsv()" class="sb-mono-btn-secondary sb-modal-btn-sm">Export Roster CSV &darr;</button>
+        </div>
       </div>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- 3. COHORT GRID (Attached Monochrome Cells)                       -->
-    <!-- ================================================================== -->
+    <!-- 3. COHORT GRID -->
     <section aria-labelledby="cohort-grid-heading" class="pb-12">
       <div class="sb-section-head">
         <span class="sb-section-kicker">Institutional Roster</span>
@@ -136,18 +125,61 @@
       </div>
 
       <div id="students-grid" class="sb-matrix-grid">
-        <!-- Populated dynamically via renderStudents() -->
+        <!-- Populated dynamically -->
       </div>
     </section>
 
   </main>
 
-  <!-- Floating Institute Profile Button (above theme switch) -->
   <div id="sb-profile-widget-wrap">
     <a href="../Institute_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Institute Profile" title="Institute Profile">
       <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">account_balance</span>
     </a>
     <div id="sb-profile-tooltip">Institute Profile</div>
+  </div>
+
+  <!-- Candidate Dossier & Intervention Modal -->
+  <div id="student-dossier-modal" class="sb-modal-backdrop sb-mono-modal hidden" role="dialog" aria-modal="true" aria-labelledby="dossier-student-name" onclick="if (event.target === this) closeStudentModal();">
+    <div class="sb-modal-content p-7 sm:p-9 space-y-6">
+      <div class="flex items-start justify-between gap-6 border-b sb-modal-divider pb-5">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="sb-opp-tag sb-opp-tag-strong" id="dossier-dept-tag">CSE</span>
+            <span class="text-[11px] font-mono opacity-60" id="dossier-meta-line">3rd Year &bull; CGPA 8.7</span>
+          </div>
+          <h3 id="dossier-student-name" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">Student Name</h3>
+          <p class="text-xs opacity-60 font-mono" id="dossier-email-line">email</p>
+        </div>
+        <button type="button" onclick="closeStudentModal()" class="p-1 opacity-55 hover:opacity-100 transition-opacity" aria-label="Close modal">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <div class="sb-modal-metrics" id="dossier-metrics"></div>
+
+      <div class="space-y-2">
+        <div class="text-[10px] font-bold uppercase tracking-[0.2em] opacity-50">Verified Skill Vector Audit (Target &ge; 700)</div>
+        <div id="dossier-skills-list" class="divide-y divide-current/10"></div>
+      </div>
+
+      <div class="space-y-2.5 border-t sb-modal-divider pt-4" id="dossier-governance-section"></div>
+
+      <div class="space-y-3 border-t sb-modal-divider pt-4">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] opacity-50">Assign Upskilling Workshop / Sprint</span>
+          <span id="dossier-training-toast" class="text-[11px] font-mono opacity-75 hidden">Intervention Assigned</span>
+        </div>
+        <form id="dossier-training-form" class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="dossier-training-topic" class="sb-mono-field flex-1" placeholder="e.g. Spring Boot Microservices Intensive or SQL Query Tuning" required>
+          <button type="submit" class="sb-mono-btn-primary sb-modal-btn-sm shrink-0">Assign Sprint</button>
+        </form>
+        <div id="dossier-assigned-list" class="space-y-2"></div>
+      </div>
+
+      <div class="pt-4 border-t sb-modal-divider flex justify-end">
+        <button type="button" onclick="closeStudentModal()" class="sb-mono-btn-secondary sb-modal-btn-sm">Close Dossier</button>
+      </div>
+    </div>
   </div>
 
   <script src="../js/store.js"></script>
@@ -158,6 +190,7 @@
       'use strict';
       const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
       let activeDept = 'all';
+      let activeModalStudentId = null;
 
       function escapeHtml(str) {
         return String(str || '')
@@ -179,8 +212,7 @@
         renderStudents();
       }
 
-      function renderStudents() {
-        if (!window.SkillBridgeStore) return;
+      function getFilteredStudents() {
         const state = window.SkillBridgeStore.getState();
         const inst = window.SkillBridgeStore.getCurrentInstitute();
         const instName = (inst && inst.name) || 'Apex Institute of Technology';
@@ -189,20 +221,27 @@
         const queryEl = document.getElementById('cohort-search');
         const q = (queryEl ? queryEl.value : '').trim().toLowerCase();
 
-        const filtered = students.filter(s => {
+        return students.filter(s => {
           const vCount = s.violations || 0;
           const isBanned = Boolean(s.isBanned) || vCount >= 10;
           const matchesDept = activeDept === 'all'
             ? true
             : (activeDept === 'violations' ? (vCount > 0 || isBanned) : s.department === activeDept);
 
+          const skillNames = Object.keys(s.skills || {}).join(' ').toLowerCase();
           const matchesQuery = !q ||
             (s.name || '').toLowerCase().includes(q) ||
             (s.department || '').toLowerCase().includes(q) ||
+            skillNames.includes(q) ||
             (isBanned && 'banned'.includes(q));
 
           return matchesDept && matchesQuery;
         });
+      }
+
+      function renderStudents() {
+        if (!window.SkillBridgeStore) return;
+        const filtered = getFilteredStudents();
 
         const countEl = document.getElementById('cohort-count-text');
         if (countEl) countEl.textContent = `${filtered.length} Student${filtered.length === 1 ? '' : 's'} Listed`;
@@ -245,26 +284,27 @@
           const platform = skills['Platform Activities'] || 700;
           const vCount = std.violations || 0;
           const isBanned = Boolean(std.isBanned) || vCount >= 10;
+          const sprintCount = Array.isArray(std.assignedTrainings) ? std.assignedTrainings.length : 0;
 
-          let governanceHtml = `<span class="text-[10px] font-mono opacity-45">Zero Violations</span>`;
+          let governanceHtml = `<span class="text-[10px] font-mono opacity-45">${sprintCount > 0 ? sprintCount + ' Sprint Assigned' : 'Zero Violations'}</span>`;
           if (isBanned) {
             governanceHtml = `
               <div class="flex items-center gap-2">
                 <span class="sb-mono-danger-tag">Banned (${vCount}/10)</span>
-                <button type="button" onclick="handleUnbanStudent('${escapeHtml(std.id)}')" class="sb-mono-btn-primary sb-modal-btn-sm">Unban</button>
+                <button type="button" onclick="event.stopPropagation(); handleUnbanStudent('${escapeHtml(std.id)}')" class="sb-mono-btn-primary sb-modal-btn-sm">Unban</button>
               </div>
             `;
           } else if (vCount > 0) {
             governanceHtml = `
               <div class="flex items-center gap-2">
                 <span class="sb-mono-danger-tag">${vCount}/10 Cheats</span>
-                <button type="button" onclick="handleUnbanStudent('${escapeHtml(std.id)}')" class="sb-mono-btn-secondary sb-modal-btn-sm">Clear</button>
+                <button type="button" onclick="event.stopPropagation(); handleUnbanStudent('${escapeHtml(std.id)}')" class="sb-mono-btn-secondary sb-modal-btn-sm">Clear</button>
               </div>
             `;
           }
 
           html += `
-            <div class="sb-matrix-cell sb-gate-cell">
+            <div class="sb-matrix-cell sb-gate-cell sb-gate-cell-clickable" role="button" tabindex="0" onclick="openStudentModal('${escapeHtml(std.id)}')" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openStudentModal('${escapeHtml(std.id)}'); }">
               <div class="sb-gate-header w-full">
                 <div class="flex items-center justify-between w-full gap-3">
                   <div class="flex items-center gap-3 text-left">
@@ -276,7 +316,7 @@
                       <span class="sb-gate-company block">${escapeHtml(std.department)} &bull; ${escapeHtml(std.year)}</span>
                     </div>
                   </div>
-                  <span class="sb-opp-tag ${mean >= 700 ? 'sb-opp-tag-strong' : ''}">${mean >= 700 ? 'Tier 1' : 'Tier 2'}</span>
+                  <span class="sb-opp-tag ${mean >= 700 ? 'sb-opp-tag-strong' : ''}">${mean >= 700 ? 'Tier 1' : (mean >= 600 ? 'Tier 2' : 'Tier 3')}</span>
                 </div>
               </div>
 
@@ -297,6 +337,7 @@
 
               <div class="sb-gate-footer">
                 ${governanceHtml}
+                <span class="sb-gate-inspect-btn">Dossier &rarr;</span>
               </div>
             </div>
           `;
@@ -307,6 +348,106 @@
         }
 
         container.innerHTML = html;
+
+        if (activeModalStudentId) {
+          renderStudentModalContent(activeModalStudentId);
+        }
+      }
+
+      function renderStudentModalContent(studentId) {
+        const state = window.SkillBridgeStore.getState();
+        const std = (state.students || []).find(s => s.id === studentId);
+        if (!std) return;
+
+        const skillEntries = Object.entries(std.skills || {}).filter(([k]) => k !== 'Platform Activities');
+        const mean = skillEntries.length > 0 ? Math.round(skillEntries.reduce((a, [, v]) => a + Number(v || 0), 0) / skillEntries.length) : 0;
+        const vCount = std.violations || 0;
+        const isBanned = Boolean(std.isBanned) || vCount >= 10;
+
+        document.getElementById('dossier-dept-tag').textContent = std.department || 'CSE';
+        document.getElementById('dossier-meta-line').textContent = `${std.year || '3rd Year'} \u2022 CGPA ${std.cgpa || 'N/A'} \u2022 ${(std.certificates || []).length} Certs`;
+        document.getElementById('dossier-student-name').textContent = std.name;
+        document.getElementById('dossier-email-line').textContent = `${std.email} \u2022 ${std.phone || ''}`;
+
+        document.getElementById('dossier-metrics').innerHTML = `
+          <div class="sb-modal-metric-cell">
+            <div class="sb-modal-metric-label">Mean Vector</div>
+            <div class="sb-modal-metric-val">${mean}</div>
+          </div>
+          <div class="sb-modal-metric-cell">
+            <div class="sb-modal-metric-label">Platform Index</div>
+            <div class="sb-modal-metric-val">${(std.skills && std.skills['Platform Activities']) || 0}</div>
+          </div>
+          <div class="sb-modal-metric-cell">
+            <div class="sb-modal-metric-label">Integrity Status</div>
+            <div class="sb-modal-metric-val">${isBanned ? 'BANNED' : `${vCount} / 10`}</div>
+          </div>
+        `;
+
+        document.getElementById('dossier-skills-list').innerHTML = skillEntries.map(([name, val]) => `
+          <div class="sb-modal-skill-row">
+            <div>
+              <div class="font-display font-bold text-sm">${escapeHtml(name)}</div>
+              <div class="text-[11px] opacity-55">${val >= 700 ? 'Tier 1 Threshold Met' : `-${700 - val} pts below Tier-1 standard`}</div>
+            </div>
+            <div class="sm:text-right font-mono text-xs font-bold">${val} / 700</div>
+            <div class="sm:text-right">
+              <span class="sb-opp-tag ${val >= 700 ? 'sb-opp-tag-strong' : ''}">${val >= 700 ? 'Qualified' : 'Upgrade'}</span>
+            </div>
+          </div>
+        `).join('');
+
+        const govEl = document.getElementById('dossier-governance-section');
+        if (isBanned || vCount > 0) {
+          const logs = (std.violationLogs || []).map(l => `<div class="text-[11px] font-mono opacity-65">&bull; ${escapeHtml(l.timestamp)} — ${escapeHtml(l.reason)} (${escapeHtml(l.domain || '')})</div>`).join('');
+          govEl.innerHTML = `
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-400">Proctoring Violations (${vCount} / 10)</div>
+                <p class="text-xs opacity-70 mt-1">${isBanned ? 'Account locked due to exceeding 10 cheat points. Institute unban required.' : 'Student has recorded window-switch restriction points.'}</p>
+              </div>
+              <button type="button" onclick="handleUnbanStudent('${escapeHtml(std.id)}')" class="sb-mono-btn-primary sb-modal-btn-sm">${isBanned ? 'Unban & Reset Points' : 'Clear Restriction Points'}</button>
+            </div>
+            ${logs ? `<div class="space-y-1 pt-2">${logs}</div>` : ''}
+          `;
+        } else {
+          govEl.innerHTML = `
+            <div class="flex items-center justify-between text-xs opacity-65">
+              <span>Proctoring Compliance</span>
+              <span class="font-mono font-bold">Clean Record (0 / 10 Violations)</span>
+            </div>
+          `;
+        }
+
+        const sprints = Array.isArray(std.assignedTrainings) ? std.assignedTrainings : [];
+        document.getElementById('dossier-assigned-list').innerHTML = sprints.length > 0
+          ? sprints.map(t => `
+              <div class="p-3 border sb-modal-divider flex items-center justify-between gap-3 text-xs">
+                <div>
+                  <div class="font-display font-bold">${escapeHtml(t.topic)}</div>
+                  <div class="text-[11px] opacity-55">Assigned ${escapeHtml(t.assignedDate)}</div>
+                </div>
+                <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(t.status || 'Assigned')}</span>
+              </div>
+            `).join('')
+          : `<p class="text-[11px] opacity-45">No custom training sprints assigned yet.</p>`;
+      }
+
+      function openStudentModal(studentId) {
+        activeModalStudentId = studentId;
+        renderStudentModalContent(studentId);
+        const modal = document.getElementById('student-dossier-modal');
+        if (modal) modal.classList.remove('hidden');
+        document.documentElement.classList.add('sb-modal-open');
+        document.body.classList.add('sb-modal-open');
+      }
+
+      function closeStudentModal() {
+        activeModalStudentId = null;
+        const modal = document.getElementById('student-dossier-modal');
+        if (modal) modal.classList.add('hidden');
+        document.documentElement.classList.remove('sb-modal-open');
+        document.body.classList.remove('sb-modal-open');
       }
 
       function handleUnbanStudent(studentId) {
@@ -317,9 +458,53 @@
         }
       }
 
+      function exportCohortCsv() {
+        const rows = [['Name', 'Department', 'Year', 'CGPA', 'Mean Score', 'Platform Score', 'Violations', 'Status']];
+        getFilteredStudents().forEach(s => {
+          const sk = Object.entries(s.skills || {}).filter(([k]) => k !== 'Platform Activities');
+          const mean = sk.length > 0 ? Math.round(sk.reduce((a, [, v]) => a + Number(v || 0), 0) / sk.length) : 0;
+          const plat = (s.skills && s.skills['Platform Activities']) || 0;
+          const status = (s.isBanned || (s.violations || 0) >= 10) ? 'BANNED' : ((s.violations || 0) > 0 ? 'FLAGGED' : 'CLEAR');
+          rows.push([s.name, s.department, s.year, s.cgpa, mean, plat, s.violations || 0, status]);
+        });
+        const csv = rows.map(r => r.map(c => `"${String(c == null ? '' : c).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `SkillBridge_Cohort_${new Date().toISOString().split('T')[0]}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      document.getElementById('dossier-training-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!activeModalStudentId || !window.SkillBridgeStore) return;
+        const input = document.getElementById('dossier-training-topic');
+        const topic = input ? input.value.trim() : '';
+        if (!topic) return;
+        window.SkillBridgeStore.assignTrainingModule(activeModalStudentId, topic);
+        input.value = '';
+        const toast = document.getElementById('dossier-training-toast');
+        if (toast) {
+          toast.classList.remove('hidden');
+          setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+        renderStudents();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activeModalStudentId) closeStudentModal();
+      }, sig ? { signal: sig } : undefined);
+
       window.filterDept = filterDept;
       window.filterCohortSearch = filterCohortSearch;
       window.handleUnbanStudent = handleUnbanStudent;
+      window.openStudentModal = openStudentModal;
+      window.closeStudentModal = closeStudentModal;
+      window.exportCohortCsv = exportCohortCsv;
 
       renderStudents();
       window.addEventListener('skillbridge-state-change', renderStudents, sig ? { signal: sig } : undefined);

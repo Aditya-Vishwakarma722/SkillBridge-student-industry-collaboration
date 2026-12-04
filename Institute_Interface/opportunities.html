@@ -15,14 +15,10 @@
   <script src="../js/theme.js"></script>
 </head>
 <body class="sb-mono-dash min-h-screen flex flex-col relative">
-  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
   <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Minimal Monochrome Global Header -->
   <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="opportunities.html" class="sticky top-0 z-50 w-full">
     <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
-
-      <!-- Left: Minimal Brand Mark & Wordmark -->
       <div class="flex items-center flex-shrink-0">
         <a href="../index.html" class="sb-brand-link flex items-center gap-3">
           <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -34,7 +30,6 @@
         </a>
       </div>
 
-      <!-- Center: Airy Typography Navigation Links -->
       <nav class="hidden md:flex items-center gap-6 lg:gap-9">
         <a href="../Institute_Interface/index.html" class="sb-nav-link">
           <span>Overview</span>
@@ -53,19 +48,16 @@
         </a>
       </nav>
 
-      <!-- Right: Clean Exit Action -->
       <div class="flex items-center gap-2 flex-shrink-0">
         <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
           <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
-
         <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
     <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
       <a href="../Institute_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Overview</a>
       <a href="../Institute_Interface/students.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Student Cohort</a>
@@ -75,15 +67,11 @@
     </div>
   </header>
 
-  <!-- Main Minimal Editorial Placement Drives View -->
   <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-20 md:space-y-24">
 
-    <!-- ================================================================== -->
-    <!-- 1. HERO DRIVES HEADER                                              -->
-    <!-- ================================================================== -->
+    <!-- 1. HERO DRIVES HEADER -->
     <section aria-labelledby="drives-hero-title">
       <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
-
         <div class="sb-greeting-main-left">
           <span class="sb-section-kicker">Placement Outreach</span>
           <h1 id="drives-hero-title" class="sb-greeting-title-stacked">
@@ -92,7 +80,7 @@
           </h1>
           <div class="sb-greeting-underbar" aria-hidden="true"></div>
           <p class="sb-greeting-sub">
-            Monitor open corporate recruitment postings and track cohort student application conversions in real time.
+            Monitor open corporate recruitment postings, live eligible student counts per drive, and cohort conversion submissions.
           </p>
         </div>
 
@@ -101,18 +89,25 @@
           <span class="sb-side-title">Student Cohort</span>
           <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
-
       </div>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- 2. CORPORATE RECRUITMENT POSTINGS                                  -->
-    <!-- ================================================================== -->
-    <section aria-labelledby="postings-heading">
+    <!-- 2. CORPORATE RECRUITMENT POSTINGS -->
+    <section aria-labelledby="postings-heading" class="space-y-6">
       <div class="sb-section-head">
         <span class="sb-section-kicker" id="inst-drives-count">Loading Drives</span>
         <h2 id="postings-heading" class="sb-section-title">Corporate Recruitment Postings</h2>
         <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div class="sb-flat-filter-strip" role="tablist" aria-label="Drive category filters">
+          <button type="button" onclick="setDriveCategory('all')" class="sb-flat-filter-btn active" data-dcat="all">All Drives</button>
+          <button type="button" onclick="setDriveCategory('jobs')" class="sb-flat-filter-btn" data-dcat="jobs">Full-Time Jobs</button>
+          <button type="button" onclick="setDriveCategory('internships')" class="sb-flat-filter-btn" data-dcat="internships">Internships</button>
+          <button type="button" onclick="setDriveCategory('workshops')" class="sb-flat-filter-btn" data-dcat="workshops">Workshops</button>
+        </div>
+        <button type="button" onclick="exportDrivesCsv()" class="sb-mono-btn-secondary sb-modal-btn-sm">Export Pipeline CSV &darr;</button>
       </div>
 
       <div id="inst-opps-grid" class="sb-matrix-grid sb-matrix-grid-2">
@@ -120,9 +115,7 @@
       </div>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- 3. COHORT APPLICATION SUBMISSIONS                                  -->
-    <!-- ================================================================== -->
+    <!-- 3. COHORT APPLICATION SUBMISSIONS -->
     <section aria-labelledby="submissions-heading" class="pb-12">
       <div class="sb-section-head">
         <span class="sb-section-kicker">Live Conversion Pipeline</span>
@@ -137,7 +130,6 @@
 
   </main>
 
-  <!-- Floating Institute Profile Button (above theme switch) -->
   <div id="sb-profile-widget-wrap">
     <a href="../Institute_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Institute Profile" title="Institute Profile">
       <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">account_balance</span>
@@ -152,6 +144,7 @@
     (function () {
       'use strict';
       const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+      let activeDriveCat = 'all';
 
       function escapeHtml(str) {
         return String(str || '')
@@ -161,25 +154,48 @@
           .replace(/"/g, '&quot;');
       }
 
+      function setDriveCategory(cat) {
+        activeDriveCat = cat;
+        document.querySelectorAll('.sb-flat-filter-btn[data-dcat]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.dcat === cat);
+        });
+        renderInstOpportunities();
+      }
+
       function renderInstOpportunities() {
         if (!window.SkillBridgeStore) return;
         const state = window.SkillBridgeStore.getState();
         const inst = window.SkillBridgeStore.getCurrentInstitute();
         const instName = (inst && inst.name) || 'Apex Institute of Technology';
-        const opps = state.opportunities || [];
-        const apps = (state.applications || []).filter(a => a.college === instName || a.college === 'Apex Institute of Technology');
+        const data = window.SkillBridgeStore.getInstitutionData(instName);
+        const allOpps = state.opportunities || [];
+        const opps = allOpps.filter(o => {
+          if (activeDriveCat === 'all') return true;
+          if (activeDriveCat === 'internships') return o.type === 'Internship';
+          if (activeDriveCat === 'jobs') return o.type === 'Job';
+          if (activeDriveCat === 'workshops') return o.type === 'Workshop' || o.type === 'Hackathon';
+          return true;
+        });
+
+        const apps = data.collegeApplications || [];
 
         const countEl = document.getElementById('inst-drives-count');
-        if (countEl) countEl.textContent = `${opps.length} Active Drives`;
+        if (countEl) countEl.textContent = `${opps.length} Active Drive${opps.length === 1 ? '' : 's'}`;
 
         const oppsContainer = document.getElementById('inst-opps-grid');
         if (oppsContainer) {
           if (opps.length === 0) {
             oppsContainer.className = '';
-            oppsContainer.innerHTML = `<div class="sb-empty-open"><p class="sb-empty-open-title">No Active Drives</p></div>`;
+            oppsContainer.innerHTML = `<div class="sb-empty-open"><p class="sb-empty-open-title">No Active Drives In Category</p></div>`;
           } else {
             oppsContainer.className = opps.length === 1 ? 'sb-matrix-grid sb-matrix-grid-1 max-w-xl mx-auto' : 'sb-matrix-grid sb-matrix-grid-2';
             let html = opps.map(opp => {
+              let eligibleCount = 0;
+              data.students.forEach(st => {
+                const res = window.SkillBridgeStore.evaluateEligibility(st.skills, opp.requiredSkills);
+                if (res && res.eligible) eligibleCount++;
+              });
+
               const reqRows = Object.entries(opp.requiredSkills || {}).slice(0, 3).map(([k, v]) => `
                 <div class="sb-gate-row">
                   <span class="sb-gate-skill">${escapeHtml(k)}</span>
@@ -192,7 +208,7 @@
                   <div class="sb-gate-header w-full">
                     <div class="flex items-center justify-between w-full gap-2">
                       <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(opp.type)}</span>
-                      <span class="font-mono text-[10px] opacity-60">${escapeHtml(opp.openings)} Openings</span>
+                      <span class="sb-opp-tag">${eligibleCount} / ${data.totalStudents} Cohort Eligible</span>
                     </div>
                     <h3 class="sb-gate-title text-left w-full">${escapeHtml(opp.title)}</h3>
                     <span class="sb-gate-company text-left w-full">${escapeHtml(opp.companyName)} &bull; ${escapeHtml(opp.location)}</span>
@@ -204,7 +220,7 @@
 
                   <div class="sb-gate-footer w-full">
                     <span class="text-[10px] font-mono opacity-55">${escapeHtml(opp.stipend)}</span>
-                    <span class="text-[10px] font-mono opacity-55">Deadline: ${escapeHtml(opp.deadline)}</span>
+                    <span class="text-[10px] font-mono opacity-55">${escapeHtml(opp.openings)} Openings &bull; ${escapeHtml(opp.deadline)}</span>
                   </div>
                 </div>
               `;
@@ -255,6 +271,38 @@
           }
         }
       }
+
+      function exportDrivesCsv() {
+        if (!window.SkillBridgeStore) return;
+        const inst = window.SkillBridgeStore.getCurrentInstitute();
+        const data = window.SkillBridgeStore.getInstitutionData((inst && inst.name) || 'Apex Institute of Technology');
+        const rows = [['Student', 'Department', 'Opportunity', 'Company', 'Match %', 'Screening Score', 'Status', 'Applied Date']];
+        (data.collegeApplications || []).forEach(app => {
+          rows.push([
+            app.studentName,
+            app.department || 'CSE',
+            app.opportunityTitle,
+            app.companyName,
+            app.matchScore + '%',
+            app.screeningScore != null ? `${app.screeningScore}/20` : 'Pending',
+            app.status,
+            app.appliedDate
+          ]);
+        });
+        const csv = rows.map(r => r.map(c => `"${String(c == null ? '' : c).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `SkillBridge_Placement_Pipeline_${new Date().toISOString().split('T')[0]}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      window.setDriveCategory = setDriveCategory;
+      window.exportDrivesCsv = exportDrivesCsv;
 
       renderInstOpportunities();
       window.addEventListener('skillbridge-state-change', renderInstOpportunities, sig ? { signal: sig } : undefined);

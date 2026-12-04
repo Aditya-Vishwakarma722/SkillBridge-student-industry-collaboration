@@ -15,14 +15,10 @@
   <script src="../js/theme.js"></script>
 </head>
 <body class="sb-mono-dash min-h-screen flex flex-col relative">
-  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
   <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Minimal Monochrome Global Header -->
   <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="skill-overview.html" class="sticky top-0 z-50 w-full">
     <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
-
-      <!-- Left: Minimal Brand Mark & Wordmark -->
       <div class="flex items-center flex-shrink-0">
         <a href="../index.html" class="sb-brand-link flex items-center gap-3">
           <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -34,7 +30,6 @@
         </a>
       </div>
 
-      <!-- Center: Airy Typography Navigation Links -->
       <nav class="hidden md:flex items-center gap-6 lg:gap-9">
         <a href="../Institute_Interface/index.html" class="sb-nav-link">
           <span>Overview</span>
@@ -53,19 +48,16 @@
         </a>
       </nav>
 
-      <!-- Right: Clean Exit Action -->
       <div class="flex items-center gap-2 flex-shrink-0">
         <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
           <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
-
         <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
     <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
       <a href="../Institute_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Overview</a>
       <a href="../Institute_Interface/students.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Student Cohort</a>
@@ -75,15 +67,11 @@
     </div>
   </header>
 
-  <!-- Main Minimal Editorial Skill Analytics View -->
-  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-16 md:space-y-20">
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-20 md:space-y-24">
 
-    <!-- ================================================================== -->
-    <!-- 1. HERO ANALYTICS HEADER                                           -->
-    <!-- ================================================================== -->
+    <!-- 1. HERO ANALYTICS HEADER -->
     <section aria-labelledby="analytics-hero-title">
       <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
-
         <div class="sb-greeting-main-left">
           <span class="sb-section-kicker">Academic Intelligence</span>
           <h1 id="analytics-hero-title" class="sb-greeting-title-stacked">
@@ -92,7 +80,7 @@
           </h1>
           <div class="sb-greeting-underbar" aria-hidden="true"></div>
           <p class="sb-greeting-sub">
-            Evaluate verified competency vectors across your student population to calibrate curricula and unlock corporate drives.
+            Benchmark cohort skill supply against active corporate threshold demand to plan high-impact campus workshops.
           </p>
         </div>
 
@@ -101,13 +89,27 @@
           <span class="sb-side-title">Departments</span>
           <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
-
       </div>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- 2. INSTITUTIONAL SKILL BREAKDOWN MATRIX                            -->
-    <!-- ================================================================== -->
+    <!-- 2. INDUSTRY DEMAND VS STUDENT SKILLS (From SIH Architecture Blueprint) -->
+    <section aria-labelledby="demand-supply-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Corporate Threshold Alignment</span>
+        <h2 id="demand-supply-heading" class="sb-section-title">Industry Demand vs Student Skills</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <button type="button" onclick="exportSkillGapCsv()" class="sb-header-subtab cursor-pointer">
+          <span>Export Skill Gap CSV</span>
+          <span>&darr;</span>
+        </button>
+      </div>
+
+      <div id="demand-vs-supply-stack" class="sb-activity-stack">
+        <!-- Populated dynamically via industryDemandComparison -->
+      </div>
+    </section>
+
+    <!-- 3. COHORT COMPETENCY BREAKDOWN MATRIX -->
     <section aria-labelledby="analytics-matrix-heading" class="pb-12">
       <div class="sb-section-head">
         <span class="sb-section-kicker" id="analytics-domain-count">Domain Readiness Audit</span>
@@ -116,13 +118,12 @@
       </div>
 
       <div id="analytics-grid" class="sb-matrix-grid sb-matrix-grid-2">
-        <!-- Populated dynamically via renderSkillAnalytics() -->
+        <!-- Populated dynamically -->
       </div>
     </section>
 
   </main>
 
-  <!-- Floating Institute Profile Button (above theme switch) -->
   <div id="sb-profile-widget-wrap">
     <a href="../Institute_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Institute Profile" title="Institute Profile">
       <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">account_balance</span>
@@ -149,12 +150,58 @@
       function renderSkillAnalytics() {
         if (!window.SkillBridgeStore) return;
         const inst = window.SkillBridgeStore.getCurrentInstitute();
-        const data = window.SkillBridgeStore.getInstitutionData((inst && inst.name) || 'Apex Institute of Technology');
+        const instName = (inst && inst.name) || 'Apex Institute of Technology';
+        const data = window.SkillBridgeStore.getInstitutionData(instName);
+
+        // Industry Demand vs Supply Stack
+        const demandStack = document.getElementById('demand-vs-supply-stack');
+        if (demandStack) {
+          const items = data.industryDemandComparison || [];
+          demandStack.innerHTML = items.map(item => {
+            const hasSurplus = item.delta >= 0;
+            const deltaText = hasSurplus ? `+${item.delta} pts Surplus` : `${item.delta} pts Deficit`;
+            return `
+              <div class="sb-activity-row">
+                <div class="sb-activity-identity">
+                  <div class="space-y-2">
+                    <span class="sb-opp-tag ${hasSurplus ? 'sb-opp-tag-strong' : ''}">${item.demandRoles} Hiring Drive${item.demandRoles === 1 ? '' : 's'}</span>
+                    <div class="sb-activity-name">${escapeHtml(item.skill)}</div>
+                    <div class="text-xs font-mono opacity-60">${escapeHtml(deltaText)}</div>
+                  </div>
+                  <div class="sb-activity-score">${item.meetingPct}%</div>
+                </div>
+
+                <div class="sb-activity-details">
+                  <div class="sb-activity-detail-row">
+                    <span class="sb-activity-detail-label">Industry Avg Threshold</span>
+                    <span class="sb-activity-detail-val font-mono">${item.avgRequired} (Peak ${item.maxRequired})</span>
+                  </div>
+                  <div class="sb-activity-detail-row">
+                    <span class="sb-activity-detail-label">Cohort Mean Supply</span>
+                    <span class="sb-activity-detail-val font-mono">${item.avgCohort || 'Unevaluated'}</span>
+                  </div>
+                  <div class="sb-activity-detail-row">
+                    <span class="sb-activity-detail-label">Students Qualifying</span>
+                    <span class="sb-activity-detail-val font-mono">${item.meetingDemand} / ${data.totalStudents} Students</span>
+                  </div>
+                  <div class="sb-activity-detail-row">
+                    <span class="sb-activity-detail-label">Academic Action</span>
+                    <span class="sb-activity-detail-val">${hasSurplus ? 'Aligned with Market Demand' : 'Deploy Targeted Lab Sprint'}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Domain Readiness Matrix
         const container = document.getElementById('analytics-grid');
         if (!container) return;
 
         const skillTotals = data.skillTotals || {};
-        const entries = Object.entries(skillTotals).filter(([skill]) => skill !== 'Platform Activities');
+        const entries = Object.entries(skillTotals)
+          .filter(([skill]) => skill !== 'Platform Activities')
+          .sort((a, b) => (b[1].totalScore / b[1].count) - (a[1].totalScore / a[1].count));
 
         const countLabel = document.getElementById('analytics-domain-count');
         if (countLabel) countLabel.textContent = `${entries.length} Calibrated Domains`;
@@ -186,7 +233,7 @@
                   <span class="font-mono text-xs opacity-60">Mean ${avg}</span>
                 </div>
                 <h3 class="sb-gate-title text-left w-full">${escapeHtml(skill)}</h3>
-                <span class="sb-gate-company text-left w-full">${stats.ready} of ${stats.count} Students Cleared (&ge; 700)</span>
+                <span class="sb-gate-company text-left w-full">${stats.ready} of ${stats.count} Assessed Students Cleared (&ge; 700)</span>
               </div>
 
               <div class="sb-gate-rows w-full">
@@ -220,6 +267,28 @@
 
         container.innerHTML = html;
       }
+
+      function exportSkillGapCsv() {
+        if (!window.SkillBridgeStore) return;
+        const inst = window.SkillBridgeStore.getCurrentInstitute();
+        const data = window.SkillBridgeStore.getInstitutionData((inst && inst.name) || 'Apex Institute of Technology');
+        const rows = [['Domain', 'Hiring Drives Requiring Skill', 'Industry Avg Threshold', 'Cohort Mean Score', 'Supply-Demand Delta', 'Students Qualifying', 'Total Cohort']];
+        (data.industryDemandComparison || []).forEach(item => {
+          rows.push([item.skill, item.demandRoles, item.avgRequired, item.avgCohort, item.delta, item.meetingDemand, data.totalStudents]);
+        });
+        const csv = rows.map(r => r.map(c => `"${String(c == null ? '' : c).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `SkillBridge_Skill_Gap_${new Date().toISOString().split('T')[0]}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      window.exportSkillGapCsv = exportSkillGapCsv;
 
       renderSkillAnalytics();
       window.addEventListener('skillbridge-state-change', renderSkillAnalytics, sig ? { signal: sig } : undefined);

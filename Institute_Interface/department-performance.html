@@ -15,14 +15,10 @@
   <script src="../js/theme.js"></script>
 </head>
 <body class="sb-mono-dash min-h-screen flex flex-col relative">
-  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
   <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Minimal Monochrome Global Header -->
   <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="department-performance.html" class="sticky top-0 z-50 w-full">
     <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
-
-      <!-- Left: Minimal Brand Mark & Wordmark -->
       <div class="flex items-center flex-shrink-0">
         <a href="../index.html" class="sb-brand-link flex items-center gap-3">
           <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -34,7 +30,6 @@
         </a>
       </div>
 
-      <!-- Center: Airy Typography Navigation Links -->
       <nav class="hidden md:flex items-center gap-6 lg:gap-9">
         <a href="../Institute_Interface/index.html" class="sb-nav-link">
           <span>Overview</span>
@@ -53,19 +48,16 @@
         </a>
       </nav>
 
-      <!-- Right: Clean Exit Action -->
       <div class="flex items-center gap-2 flex-shrink-0">
         <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
           <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
-
         <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
     <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
       <a href="../Institute_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Overview</a>
       <a href="../Institute_Interface/students.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Student Cohort</a>
@@ -75,15 +67,11 @@
     </div>
   </header>
 
-  <!-- Main Minimal Editorial Department Performance View -->
   <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-20 md:space-y-24">
 
-    <!-- ================================================================== -->
-    <!-- 1. HERO DEPARTMENT BENCHMARKS HEADER                               -->
-    <!-- ================================================================== -->
+    <!-- 1. HERO DEPARTMENT BENCHMARKS HEADER -->
     <section aria-labelledby="dept-hero-title">
       <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
-
         <div class="sb-greeting-main-left">
           <span class="sb-section-kicker">Comparative Intelligence</span>
           <h1 id="dept-hero-title" class="sb-greeting-title-stacked">
@@ -92,7 +80,7 @@
           </h1>
           <div class="sb-greeting-underbar" aria-hidden="true"></div>
           <p class="sb-greeting-sub">
-            Side-by-side benchmarking across engineering branches to allocate targeted training and monitor placement readiness.
+            Live branch-by-branch audit comparing verified skill calibration, coding activity velocity, and placement outcomes.
           </p>
         </div>
 
@@ -101,13 +89,10 @@
           <span class="sb-side-title">Student Cohort</span>
           <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
-
       </div>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- 2. SUMMARY READINESS STRIP (Attached Monochrome Numerals)        -->
-    <!-- ================================================================== -->
+    <!-- 2. SUMMARY READINESS STRIP (Dynamically Computed from Live Cohort) -->
     <section aria-labelledby="branch-index-heading">
       <div class="sb-section-head">
         <span class="sb-section-kicker">Batch 2026 Comparison</span>
@@ -115,136 +100,26 @@
         <div class="sb-underbar" aria-hidden="true"></div>
       </div>
 
-      <div class="sb-attached-row sb-attached-row-3">
-        <div class="sb-attached-cell">
-          <div class="sb-cell-num">82%</div>
-          <div class="sb-cell-topic">Computer Science (CSE)</div>
-          <div class="sb-cell-meta">Mean Skill Score 755 &bull; 480 Enrolled</div>
-        </div>
-
-        <div class="sb-attached-cell">
-          <div class="sb-cell-num">76%</div>
-          <div class="sb-cell-topic">Information Tech (IT)</div>
-          <div class="sb-cell-meta">Mean Skill Score 710 &bull; 320 Enrolled</div>
-        </div>
-
-        <div class="sb-attached-cell">
-          <div class="sb-cell-num">68%</div>
-          <div class="sb-cell-topic">Electronics (ECE)</div>
-          <div class="sb-cell-meta">Mean Skill Score 668 &bull; 448 Enrolled</div>
-        </div>
+      <div id="dept-index-grid" class="sb-matrix-grid sb-matrix-grid-2">
+        <!-- Populated dynamically -->
       </div>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- 3. DETAILED BRANCH AUDIT STACK                                     -->
-    <!-- ================================================================== -->
+    <!-- 3. DETAILED BRANCH TELEMETRY STACK -->
     <section aria-labelledby="branch-audit-heading" class="pb-12">
       <div class="sb-section-head">
-        <span class="sb-section-kicker">3 Engineering Branches</span>
+        <span class="sb-section-kicker" id="dept-branch-count">Engineering Branches</span>
         <h2 id="branch-audit-heading" class="sb-section-title">Department Telemetry Breakdown</h2>
         <div class="sb-underbar" aria-hidden="true"></div>
       </div>
 
-      <div class="sb-activity-stack">
-        <!-- CSE Row -->
-        <div class="sb-activity-row">
-          <div class="sb-activity-identity">
-            <div class="space-y-2">
-              <span class="sb-opp-tag sb-opp-tag-strong inline-block">82% Ready</span>
-              <div class="sb-activity-name">Computer Science (CSE)</div>
-              <div class="text-xs font-mono opacity-60">480 Enrolled &bull; Batch 2026</div>
-            </div>
-            <div class="sb-activity-score">755</div>
-          </div>
-
-          <div class="sb-activity-details">
-            <div class="sb-activity-detail-row">
-              <span class="sb-activity-detail-label">Cohort Mean Skill Score</span>
-              <span class="sb-activity-detail-val font-mono">755</span>
-            </div>
-            <div class="sb-activity-detail-row">
-              <span class="sb-activity-detail-label">Platform Coding Mean</span>
-              <span class="sb-activity-detail-val font-mono">760</span>
-            </div>
-            <div class="sb-activity-detail-row">
-              <span class="sb-activity-detail-label">Shortlisted Candidates</span>
-              <span class="sb-activity-detail-val">12 Shortlisted</span>
-            </div>
-            <div class="sb-activity-detail-row">
-              <span class="sb-activity-detail-label">Top Competencies</span>
-              <span class="sb-activity-detail-val">Java, React, SQL, Git</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- IT Row -->
-        <div class="sb-activity-row">
-          <div class="sb-activity-identity">
-            <div class="space-y-2">
-              <span class="sb-opp-tag sb-opp-tag-strong inline-block">76% Ready</span>
-              <div class="sb-activity-name">Information Tech (IT)</div>
-              <div class="text-xs font-mono opacity-60">320 Enrolled &bull; Batch 2026</div>
-            </div>
-            <div class="sb-activity-score">710</div>
-          </div>
-
-          <div class="sb-activity-details">
-            <div class="sb-activity-detail-row">
-              <span class="sb-activity-detail-label">Cohort Mean Skill Score</span>
-              <span class="sb-activity-detail-val font-mono">710</span>
-            </div>
-            <div class="sb-activity-detail-row">
-              <span class="sb-activity-detail-label">Platform Coding Mean</span>
-              <span class="sb-activity-detail-val font-mono">725</span>
-            </div>
-            <div class="sb-activity-detail-row">
-              <span class="sb-activity-detail-label">Shortlisted Candidates</span>
-              <span class="sb-activity-detail-val">8 Shortlisted</span>
-            </div>
-            <div class="sb-activity-detail-row">
-              <span class="sb-activity-detail-label">Top Competencies</span>
-              <span class="sb-activity-detail-val">Cloud, Web Dev, SQL, Git</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- ECE Row -->
-        <div class="sb-activity-row">
-          <div class="sb-activity-identity">
-            <div class="space-y-2">
-              <span class="sb-opp-tag inline-block">68% Ready</span>
-              <div class="sb-activity-name">Electronics (ECE)</div>
-              <div class="text-xs font-mono opacity-60">448 Enrolled &bull; Batch 2026</div>
-            </div>
-            <div class="sb-activity-score">668</div>
-          </div>
-
-          <div class="sb-activity-details">
-            <div class="sb-activity-detail-row">
-              <span class="sb-activity-detail-label">Cohort Mean Skill Score</span>
-              <span class="sb-activity-detail-val font-mono">668</span>
-            </div>
-            <div class="sb-activity-detail-row">
-              <span class="sb-activity-detail-label">Platform Coding Mean</span>
-              <span class="sb-activity-detail-val font-mono">710</span>
-            </div>
-            <div class="sb-activity-detail-row">
-              <span class="sb-activity-detail-label">Shortlisted Candidates</span>
-              <span class="sb-activity-detail-val">6 Shortlisted</span>
-            </div>
-            <div class="sb-activity-detail-row">
-              <span class="sb-activity-detail-label">Top Competencies</span>
-              <span class="sb-activity-detail-val">Python, IoT, Robotics, Git</span>
-            </div>
-          </div>
-        </div>
+      <div id="dept-audit-stack" class="sb-activity-stack">
+        <!-- Populated dynamically -->
       </div>
     </section>
 
   </main>
 
-  <!-- Floating Institute Profile Button (above theme switch) -->
   <div id="sb-profile-widget-wrap">
     <a href="../Institute_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Institute Profile" title="Institute Profile">
       <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">account_balance</span>
@@ -255,5 +130,96 @@
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/mono-bg.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+
+      const FULL_BRANCH_NAMES = {
+        CSE: 'Computer Science (CSE)',
+        IT: 'Information Tech (IT)',
+        ECE: 'Electronics & Comm (ECE)',
+        'AI/ML': 'Artificial Intelligence & ML'
+      };
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderDepartments() {
+        if (!window.SkillBridgeStore) return;
+        const inst = window.SkillBridgeStore.getCurrentInstitute();
+        const data = window.SkillBridgeStore.getInstitutionData((inst && inst.name) || 'Apex Institute of Technology');
+        const depts = data.deptBreakdown || [];
+
+        const countEl = document.getElementById('dept-branch-count');
+        if (countEl) countEl.textContent = `${depts.length} Engineering Branches`;
+
+        const idxGrid = document.getElementById('dept-index-grid');
+        if (idxGrid) {
+          idxGrid.className = depts.length === 3 ? 'sb-matrix-grid' : 'sb-matrix-grid sb-matrix-grid-2';
+          let html = depts.map(d => `
+            <div class="sb-matrix-cell">
+              <div class="sb-cell-num">${d.readyPct}%</div>
+              <div class="sb-cell-topic">${escapeHtml(FULL_BRANCH_NAMES[d.department] || d.department)}</div>
+              <div class="sb-cell-tier ${d.readyPct >= 60 ? 'sb-cell-tier-strong' : ''}">${d.readyCount} / ${d.enrolled} Tier 1 Ready</div>
+              <div class="sb-cell-meta">Cohort Mean ${d.meanSkillScore} &bull; ${d.enrolled} Enrolled</div>
+              <a href="students.html" class="sb-cell-action">Inspect Cohort &rarr;</a>
+            </div>
+          `).join('');
+          if (depts.length === 2 || (depts.length > 3 && depts.length % 2 !== 0)) {
+            html += `<div class="sb-matrix-cell sb-matrix-cell-empty hidden md:flex" aria-hidden="true"></div>`;
+          }
+          idxGrid.innerHTML = html;
+        }
+
+        const stackEl = document.getElementById('dept-audit-stack');
+        if (stackEl) {
+          stackEl.innerHTML = depts.map(d => `
+            <div class="sb-activity-row">
+              <div class="sb-activity-identity">
+                <div class="space-y-2">
+                  <span class="sb-opp-tag ${d.readyPct >= 60 ? 'sb-opp-tag-strong' : ''} inline-block">${d.readyPct}% Industry Ready</span>
+                  <div class="sb-activity-name">${escapeHtml(FULL_BRANCH_NAMES[d.department] || d.department)}</div>
+                  <div class="text-xs font-mono opacity-60">${d.enrolled} Enrolled &bull; Batch 2026</div>
+                </div>
+                <div class="sb-activity-score">${d.meanSkillScore}</div>
+              </div>
+
+              <div class="sb-activity-details">
+                <div class="sb-activity-detail-row">
+                  <span class="sb-activity-detail-label">Branch Mean Skill Vector</span>
+                  <span class="sb-activity-detail-val font-mono">${d.meanSkillScore} / 1000</span>
+                </div>
+                <div class="sb-activity-detail-row">
+                  <span class="sb-activity-detail-label">Platform Coding Mean</span>
+                  <span class="sb-activity-detail-val font-mono">${d.platformMean}</span>
+                </div>
+                <div class="sb-activity-detail-row">
+                  <span class="sb-activity-detail-label">Active Pipeline Conversions</span>
+                  <span class="sb-activity-detail-val">${d.shortlistedOrSelected} Shortlisted/Selected (${d.applicationsCount} Apps)</span>
+                </div>
+                <div class="sb-activity-detail-row">
+                  <span class="sb-activity-detail-label">Top Competencies</span>
+                  <span class="sb-activity-detail-val">${escapeHtml((d.topCompetencies || []).join(', ') || 'Multi-Domain')}</span>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      renderDepartments();
+      window.addEventListener('skillbridge-state-change', renderDepartments, sig ? { signal: sig } : undefined);
+      window.addEventListener('skillbridge:update', renderDepartments, sig ? { signal: sig } : undefined);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderDepartments, sig ? { signal: sig } : undefined);
+      }
+    })();
+  </script>
 </body>
 </html>

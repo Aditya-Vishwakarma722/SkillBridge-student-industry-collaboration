@@ -239,6 +239,15 @@
   const defaultPriyaPlatform = generatePlatformMetrics('priyapatel', 'react-cloud-platform', 'priya_code', 'priya_dev');
   const defaultAnanyaPlatform = generatePlatformMetrics('ananyarao', 'iot-data-pipeline', 'ananya_r', 'ananya_r');
   const defaultVikramPlatform = generatePlatformMetrics('vikramverma', 'ai-reasoning-engine', 'vikram_v', 'vikram_v');
+  const defaultKabirPlatform = generatePlatformMetrics('kabirmehta', 'cloud-mesh-router', 'kabir_m', 'kabir_hr');
+  const defaultSnehaPlatform = generatePlatformMetrics('snehaiyer', 'sql-query-profiler', 'sneha_iyer', 'sneha_dev');
+  const defaultArjunPlatform = generatePlatformMetrics('arjunreddy', 'distributed-kv', 'arjun_r', 'arjun_r');
+  const defaultMeeraPlatform = generatePlatformMetrics('meeranair', 'ml-feature-store', 'meera_n', 'meera_ml');
+  const defaultRohanPlatform = generatePlatformMetrics('rohandas', 'edge-telemetry', 'rohan_d', 'rohan_d');
+  const defaultIshitaPlatform = generatePlatformMetrics('ishitakapoor', 'ui-tokens-kit', 'ishita_k', 'ishita_k');
+  const defaultDevanshPlatform = generatePlatformMetrics('devanshjoshi', 'rust-tcp-proxy', 'devansh_j', 'devansh_j');
+  const defaultTanyaPlatform = generatePlatformMetrics('tanyaverma', 'qa-cypress-suite', 'tanya_v', 'tanya_v');
+  const defaultKarthikPlatform = generatePlatformMetrics('karthikrao', 'vlsi-rtl-sim', 'karthik_r', 'karthik_r');
 
   const defaultState = {
     currentUser: {
@@ -350,6 +359,146 @@
         ],
         violations: 0, violationLogs: [], banStatus: null,
         avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'std_kabir', name: 'Kabir Mehta', email: 'kabir.mehta@apexuniv.edu', password: '123',
+        college: 'Apex Institute of Technology', department: 'IT', year: '4th Year', cgpa: '8.9',
+        phone: '+91 98201 44112', bio: 'Cloud infrastructure & Spring Boot developer building resilient containerized services.',
+        resume: 'Kabir_Mehta_Resume.pdf',
+        github: 'https://github.com/kabirmehta', leetcode: 'https://leetcode.com/u/kabir_m',
+        hackerrank: 'https://hackerrank.com/profile/kabir_hr', linkedin: 'https://linkedin.com/in/kabirmehta',
+        skills: { 'Java Development': 790, 'Spring Boot': 740, 'SQL': 710, 'Git': 770, 'Cloud Computing': 760, 'Platform Activities': defaultKabirPlatform.totalScore },
+        platformActivities: defaultKabirPlatform,
+        certificates: [
+          { id: 'cert_6', name: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services', date: 'Jan 2026', credentialId: 'AWS-77310', url: 'https://aws.amazon.com/verification' }
+        ],
+        violations: 0, violationLogs: [], banStatus: null,
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'std_sneha', name: 'Sneha Iyer', email: 'sneha.iyer@apexuniv.edu', password: '123',
+        college: 'Apex Institute of Technology', department: 'IT', year: '3rd Year', cgpa: '9.0',
+        phone: '+91 98450 22319', bio: 'Database architect and Python ETL pipeline developer focused on analytical workloads.',
+        resume: 'Sneha_Iyer_Resume.pdf',
+        github: 'https://github.com/snehaiyer', leetcode: 'https://leetcode.com/u/sneha_iyer',
+        hackerrank: 'https://hackerrank.com/profile/sneha_dev', linkedin: 'https://linkedin.com/in/sneha-iyer',
+        skills: { 'SQL': 840, 'Python Development': 810, 'Data Analytics': 790, 'Git': 740, 'Platform Activities': defaultSnehaPlatform.totalScore },
+        platformActivities: defaultSnehaPlatform,
+        certificates: [
+          { id: 'cert_7', name: 'Oracle Database SQL Certified Associate', issuer: 'Oracle', date: 'Feb 2026', credentialId: 'ORA-441098', url: 'https://oracle.com/verify/ORA-441098' }
+        ],
+        violations: 0, violationLogs: [], banStatus: null,
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'std_arjun', name: 'Arjun Reddy', email: 'arjun.reddy@apexuniv.edu', password: '123',
+        college: 'Apex Institute of Technology', department: 'CSE', year: '4th Year', cgpa: '8.6',
+        phone: '+91 97112 88940', bio: 'Systems engineer specializing in low-latency concurrency, DSA, and backend APIs.',
+        resume: 'Arjun_Reddy_Resume.pdf',
+        github: 'https://github.com/arjunreddy', leetcode: 'https://leetcode.com/u/arjun_r',
+        hackerrank: 'https://hackerrank.com/profile/arjun_r', linkedin: 'https://linkedin.com/in/arjun-reddy',
+        skills: { 'Java Development': 860, 'DSA (Data Structures & Algorithms)': 830, 'SQL': 730, 'Spring Boot': 720, 'Git': 790, 'Platform Activities': defaultArjunPlatform.totalScore },
+        platformActivities: defaultArjunPlatform,
+        certificates: [
+          { id: 'cert_8', name: 'Spring Professional Develop Certification', issuer: 'VMware', date: 'Dec 2025', credentialId: 'VMW-66201', url: 'https://vmware.com/verify/VMW-66201' }
+        ],
+        violations: 0, violationLogs: [], banStatus: null,
+        avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'std_meera', name: 'Meera Nair', email: 'meera.nair@apexuniv.edu', password: '123',
+        college: 'Apex Institute of Technology', department: 'AI/ML', year: '4th Year', cgpa: '9.3',
+        phone: '+91 99001 56421', bio: 'Machine learning researcher building reproducible PyTorch pipelines and vector retrieval engines.',
+        resume: 'Meera_Nair_Resume.pdf',
+        github: 'https://github.com/meeranair', leetcode: 'https://leetcode.com/u/meera_n',
+        hackerrank: 'https://hackerrank.com/profile/meera_ml', linkedin: 'https://linkedin.com/in/meera-nair',
+        skills: { 'Python Development': 870, 'AI/ML Engineering': 850, 'SQL': 720, 'Data Analytics': 780, 'Git': 750, 'Platform Activities': defaultMeeraPlatform.totalScore },
+        platformActivities: defaultMeeraPlatform,
+        certificates: [
+          { id: 'cert_9', name: 'DeepLearning.AI TensorFlow Developer', issuer: 'DeepLearning.AI', date: 'Jan 2026', credentialId: 'DLAI-19044', url: 'https://coursera.org/verify/DLAI-19044' }
+        ],
+        violations: 0, violationLogs: [], banStatus: null,
+        avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'std_rohan', name: 'Rohan Das', email: 'rohan.das@apexuniv.edu', password: '123',
+        college: 'Apex Institute of Technology', department: 'ECE', year: '3rd Year', cgpa: '7.6',
+        phone: '+91 96321 77401', bio: 'Embedded firmware student improving foundational web and SQL engineering benchmarks.',
+        resume: 'Rohan_Das_Resume.pdf',
+        github: 'https://github.com/rohandas', leetcode: 'https://leetcode.com/u/rohan_d',
+        hackerrank: 'https://hackerrank.com/profile/rohan_d', linkedin: 'https://linkedin.com/in/rohan-das',
+        skills: { 'Python Development': 540, 'SQL': 520, 'Git': 580, 'IoT & Edge Computing': 620, 'Platform Activities': defaultRohanPlatform.totalScore },
+        platformActivities: defaultRohanPlatform,
+        certificates: [],
+        violations: 10, isBanned: true,
+        violationLogs: [
+          { reason: 'Tab/Window Switch (5 Warnings Exhausted)', timestamp: '2026-12-02 14:22', domain: 'Python Development' },
+          { reason: 'Tab/Window Switch (5 Warnings Exhausted)', timestamp: '2026-12-03 10:05', domain: 'SQL' }
+        ],
+        banStatus: 'Account suspended at 10/10 cheat restriction points — requires Institute approval.',
+        avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'std_ishita', name: 'Ishita Kapoor', email: 'ishita.kapoor@apexuniv.edu', password: '123',
+        college: 'Apex Institute of Technology', department: 'IT', year: '3rd Year', cgpa: '8.5',
+        phone: '+91 98114 33920', bio: 'Frontend & UI Systems engineer focused on React accessibility and clean state architecture.',
+        resume: 'Ishita_Kapoor_Resume.pdf',
+        github: 'https://github.com/ishitakapoor', leetcode: 'https://leetcode.com/u/ishita_k',
+        hackerrank: 'https://hackerrank.com/profile/ishita_k', linkedin: 'https://linkedin.com/in/ishita-kapoor',
+        skills: { 'React': 790, 'Web Development': 760, 'UI/UX Design': 740, 'Git': 710, 'SQL': 610, 'Platform Activities': defaultIshitaPlatform.totalScore },
+        platformActivities: defaultIshitaPlatform,
+        certificates: [
+          { id: 'cert_10', name: 'Meta Front-End Professional', issuer: 'Meta', date: 'Nov 2025', credentialId: 'META-99102', url: 'https://coursera.org/verify/META-99102' }
+        ],
+        violations: 0, violationLogs: [], banStatus: null,
+        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'std_devansh', name: 'Devansh Joshi', email: 'devansh.joshi@apexuniv.edu', password: '123',
+        college: 'Apex Institute of Technology', department: 'CSE', year: '4th Year', cgpa: '8.8',
+        phone: '+91 97654 11890', bio: 'Security-focused backend engineer specializing in OWASP hardening, C systems programming, and Cloud.',
+        resume: 'Devansh_Joshi_Resume.pdf',
+        github: 'https://github.com/devanshjoshi', leetcode: 'https://leetcode.com/u/devansh_j',
+        hackerrank: 'https://hackerrank.com/profile/devansh_j', linkedin: 'https://linkedin.com/in/devansh-joshi',
+        skills: { 'Java Development': 770, 'Cybersecurity': 820, 'C Programming': 790, 'Git': 760, 'SQL': 680, 'Platform Activities': defaultDevanshPlatform.totalScore },
+        platformActivities: defaultDevanshPlatform,
+        certificates: [
+          { id: 'cert_11', name: 'CompTIA Security+ Prep Verified', issuer: 'CompTIA', date: 'Jan 2026', credentialId: 'CMP-51209', url: 'https://comptia.org/verify' }
+        ],
+        violations: 0, violationLogs: [], banStatus: null,
+        avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=300&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'std_tanya', name: 'Tanya Verma', email: 'tanya.verma@apexuniv.edu', password: '123',
+        college: 'Apex Institute of Technology', department: 'AI/ML', year: '3rd Year', cgpa: '8.3',
+        phone: '+91 98992 60144', bio: 'Quality automation and Python data validation engineer streamlining CI regression suites.',
+        resume: 'Tanya_Verma_Resume.pdf',
+        github: 'https://github.com/tanyaverma', leetcode: 'https://leetcode.com/u/tanya_v',
+        hackerrank: 'https://hackerrank.com/profile/tanya_v', linkedin: 'https://linkedin.com/in/tanya-verma',
+        skills: { 'Python Development': 720, 'Software Testing / QA Engineering': 770, 'SQL': 660, 'Git': 690, 'Platform Activities': defaultTanyaPlatform.totalScore },
+        platformActivities: defaultTanyaPlatform,
+        certificates: [
+          { id: 'cert_12', name: 'ISTQB Certified Tester Foundation', issuer: 'ISTQB', date: 'Dec 2025', credentialId: 'IST-33418', url: 'https://istqb.org/verify' }
+        ],
+        violations: 0, violationLogs: [], banStatus: null,
+        avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'std_karthik', name: 'Karthik Rao', email: 'karthik.rao@apexuniv.edu', password: '123',
+        college: 'Apex Institute of Technology', department: 'ECE', year: '4th Year', cgpa: '7.9',
+        phone: '+91 97400 81234', bio: 'Robotics & edge hardware developer strengthening core Python and Git workflows.',
+        resume: 'Karthik_Rao_Resume.pdf',
+        github: 'https://github.com/karthikrao', leetcode: 'https://leetcode.com/u/karthik_r',
+        hackerrank: 'https://hackerrank.com/profile/karthik_r', linkedin: 'https://linkedin.com/in/karthik-rao',
+        skills: { 'C Programming': 710, 'Robotics & Automation': 740, 'Python Development': 590, 'Git': 630, 'Platform Activities': defaultKarthikPlatform.totalScore },
+        platformActivities: defaultKarthikPlatform,
+        certificates: [],
+        violations: 3, isBanned: false,
+        violationLogs: [
+          { reason: 'Tab/Window Switch (5 Warnings Exhausted)', timestamp: '2026-12-03 16:10', domain: 'Python Development' }
+        ],
+        banStatus: null,
+        avatar: 'https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=300&auto=format&fit=crop&q=80'
       }
     ],
     companies: [
@@ -492,8 +641,32 @@
       {
         id: 'app_101', studentId: 'std_priya', studentName: 'Priya Patel', college: 'Apex Institute of Technology', department: 'CSE',
         opportunityId: 'opp_1', opportunityTitle: 'Java Backend Intern', companyName: 'ABC Tech', companyId: 'comp_abc',
-        appliedDate: '2026-08-28', matchScore: 92, status: 'Shortlisted', screeningScore: 18, screeningTotal: 20,
+        appliedDate: '2026-11-28', matchScore: 92, status: 'Shortlisted', screeningScore: 18, screeningTotal: 20,
         skillScoresAtApply: { 'Java': 820, 'SQL': 780, 'Spring Boot': 700, 'Git': 800 }
+      },
+      {
+        id: 'app_102', studentId: 'std_arjun', studentName: 'Arjun Reddy', college: 'Apex Institute of Technology', department: 'CSE',
+        opportunityId: 'opp_9', opportunityTitle: 'Junior Software Engineer (Java)', companyName: 'ABC Tech', companyId: 'comp_abc',
+        appliedDate: '2026-11-30', matchScore: 95, status: 'Selected', screeningScore: 19, screeningTotal: 20,
+        skillScoresAtApply: { 'Java': 860, 'SQL': 730, 'Git': 790 }
+      },
+      {
+        id: 'app_103', studentId: 'std_kabir', studentName: 'Kabir Mehta', college: 'Apex Institute of Technology', department: 'IT',
+        opportunityId: 'opp_10', opportunityTitle: 'Backend Platform Developer', companyName: 'NovaCloud Infrastructure', companyId: 'comp_cyber',
+        appliedDate: '2026-12-01', matchScore: 89, status: 'Shortlisted', screeningScore: 17, screeningTotal: 20,
+        skillScoresAtApply: { 'Java': 790, 'Spring Boot': 740, 'SQL': 710, 'Git': 770 }
+      },
+      {
+        id: 'app_104', studentId: 'std_sneha', studentName: 'Sneha Iyer', college: 'Apex Institute of Technology', department: 'IT',
+        opportunityId: 'opp_12', opportunityTitle: 'Applied Data & BI Engineer', companyName: 'QuantEdge Analytics', companyId: 'comp_abc',
+        appliedDate: '2026-12-02', matchScore: 96, status: 'Selected', screeningScore: 19, screeningTotal: 20,
+        skillScoresAtApply: { 'SQL': 840, 'Python': 810 }
+      },
+      {
+        id: 'app_105', studentId: 'std_ishita', studentName: 'Ishita Kapoor', college: 'Apex Institute of Technology', department: 'IT',
+        opportunityId: 'opp_11', opportunityTitle: 'UI & React Systems Engineer', companyName: 'CyberDynamics Systems', companyId: 'comp_cyber',
+        appliedDate: '2026-12-03', matchScore: 88, status: 'Screening', screeningScore: null, screeningTotal: 20,
+        skillScoresAtApply: { 'React': 790, 'Web Development': 760, 'Git': 710 }
       }
     ]
   };
@@ -523,7 +696,31 @@
               }
             });
             stateToSave.opportunities = currentOpps;
-            if (Array.isArray(stateToSave.students) && (!parsed._sbSpringMatch600 || !parsed._sbTestJavaBackend700 || !parsed._sbPlatformSchemaV3)) {
+
+            let cohortUpgraded = false;
+            if (!parsed._sbCohortSeedV2) {
+              const currentStudents = Array.isArray(stateToSave.students) ? stateToSave.students : [];
+              const existingStdIds = new Set(currentStudents.map(s => s.id));
+              defaultState.students.forEach(defStd => {
+                if (!existingStdIds.has(defStd.id)) {
+                  currentStudents.push(JSON.parse(JSON.stringify(defStd)));
+                }
+              });
+              stateToSave.students = currentStudents;
+
+              const currentApps = Array.isArray(stateToSave.applications) ? stateToSave.applications : [];
+              const existingAppIds = new Set(currentApps.map(a => a.id));
+              defaultState.applications.forEach(defApp => {
+                if (!existingAppIds.has(defApp.id)) {
+                  currentApps.push(JSON.parse(JSON.stringify(defApp)));
+                }
+              });
+              stateToSave.applications = currentApps;
+              stateToSave._sbCohortSeedV2 = true;
+              cohortUpgraded = true;
+            }
+
+            if (Array.isArray(stateToSave.students) && (!parsed._sbSpringMatch600 || !parsed._sbTestJavaBackend700 || !parsed._sbPlatformSchemaV3 || cohortUpgraded)) {
               stateToSave.students = stateToSave.students.map(std => {
                 if (std.skills) {
                   for (const k in std.skills) {
@@ -1231,39 +1428,192 @@
       return true;
     }
 
+    assignTrainingModule(studentId, topic, note) {
+      const state = this.getState();
+      const idx = state.students.findIndex(s => s.id === studentId);
+      if (idx === -1) return { success: false, message: 'Student not found.' };
+      const std = state.students[idx];
+      const existing = Array.isArray(std.assignedTrainings) ? std.assignedTrainings : [];
+      const item = {
+        id: 'trn_' + Date.now(),
+        topic: topic || 'Core Engineering Lab Sprint',
+        note: note || 'Assigned by Academic Placement Cell to bridge threshold gap.',
+        assignedDate: new Date().toISOString().split('T')[0],
+        status: 'In Progress'
+      };
+      std.assignedTrainings = [item].concat(existing.filter(t => t.topic !== item.topic));
+      this.saveState(state);
+      return { success: true, training: item };
+    }
+
     getInstitutionData(collegeName) {
       collegeName = collegeName || 'Apex Institute of Technology';
       const state = this.getState();
       const students = state.students.filter(s => s.college && s.college.toLowerCase().trim() === collegeName.toLowerCase().trim());
       const skillTotals = {};
 
+      const normalizeDomain = (raw) => {
+        if (raw === 'Java') return 'Java Development';
+        if (raw === 'Python') return 'Python Development';
+        return raw;
+      };
+
+      const studentMeans = [];
+      let tier1Count = 0;
+      let tier2Count = 0;
+      let tier3Count = 0;
+      let flaggedCount = 0;
+      let bannedCount = 0;
+
+      const deptMap = {};
+      const studentIds = new Set(students.map(s => s.id));
+      const collegeApplications = (state.applications || []).filter(a => studentIds.has(a.studentId) || (a.college && a.college.toLowerCase() === collegeName.toLowerCase()));
+
       students.forEach(s => {
+        const vCount = s.violations || 0;
+        const isBanned = Boolean(s.isBanned) || vCount >= 10;
+        if (vCount > 0) flaggedCount++;
+        if (isBanned) bannedCount++;
+
+        let sSum = 0;
+        let sCount = 0;
+        const techSkillEntries = [];
+
         if (s.skills) {
-          for (const [skill, score] of Object.entries(s.skills)) {
+          for (const [rawSkill, score] of Object.entries(s.skills)) {
+            if (rawSkill === 'Platform Activities' || typeof score !== 'number') continue;
+            const skill = normalizeDomain(rawSkill);
             if (!skillTotals[skill]) skillTotals[skill] = { ready: 0, needImprovement: 0, totalScore: 0, count: 0 };
             skillTotals[skill].count++;
             skillTotals[skill].totalScore += score;
             if (score >= 700) skillTotals[skill].ready++;
             else skillTotals[skill].needImprovement++;
+
+            sSum += score;
+            sCount++;
+            techSkillEntries.push([skill, score]);
           }
+        }
+
+        const sMean = sCount > 0 ? Math.round(sSum / sCount) : 0;
+        studentMeans.push(sMean);
+        if (sMean >= 700) tier1Count++;
+        else if (sMean >= 600) tier2Count++;
+        else tier3Count++;
+
+        const dept = s.department || 'CSE';
+        if (!deptMap[dept]) {
+          deptMap[dept] = {
+            department: dept,
+            enrolled: 0,
+            meanSum: 0,
+            platformSum: 0,
+            readyCount: 0,
+            skillScores: {}
+          };
+        }
+        const dRec = deptMap[dept];
+        dRec.enrolled++;
+        dRec.meanSum += sMean;
+        dRec.platformSum += (s.skills && s.skills['Platform Activities']) || 700;
+        if (sMean >= 700) dRec.readyCount++;
+        techSkillEntries.forEach(([sk, sc]) => {
+          if (!dRec.skillScores[sk]) dRec.skillScores[sk] = [];
+          dRec.skillScores[sk].push(sc);
+        });
+      });
+
+      const deptBreakdown = Object.values(deptMap).map(d => {
+        const deptApps = collegeApplications.filter(a => (a.department || 'CSE') === d.department);
+        const topSkills = Object.entries(d.skillScores)
+          .map(([sk, arr]) => [sk, arr.reduce((a, b) => a + b, 0) / arr.length])
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 4)
+          .map(([sk]) => sk.replace(' Development', ''));
+        return {
+          department: d.department,
+          enrolled: d.enrolled,
+          meanSkillScore: d.enrolled > 0 ? Math.round(d.meanSum / d.enrolled) : 0,
+          platformMean: d.enrolled > 0 ? Math.round(d.platformSum / d.enrolled) : 0,
+          readyCount: d.readyCount,
+          readyPct: d.enrolled > 0 ? Math.round((d.readyCount / d.enrolled) * 100) : 0,
+          applicationsCount: deptApps.length,
+          shortlistedOrSelected: deptApps.filter(a => a.status === 'Shortlisted' || a.status === 'Selected').length,
+          topCompetencies: topSkills
+        };
+      }).sort((a, b) => b.meanSkillScore - a.meanSkillScore);
+
+      // Build Industry Demand vs Student Skills comparison from all posted opportunities
+      const demandMap = {};
+      (state.opportunities || []).forEach(opp => {
+        for (const [rawSk, reqScore] of Object.entries(opp.requiredSkills || {})) {
+          const sk = normalizeDomain(rawSk);
+          if (!demandMap[sk]) demandMap[sk] = { skill: sk, reqSum: 0, reqCount: 0, maxReq: 0 };
+          demandMap[sk].reqSum += reqScore;
+          demandMap[sk].reqCount++;
+          if (reqScore > demandMap[sk].maxReq) demandMap[sk].maxReq = reqScore;
         }
       });
 
-      const studentIds = new Set(students.map(s => s.id));
-      const collegeApplications = state.applications.filter(a => studentIds.has(a.studentId) || (a.college && a.college.toLowerCase() === collegeName.toLowerCase()));
+      const industryDemandComparison = Object.values(demandMap).map(dm => {
+        const supply = skillTotals[dm.skill];
+        const avgRequired = Math.round(dm.reqSum / dm.reqCount);
+        const avgCohort = supply && supply.count > 0 ? Math.round(supply.totalScore / supply.count) : 0;
+        const delta = avgCohort - avgRequired;
+        const evaluatedStudents = supply ? supply.count : 0;
+        let meetingDemand = 0;
+        students.forEach(s => {
+          const rawMap = s.skills || {};
+          const score = rawMap[dm.skill] !== undefined
+            ? rawMap[dm.skill]
+            : (rawMap[dm.skill.replace(' Development', '')] !== undefined ? rawMap[dm.skill.replace(' Development', '')] : 0);
+          if (score >= avgRequired) meetingDemand++;
+        });
+        return {
+          skill: dm.skill,
+          demandRoles: dm.reqCount,
+          avgRequired,
+          maxRequired: dm.maxReq,
+          avgCohort,
+          delta,
+          evaluatedStudents,
+          meetingDemand,
+          meetingPct: students.length > 0 ? Math.round((meetingDemand / students.length) * 100) : 0
+        };
+      }).sort((a, b) => b.demandRoles - a.demandRoles || a.delta - b.delta);
+
       const totalApplications = collegeApplications.length;
+      const screeningCount = collegeApplications.filter(a => a.status === 'Screening').length;
       const shortlistedCount = collegeApplications.filter(a => a.status === 'Shortlisted').length;
       const selectedCount = collegeApplications.filter(a => a.status === 'Selected').length;
+      const meanSkillScore = studentMeans.length > 0 ? Math.round(studentMeans.reduce((a, b) => a + b, 0) / studentMeans.length) : 0;
+      const readyPercentage = students.length > 0 ? Math.round((tier1Count / students.length) * 100) : 0;
 
       return {
         collegeName,
         totalStudents: students.length,
         students,
         skillTotals,
+        meanSkillScore,
+        tier1Count,
+        tier2Count,
+        tier3Count,
+        readyPercentage,
+        flaggedCount,
+        bannedCount,
+        deptBreakdown,
+        industryDemandComparison,
+        funnel: {
+          applied: totalApplications,
+          screening: screeningCount,
+          shortlisted: shortlistedCount,
+          selected: selectedCount
+        },
         totalApplications,
         shortlistedCount,
         selectedCount,
-        placementRate: students.length > 0 ? Math.round(((shortlistedCount + selectedCount) / students.length) * 100) + '%' : '78%'
+        collegeApplications,
+        placementRate: readyPercentage + '%'
       };
     }
 
