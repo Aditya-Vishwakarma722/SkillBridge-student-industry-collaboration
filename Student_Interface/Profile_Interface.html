@@ -3,260 +3,343 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
   <title>Student Profile — SkillBridge</title>
 
   <link rel="stylesheet" href="../css/sb-tailwind.css">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="student" data-sb-user="std_rahul" data-sb-page="profile_interface.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+  <!-- Minimal Monochrome Global Header -->
+  <header id="sb-global-header" data-sb-role="student" data-sb-user="std_rahul" data-sb-page="profile_interface.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+
+      <!-- Left: Minimal Brand Mark & Wordmark (No role badge) -->
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-blue text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Student</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Student_Interface/Portal-Dashboard.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">space_dashboard</span>
+      <!-- Center: Airy Typography Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Student_Interface/Portal-Dashboard.html" class="sb-nav-link">
           <span>Dashboard</span>
         </a>
-        <a href="../Student_Interface/Skills_Overview.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">psychology</span>
+        <a href="../Student_Interface/Skills_Overview.html" class="sb-nav-link">
           <span>Skill Matrix</span>
         </a>
-        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">work</span>
+        <a href="../Opportunity_Interface/Opportunities_Interface.html" class="sb-nav-link">
           <span>Opportunities</span>
         </a>
-        <a href="../Assessment_Interface/index.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">quiz</span>
+        <a href="../Assessment_Interface/index.html" class="sb-nav-link">
           <span>Assessments</span>
         </a>
-        <a href="../Student_Interface/My_Applications.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">assignment</span>
+        <a href="../Student_Interface/My_Applications.html" class="sb-nav-link">
           <span>Applications</span>
         </a>
-        <a href="../Student_Interface/Activities_Interface.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">code_blocks</span>
+        <a href="../Student_Interface/Activities_Interface.html" class="sb-nav-link">
           <span>Activities</span>
         </a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Student_Interface/Profile_Interface.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (Rahul Sharma)">
-          <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=300&auto=format&fit=crop&q=80" alt="Rahul Sharma" width="24" height="24" loading="eager" class="w-6 h-6 object-cover rounded-[3px] border border-white/[0.1] group-hover:border-indigo-400/60">
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">Rahul Sharma</span>
+      <!-- Right: Clean Exit Action -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
 
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Student_Interface/Portal-Dashboard.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Dashboard</a>
+      <a href="../Student_Interface/Skills_Overview.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Skill Matrix</a>
+      <a href="../Opportunity_Interface/Opportunities_Interface.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Opportunities</a>
+      <a href="../Assessment_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Assessments</a>
+      <a href="../Student_Interface/My_Applications.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Applications</a>
+      <a href="../Student_Interface/Activities_Interface.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Activities</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+  <!-- Main Minimal Editorial Student Profile View -->
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-20 md:space-y-24">
 
-    <!-- Profile Header Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-white/[0.08]">
-      <div class="flex items-center gap-5">
-        <img id="prof-avatar" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=300&auto=format&fit=crop&q=80" alt="Avatar" width="80" height="80" loading="eager" class="w-20 h-20 object-cover border border-white/[0.08]">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 id="prof-name" class="text-2xl font-bold text-white">Rahul Sharma</h1>
-            <span class="sb-badge sb-badge-blue">Verified Candidate</span>
-          </div>
-          <p id="prof-headline" class="text-xs text-slate-300">Apex Institute of Technology &bull; Computer Science &amp; Engineering &bull; 3rd Year</p>
-          <p id="prof-email" class="text-xs text-slate-400">student@gmail.com &bull; +91 98765 43210</p>
-        </div>
-      </div>
+    <!-- ================================================================== -->
+    <!-- 1. HERO PROFILE HEADER (Candidate Identity + Inverted Edit Box)    -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="prof-name">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
 
-      <button onclick="openEditProfileModal()" class="sb-btn sb-btn-secondary">
-        <span class="material-symbols-outlined text-[16px]">edit</span>
-        <span>Edit Profile</span>
-      </button>
-    </div>
-
-    <!-- 2 Column Split: Academic Info & Verified Skills -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-      <!-- Academic Background & Details -->
-      <div class="sb-card p-6 space-y-4">
-        <h2 class="text-base font-bold text-white border-b border-white/[0.08] pb-3">Academic Background</h2>
-
-        <div class="space-y-3 text-xs">
-          <div class="flex justify-between py-1 border-b border-white/[0.08]">
-            <span class="text-slate-400">Institution:</span>
-            <span class="font-semibold text-slate-100" id="prof-college">Apex Institute of Technology</span>
-          </div>
-          <div class="flex justify-between py-1 border-b border-white/[0.08]">
-            <span class="text-slate-400">Department:</span>
-            <span class="font-semibold text-slate-100" id="prof-dept">CSE</span>
-          </div>
-          <div class="flex justify-between py-1 border-b border-white/[0.08]">
-            <span class="text-slate-400">Current CGPA:</span>
-            <span class="font-semibold text-emerald-400 font-mono" id="prof-cgpa">8.9 / 10.0</span>
-          </div>
-          <div class="flex justify-between py-1 border-b border-white/[0.08]">
-            <span class="text-slate-400">Graduation Year:</span>
-            <span class="font-semibold text-slate-100" id="prof-grad">2026</span>
-          </div>
-          <div class="flex justify-between py-1">
-            <span class="text-slate-400">Roll Number:</span>
-            <span class="font-semibold text-slate-100 font-mono">22A91A0584</span>
-          </div>
-        </div>
-
-        <div class="pt-3 border-t border-white/[0.08] space-y-1 text-xs">
-          <span class="text-slate-400 font-medium">Candidate Bio:</span>
-          <p class="text-slate-300 leading-relaxed" id="prof-bio">
-            Pre-final year Computer Science undergraduate passionate about high-throughput backend microservices and distributed database indexing.
-          </p>
-        </div>
-      </div>
-
-      <!-- Verified Skill Scores & External Links -->
-      <div class="md:col-span-2 space-y-6">
-
-        <div class="sb-card p-6 space-y-4">
-          <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-            <h2 class="text-base font-bold text-white">Verified Technical Competencies</h2>
-            <a href="Skills_Overview.html" class="text-xs font-medium text-indigo-400 hover:text-indigo-400 hover:underline">Full Matrix &rarr;</a>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs min-h-[140px]" id="prof-skills-grid">
-            <div class="sb-card-elevated p-3 space-y-1">
-              <span class="text-slate-400 text-[11px]">Java</span>
-              <div class="font-bold text-white font-mono text-sm">840</div>
+        <!-- Left-Aligned Candidate Identity -->
+        <div class="sb-greeting-main-left">
+          <div class="sb-profile-hero-row w-full">
+            <div class="sb-profile-avatar-frame">
+              <img id="prof-avatar" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=300&auto=format&fit=crop&q=80" alt="Candidate Avatar" width="96" height="96" loading="eager" class="sb-profile-avatar-img">
             </div>
-            <div class="sb-card-elevated p-3 space-y-1">
-              <span class="text-slate-400 text-[11px]">SQL</span>
-              <div class="font-bold text-white font-mono text-sm">780</div>
-            </div>
-            <div class="sb-card-elevated p-3 space-y-1">
-              <span class="text-slate-400 text-[11px]">Spring Boot</span>
-              <div class="font-bold text-white font-mono text-sm">710</div>
-            </div>
-            <div class="sb-card-elevated p-3 space-y-1">
-              <span class="text-slate-400 text-[11px]">React</span>
-              <div class="font-bold text-white font-mono text-sm">650</div>
-            </div>
-            <div class="sb-card-elevated p-3 space-y-1">
-              <span class="text-slate-400 text-[11px]">Git</span>
-              <div class="font-bold text-white font-mono text-sm">890</div>
-            </div>
-            <div class="sb-card-elevated p-3 space-y-1">
-              <span class="text-slate-400 text-[11px]">System Design</span>
-              <div class="font-bold text-white font-mono text-sm">620</div>
+
+            <div class="space-y-2 min-w-0">
+              <span class="sb-hero-pill inline-block">Verified Candidate</span>
+              <h1 id="prof-name" class="sb-greeting-title">Rahul Sharma</h1>
+              <div class="sb-greeting-underbar" aria-hidden="true"></div>
+              <p id="prof-headline" class="sb-greeting-sub">
+                Apex Institute of Technology &bull; CSE &bull; 3rd Year
+              </p>
+              <p id="prof-email" class="text-[11px] font-mono opacity-55 tracking-wide pt-1">
+                student@gmail.com &bull; +91 98765 43210
+              </p>
             </div>
           </div>
         </div>
 
-        <!-- External Profiles -->
-        <div class="sb-card p-6 space-y-3">
-          <h2 class="text-base font-bold text-white border-b border-white/[0.08] pb-3">Connected Developer Footprints</h2>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div class="p-3 bg-[#0c1220]/70 border border-white/[0.08] flex items-center justify-between">
-              <div>
-                <span class="text-slate-400 text-[11px]">GitHub</span>
-                <p class="font-bold text-white" id="prof-gh">@rahul-sharma</p>
-              </div>
-              <span class="sb-badge sb-badge-emerald text-[10px]">Connected</span>
-            </div>
-
-            <div class="p-3 bg-[#0c1220]/70 border border-white/[0.08] flex items-center justify-between">
-              <div>
-                <span class="text-slate-400 text-[11px]">LeetCode</span>
-                <p class="font-bold text-white" id="prof-lc">@rahul_codes</p>
-              </div>
-              <span class="sb-badge sb-badge-emerald text-[10px]">Connected</span>
-            </div>
-
-            <div class="p-3 bg-[#0c1220]/70 border border-white/[0.08] flex items-center justify-between">
-              <div>
-                <span class="text-slate-400 text-[11px]">LinkedIn</span>
-                <p class="font-bold text-white" id="prof-li">in/rahulsharma</p>
-              </div>
-              <span class="sb-badge sb-badge-blue text-[10px]">Verified</span>
-            </div>
-          </div>
-        </div>
+        <!-- Right Inverted Focused Action Box: Edit Profile -->
+        <button type="button" onclick="openEditProfileModal()" class="sb-greeting-side sb-greeting-side-inverted text-center">
+          <span class="sb-side-kicker">Candidate Record</span>
+          <span class="sb-side-title">Edit Profile</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
+        </button>
 
       </div>
 
-    </div>
+      <!-- Inline Save Notification Banner -->
+      <div id="profile-save-alert" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center gap-3"></div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 2. CANDIDATE SNAPSHOT (3-Column Attached Monochrome Telemetry)     -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="snapshot-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Profile Telemetry</span>
+        <h2 id="snapshot-heading" class="sb-section-title">Candidate Index</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="sb-attached-row sb-attached-row-3">
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="prof-mean-score">650</div>
+          <div class="sb-cell-topic">Mean Skill Vector</div>
+          <div class="sb-cell-meta">Calibrated out of 1000 points</div>
+          <a href="Skills_Overview.html" class="sb-cell-action">View Matrix &rarr;</a>
+        </div>
+
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="prof-cgpa-big">8.7</div>
+          <div class="sb-cell-topic">Academic Standing</div>
+          <div class="sb-cell-meta" id="prof-cgpa-meta">CGPA &bull; 10.0 Scale</div>
+          <button type="button" onclick="openEditProfileModal()" class="sb-cell-action bg-transparent border-0 cursor-pointer">Update Record &rarr;</button>
+        </div>
+
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="prof-activity-score">699</div>
+          <div class="sb-cell-topic">Platform Activity</div>
+          <div class="sb-cell-meta" id="prof-platform-meta">GitHub &amp; Coding Footprints</div>
+          <a href="Activities_Interface.html" class="sb-cell-action">Sync Links &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 3. ACADEMIC & IDENTITY DOSSIER (Attached Split Architectural Panel)-->
+    <!-- ================================================================== -->
+    <section aria-labelledby="academic-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Institutional Record</span>
+        <h2 id="academic-heading" class="sb-section-title">Academic Background &amp; Bio</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="sb-activity-stack">
+        <div class="sb-activity-row">
+          <!-- Left: Institution & Candidate Narrative -->
+          <div class="sb-activity-identity">
+            <div class="space-y-3">
+              <span class="sb-opp-tag sb-opp-tag-strong inline-block">Enrolled Record</span>
+              <div class="sb-activity-name" id="prof-college">Apex Institute of Technology</div>
+              <div class="text-xs font-mono opacity-60" id="prof-dept-summary">CSE &bull; 3rd Year</div>
+            </div>
+
+            <div class="space-y-2 pt-2">
+              <span class="sb-activity-detail-label block">Candidate Bio</span>
+              <p id="prof-bio" class="sb-profile-bio-box">
+                Passionate Backend Engineering student exploring microservices, Spring Boot, and cloud architecture.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Key-Value Institutional Details -->
+          <div class="sb-activity-details">
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Department</span>
+              <span class="sb-activity-detail-val" id="prof-dept">CSE</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Current CGPA</span>
+              <span class="sb-activity-detail-val font-mono" id="prof-cgpa">8.7 / 10.0</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Academic Year</span>
+              <span class="sb-activity-detail-val" id="prof-year">3rd Year</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Graduation Cohort</span>
+              <span class="sb-activity-detail-val font-mono" id="prof-grad">2026</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Roll / Student ID</span>
+              <span class="sb-activity-detail-val font-mono" id="prof-roll">22A91A0584</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Contact Phone</span>
+              <span class="sb-activity-detail-val font-mono" id="prof-phone">+91 98765 43210</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Verified Resume</span>
+              <span class="sb-activity-detail-val font-mono" id="prof-resume">Rahul_Sharma_Resume.pdf</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 4. VERIFIED TECHNICAL COMPETENCIES (Attached Monochrome Matrix)    -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="competencies-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker" id="prof-skills-count">6 Verified Domains</span>
+        <h2 id="competencies-heading" class="sb-section-title">Technical Competencies</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="Skills_Overview.html" class="sb-header-subtab">
+          <span>Full Matrix</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div id="prof-skills-grid" class="sb-matrix-grid">
+        <!-- Populated dynamically via renderProfile() -->
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 5. CONNECTED DEVELOPER FOOTPRINTS (Attached Monochrome Matrix)     -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="footprints-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker" id="prof-footprints-count">External Footprints</span>
+        <h2 id="footprints-heading" class="sb-section-title">Connected Developer Profiles</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="Activities_Interface.html" class="sb-header-subtab">
+          <span>Manage Sync</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div id="prof-footprints-grid" class="sb-matrix-grid">
+        <!-- Populated dynamically via renderProfile() -->
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 6. VERIFIED CREDENTIALS & CERTIFICATIONS (Flat Horizontal Boxes)   -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="certs-heading" class="pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker" id="prof-certs-count">Official Records</span>
+        <h2 id="certs-heading" class="sb-section-title">Verified Certifications</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="Certificates_Interface.html" class="sb-header-subtab">
+          <span>Manage Credentials</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div id="prof-certs-list" class="space-y-4">
+        <!-- Populated dynamically via renderProfile() -->
+      </div>
+    </section>
 
   </main>
 
-  <!-- Edit Profile Modal -->
-  <div id="edit-profile-modal" class="sb-modal-backdrop hidden">
-    <div class="sb-modal-content p-6 sm:p-8 space-y-5 max-w-md">
-      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <h3 class="text-base font-bold text-white">Edit Student Profile</h3>
-        <button onclick="closeEditProfileModal()" class="text-slate-400 hover:text-slate-200">
+  <!-- Floating Student Profile Button (above theme switch, active on Profile) -->
+  <div id="sb-profile-widget-wrap">
+    <a href="../Student_Interface/Profile_Interface.html" id="sb-floating-profile-btn" class="active" aria-label="Student Profile (Active)" title="Student Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">person</span>
+    </a>
+    <div id="sb-profile-tooltip">Student Profile</div>
+  </div>
+
+  <!-- Monochrome Edit Profile Modal -->
+  <div id="edit-profile-modal" class="sb-modal-backdrop sb-mono-modal hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" onclick="if (event.target === this) closeEditProfileModal();">
+    <div class="sb-modal-content sb-modal-content-narrow p-7 sm:p-9 space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b sb-modal-divider pb-4">
+        <div class="space-y-1">
+          <span class="sb-section-kicker">Candidate Dossier</span>
+          <h3 id="edit-modal-title" class="text-xl font-bold font-display tracking-tight">Edit Student Profile</h3>
+        </div>
+        <button type="button" onclick="closeEditProfileModal()" class="p-1 opacity-55 hover:opacity-100 transition-opacity" aria-label="Close modal">
           <span class="material-symbols-outlined text-lg">close</span>
         </button>
       </div>
 
       <form id="edit-profile-form" class="space-y-4 text-xs">
         <div>
-          <label class="block text-slate-200 mb-1 font-medium">Full Name</label>
-          <input type="text" id="edit-name" class="sb-input" value="Rahul Sharma" required>
+          <label for="edit-name" class="block sb-activity-detail-label mb-2">Full Name</label>
+          <input type="text" id="edit-name" class="sb-mono-field" placeholder="Rahul Sharma" required>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-slate-200 mb-1 font-medium">Department</label>
-            <input type="text" id="edit-dept" class="sb-input" value="Computer Science & Engineering" required>
+            <label for="edit-dept" class="block sb-activity-detail-label mb-2">Department</label>
+            <input type="text" id="edit-dept" class="sb-mono-field" placeholder="CSE" required>
           </div>
           <div>
-            <label class="block text-slate-200 mb-1 font-medium">CGPA</label>
-            <input type="text" id="edit-cgpa" class="sb-input" value="8.9" required>
+            <label for="edit-year" class="block sb-activity-detail-label mb-2">Academic Year</label>
+            <input type="text" id="edit-year" class="sb-mono-field" placeholder="3rd Year" required>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="edit-cgpa" class="block sb-activity-detail-label mb-2">Current CGPA</label>
+            <input type="text" id="edit-cgpa" class="sb-mono-field font-mono" placeholder="8.7" required>
+          </div>
+          <div>
+            <label for="edit-phone" class="block sb-activity-detail-label mb-2">Contact Phone</label>
+            <input type="text" id="edit-phone" class="sb-mono-field font-mono" placeholder="+91 98765 43210">
           </div>
         </div>
 
         <div>
-          <label class="block text-slate-200 mb-1 font-medium">Bio</label>
-          <textarea id="edit-bio" rows="3" class="sb-input">Pre-final year Computer Science undergraduate passionate about high-throughput backend microservices and distributed database indexing.</textarea>
+          <label for="edit-resume" class="block sb-activity-detail-label mb-2">Resume File Reference</label>
+          <input type="text" id="edit-resume" class="sb-mono-field font-mono" placeholder="Rahul_Sharma_Resume.pdf">
         </div>
 
-        <div class="pt-3 border-t border-white/[0.08] flex justify-end gap-2">
-          <button type="button" onclick="closeEditProfileModal()" class="sb-btn sb-btn-secondary">Cancel</button>
-          <button type="submit" class="sb-btn sb-btn-primary">Save Changes</button>
+        <div>
+          <label for="edit-bio" class="block sb-activity-detail-label mb-2">Candidate Bio</label>
+          <textarea id="edit-bio" rows="3" class="sb-mono-textarea" placeholder="Focus areas, engineering projects, and target architecture roles..."></textarea>
+        </div>
+
+        <div class="pt-4 border-t sb-modal-divider flex justify-end gap-3">
+          <button type="button" onclick="closeEditProfileModal()" class="sb-mono-btn-secondary sb-modal-btn-sm">Cancel</button>
+          <button type="submit" class="sb-mono-btn-primary sb-modal-btn-sm">Save Changes</button>
         </div>
       </form>
     </div>
@@ -264,15 +347,52 @@
 
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
   <script>
     let lastRenderedKey = null;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showProfileToast(message) {
+      const alertBox = document.getElementById('profile-save-alert');
+      if (!alertBox) return;
+      alertBox.className = 'mt-4 p-4 border sb-modal-divider text-xs flex items-center gap-3';
+      alertBox.innerHTML = `
+        <span class="material-symbols-outlined text-base">check_circle</span>
+        <span class="font-medium">${escapeHtml(message)}</span>
+      `;
+      alertBox.classList.remove('hidden');
+      setTimeout(() => {
+        alertBox.classList.add('hidden');
+      }, 4500);
+    }
+
+    function extractHandle(url, prefix) {
+      if (!url) return '';
+      const cleaned = String(url).replace(/\/+$/, '');
+      const seg = cleaned.split('/').pop() || '';
+      return seg ? `${prefix}${seg}` : url;
+    }
 
     function renderProfile() {
       if (!window.SkillBridgeStore) return;
       const std = window.SkillBridgeStore.getCurrentStudent();
       if (!std) return;
 
-      const currentKey = `${std.id}_${std.name}_${std.department}_${std.cgpa}_${JSON.stringify(std.skills || {})}`;
+      const currentKey = [
+        std.id, std.name, std.college, std.department, std.year, std.cgpa,
+        std.phone, std.resume, std.bio,
+        JSON.stringify(std.skills || {}),
+        JSON.stringify(std.platformActivities || {}),
+        JSON.stringify(std.certificates || [])
+      ].join('__');
+
       if (currentKey === lastRenderedKey) return;
       lastRenderedKey = currentKey;
 
@@ -282,90 +402,273 @@
       }
 
       const nameEl = document.getElementById('prof-name');
-      if (nameEl && nameEl.innerText !== std.name) nameEl.innerText = std.name;
+      if (nameEl) nameEl.textContent = std.name || 'Student Candidate';
 
       const headlineEl = document.getElementById('prof-headline');
-      const headlineText = `${std.college} \u2022 ${std.department} \u2022 ${std.year}`;
-      if (headlineEl && headlineEl.innerText !== headlineText) headlineEl.innerText = headlineText;
+      if (headlineEl) {
+        headlineEl.textContent = `${std.college || 'Apex Institute of Technology'} \u2022 ${std.department || 'CSE'} \u2022 ${std.year || '3rd Year'}`;
+      }
 
       const emailEl = document.getElementById('prof-email');
-      const emailText = `${std.email} \u2022 ${std.phone || '+91 98765 43210'}`;
-      if (emailEl && emailEl.innerText !== emailText) emailEl.innerText = emailText;
+      if (emailEl) {
+        emailEl.textContent = `${std.email || 'student@gmail.com'} \u2022 ${std.phone || '+91 98765 43210'}`;
+      }
 
-      const colEl = document.getElementById('prof-college');
-      if (colEl && colEl.innerText !== std.college) colEl.innerText = std.college;
+      // Telemetry Snapshot Numbers
+      const skillEntries = Object.entries(std.skills || {}).filter(([k]) => k !== 'Platform Activities');
+      const avgSkill = skillEntries.length > 0
+        ? Math.round(skillEntries.reduce((acc, [, v]) => acc + Number(v || 0), 0) / skillEntries.length)
+        : 650;
+      const actScore = (std.platformActivities && std.platformActivities.totalScore) ||
+        (std.skills && std.skills['Platform Activities']) || 699;
+
+      const meanScoreEl = document.getElementById('prof-mean-score');
+      if (meanScoreEl) meanScoreEl.textContent = String(avgSkill);
+
+      const cgpaBigEl = document.getElementById('prof-cgpa-big');
+      if (cgpaBigEl) cgpaBigEl.textContent = String(std.cgpa || '8.7');
+
+      const cgpaMetaEl = document.getElementById('prof-cgpa-meta');
+      if (cgpaMetaEl) cgpaMetaEl.textContent = `${std.year || '3rd Year'} \u2022 10.0 Scale`;
+
+      const actEl = document.getElementById('prof-activity-score');
+      if (actEl) actEl.textContent = String(actScore);
+
+      // Academic Dossier Fields
+      const collegeEl = document.getElementById('prof-college');
+      if (collegeEl) collegeEl.textContent = std.college || 'Apex Institute of Technology';
+
+      const deptSummaryEl = document.getElementById('prof-dept-summary');
+      if (deptSummaryEl) deptSummaryEl.textContent = `${std.department || 'CSE'} \u2022 ${std.year || '3rd Year'}`;
 
       const deptEl = document.getElementById('prof-dept');
-      if (deptEl && deptEl.innerText !== std.department) deptEl.innerText = std.department;
+      if (deptEl) deptEl.textContent = std.department || 'CSE';
 
       const cgpaEl = document.getElementById('prof-cgpa');
-      const cgpaText = `${std.cgpa} / 10.0`;
-      if (cgpaEl && cgpaEl.innerText !== cgpaText) cgpaEl.innerText = cgpaText;
+      if (cgpaEl) cgpaEl.textContent = `${std.cgpa || '8.7'} / 10.0`;
+
+      const yearEl = document.getElementById('prof-year');
+      if (yearEl) yearEl.textContent = std.year || '3rd Year';
+
+      const gradEl = document.getElementById('prof-grad');
+      if (gradEl) {
+        const inferredGrad = String(std.year || '').includes('4th') ? '2026' : '2027';
+        gradEl.textContent = std.graduationYear || inferredGrad;
+      }
+
+      const rollEl = document.getElementById('prof-roll');
+      if (rollEl) {
+        rollEl.textContent = std.rollNumber || (std.id === 'std_priya' ? '22A91A0521' : std.id === 'std_ananya' ? '22A91A0418' : '22A91A0584');
+      }
+
+      const phoneEl = document.getElementById('prof-phone');
+      if (phoneEl) phoneEl.textContent = std.phone || '+91 98765 43210';
+
+      const resumeEl = document.getElementById('prof-resume');
+      if (resumeEl) resumeEl.textContent = std.resume || 'Candidate_Resume.pdf';
 
       const bioEl = document.getElementById('prof-bio');
-      const bioText = std.bio || 'Pre-final year Computer Science undergraduate passionate about high-throughput backend microservices and distributed database indexing.';
-      if (bioEl && bioEl.innerText !== bioText) bioEl.innerText = bioText;
+      if (bioEl) {
+        bioEl.textContent = std.bio || 'Pre-final year Computer Science undergraduate focused on backend microservices and distributed systems.';
+      }
 
-      const ghEl = document.getElementById('prof-gh');
-      const ghText = std.github ? `@${std.github.split('/').pop()}` : '@rahul-sharma';
-      if (ghEl && ghEl.innerText !== ghText) ghEl.innerText = ghText;
+      // Verified Technical Competencies Matrix
+      const skillsCountEl = document.getElementById('prof-skills-count');
+      if (skillsCountEl) skillsCountEl.textContent = `${skillEntries.length} Verified Domains`;
 
-      const lcEl = document.getElementById('prof-lc');
-      const lcText = std.leetcode ? `@${std.leetcode.split('/').pop()}` : '@rahul_codes';
-      if (lcEl && lcEl.innerText !== lcText) lcEl.innerText = lcText;
+      const skillsGrid = document.getElementById('prof-skills-grid');
+      if (skillsGrid) {
+        if (skillEntries.length === 0) {
+          skillsGrid.className = 'sb-matrix-grid sb-matrix-grid-1';
+          skillsGrid.innerHTML = `<div class="sb-matrix-cell"><div class="sb-cell-topic">No Calibrated Domains Yet</div><a href="../Assessment_Interface/index.html" class="sb-cell-action">Start Calibration &rarr;</a></div>`;
+        } else {
+          skillsGrid.className = 'sb-matrix-grid';
+          let html = skillEntries.map(([name, val]) => {
+            const score = Number(val || 0);
+            const tierLabel = score >= 700 ? 'Tier 1 Ready' : (score >= 600 ? 'Tier 2 Proficient' : 'Developing');
+            const tierCls = score >= 700 ? 'sb-cell-tier sb-cell-tier-strong' : 'sb-cell-tier';
+            return `
+              <div class="sb-matrix-cell">
+                <div class="sb-cell-num">${score}</div>
+                <div class="sb-cell-topic">${escapeHtml(name)}</div>
+                <div class="${tierCls}">${tierLabel}</div>
+                <div class="sb-cell-meta">Benchmark: 700</div>
+                <a href="../Assessment_Interface/index.html?skill=${encodeURIComponent(name)}" class="sb-cell-action">Re-assess &rarr;</a>
+              </div>
+            `;
+          }).join('');
+          const rem = skillEntries.length % 3;
+          if (rem !== 0) {
+            for (let i = 0; i < 3 - rem; i++) {
+              html += `<div class="sb-matrix-cell sb-matrix-cell-empty hidden md:flex" aria-hidden="true"></div>`;
+            }
+          }
+          skillsGrid.innerHTML = html;
+        }
+      }
 
-      const liEl = document.getElementById('prof-li');
-      const liText = std.linkedin ? `in/${std.linkedin.split('/').pop()}` : 'in/rahulsharma';
-      if (liEl && liEl.innerText !== liText) liEl.innerText = liText;
+      // Connected Developer Footprints
+      const footprints = [];
+      const ghUrl = std.github || 'https://github.com/rahul-sharma';
+      footprints.push({
+        label: 'GitHub',
+        handle: extractHandle(ghUrl, '@') || '@rahul-sharma',
+        url: ghUrl,
+        badge: 'Primary Required',
+        strong: true
+      });
 
-      const grid = document.getElementById('prof-skills-grid');
-      if (grid) {
-        const skills = std.skills || {};
-        const entries = Object.entries(skills).filter(([k]) => k !== 'Platform Activities');
-        if (entries.length > 0) {
-          const html = entries.map(([k, v]) => `
-            <div class="sb-card-elevated p-3 space-y-1">
-              <span class="text-slate-400 text-[11px]">${k}</span>
-              <div class="font-bold text-white font-mono text-sm">${v}</div>
+      const metrics = std.platformActivities || {};
+      if (Array.isArray(metrics.platforms) && metrics.platforms.length > 0) {
+        metrics.platforms.forEach(p => {
+          footprints.push({
+            label: p.name || 'Coding Profile',
+            handle: p.handle || extractHandle(p.url, '@') || 'Connected',
+            url: p.url || '#',
+            badge: 'Synced',
+            strong: false
+          });
+        });
+      } else {
+        if (std.leetcode) {
+          footprints.push({
+            label: 'LeetCode',
+            handle: extractHandle(std.leetcode, '@'),
+            url: std.leetcode,
+            badge: 'Synced',
+            strong: false
+          });
+        }
+      }
+
+      if (std.linkedin || footprints.length < 3) {
+        const liUrl = std.linkedin || 'https://linkedin.com/in/rahulsharma-dev';
+        footprints.push({
+          label: 'LinkedIn',
+          handle: extractHandle(liUrl, 'in/'),
+          url: liUrl,
+          badge: 'Verified',
+          strong: false
+        });
+      }
+
+      const fpCountEl = document.getElementById('prof-footprints-count');
+      if (fpCountEl) fpCountEl.textContent = `${footprints.length} Connected Footprints`;
+
+      const platformMetaEl = document.getElementById('prof-platform-meta');
+      if (platformMetaEl) platformMetaEl.textContent = `${footprints.length} Synchronized Profiles`;
+
+      const fpGrid = document.getElementById('prof-footprints-grid');
+      if (fpGrid) {
+        fpGrid.className = 'sb-matrix-grid';
+        let fpHtml = footprints.map(fp => `
+          <div class="sb-matrix-cell">
+            <span class="${fp.strong ? 'sb-cell-tier sb-cell-tier-strong' : 'sb-cell-tier'}">${escapeHtml(fp.badge)}</span>
+            <div class="sb-cell-topic">${escapeHtml(fp.label)}</div>
+            <div class="sb-cell-meta font-mono">${escapeHtml(fp.handle)}</div>
+            <a href="${escapeHtml(fp.url)}" target="_blank" rel="noopener noreferrer" class="sb-cell-action">Open Profile &rarr;</a>
+          </div>
+        `).join('');
+        const remFp = footprints.length % 3;
+        if (remFp !== 0) {
+          for (let i = 0; i < 3 - remFp; i++) {
+            fpHtml += `<div class="sb-matrix-cell sb-matrix-cell-empty hidden md:flex" aria-hidden="true"></div>`;
+          }
+        }
+        fpGrid.innerHTML = fpHtml;
+      }
+
+      // Verified Certifications Stack
+      const certs = Array.isArray(std.certificates) ? std.certificates : [];
+      const certsCountEl = document.getElementById('prof-certs-count');
+      if (certsCountEl) certsCountEl.textContent = `${certs.length} Verified ${certs.length === 1 ? 'Record' : 'Records'}`;
+
+      const certsListEl = document.getElementById('prof-certs-list');
+      if (certsListEl) {
+        if (certs.length === 0) {
+          certsListEl.innerHTML = `
+            <div class="sb-empty-open">
+              <p class="sb-empty-open-title">No Certificates Added Yet</p>
+            </div>
+          `;
+        } else {
+          certsListEl.innerHTML = certs.map(c => `
+            <div class="sb-app-flat-box">
+              <div class="space-y-2">
+                <div class="flex items-center gap-3 flex-wrap">
+                  <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(c.issuer || 'Verified')}</span>
+                  <span class="text-[11px] font-mono opacity-55">${escapeHtml(c.date || '')}${c.credentialId ? ' &bull; ID: ' + escapeHtml(c.credentialId) : ''}</span>
+                </div>
+                <div class="font-display font-bold text-base tracking-tight">${escapeHtml(c.name || 'Certification')}</div>
+              </div>
+
+              <div class="flex items-center gap-3 shrink-0">
+                ${c.url ? `<a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" class="sb-mono-btn-secondary sb-modal-btn-sm">Verify Credential &rarr;</a>` : ''}
+              </div>
             </div>
           `).join('');
-          if (grid.innerHTML.trim() !== html.trim()) {
-            grid.innerHTML = html;
-          }
         }
       }
     }
 
-    // Synchronous execution immediately upon script evaluation ensures frame 0 stability
     renderProfile();
 
     function openEditProfileModal() {
-      const std = window.SkillBridgeStore.getCurrentStudent();
+      const std = window.SkillBridgeStore ? window.SkillBridgeStore.getCurrentStudent() : null;
       if (std) {
         document.getElementById('edit-name').value = std.name || '';
         document.getElementById('edit-dept').value = std.department || '';
+        document.getElementById('edit-year').value = std.year || '';
         document.getElementById('edit-cgpa').value = std.cgpa || '';
+        document.getElementById('edit-phone').value = std.phone || '';
+        document.getElementById('edit-resume').value = std.resume || '';
         document.getElementById('edit-bio').value = std.bio || '';
       }
-      document.getElementById('edit-profile-modal').classList.remove('hidden');
+      const modal = document.getElementById('edit-profile-modal');
+      if (modal) modal.classList.remove('hidden');
+      document.documentElement.classList.add('sb-modal-open');
+      document.body.classList.add('sb-modal-open');
     }
 
     function closeEditProfileModal() {
-      document.getElementById('edit-profile-modal').classList.add('hidden');
+      const modal = document.getElementById('edit-profile-modal');
+      if (modal) modal.classList.add('hidden');
+      document.documentElement.classList.remove('sb-modal-open');
+      document.body.classList.remove('sb-modal-open');
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('edit-profile-modal');
+        if (modal && !modal.classList.contains('hidden')) closeEditProfileModal();
+      }
+    });
 
     document.getElementById('edit-profile-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('edit-name').value;
-      const dept = document.getElementById('edit-dept').value;
-      const cgpa = document.getElementById('edit-cgpa').value;
-      const bio = document.getElementById('edit-bio').value;
+      const name = document.getElementById('edit-name').value.trim();
+      const department = document.getElementById('edit-dept').value.trim();
+      const year = document.getElementById('edit-year').value.trim();
+      const cgpa = document.getElementById('edit-cgpa').value.trim();
+      const phone = document.getElementById('edit-phone').value.trim();
+      const resume = document.getElementById('edit-resume').value.trim();
+      const bio = document.getElementById('edit-bio').value.trim();
 
-      window.SkillBridgeStore.updateStudentProfile({ name, department: dept, cgpa, bio });
+      if (window.SkillBridgeStore) {
+        window.SkillBridgeStore.updateStudentProfile({
+          name,
+          department,
+          year,
+          cgpa,
+          phone,
+          resume,
+          bio
+        });
+      }
       closeEditProfileModal();
-      alert('Profile updated successfully.');
       lastRenderedKey = null;
       renderProfile();
+      showProfileToast('Student profile record updated and saved.');
     });
 
     window.addEventListener('skillbridge-state-change', renderProfile);
@@ -374,5 +677,3 @@
   </script>
 </body>
 </html>
-
-
