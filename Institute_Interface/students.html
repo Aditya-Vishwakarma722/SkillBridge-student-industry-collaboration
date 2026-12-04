@@ -3,230 +3,331 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Cohort Directory — SkillBridge</title>
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
+  <title>Student Cohort — SkillBridge</title>
 
   <link rel="stylesheet" href="../css/sb-tailwind.css">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="students.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+  <!-- Minimal Monochrome Global Header -->
+  <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="students.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+
+      <!-- Left: Minimal Brand Mark & Wordmark -->
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-amber text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Institute</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Institute_Interface/index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">bar_chart</span>
+      <!-- Center: Airy Typography Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Institute_Interface/index.html" class="sb-nav-link">
           <span>Overview</span>
         </a>
-        <a href="../Institute_Interface/students.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-indigo-200 bg-indigo-500/15 border border-indigo-500/40 font-semibold rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-indigo-400">school</span>
+        <a href="../Institute_Interface/students.html" class="sb-nav-link active">
           <span>Student Cohort</span>
         </a>
-        <a href="../Institute_Interface/skill-overview.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">psychology</span>
+        <a href="../Institute_Interface/skill-overview.html" class="sb-nav-link">
           <span>Skill Analytics</span>
         </a>
-        <a href="../Institute_Interface/department-performance.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">domain</span>
+        <a href="../Institute_Interface/department-performance.html" class="sb-nav-link">
           <span>Departments</span>
+        </a>
+        <a href="../Institute_Interface/opportunities.html" class="sb-nav-link">
+          <span>Placement Drives</span>
         </a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Institute_Interface/profile.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (Apex Institute)">
-          <div class="w-6 h-6 bg-white/[0.05] border border-white/[0.1] rounded-[3px] flex items-center justify-center text-amber-400"><span class="material-symbols-outlined text-[15px]">account_balance</span></div>
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">Apex Institute</span>
+      <!-- Right: Clean Exit Action -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
 
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Institute_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Overview</a>
+      <a href="../Institute_Interface/students.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Student Cohort</a>
+      <a href="../Institute_Interface/skill-overview.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Skill Analytics</a>
+      <a href="../Institute_Interface/department-performance.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Departments</a>
+      <a href="../Institute_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Placement Drives</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+  <!-- Main Minimal Editorial Student Cohort View -->
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-16 md:space-y-20">
 
-    <!-- Header Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-white/[0.08]">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="sb-badge sb-badge-blue">Cohort Registry</span>
-          <span class="sb-badge sb-badge-emerald">Verified Vectors</span>
+    <!-- ================================================================== -->
+    <!-- 1. HERO COHORT HEADER                                              -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="cohort-hero-title">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
+
+        <div class="sb-greeting-main-left">
+          <span class="sb-section-kicker">Verified Vectors &amp; Governance</span>
+          <h1 id="cohort-hero-title" class="sb-greeting-title-stacked">
+            <span>Student</span>
+            <span>Cohort</span>
+          </h1>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Directory of enrolled students, mean assessment scores, verified coding footprints, and integrity restriction governance.
+          </p>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Student Cohort Directory</h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-          Directory of enrolled students, their mean assessment scores, and verified coding footprints.
-        </p>
-      </div>
 
-      <div class="flex items-center gap-2.5">
-        <a href="skill-overview.html" class="sb-btn sb-btn-secondary">
-          <span class="material-symbols-outlined text-[16px]">psychology</span>
-          <span>Skill Analytics</span>
+        <a href="skill-overview.html" class="sb-greeting-side sb-greeting-side-right">
+          <span class="sb-side-kicker">Intelligence</span>
+          <span class="sb-side-title">Skill Analytics</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
-        <a href="index.html" class="sb-btn sb-btn-primary">
-          <span class="material-symbols-outlined text-[16px]">bar_chart</span>
-          <span>Overview</span>
-        </a>
-      </div>
-    </div>
 
-    <!-- Filter Bar -->
-    <div class="sb-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="flex items-center gap-2 flex-wrap">
-        <span class="text-xs text-slate-400 font-medium">Department:</span>
-        <button onclick="filterDept('all')" class="dept-btn sb-badge sb-badge-blue cursor-pointer px-3 py-1 font-medium" data-dept="all">All Departments</button>
-        <button onclick="filterDept('CSE')" class="dept-btn sb-badge sb-badge-muted cursor-pointer px-3 py-1 font-medium" data-dept="CSE">Computer Science (CSE)</button>
-        <button onclick="filterDept('ECE')" class="dept-btn sb-badge sb-badge-muted cursor-pointer px-3 py-1 font-medium" data-dept="ECE">Electronics (ECE)</button>
       </div>
-      <span class="text-xs text-slate-400 font-mono" id="cohort-count-text">Loading students...</span>
-    </div>
+    </section>
 
-    <!-- Students Cards Grid -->
-    <div id="students-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Populated via script -->
-    </div>
+    <!-- ================================================================== -->
+    <!-- 2. SEARCH & FILTER STRIP                                           -->
+    <!-- ================================================================== -->
+    <section aria-label="Filter Student Cohort" class="space-y-3.5">
+      <div class="sb-mono-search-wrap">
+        <span class="material-symbols-outlined sb-mono-search-icon">search</span>
+        <input type="text" id="cohort-search" oninput="filterCohortSearch()" class="sb-mono-search-input" placeholder="Search enrolled students by name, department, or status...">
+      </div>
+
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div class="sb-flat-filter-strip" role="tablist" aria-label="Department filters">
+          <button type="button" onclick="filterDept('all')" class="sb-flat-filter-btn active" data-dept="all">All Departments</button>
+          <button type="button" onclick="filterDept('CSE')" class="sb-flat-filter-btn" data-dept="CSE">Computer Science (CSE)</button>
+          <button type="button" onclick="filterDept('ECE')" class="sb-flat-filter-btn" data-dept="ECE">Electronics (ECE)</button>
+          <button type="button" onclick="filterDept('violations')" class="sb-flat-filter-btn" data-dept="violations">Integrity Flags</button>
+        </div>
+        <span class="text-[10px] font-mono uppercase tracking-[0.2em] opacity-45" id="cohort-count-text">Loading students...</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 3. COHORT GRID (Attached Monochrome Cells)                       -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="cohort-grid-heading" class="pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Institutional Roster</span>
+        <h2 id="cohort-grid-heading" class="sb-section-title">Enrolled Candidates</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div id="students-grid" class="sb-matrix-grid">
+        <!-- Populated dynamically via renderStudents() -->
+      </div>
+    </section>
 
   </main>
 
+  <!-- Floating Institute Profile Button (above theme switch) -->
+  <div id="sb-profile-widget-wrap">
+    <a href="../Institute_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Institute Profile" title="Institute Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">account_balance</span>
+    </a>
+    <div id="sb-profile-tooltip">Institute Profile</div>
+  </div>
+
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
   <script>
-    let activeDept = 'all';
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+      let activeDept = 'all';
 
-    function filterDept(dept) {
-      activeDept = dept;
-      document.querySelectorAll('.dept-btn').forEach(btn => {
-        if (btn.dataset.dept === dept) {
-          btn.className = 'dept-btn sb-badge sb-badge-blue cursor-pointer px-3 py-1 font-medium';
-        } else {
-          btn.className = 'dept-btn sb-badge sb-badge-muted cursor-pointer px-3 py-1 font-medium';
-        }
-      });
-      renderStudents();
-    }
-
-    function renderStudents() {
-      if (!window.SkillBridgeStore) return;
-      const state = window.SkillBridgeStore.getState();
-      const students = (state.students || []).filter(s => s.college === 'Apex Institute of Technology');
-
-      const filtered = students.filter(s => activeDept === 'all' || s.department === activeDept);
-      document.getElementById('cohort-count-text').innerText = `${filtered.length} Students Listed`;
-
-      const container = document.getElementById('students-grid');
-      container.innerHTML = '';
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full sb-card p-12 text-center space-y-3">
-            <span class="material-symbols-outlined text-slate-400 text-4xl">school</span>
-            <div class="text-sm text-slate-300 font-medium">No students found for this department.</div>
-          </div>
-        `;
-        return;
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
-      filtered.forEach(std => {
-        const skills = std.skills || {};
-        let sum = 0, count = 0;
-        for (const [k, v] of Object.entries(skills)) {
-          if (k !== 'Platform Activities') {
-            sum += v;
-            count++;
-          }
-        }
-        const mean = count > 0 ? Math.round(sum / count) : 700;
-        const platform = skills['Platform Activities'] || 700;
-
-        const card = document.createElement('div');
-        card.className = 'sb-card p-6 space-y-4 sb-card-interactive flex flex-col justify-between';
-        card.innerHTML = `
-          <div class="space-y-3">
-            <div class="flex items-center gap-3">
-              <img src="${std.avatar || 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100'}" class="w-12 h-12 object-cover border border-white/[0.08]" alt="${std.name}">
-              <div>
-                <h3 class="text-sm font-bold text-white">${std.name}</h3>
-                <p class="text-xs text-slate-400">${std.department} &bull; ${std.year}</p>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-white/[0.08]">
-              <div class="sb-card-elevated p-2.5">
-                <span class="text-slate-400 text-[11px]">Mean Skill Score:</span>
-                <p class="font-bold text-white font-mono mt-0.5">${mean}</p>
-              </div>
-              <div class="sb-card-elevated p-2.5">
-                <span class="text-slate-400 text-[11px]">Platform Activity:</span>
-                <p class="font-bold text-emerald-400 font-mono mt-0.5">${platform}</p>
-              </div>
-            </div>
-
-            <div class="text-[11px] text-slate-400 flex items-center justify-between">
-              <span>CGPA: <strong class="text-slate-100">${std.cgpa}</strong></span>
-              <span>Certificates: <strong class="text-indigo-400 font-semibold">${(std.certificates || []).length} Verified</strong></span>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
-            <span class="sb-badge ${mean >= 700 ? 'sb-badge-emerald' : 'sb-badge-amber'} text-[10px]">
-              ${mean >= 700 ? 'Tier 1: Industry Ready' : 'Tier 2: In Training'}
-            </span>
-            <div class="flex items-center gap-2">${(std.isBanned || (std.violations || 0) >= 10) ? `<span class="text-rose-400 font-mono text-[11px] font-bold">BANNED (${std.violations || 0}/10)</span><button type="button" onclick="handleUnbanStudent('${std.id}')" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-semibold rounded-[4px] transition">Unban</button>` : ((std.violations || 0) > 0 ? `<span class="text-amber-400 font-mono text-[11px] font-semibold">${std.violations}/10 Cheats</span><button type="button" onclick="handleUnbanStudent('${std.id}')" class="px-2 py-0.5 border border-amber-400/50 text-amber-300 hover:bg-amber-500/15 text-[10px] rounded-[4px] transition">Clear</button>` : `<span class="text-slate-400 text-[11px]">Zero Violations</span>`)}</div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function handleUnbanStudent(studentId) {
-      if (!window.SkillBridgeStore || typeof window.SkillBridgeStore.unbanStudent !== 'function') return;
-      const res = window.SkillBridgeStore.unbanStudent(studentId);
-      if (res && res.success) {
+      function filterDept(dept) {
+        activeDept = dept;
+        document.querySelectorAll('.sb-flat-filter-btn[data-dept]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.dept === dept);
+        });
         renderStudents();
       }
-    }
 
-    window.addEventListener('skillbridge-state-change', renderStudents);
-    window.addEventListener('skillbridge:update', renderStudents);
-    document.addEventListener('DOMContentLoaded', renderStudents);
+      function filterCohortSearch() {
+        renderStudents();
+      }
+
+      function renderStudents() {
+        if (!window.SkillBridgeStore) return;
+        const state = window.SkillBridgeStore.getState();
+        const inst = window.SkillBridgeStore.getCurrentInstitute();
+        const instName = (inst && inst.name) || 'Apex Institute of Technology';
+        const students = (state.students || []).filter(s => s.college === instName || s.college === 'Apex Institute of Technology');
+
+        const queryEl = document.getElementById('cohort-search');
+        const q = (queryEl ? queryEl.value : '').trim().toLowerCase();
+
+        const filtered = students.filter(s => {
+          const vCount = s.violations || 0;
+          const isBanned = Boolean(s.isBanned) || vCount >= 10;
+          const matchesDept = activeDept === 'all'
+            ? true
+            : (activeDept === 'violations' ? (vCount > 0 || isBanned) : s.department === activeDept);
+
+          const matchesQuery = !q ||
+            (s.name || '').toLowerCase().includes(q) ||
+            (s.department || '').toLowerCase().includes(q) ||
+            (isBanned && 'banned'.includes(q));
+
+          return matchesDept && matchesQuery;
+        });
+
+        const countEl = document.getElementById('cohort-count-text');
+        if (countEl) countEl.textContent = `${filtered.length} Student${filtered.length === 1 ? '' : 's'} Listed`;
+
+        const container = document.getElementById('students-grid');
+        if (!container) return;
+
+        if (filtered.length === 0) {
+          container.className = '';
+          container.innerHTML = `
+            <div class="sb-empty-state-box space-y-2">
+              <span class="material-symbols-outlined text-3xl opacity-45">school</span>
+              <h3 class="font-display text-lg font-bold">No Matching Candidates</h3>
+              <p class="text-xs opacity-55">Adjust your filter or search query to view enrolled candidates.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (filtered.length === 1) {
+          container.className = 'sb-matrix-grid sb-matrix-grid-1 max-w-xl mx-auto';
+        } else if (filtered.length % 3 === 0) {
+          container.className = 'sb-matrix-grid';
+        } else {
+          container.className = 'sb-matrix-grid sb-matrix-grid-2';
+        }
+
+        let html = '';
+        filtered.forEach(std => {
+          const skills = std.skills || {};
+          let sum = 0;
+          let count = 0;
+          for (const [k, v] of Object.entries(skills)) {
+            if (k !== 'Platform Activities' && typeof v === 'number') {
+              sum += v;
+              count++;
+            }
+          }
+          const mean = count > 0 ? Math.round(sum / count) : 700;
+          const platform = skills['Platform Activities'] || 700;
+          const vCount = std.violations || 0;
+          const isBanned = Boolean(std.isBanned) || vCount >= 10;
+
+          let governanceHtml = `<span class="text-[10px] font-mono opacity-45">Zero Violations</span>`;
+          if (isBanned) {
+            governanceHtml = `
+              <div class="flex items-center gap-2">
+                <span class="sb-mono-danger-tag">Banned (${vCount}/10)</span>
+                <button type="button" onclick="handleUnbanStudent('${escapeHtml(std.id)}')" class="sb-mono-btn-primary sb-modal-btn-sm">Unban</button>
+              </div>
+            `;
+          } else if (vCount > 0) {
+            governanceHtml = `
+              <div class="flex items-center gap-2">
+                <span class="sb-mono-danger-tag">${vCount}/10 Cheats</span>
+                <button type="button" onclick="handleUnbanStudent('${escapeHtml(std.id)}')" class="sb-mono-btn-secondary sb-modal-btn-sm">Clear</button>
+              </div>
+            `;
+          }
+
+          html += `
+            <div class="sb-matrix-cell sb-gate-cell">
+              <div class="sb-gate-header w-full">
+                <div class="flex items-center justify-between w-full gap-3">
+                  <div class="flex items-center gap-3 text-left">
+                    <div class="sb-profile-avatar-frame" style="width: 48px; height: 48px; padding: 2px;">
+                      <img src="${escapeHtml(std.avatar || 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100')}" class="sb-profile-avatar-img" alt="${escapeHtml(std.name)}">
+                    </div>
+                    <div>
+                      <h3 class="sb-gate-title" style="margin-top: 0;">${escapeHtml(std.name)}</h3>
+                      <span class="sb-gate-company block">${escapeHtml(std.department)} &bull; ${escapeHtml(std.year)}</span>
+                    </div>
+                  </div>
+                  <span class="sb-opp-tag ${mean >= 700 ? 'sb-opp-tag-strong' : ''}">${mean >= 700 ? 'Tier 1' : 'Tier 2'}</span>
+                </div>
+              </div>
+
+              <div class="sb-gate-rows">
+                <div class="sb-gate-row">
+                  <span class="sb-gate-skill">Mean Skill Score</span>
+                  <span class="sb-gate-score">${mean}</span>
+                </div>
+                <div class="sb-gate-row">
+                  <span class="sb-gate-skill">Platform Activity</span>
+                  <span class="sb-gate-score">${platform}</span>
+                </div>
+                <div class="sb-gate-row">
+                  <span class="sb-gate-skill">CGPA &bull; Certificates</span>
+                  <span class="sb-gate-score sb-gate-score-muted">${escapeHtml(std.cgpa)} &bull; ${(std.certificates || []).length}</span>
+                </div>
+              </div>
+
+              <div class="sb-gate-footer">
+                ${governanceHtml}
+              </div>
+            </div>
+          `;
+        });
+
+        if (filtered.length > 2 && filtered.length % 3 !== 0 && filtered.length % 2 !== 0) {
+          html += `<div class="sb-matrix-cell sb-matrix-cell-empty hidden md:flex" aria-hidden="true"></div>`;
+        }
+
+        container.innerHTML = html;
+      }
+
+      function handleUnbanStudent(studentId) {
+        if (!window.SkillBridgeStore || typeof window.SkillBridgeStore.unbanStudent !== 'function') return;
+        const res = window.SkillBridgeStore.unbanStudent(studentId);
+        if (res && res.success) {
+          renderStudents();
+        }
+      }
+
+      window.filterDept = filterDept;
+      window.filterCohortSearch = filterCohortSearch;
+      window.handleUnbanStudent = handleUnbanStudent;
+
+      renderStudents();
+      window.addEventListener('skillbridge-state-change', renderStudents, sig ? { signal: sig } : undefined);
+      window.addEventListener('skillbridge:update', renderStudents, sig ? { signal: sig } : undefined);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderStudents, sig ? { signal: sig } : undefined);
+      }
+    })();
   </script>
 </body>
 </html>
-
-

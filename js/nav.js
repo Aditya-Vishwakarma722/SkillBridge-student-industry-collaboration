@@ -421,6 +421,15 @@
     '/assessment_interface/index.html'
   ]);
 
+  const MONO_INSTITUTE_PAGES = new Set([
+    '/institute_interface/index.html',
+    '/institute_interface/students.html',
+    '/institute_interface/skill-overview.html',
+    '/institute_interface/department-performance.html',
+    '/institute_interface/opportunities.html',
+    '/institute_interface/profile.html'
+  ]);
+
   const htmlFetchCache = new Map();
   const knownCssUrls = new Set();
   const knownScriptUrls = new Set();
@@ -436,14 +445,21 @@
     if (p.endsWith('/assessment_interface') || p.endsWith('/assessment_interface/')) {
       return '/assessment_interface/index.html';
     }
+    if (p.endsWith('/institute_interface') || p.endsWith('/institute_interface/')) {
+      return '/institute_interface/index.html';
+    }
     return p;
   }
 
-  function isMonoStudentUrl(urlObj) {
+  function isMonoPortalUrl(urlObj) {
     if (!urlObj || !window.location.protocol.startsWith('http')) return false;
     if (urlObj.origin !== window.location.origin) return false;
     if (!document.body || !document.body.classList.contains('sb-mono-dash')) return false;
-    return MONO_STUDENT_PAGES.has(normalizeMonoPath(urlObj.pathname));
+    const currPath = normalizeMonoPath(window.location.pathname);
+    const nextPath = normalizeMonoPath(urlObj.pathname);
+    if (MONO_STUDENT_PAGES.has(currPath)) return MONO_STUDENT_PAGES.has(nextPath);
+    if (MONO_INSTITUTE_PAGES.has(currPath)) return MONO_INSTITUTE_PAGES.has(nextPath);
+    return false;
   }
 
   function seedKnownAssets() {
@@ -471,7 +487,7 @@
   function prefetchUrl(absUrl) {
     try {
       const u = new URL(absUrl, window.location.href);
-      if (isMonoStudentUrl(u)) {
+      if (isMonoPortalUrl(u)) {
         fetchPageHtml(u.href).catch(() => {});
         return;
       }
@@ -547,7 +563,7 @@
 
     const floatingProfile = document.getElementById('sb-floating-profile-btn');
     if (floatingProfile) {
-      floatingProfile.classList.toggle('active', targetPath.includes('/profile_interface.html'));
+      floatingProfile.classList.toggle('active', targetPath.includes('/profile_interface.html') || targetPath.includes('/institute_interface/profile.html'));
     }
   }
 
@@ -625,7 +641,7 @@
       return;
     }
 
-    if (!isMonoStudentUrl(targetUrl)) {
+    if (!isMonoPortalUrl(targetUrl)) {
       window.location.href = targetUrl.href;
       return;
     }
@@ -773,7 +789,7 @@
 
       let targetUrl;
       try { targetUrl = new URL(href, window.location.href); } catch (_) { return; }
-      if (!isMonoStudentUrl(targetUrl)) return;
+      if (!isMonoPortalUrl(targetUrl)) return;
 
       e.preventDefault();
       if (targetUrl.href === window.location.href) return;
@@ -783,7 +799,7 @@
     window.addEventListener('popstate', () => {
       if (!document.body || !document.body.classList.contains('sb-mono-dash')) return;
       const targetUrl = new URL(window.location.href);
-      if (isMonoStudentUrl(targetUrl)) {
+      if (isMonoPortalUrl(targetUrl)) {
         softNavigate(targetUrl.href, { pushState: false });
       } else {
         window.location.reload();

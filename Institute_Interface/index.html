@@ -3,326 +3,351 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Institution Workspace — SkillBridge</title>
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
+  <title>Institute Overview — SkillBridge</title>
 
   <link rel="stylesheet" href="../css/sb-tailwind.css">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="index.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+  <!-- Minimal Monochrome Global Header -->
+  <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="index.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+
+      <!-- Left: Minimal Brand Mark & Wordmark -->
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-amber text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Institute</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Institute_Interface/index.html" class="sb-nav-link active flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-indigo-200 bg-indigo-500/15 border border-indigo-500/40 font-semibold rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-indigo-400">bar_chart</span>
+      <!-- Center: Airy Typography Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Institute_Interface/index.html" class="sb-nav-link active">
           <span>Overview</span>
         </a>
-        <a href="../Institute_Interface/students.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">school</span>
+        <a href="../Institute_Interface/students.html" class="sb-nav-link">
           <span>Student Cohort</span>
         </a>
-        <a href="../Institute_Interface/skill-overview.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">psychology</span>
+        <a href="../Institute_Interface/skill-overview.html" class="sb-nav-link">
           <span>Skill Analytics</span>
         </a>
-        <a href="../Institute_Interface/department-performance.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">domain</span>
+        <a href="../Institute_Interface/department-performance.html" class="sb-nav-link">
           <span>Departments</span>
+        </a>
+        <a href="../Institute_Interface/opportunities.html" class="sb-nav-link">
+          <span>Placement Drives</span>
         </a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Institute_Interface/profile.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (Apex Institute)">
-          <div class="w-6 h-6 bg-white/[0.05] border border-white/[0.1] rounded-[3px] flex items-center justify-center text-amber-400"><span class="material-symbols-outlined text-[15px]">account_balance</span></div>
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">Apex Institute</span>
+      <!-- Right: Clean Exit Action -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
 
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Institute_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Overview</a>
+      <a href="../Institute_Interface/students.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Student Cohort</a>
+      <a href="../Institute_Interface/skill-overview.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Skill Analytics</a>
+      <a href="../Institute_Interface/department-performance.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Departments</a>
+      <a href="../Institute_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Placement Drives</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+  <!-- Main Minimal Editorial Institute Overview -->
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-20 md:space-y-24">
 
-    <!-- Header Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-white/[0.08]">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="sb-badge sb-badge-blue">Academic Placement Cell</span>
-          <span class="sb-badge sb-badge-muted" id="inst-tag">Apex Institute of Technology</span>
-          <span class="sb-badge sb-badge-emerald">NAAC A+ Accredited</span>
-        </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" id="inst-title">Student Skill &amp; Placement Overview</h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-          Aggregate student skill readiness analytics, department benchmarks, and corporate placement conversion pipeline.
-        </p>
-      </div>
+    <!-- ================================================================== -->
+    <!-- 1. HERO OVERVIEW STRIP (3-Column Focused Hub Matching Student Dash)-->
+    <!-- ================================================================== -->
+    <section aria-labelledby="inst-title">
+      <div class="sb-greeting-strip">
 
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <a href="students.html" class="sb-btn sb-btn-primary">
-          <span class="material-symbols-outlined text-[16px]">school</span>
-          <span>Student Cohort</span>
+        <!-- Left Action: Student Cohort -->
+        <a href="students.html" class="sb-greeting-side sb-greeting-side-left">
+          <span class="sb-side-kicker">Registry</span>
+          <span class="sb-side-title">Student Cohort</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
-        <a href="skill-overview.html" class="sb-btn sb-btn-secondary">
-          <span class="material-symbols-outlined text-[16px]">psychology</span>
-          <span>Skill Analytics</span>
+
+        <!-- Center: Academic Placement Cell Hub -->
+        <div class="sb-greeting-center">
+          <span class="sb-hero-pill">Academic Placement Cell</span>
+          <span id="inst-tag" class="sb-section-kicker mt-1">Apex Institute of Technology &bull; NAAC A+</span>
+          <h1 id="inst-title" class="sb-greeting-title">Placement Overview</h1>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Aggregate student skill readiness analytics, department benchmarks, and corporate placement conversion pipeline.
+          </p>
+        </div>
+
+        <!-- Right Action: Skill Analytics -->
+        <a href="skill-overview.html" class="sb-greeting-side sb-greeting-side-right">
+          <span class="sb-side-kicker">Intelligence</span>
+          <span class="sb-side-title">Skill Analytics</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
-      </div>
-    </div>
 
-    <!-- 4 Key Institutional Metrics -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="sb-metric-box">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-400">Total Cohort</span>
-          <div class="w-8 h-8 bg-blue-500/10 text-indigo-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">groups</span>
-          </div>
-        </div>
-        <div class="text-2xl font-bold text-white font-mono">1,248</div>
-        <div class="text-[11px] text-slate-400 mt-1">Enrolled 3rd &amp; 4th Year Students</div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 2. INSTITUTIONAL TELEMETRY (Two Attached Metric Pairs)             -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="metrics-section-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Placement Telemetry</span>
+        <h2 id="metrics-section-heading" class="sb-section-title">Institutional Metrics</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
       </div>
 
-      <div class="sb-metric-box">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-400">Mean Skill Vector</span>
-          <div class="w-8 h-8 bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">trending_up</span>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Pair 1: Total Cohort & Mean Skill Vector -->
+        <div class="sb-score-pair">
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Total Cohort</span>
+            <div class="sb-score-num" id="inst-metric-cohort">1,248</div>
+            <p class="sb-score-meta">Enrolled 3rd &amp; 4th Year Students</p>
+          </div>
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Mean Skill Vector</span>
+            <div class="sb-score-num" id="inst-metric-mean">714</div>
+            <p class="sb-score-meta">+38 Calibrated Month-over-Month</p>
           </div>
         </div>
-        <div class="text-2xl font-bold text-white font-mono">714</div>
-        <div class="text-[11px] text-emerald-400 font-medium mt-1">+38 from last month</div>
-      </div>
 
-      <div class="sb-metric-box">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-400">Placement Readiness</span>
-          <div class="w-8 h-8 bg-amber-500/10 text-amber-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">verified</span>
+        <!-- Pair 2: Placement Readiness & Active Drives -->
+        <div class="sb-score-pair">
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Placement Readiness</span>
+            <div class="sb-score-num" id="inst-metric-readiness">78%</div>
+            <p class="sb-score-meta">798 Students &ge; 700 Threshold</p>
           </div>
-        </div>
-        <div class="text-2xl font-bold text-white font-mono">78%</div>
-        <div class="text-[11px] text-slate-400 mt-1">798 Students &ge; 700 threshold</div>
-      </div>
-
-      <div class="sb-metric-box">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-400">Active Industry Drives</span>
-          <div class="w-8 h-8 bg-sky-500/10 text-sky-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">corporate_fare</span>
-          </div>
-        </div>
-        <div class="text-2xl font-bold text-white font-mono">14</div>
-        <div class="text-[11px] text-sky-400 font-medium mt-1">3 new drives opened this week</div>
-      </div>
-    </div>
-
-    <!-- Cohort Readiness Breakdown & Top Competencies -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      
-      <!-- Left: Cohort Skill Readiness Breakdown -->
-      <div class="lg:col-span-2 sb-card p-6 space-y-5">
-        <div class="flex items-center justify-between border-b border-white/[0.08] pb-4">
-          <div>
-            <h2 class="text-base font-bold text-white">Cohort Skill Distribution</h2>
-            <p class="text-xs text-slate-400">Standardized readiness classification across all engineering batches.</p>
-          </div>
-          <span class="sb-badge sb-badge-blue">Batch 2026</span>
-        </div>
-
-        <div class="space-y-4">
-          <!-- Tier 1 -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-white flex items-center gap-1.5">
-                <span class="w-2 h-2 bg-emerald-500"></span>
-                <span>Tier 1: Industry Ready (&ge; 700)</span>
-              </span>
-              <span class="font-mono text-emerald-400 font-semibold">64% &bull; 798 Students</span>
-            </div>
-            <div class="sb-progress-track">
-              <div class="sb-progress-fill bg-emerald-600" style="width: 64%"></div>
-            </div>
-            <p class="text-[11px] text-slate-400">Directly eligible for Tier-1 corporate drives without skill bridge requirements.</p>
-          </div>
-
-          <!-- Tier 2 -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-white flex items-center gap-1.5">
-                <span class="w-2 h-2 bg-amber-500"></span>
-                <span>Tier 2: Proficient / Near Threshold (600 - 699)</span>
-              </span>
-              <span class="font-mono text-amber-400 font-semibold">24% &bull; 299 Students</span>
-            </div>
-            <div class="sb-progress-track">
-              <div class="sb-progress-fill bg-amber-500" style="width: 24%"></div>
-            </div>
-            <p class="text-[11px] text-slate-400">Minor skill deficit (average 50-80). Enrolled in targeted sprint modules.</p>
-          </div>
-
-          <!-- Tier 3 -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-white flex items-center gap-1.5">
-                <span class="w-2 h-2 bg-slate-400"></span>
-                <span>Tier 3: Upskill Required (&lt; 600)</span>
-              </span>
-              <span class="font-mono text-slate-300 font-semibold">12% &bull; 151 Students</span>
-            </div>
-            <div class="sb-progress-track">
-              <div class="sb-progress-fill bg-slate-400" style="width: 12%"></div>
-            </div>
-            <p class="text-[11px] text-slate-400">Academic bridge program initiated. Weekly supervised coding assessments assigned.</p>
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Active Industry Drives</span>
+            <div class="sb-score-num" id="inst-metric-drives">15</div>
+            <p class="sb-score-meta">Live Corporate Screening Pipelines</p>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Right: Department Performance Summary -->
-      <div class="sb-card p-6 space-y-4">
-        <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-          <h2 class="text-sm font-bold text-white">Department Readiness</h2>
-          <a href="department-performance.html" class="text-xs text-indigo-400 hover:text-indigo-400 font-medium">View All &rarr;</a>
+    <!-- ================================================================== -->
+    <!-- 3. COHORT SKILL DISTRIBUTION (3-Column Attached Tier Row)          -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="distribution-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Batch 2026 Classification</span>
+        <h2 id="distribution-heading" class="sb-section-title">Cohort Skill Distribution</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="sb-attached-row sb-attached-row-3">
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">64%</div>
+          <div class="sb-cell-topic">Tier 1 &bull; Industry Ready</div>
+          <div class="sb-cell-meta">798 Students &ge; 700 Threshold</div>
+          <div class="w-full max-w-[200px] mt-4">
+            <div class="sb-mono-track"><div class="sb-mono-fill" style="width: 64%"></div></div>
+          </div>
         </div>
 
-        <div class="space-y-3">
-          <div class="p-3.5 bg-[#0c1220]/70 border border-white/[0.08] space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">Computer Science (CSE)</span>
-              <span class="sb-badge sb-badge-emerald text-[10px]">82% Ready</span>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
-              <span>Mean: 742</span>
-              <span>480 Enrolled</span>
-            </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">24%</div>
+          <div class="sb-cell-topic">Tier 2 &bull; Near Threshold</div>
+          <div class="sb-cell-meta">299 Students (600 &ndash; 699 Vector)</div>
+          <div class="w-full max-w-[200px] mt-4">
+            <div class="sb-mono-track"><div class="sb-mono-fill sb-mono-fill-muted" style="width: 24%"></div></div>
           </div>
+        </div>
 
-          <div class="p-3.5 bg-[#0c1220]/70 border border-white/[0.08] space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">Information Tech (IT)</span>
-              <span class="sb-badge sb-badge-blue text-[10px]">76% Ready</span>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
-              <span>Mean: 710</span>
-              <span>320 Enrolled</span>
-            </div>
-          </div>
-
-          <div class="p-3.5 bg-[#0c1220]/70 border border-white/[0.08] space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">Electronics &amp; Comm (ECE)</span>
-              <span class="sb-badge sb-badge-amber text-[10px]">68% Ready</span>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
-              <span>Mean: 668</span>
-              <span>448 Enrolled</span>
-            </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">12%</div>
+          <div class="sb-cell-topic">Tier 3 &bull; Upskill Track</div>
+          <div class="sb-cell-meta">151 Students &lt; 600 Benchmark</div>
+          <div class="w-full max-w-[200px] mt-4">
+            <div class="sb-mono-track"><div class="sb-mono-fill sb-mono-fill-muted" style="width: 12%"></div></div>
           </div>
         </div>
       </div>
+    </section>
 
-    </div>
-
-    <!-- Active Placement Drives & Top Recruiter Partnerships -->
-    <div class="sb-card p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <div>
-          <h2 class="text-base font-bold text-white">Active Corporate Recruitment Drives</h2>
-          <p class="text-xs text-slate-400">Industry partners currently screening and interviewing students.</p>
-        </div>
-        <a href="opportunities.html" class="sb-btn sb-btn-secondary text-xs">
-          <span>Manage Drives</span>
-          <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+    <!-- ================================================================== -->
+    <!-- 4. DEPARTMENT READINESS (3-Column Attached Monochrome Grid)        -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="dept-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Branch Benchmarks</span>
+        <h2 id="dept-heading" class="sb-section-title">Department Readiness</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="department-performance.html" class="sb-header-subtab">
+          <span>View All Departments</span>
+          <span>&rarr;</span>
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="sb-card-elevated p-4 space-y-3">
-          <div class="flex items-start justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-white">ABC Tech Corp</h3>
-              <p class="text-xs text-slate-400">Java Backend Developer</p>
-            </div>
-            <span class="sb-badge sb-badge-emerald text-[10px]">12 Shortlisted</span>
-          </div>
-          <div class="text-[11px] text-slate-400 space-y-1 pt-2 border-t border-white/[0.08]">
-            <div>Threshold: <strong class="text-white">Java &ge; 700 &bull; SQL &ge; 500</strong></div>
-            <div>Eligible Students: <strong class="text-emerald-400">142 students</strong></div>
-          </div>
+      <div class="sb-attached-row sb-attached-row-3">
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">82%</div>
+          <div class="sb-cell-topic">Computer Science (CSE)</div>
+          <div class="sb-cell-meta">Mean: 742 &bull; 480 Enrolled</div>
+          <a href="department-performance.html" class="sb-cell-action">Audit Branch &rarr;</a>
         </div>
 
-        <div class="sb-card-elevated p-4 space-y-3">
-          <div class="flex items-start justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-white">Global Dynamics</h3>
-              <p class="text-xs text-slate-400">Full Stack React Engineer</p>
-            </div>
-            <span class="sb-badge sb-badge-blue text-[10px]">8 Shortlisted</span>
-          </div>
-          <div class="text-[11px] text-slate-400 space-y-1 pt-2 border-t border-white/[0.08]">
-            <div>Threshold: <strong class="text-white">React &ge; 700 &bull; Web &ge; 650</strong></div>
-            <div>Eligible Students: <strong class="text-indigo-400">96 students</strong></div>
-          </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">76%</div>
+          <div class="sb-cell-topic">Information Tech (IT)</div>
+          <div class="sb-cell-meta">Mean: 710 &bull; 320 Enrolled</div>
+          <a href="department-performance.html" class="sb-cell-action">Audit Branch &rarr;</a>
         </div>
 
-        <div class="sb-card-elevated p-4 space-y-3">
-          <div class="flex items-start justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-white">Apex Labs</h3>
-              <p class="text-xs text-slate-400">Data &amp; SQL Analyst</p>
-            </div>
-            <span class="sb-badge sb-badge-amber text-[10px]">6 Shortlisted</span>
-          </div>
-          <div class="text-[11px] text-slate-400 space-y-1 pt-2 border-t border-white/[0.08]">
-            <div>Threshold: <strong class="text-white">SQL &ge; 700 &bull; Python &ge; 650</strong></div>
-            <div>Eligible Students: <strong class="text-amber-400">78 students</strong></div>
-          </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">68%</div>
+          <div class="sb-cell-topic">Electronics &amp; Comm (ECE)</div>
+          <div class="sb-cell-meta">Mean: 668 &bull; 448 Enrolled</div>
+          <a href="department-performance.html" class="sb-cell-action">Audit Branch &rarr;</a>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 5. ACTIVE CORPORATE RECRUITMENT DRIVES                             -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="drives-heading" class="pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Live Hiring Partners</span>
+        <h2 id="drives-heading" class="sb-section-title">Active Recruitment Drives</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="opportunities.html" class="sb-header-subtab">
+          <span>Manage All Drives</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div id="inst-overview-drives" class="sb-opp-list">
+        <!-- Populated dynamically via store -->
+      </div>
+    </section>
 
   </main>
 
+  <!-- Floating Institute Profile Button (above theme switch) -->
+  <div id="sb-profile-widget-wrap">
+    <a href="../Institute_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Institute Profile" title="Institute Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">account_balance</span>
+    </a>
+    <div id="sb-profile-tooltip">Institute Profile</div>
+  </div>
+
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderOverview() {
+        if (!window.SkillBridgeStore) return;
+        const state = window.SkillBridgeStore.getState();
+        const inst = window.SkillBridgeStore.getCurrentInstitute();
+        const opps = state.opportunities || [];
+
+        const tagEl = document.getElementById('inst-tag');
+        if (tagEl && inst) {
+          tagEl.textContent = `${inst.name || 'Apex Institute of Technology'} \u2022 NAAC A+`;
+        }
+
+        const cohortEl = document.getElementById('inst-metric-cohort');
+        if (cohortEl && inst && inst.totalStudents) {
+          cohortEl.textContent = Number(inst.totalStudents).toLocaleString();
+        }
+
+        const readyEl = document.getElementById('inst-metric-readiness');
+        if (readyEl && inst && inst.activePlacementRate) {
+          readyEl.textContent = inst.activePlacementRate;
+        }
+
+        const drivesEl = document.getElementById('inst-metric-drives');
+        if (drivesEl) {
+          drivesEl.textContent = String(opps.length || 15);
+        }
+
+        const drivesContainer = document.getElementById('inst-overview-drives');
+        if (drivesContainer) {
+          const cohortStudents = (state.students || []).filter(s => s.college === (inst ? inst.name : 'Apex Institute of Technology'));
+          const featured = opps.slice(0, 4);
+          drivesContainer.innerHTML = featured.map(opp => {
+            const reqSummary = Object.entries(opp.requiredSkills || {})
+              .slice(0, 3)
+              .map(([k, v]) => `${k} \u2265 ${v}`)
+              .join(' \u2022 ');
+
+            let eligibleCount = 0;
+            cohortStudents.forEach(st => {
+              const res = window.SkillBridgeStore.evaluateEligibility(st.skills, opp.requiredSkills);
+              if (res && res.eligible) eligibleCount++;
+            });
+
+            return `
+              <div class="sb-opp-row">
+                <div>
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <span class="sb-opp-title">${escapeHtml(opp.title)}</span>
+                    <span class="sb-opp-tag">${escapeHtml(opp.companyName)}</span>
+                    <span class="sb-opp-tag sb-opp-tag-strong">${eligibleCount} Cohort Eligible</span>
+                  </div>
+                  <p class="sb-opp-meta">${escapeHtml(opp.location)} &bull; ${escapeHtml(opp.stipend)} &bull; ${escapeHtml(reqSummary)}</p>
+                </div>
+
+                <div class="flex items-center shrink-0">
+                  <a href="opportunities.html" class="sb-mono-btn-secondary sb-modal-btn-sm">
+                    <span>Inspect Pipeline</span>
+                    <span>&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      renderOverview();
+      window.addEventListener('skillbridge-state-change', renderOverview, sig ? { signal: sig } : undefined);
+      window.addEventListener('skillbridge:update', renderOverview, sig ? { signal: sig } : undefined);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderOverview, sig ? { signal: sig } : undefined);
+      }
+    })();
+  </script>
 </body>
 </html>
-
-

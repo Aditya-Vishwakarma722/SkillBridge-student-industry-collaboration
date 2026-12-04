@@ -1,226 +1,268 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Industry Placement Tracking — SkillBridge</title>
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
+  <title>Placement Drives — SkillBridge</title>
 
   <link rel="stylesheet" href="../css/sb-tailwind.css">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+  <!-- Minimal Monochrome Global Header -->
+  <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="opportunities.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="opportunities.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+      <!-- Left: Minimal Brand Mark & Wordmark -->
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-amber text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Institute</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Institute_Interface/index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">bar_chart</span>
+      <!-- Center: Airy Typography Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Institute_Interface/index.html" class="sb-nav-link">
           <span>Overview</span>
         </a>
-        <a href="../Institute_Interface/students.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">school</span>
+        <a href="../Institute_Interface/students.html" class="sb-nav-link">
           <span>Student Cohort</span>
         </a>
-        <a href="../Institute_Interface/skill-overview.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">psychology</span>
+        <a href="../Institute_Interface/skill-overview.html" class="sb-nav-link">
           <span>Skill Analytics</span>
         </a>
-        <a href="../Institute_Interface/department-performance.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">domain</span>
+        <a href="../Institute_Interface/department-performance.html" class="sb-nav-link">
           <span>Departments</span>
+        </a>
+        <a href="../Institute_Interface/opportunities.html" class="sb-nav-link active">
+          <span>Placement Drives</span>
         </a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Institute_Interface/profile.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (Apex Institute)">
-          <div class="w-6 h-6 bg-white/[0.05] border border-white/[0.1] rounded-[3px] flex items-center justify-center text-amber-400"><span class="material-symbols-outlined text-[15px]">account_balance</span></div>
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">Apex Institute</span>
+      <!-- Right: Clean Exit Action -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
 
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Institute_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Overview</a>
+      <a href="../Institute_Interface/students.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Student Cohort</a>
+      <a href="../Institute_Interface/skill-overview.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Skill Analytics</a>
+      <a href="../Institute_Interface/department-performance.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Departments</a>
+      <a href="../Institute_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Placement Drives</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+  <!-- Main Minimal Editorial Placement Drives View -->
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-20 md:space-y-24">
 
-    <!-- Header Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      <div class="space-y-1">
-        <div class="flex items-center gap-2">
-          <span class="sb-badge sb-badge-blue">Placement Outreach</span>
-          <span class="sb-badge sb-badge-emerald">Live Pipeline</span>
+    <!-- ================================================================== -->
+    <!-- 1. HERO DRIVES HEADER                                              -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="drives-hero-title">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
+
+        <div class="sb-greeting-main-left">
+          <span class="sb-section-kicker">Placement Outreach</span>
+          <h1 id="drives-hero-title" class="sb-greeting-title-stacked">
+            <span>Placement</span>
+            <span>Drives</span>
+          </h1>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Monitor open corporate recruitment postings and track cohort student application conversions in real time.
+          </p>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Active Opportunities &amp; Placement Tracking</h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-          Monitor open industry drives and track your students' application conversions in real time.
-        </p>
+
+        <a href="students.html" class="sb-greeting-side sb-greeting-side-right">
+          <span class="sb-side-kicker">Registry</span>
+          <span class="sb-side-title">Student Cohort</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 2. CORPORATE RECRUITMENT POSTINGS                                  -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="postings-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker" id="inst-drives-count">Loading Drives</span>
+        <h2 id="postings-heading" class="sb-section-title">Corporate Recruitment Postings</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
       </div>
 
-      <a href="index.html" class="sb-btn sb-btn-secondary">
-        <span class="material-symbols-outlined text-[16px]">arrow_back</span>
-        <span>Overview</span>
-      </a>
-    </div>
+      <div id="inst-opps-grid" class="sb-matrix-grid sb-matrix-grid-2">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
 
-    <!-- Active Drives Grid -->
-    <div class="sb-card p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <h2 class="text-base font-bold text-white flex items-center gap-2">
-          <span class="material-symbols-outlined text-slate-200">corporate_fare</span>
-          <span>Corporate Recruitment Postings</span>
-        </h2>
-        <span class="text-xs text-slate-400 font-mono" id="inst-drives-count">Loading drives...</span>
+    <!-- ================================================================== -->
+    <!-- 3. COHORT APPLICATION SUBMISSIONS                                  -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="submissions-heading" class="pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Live Conversion Pipeline</span>
+        <h2 id="submissions-heading" class="sb-section-title">Cohort Applications</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
       </div>
 
-      <div id="inst-opps-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Populated via script -->
+      <div id="inst-apps-list" class="space-y-4">
+        <!-- Populated dynamically -->
       </div>
-    </div>
-
-    <!-- Cohort Applications Tracking Table -->
-    <div class="sb-card p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <h2 class="text-base font-bold text-white flex items-center gap-2">
-          <span class="material-symbols-outlined text-slate-200">assignment_turned_in</span>
-          <span>Cohort Application Submissions</span>
-        </h2>
-        <span class="sb-badge sb-badge-blue">Live Pipeline</span>
-      </div>
-
-      <div id="inst-apps-list" class="space-y-3">
-        <!-- Populated via script -->
-      </div>
-    </div>
+    </section>
 
   </main>
 
+  <!-- Floating Institute Profile Button (above theme switch) -->
+  <div id="sb-profile-widget-wrap">
+    <a href="../Institute_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Institute Profile" title="Institute Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">account_balance</span>
+    </a>
+    <div id="sb-profile-tooltip">Institute Profile</div>
+  </div>
+
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
   <script>
-    function renderInstOpportunities() {
-      if (!window.SkillBridgeStore) return;
-      const state = window.SkillBridgeStore.getState();
-      const opps = state.opportunities || [];
-      const apps = (state.applications || []).filter(a => a.college === 'Apex Institute of Technology');
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
 
-      const countEl = document.getElementById('inst-drives-count');
-      if (countEl) {
-        countEl.innerText = `${opps.length} Drives Active`;
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
-      // Render Opportunities
-      const oppsContainer = document.getElementById('inst-opps-grid');
-      if (oppsContainer) {
-        oppsContainer.innerHTML = '';
-        opps.forEach(opp => {
-          const item = document.createElement('div');
-          item.className = 'sb-card-elevated p-4 space-y-2';
-          item.innerHTML = `
-            <div class="flex items-start justify-between">
-              <div>
-                <h3 class="text-sm font-bold text-white">${opp.title}</h3>
-                <p class="text-xs text-slate-400">${opp.companyName} &bull; ${opp.location} &bull; ${opp.stipend}</p>
-              </div>
-              <span class="sb-badge sb-badge-blue">${opp.type}</span>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">${opp.description}</p>
-            <div class="text-[11px] text-slate-400 pt-2 border-t border-white/[0.08] flex items-center gap-2">
-              <span>Deadline: <strong class="text-slate-100">${opp.deadline}</strong></span>
-              <span>&bull;</span>
-              <span>Openings: <strong class="text-emerald-400">${opp.openings}</strong></span>
-            </div>
-          `;
-          oppsContainer.appendChild(item);
-        });
-      }
+      function renderInstOpportunities() {
+        if (!window.SkillBridgeStore) return;
+        const state = window.SkillBridgeStore.getState();
+        const inst = window.SkillBridgeStore.getCurrentInstitute();
+        const instName = (inst && inst.name) || 'Apex Institute of Technology';
+        const opps = state.opportunities || [];
+        const apps = (state.applications || []).filter(a => a.college === instName || a.college === 'Apex Institute of Technology');
 
-      // Render Applications
-      const appsContainer = document.getElementById('inst-apps-list');
-      if (appsContainer) {
-        appsContainer.innerHTML = '';
+        const countEl = document.getElementById('inst-drives-count');
+        if (countEl) countEl.textContent = `${opps.length} Active Drives`;
 
-        if (apps.length === 0) {
-          appsContainer.innerHTML = '<p class="text-xs text-slate-400 py-6 text-center">No student applications submitted yet.</p>';
-        } else {
-          apps.forEach(app => {
-            const card = document.createElement('div');
-            card.className = 'sb-card-elevated p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-
-            let statusBadge = '';
-            if (app.status === 'Shortlisted') statusBadge = '<span class="sb-badge sb-badge-emerald">Shortlisted</span>';
-            else if (app.status === 'Selected') statusBadge = '<span class="sb-badge sb-badge-blue">Selected</span>';
-            else statusBadge = `<span class="sb-badge sb-badge-amber">${app.status}</span>`;
-
-            card.innerHTML = `
-              <div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-xs font-bold text-white">${app.studentName}</span>
-                  <span class="sb-badge sb-badge-muted text-[10px]">${app.department || 'CSE'}</span>
-                  ${statusBadge}
+        const oppsContainer = document.getElementById('inst-opps-grid');
+        if (oppsContainer) {
+          if (opps.length === 0) {
+            oppsContainer.className = '';
+            oppsContainer.innerHTML = `<div class="sb-empty-open"><p class="sb-empty-open-title">No Active Drives</p></div>`;
+          } else {
+            oppsContainer.className = opps.length === 1 ? 'sb-matrix-grid sb-matrix-grid-1 max-w-xl mx-auto' : 'sb-matrix-grid sb-matrix-grid-2';
+            let html = opps.map(opp => {
+              const reqRows = Object.entries(opp.requiredSkills || {}).slice(0, 3).map(([k, v]) => `
+                <div class="sb-gate-row">
+                  <span class="sb-gate-skill">${escapeHtml(k)}</span>
+                  <span class="sb-gate-score">&ge; ${v}</span>
                 </div>
-                <p class="text-xs text-slate-400 mt-1">Role: <strong class="text-slate-100">${app.opportunityTitle}</strong> at <strong>${app.companyName}</strong></p>
-              </div>
-              <div class="text-right text-xs">
-                <span class="text-emerald-400 font-bold">Match: ${app.matchScore}%</span>
-                <p class="text-[11px] text-slate-400">Screening: ${app.screeningScore !== null ? `${app.screeningScore}/20` : 'Pending'}</p>
+              `).join('');
+
+              return `
+                <div class="sb-matrix-cell sb-gate-cell">
+                  <div class="sb-gate-header w-full">
+                    <div class="flex items-center justify-between w-full gap-2">
+                      <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(opp.type)}</span>
+                      <span class="font-mono text-[10px] opacity-60">${escapeHtml(opp.openings)} Openings</span>
+                    </div>
+                    <h3 class="sb-gate-title text-left w-full">${escapeHtml(opp.title)}</h3>
+                    <span class="sb-gate-company text-left w-full">${escapeHtml(opp.companyName)} &bull; ${escapeHtml(opp.location)}</span>
+                  </div>
+
+                  <div class="sb-gate-rows w-full">
+                    ${reqRows}
+                  </div>
+
+                  <div class="sb-gate-footer w-full">
+                    <span class="text-[10px] font-mono opacity-55">${escapeHtml(opp.stipend)}</span>
+                    <span class="text-[10px] font-mono opacity-55">Deadline: ${escapeHtml(opp.deadline)}</span>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            if (opps.length > 1 && opps.length % 2 !== 0) {
+              html += `<div class="sb-matrix-cell sb-matrix-cell-empty hidden md:flex" aria-hidden="true"></div>`;
+            }
+            oppsContainer.innerHTML = html;
+          }
+        }
+
+        const appsContainer = document.getElementById('inst-apps-list');
+        if (appsContainer) {
+          if (apps.length === 0) {
+            appsContainer.innerHTML = `
+              <div class="sb-empty-open">
+                <p class="sb-empty-open-title">No Student Applications Submitted Yet</p>
               </div>
             `;
-            appsContainer.appendChild(card);
-          });
+          } else {
+            appsContainer.innerHTML = apps.map(app => {
+              const isStrong = app.status === 'Shortlisted' || app.status === 'Selected';
+              return `
+                <div class="sb-app-flat-box">
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                      <h3 class="sb-app-title">${escapeHtml(app.studentName)}</h3>
+                      <span class="sb-opp-tag">${escapeHtml(app.department || 'CSE')}</span>
+                      <span class="sb-opp-tag ${isStrong ? 'sb-opp-tag-strong' : ''}">${escapeHtml(app.status)}</span>
+                    </div>
+                    <p class="sb-app-meta">Role: <strong>${escapeHtml(app.opportunityTitle)}</strong> at ${escapeHtml(app.companyName)}</p>
+                  </div>
+
+                  <div class="flex items-center gap-6 shrink-0">
+                    <div class="text-right">
+                      <div class="text-[9px] font-bold uppercase tracking-[0.2em] opacity-45">Match Vector</div>
+                      <div class="sb-app-score-val">${escapeHtml(app.matchScore)}%</div>
+                    </div>
+                    <div class="text-right">
+                      <div class="text-[9px] font-bold uppercase tracking-[0.2em] opacity-45">Screening</div>
+                      <div class="sb-app-score-val">${app.screeningScore !== null && app.screeningScore !== undefined ? `${app.screeningScore}/20` : 'Pending'}</div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
         }
       }
-    }
 
-    window.addEventListener('skillbridge-state-change', renderInstOpportunities);
-    window.addEventListener('skillbridge:update', renderInstOpportunities);
-    document.addEventListener('DOMContentLoaded', renderInstOpportunities);
+      renderInstOpportunities();
+      window.addEventListener('skillbridge-state-change', renderInstOpportunities, sig ? { signal: sig } : undefined);
+      window.addEventListener('skillbridge:update', renderInstOpportunities, sig ? { signal: sig } : undefined);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderInstOpportunities, sig ? { signal: sig } : undefined);
+      }
+    })();
   </script>
 </body>
-
 </html>
-
-

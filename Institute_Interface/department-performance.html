@@ -3,224 +3,257 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Department Benchmarks — SkillBridge</title>
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
+  <title>Department Performance — SkillBridge</title>
 
   <link rel="stylesheet" href="../css/sb-tailwind.css">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="department-performance.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+  <!-- Minimal Monochrome Global Header -->
+  <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="department-performance.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+
+      <!-- Left: Minimal Brand Mark & Wordmark -->
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-amber text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Institute</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Institute_Interface/index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">bar_chart</span>
+      <!-- Center: Airy Typography Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Institute_Interface/index.html" class="sb-nav-link">
           <span>Overview</span>
         </a>
-        <a href="../Institute_Interface/students.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">school</span>
+        <a href="../Institute_Interface/students.html" class="sb-nav-link">
           <span>Student Cohort</span>
         </a>
-        <a href="../Institute_Interface/skill-overview.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">psychology</span>
+        <a href="../Institute_Interface/skill-overview.html" class="sb-nav-link">
           <span>Skill Analytics</span>
         </a>
-        <a href="../Institute_Interface/department-performance.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-indigo-200 bg-indigo-500/15 border border-indigo-500/40 font-semibold rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-indigo-400">domain</span>
+        <a href="../Institute_Interface/department-performance.html" class="sb-nav-link active">
           <span>Departments</span>
+        </a>
+        <a href="../Institute_Interface/opportunities.html" class="sb-nav-link">
+          <span>Placement Drives</span>
         </a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Institute_Interface/profile.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (Apex Institute)">
-          <div class="w-6 h-6 bg-white/[0.05] border border-white/[0.1] rounded-[3px] flex items-center justify-center text-amber-400"><span class="material-symbols-outlined text-[15px]">account_balance</span></div>
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">Apex Institute</span>
+      <!-- Right: Clean Exit Action -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
 
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Institute_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Overview</a>
+      <a href="../Institute_Interface/students.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Student Cohort</a>
+      <a href="../Institute_Interface/skill-overview.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Skill Analytics</a>
+      <a href="../Institute_Interface/department-performance.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Departments</a>
+      <a href="../Institute_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Placement Drives</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+  <!-- Main Minimal Editorial Department Performance View -->
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-20 md:space-y-24">
 
-    <!-- Header Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-white/[0.08]">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="sb-badge sb-badge-blue">Comparative Intelligence</span>
-          <span class="sb-badge sb-badge-muted">Department Audit</span>
+    <!-- ================================================================== -->
+    <!-- 1. HERO DEPARTMENT BENCHMARKS HEADER                               -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="dept-hero-title">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
+
+        <div class="sb-greeting-main-left">
+          <span class="sb-section-kicker">Comparative Intelligence</span>
+          <h1 id="dept-hero-title" class="sb-greeting-title-stacked">
+            <span>Department</span>
+            <span>Benchmarks</span>
+          </h1>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Side-by-side benchmarking across engineering branches to allocate targeted training and monitor placement readiness.
+          </p>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Department Benchmarks</h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-          Side-by-side benchmarking of engineering branches to allocate training resources and monitor placement outcomes.
-        </p>
-      </div>
 
-      <div class="flex items-center gap-2.5">
-        <a href="students.html" class="sb-btn sb-btn-secondary">
-          <span class="material-symbols-outlined text-[16px]">school</span>
-          <span>Student Cohort</span>
+        <a href="students.html" class="sb-greeting-side sb-greeting-side-right">
+          <span class="sb-side-kicker">Registry</span>
+          <span class="sb-side-title">Student Cohort</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
-        <a href="index.html" class="sb-btn sb-btn-primary">
-          <span class="material-symbols-outlined text-[16px]">bar_chart</span>
-          <span>Institute Overview</span>
-        </a>
+
       </div>
-    </div>
+    </section>
 
-    <!-- Departments Comparison Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-      <!-- CSE Card -->
-      <div class="sb-card p-6 space-y-4 sb-card-interactive">
-        <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-blue-500/10 text-indigo-400 flex items-center justify-center">
-              <span class="material-symbols-outlined text-xl">computer</span>
-            </div>
-            <div>
-              <h2 class="text-base font-bold text-white">Computer Science (CSE)</h2>
-              <p class="text-xs text-slate-400">480 Enrolled &bull; Batch 2026</p>
-            </div>
-          </div>
-          <span class="sb-badge sb-badge-emerald">82% Ready</span>
-        </div>
-
-        <div class="space-y-3 text-xs">
-          <div class="flex justify-between py-1 border-b border-white/[0.08]">
-            <span class="text-slate-400">Cohort Mean Skill Score:</span>
-            <span class="font-bold text-white font-mono">755</span>
-          </div>
-          <div class="flex justify-between py-1 border-b border-white/[0.08]">
-            <span class="text-slate-400">Platform Coding Mean:</span>
-            <span class="font-bold text-emerald-400 font-mono">760</span>
-          </div>
-          <div class="flex justify-between py-1 border-b border-white/[0.08]">
-            <span class="text-slate-400">Active Applications:</span>
-            <span class="font-bold text-emerald-400 font-medium">12 Shortlisted</span>
-          </div>
-          <div class="flex justify-between py-1">
-            <span class="text-slate-400">Top Competencies:</span>
-            <span class="font-medium text-slate-100">Java, React, SQL, Git</span>
-          </div>
-        </div>
+    <!-- ================================================================== -->
+    <!-- 2. SUMMARY READINESS STRIP (Attached Monochrome Numerals)        -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="branch-index-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Batch 2026 Comparison</span>
+        <h2 id="branch-index-heading" class="sb-section-title">Branch Readiness Index</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
       </div>
 
-      <!-- IT Card -->
-      <div class="sb-card p-6 space-y-4 sb-card-interactive">
-        <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-sky-500/10 text-sky-400 flex items-center justify-center">
-              <span class="material-symbols-outlined text-xl">terminal</span>
-            </div>
-            <div>
-              <h2 class="text-base font-bold text-white">Information Tech (IT)</h2>
-              <p class="text-xs text-slate-400">320 Enrolled &bull; Batch 2026</p>
-            </div>
-          </div>
-          <span class="sb-badge sb-badge-blue">76% Ready</span>
+      <div class="sb-attached-row sb-attached-row-3">
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">82%</div>
+          <div class="sb-cell-topic">Computer Science (CSE)</div>
+          <div class="sb-cell-meta">Mean Skill Score 755 &bull; 480 Enrolled</div>
         </div>
 
-        <div class="space-y-3 text-xs">
-          <div class="flex justify-between py-1 border-b border-white/[0.08]">
-            <span class="text-slate-400">Cohort Mean Skill Score:</span>
-            <span class="font-bold text-white font-mono">710</span>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">76%</div>
+          <div class="sb-cell-topic">Information Tech (IT)</div>
+          <div class="sb-cell-meta">Mean Skill Score 710 &bull; 320 Enrolled</div>
+        </div>
+
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">68%</div>
+          <div class="sb-cell-topic">Electronics (ECE)</div>
+          <div class="sb-cell-meta">Mean Skill Score 668 &bull; 448 Enrolled</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 3. DETAILED BRANCH AUDIT STACK                                     -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="branch-audit-heading" class="pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">3 Engineering Branches</span>
+        <h2 id="branch-audit-heading" class="sb-section-title">Department Telemetry Breakdown</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="sb-activity-stack">
+        <!-- CSE Row -->
+        <div class="sb-activity-row">
+          <div class="sb-activity-identity">
+            <div class="space-y-2">
+              <span class="sb-opp-tag sb-opp-tag-strong inline-block">82% Ready</span>
+              <div class="sb-activity-name">Computer Science (CSE)</div>
+              <div class="text-xs font-mono opacity-60">480 Enrolled &bull; Batch 2026</div>
+            </div>
+            <div class="sb-activity-score">755</div>
           </div>
-          <div class="flex justify-between py-1 border-b border-white/[0.08]">
-            <span class="text-slate-400">Platform Coding Mean:</span>
-            <span class="font-bold text-sky-400 font-mono">725</span>
+
+          <div class="sb-activity-details">
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Cohort Mean Skill Score</span>
+              <span class="sb-activity-detail-val font-mono">755</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Platform Coding Mean</span>
+              <span class="sb-activity-detail-val font-mono">760</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Shortlisted Candidates</span>
+              <span class="sb-activity-detail-val">12 Shortlisted</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Top Competencies</span>
+              <span class="sb-activity-detail-val">Java, React, SQL, Git</span>
+            </div>
           </div>
-          <div class="flex justify-between py-1 border-b border-white/[0.08]">
-            <span class="text-slate-400">Active Applications:</span>
-            <span class="font-bold text-indigo-400 font-medium">8 Shortlisted</span>
+        </div>
+
+        <!-- IT Row -->
+        <div class="sb-activity-row">
+          <div class="sb-activity-identity">
+            <div class="space-y-2">
+              <span class="sb-opp-tag sb-opp-tag-strong inline-block">76% Ready</span>
+              <div class="sb-activity-name">Information Tech (IT)</div>
+              <div class="text-xs font-mono opacity-60">320 Enrolled &bull; Batch 2026</div>
+            </div>
+            <div class="sb-activity-score">710</div>
           </div>
-          <div class="flex justify-between py-1">
-            <span class="text-slate-400">Top Competencies:</span>
-            <span class="font-medium text-slate-100">Cloud, Web Dev, SQL, Git</span>
+
+          <div class="sb-activity-details">
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Cohort Mean Skill Score</span>
+              <span class="sb-activity-detail-val font-mono">710</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Platform Coding Mean</span>
+              <span class="sb-activity-detail-val font-mono">725</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Shortlisted Candidates</span>
+              <span class="sb-activity-detail-val">8 Shortlisted</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Top Competencies</span>
+              <span class="sb-activity-detail-val">Cloud, Web Dev, SQL, Git</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ECE Row -->
+        <div class="sb-activity-row">
+          <div class="sb-activity-identity">
+            <div class="space-y-2">
+              <span class="sb-opp-tag inline-block">68% Ready</span>
+              <div class="sb-activity-name">Electronics (ECE)</div>
+              <div class="text-xs font-mono opacity-60">448 Enrolled &bull; Batch 2026</div>
+            </div>
+            <div class="sb-activity-score">668</div>
+          </div>
+
+          <div class="sb-activity-details">
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Cohort Mean Skill Score</span>
+              <span class="sb-activity-detail-val font-mono">668</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Platform Coding Mean</span>
+              <span class="sb-activity-detail-val font-mono">710</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Shortlisted Candidates</span>
+              <span class="sb-activity-detail-val">6 Shortlisted</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Top Competencies</span>
+              <span class="sb-activity-detail-val">Python, IoT, Robotics, Git</span>
+            </div>
           </div>
         </div>
       </div>
-
-      <!-- ECE Card -->
-      <div class="sb-card p-6 space-y-4 sb-card-interactive">
-        <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-amber-500/10 text-amber-400 flex items-center justify-center">
-              <span class="material-symbols-outlined text-xl">memory</span>
-            </div>
-            <div>
-              <h2 class="text-base font-bold text-white">Electronics (ECE)</h2>
-              <p class="text-xs text-slate-400">448 Enrolled &bull; Batch 2026</p>
-            </div>
-          </div>
-          <span class="sb-badge sb-badge-amber">68% Ready</span>
-        </div>
-
-        <div class="space-y-3 text-xs">
-          <div class="flex justify-between py-1 border-b border-white/[0.08]">
-            <span class="text-slate-400">Cohort Mean Skill Score:</span>
-            <span class="font-bold text-white font-mono">668</span>
-          </div>
-          <div class="flex justify-between py-1 border-b border-white/[0.08]">
-            <span class="text-slate-400">Platform Coding Mean:</span>
-            <span class="font-bold text-amber-400 font-mono">710</span>
-          </div>
-          <div class="flex justify-between py-1 border-b border-white/[0.08]">
-            <span class="text-slate-400">Active Applications:</span>
-            <span class="font-bold text-amber-400 font-medium">6 Shortlisted</span>
-          </div>
-          <div class="flex justify-between py-1">
-            <span class="text-slate-400">Top Competencies:</span>
-            <span class="font-medium text-slate-100">Python, IoT, Robotics, Git</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    </section>
 
   </main>
 
+  <!-- Floating Institute Profile Button (above theme switch) -->
+  <div id="sb-profile-widget-wrap">
+    <a href="../Institute_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Institute Profile" title="Institute Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">account_balance</span>
+    </a>
+    <div id="sb-profile-tooltip">Institute Profile</div>
+  </div>
+
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
 </body>
 </html>
-
-

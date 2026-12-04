@@ -1,201 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
   <title>Institute Profile — SkillBridge</title>
 
   <link rel="stylesheet" href="../css/sb-tailwind.css">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <!-- ReactBits-Inspired Animated Squares Canvas Background -->
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+  <!-- Minimal Monochrome Global Header -->
+  <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="profile.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="profile.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+      <!-- Left: Minimal Brand Mark & Wordmark -->
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-amber text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Institute</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Institute_Interface/index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">bar_chart</span>
+      <!-- Center: Airy Typography Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Institute_Interface/index.html" class="sb-nav-link">
           <span>Overview</span>
         </a>
-        <a href="../Institute_Interface/students.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">school</span>
+        <a href="../Institute_Interface/students.html" class="sb-nav-link">
           <span>Student Cohort</span>
         </a>
-        <a href="../Institute_Interface/skill-overview.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">psychology</span>
+        <a href="../Institute_Interface/skill-overview.html" class="sb-nav-link">
           <span>Skill Analytics</span>
         </a>
-        <a href="../Institute_Interface/department-performance.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">domain</span>
+        <a href="../Institute_Interface/department-performance.html" class="sb-nav-link">
           <span>Departments</span>
+        </a>
+        <a href="../Institute_Interface/opportunities.html" class="sb-nav-link">
+          <span>Placement Drives</span>
         </a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Institute_Interface/profile.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (Apex Institute)">
-          <div class="w-6 h-6 bg-white/[0.05] border border-white/[0.1] rounded-[3px] flex items-center justify-center text-amber-400"><span class="material-symbols-outlined text-[15px]">account_balance</span></div>
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">Apex Institute</span>
+      <!-- Right: Clean Exit Action -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
 
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Institute_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Overview</a>
+      <a href="../Institute_Interface/students.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Student Cohort</a>
+      <a href="../Institute_Interface/skill-overview.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Skill Analytics</a>
+      <a href="../Institute_Interface/department-performance.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Departments</a>
+      <a href="../Institute_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Placement Drives</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+  <!-- Main Minimal Editorial Institute Profile View -->
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-20 md:space-y-24">
 
-    <!-- Profile Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      <div class="flex items-center gap-5">
-        <div class="w-16 h-16 bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-3xl">account_balance</span>
-        </div>
-        <div class="space-y-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-2xl font-bold text-white" id="inst-name">Apex Institute of Technology</h1>
-            <span class="sb-badge sb-badge-amber">Accredited Academic Partner</span>
+    <!-- ================================================================== -->
+    <!-- 1. HERO PROFILE HEADER (Identity + Inverted Edit Action Box)       -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="inst-name">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
+
+        <div class="sb-greeting-main-left">
+          <div class="sb-profile-hero-row w-full">
+            <div class="sb-profile-avatar-frame flex items-center justify-center">
+              <span class="material-symbols-outlined text-4xl opacity-85">account_balance</span>
+            </div>
+
+            <div class="space-y-2 min-w-0">
+              <span class="sb-hero-pill inline-block">Accredited Academic Partner</span>
+              <h1 id="inst-name" class="sb-greeting-title">Apex Institute of Technology</h1>
+              <div class="sb-greeting-underbar" aria-hidden="true"></div>
+              <p id="inst-loc" class="sb-greeting-sub">
+                Bengaluru, Karnataka &bull; NAAC A++ Accredited
+              </p>
+              <p id="inst-contact" class="text-[11px] font-mono opacity-55 tracking-wide pt-1">
+                placement@apexuniv.edu &bull; https://apexuniv.edu
+              </p>
+            </div>
           </div>
-          <p class="text-xs text-slate-300" id="inst-loc">Bengaluru, Karnataka &bull; NAAC A++ Accredited</p>
-          <p class="text-xs text-slate-400" id="inst-contact">placement@apexuniv.edu &bull; https://apexuniv.edu</p>
         </div>
-      </div>
 
-      <div class="flex items-center gap-2.5">
-        <button onclick="openEditInstModal()" class="sb-btn sb-btn-secondary">
-          <span class="material-symbols-outlined text-[16px]">edit</span>
-          <span>Edit Profile</span>
+        <button type="button" onclick="openEditInstModal()" class="sb-greeting-side sb-greeting-side-inverted text-center">
+          <span class="sb-side-kicker">Campus Record</span>
+          <span class="sb-side-title">Edit Profile</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
         </button>
-        <a href="index.html" class="sb-btn sb-btn-primary">
-          <span class="material-symbols-outlined text-[16px]">bar_chart</span>
-          <span>View Analytics</span>
-        </a>
+
       </div>
-    </div>
 
-    <!-- Institutional Placement Strategy -->
-    <div class="sb-card p-6 space-y-4">
-      <h2 class="text-base font-bold text-white border-b border-white/[0.08] pb-3">Industry-Academia Collaboration Protocol</h2>
-      <p class="text-xs text-slate-300 leading-relaxed">
-        Apex Institute of Technology integrates SkillBridge to measure student competency against industry skill
-        thresholds. Through continuous standardized assessments, students identify deficits before campus
-        placement cycles begin, aligning academic curricula with evolving corporate demands.
-      </p>
+      <div id="inst-save-alert" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center gap-3"></div>
+    </section>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-white/[0.08] text-xs">
-        <div class="sb-card-elevated p-4 space-y-1">
-          <span class="text-slate-400 font-medium">Total Enrolled Talent:</span>
-          <p class="font-bold text-white text-base font-mono" id="inst-total-students">1,248 Students</p>
+    <!-- ================================================================== -->
+    <!-- 2. INSTITUTIONAL TELEMETRY SNAPSHOT                                -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="inst-index-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Placement Metrics</span>
+        <h2 id="inst-index-heading" class="sb-section-title">Institutional Standing</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="sb-attached-row sb-attached-row-3">
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="inst-total-students">1,450</div>
+          <div class="sb-cell-topic">Total Enrolled Talent</div>
+          <div class="sb-cell-meta">Verified Engineering Cohort</div>
+          <a href="students.html" class="sb-cell-action">Browse Cohort &rarr;</a>
         </div>
-        <div class="sb-card-elevated p-4 space-y-1">
-          <span class="text-slate-400 font-medium">Placement Readiness Rate:</span>
-          <p class="font-bold text-emerald-400 text-base font-mono" id="inst-placement-rate">78% Conversion</p>
+
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="inst-placement-rate">78%</div>
+          <div class="sb-cell-topic">Placement Readiness</div>
+          <div class="sb-cell-meta">Corporate Threshold Conversion</div>
+          <a href="skill-overview.html" class="sb-cell-action">Skill Analytics &rarr;</a>
         </div>
-        <div class="sb-card-elevated p-4 space-y-1">
-          <span class="text-slate-400 font-medium">Partner Companies:</span>
-          <p class="font-bold text-indigo-400 text-base font-mono">45+ Corporate Ties</p>
+
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num">45+</div>
+          <div class="sb-cell-topic">Partner Companies</div>
+          <div class="sb-cell-meta">Verified Hiring Alliances</div>
+          <a href="opportunities.html" class="sb-cell-action">Placement Drives &rarr;</a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Academic Governance & Verification Card -->
-    <div class="sb-card p-6 space-y-4">
-      <h2 class="text-base font-bold text-white border-b border-white/[0.08] pb-3">Benchmark Governance &amp; Faculty Coordination</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-        <div class="space-y-2">
-          <div class="flex items-center gap-2 text-white font-semibold">
-            <span class="material-symbols-outlined text-base text-indigo-400">verified</span>
-            <span>Curriculum Alignment Verification</span>
+    <!-- ================================================================== -->
+    <!-- 3. COLLABORATION & GOVERNANCE DOSSIER                              -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="protocol-heading" class="pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Academic Governance</span>
+        <h2 id="protocol-heading" class="sb-section-title">Protocol &amp; Coordination</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="sb-activity-stack">
+        <div class="sb-activity-row">
+          <div class="sb-activity-identity">
+            <div class="space-y-3">
+              <span class="sb-opp-tag sb-opp-tag-strong inline-block">Verified Institution</span>
+              <div class="sb-activity-name" id="inst-dossier-name">Apex Institute of Technology</div>
+              <p class="sb-profile-bio-box pt-1">
+                Integrates SkillBridge standardized evaluations to benchmark cohort readiness against industry skill gates ahead of campus recruitment drives.
+              </p>
+            </div>
           </div>
-          <p class="leading-relaxed">
-            Faculty heads can compare course syllabus coverage directly against industry demand vectors in the Department Performance section.
-          </p>
-        </div>
-        <div class="space-y-2">
-          <div class="flex items-center gap-2 text-white font-semibold">
-            <span class="material-symbols-outlined text-base text-emerald-400">shield</span>
-            <span>Anti-Cheating &amp; Integrity Compliance</span>
+
+          <div class="sb-activity-details">
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Curriculum Alignment</span>
+              <span class="sb-activity-detail-val">Verified Syllabus Vector Mapping</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Assessment Integrity</span>
+              <span class="sb-activity-detail-val">Strict 5-Warning Window Lock</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Account Moderation</span>
+              <span class="sb-activity-detail-val">Threshold Ban &amp; Unban Controls</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Placement Office</span>
+              <span class="sb-activity-detail-val font-mono" id="inst-dossier-email">institute@gmail.com</span>
+            </div>
           </div>
-          <p class="leading-relaxed">
-            All internal mock tests and proctored examinations conform to verified dual-factor timing, strict keystroke analysis, and continuous browser integrity standards.
-          </p>
         </div>
       </div>
-    </div>
+    </section>
 
   </main>
 
-  <!-- Edit University Profile Modal -->
-  <div id="edit-inst-modal" class="sb-modal-backdrop hidden">
-    <div class="sb-modal-content p-6 sm:p-8 space-y-5 max-w-md">
-      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <h3 class="text-base font-bold text-white">Edit University Profile</h3>
-        <button onclick="closeEditInstModal()" class="text-slate-400 hover:text-slate-200">
+  <!-- Floating Institute Profile Button (active on Profile) -->
+  <div id="sb-profile-widget-wrap">
+    <a href="../Institute_Interface/profile.html" id="sb-floating-profile-btn" class="active" aria-label="Institute Profile (Active)" title="Institute Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">account_balance</span>
+    </a>
+    <div id="sb-profile-tooltip">Institute Profile</div>
+  </div>
+
+  <!-- Monochrome Edit University Profile Modal -->
+  <div id="edit-inst-modal" class="sb-modal-backdrop sb-mono-modal hidden" role="dialog" aria-modal="true" aria-labelledby="edit-inst-title" onclick="if (event.target === this) closeEditInstModal();">
+    <div class="sb-modal-content sb-modal-content-narrow p-7 sm:p-9 space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b sb-modal-divider pb-4">
+        <div class="space-y-1">
+          <span class="sb-section-kicker">Campus Dossier</span>
+          <h3 id="edit-inst-title" class="text-xl font-bold font-display tracking-tight">Edit Institute Profile</h3>
+        </div>
+        <button type="button" onclick="closeEditInstModal()" class="p-1 opacity-55 hover:opacity-100 transition-opacity" aria-label="Close modal">
           <span class="material-symbols-outlined text-lg">close</span>
         </button>
       </div>
 
       <form id="edit-inst-form" class="space-y-4 text-xs">
         <div>
-          <label class="block text-slate-200 mb-1 font-medium">Institution Name</label>
-          <input type="text" id="edit-inst-name" class="sb-input" required>
+          <label for="edit-inst-name" class="block sb-activity-detail-label mb-2">Institution Name</label>
+          <input type="text" id="edit-inst-name" class="sb-mono-field" required>
         </div>
 
         <div>
-          <label class="block text-slate-200 mb-1 font-medium">Campus Location</label>
-          <input type="text" id="edit-inst-loc" class="sb-input" required>
+          <label for="edit-inst-loc" class="block sb-activity-detail-label mb-2">Campus Location</label>
+          <input type="text" id="edit-inst-loc" class="sb-mono-field" required>
         </div>
 
         <div>
-          <label class="block text-slate-200 mb-1 font-medium">Website URL</label>
-          <input type="url" id="edit-inst-web" class="sb-input" required>
+          <label for="edit-inst-web" class="block sb-activity-detail-label mb-2">Website URL</label>
+          <input type="url" id="edit-inst-web" class="sb-mono-field font-mono" required>
         </div>
 
-        <div class="pt-3 border-t border-white/[0.08] flex justify-end gap-2">
-          <button type="button" onclick="closeEditInstModal()" class="sb-btn sb-btn-secondary">Cancel</button>
-          <button type="submit" class="sb-btn sb-btn-primary">Save Changes</button>
+        <div class="pt-4 border-t sb-modal-divider flex justify-end gap-3">
+          <button type="button" onclick="closeEditInstModal()" class="sb-mono-btn-secondary sb-modal-btn-sm">Cancel</button>
+          <button type="submit" class="sb-mono-btn-primary sb-modal-btn-sm">Save Changes</button>
         </div>
       </form>
     </div>
@@ -203,55 +242,110 @@
 
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
   <script>
-    function renderProfile() {
-      if (!window.SkillBridgeStore) return;
-      const inst = window.SkillBridgeStore.getCurrentInstitute();
-      if (!inst) return;
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
 
-      document.getElementById('inst-name').innerText = inst.name || 'Apex Institute of Technology';
-      document.getElementById('inst-loc').innerText = `${inst.location || 'Surampalem, Andhra Pradesh'} • NAAC A+ Accredited`;
-      document.getElementById('inst-contact').innerText = `${inst.email || 'placement@apexuniv.edu'} • ${inst.website || 'https://apexuniv.edu'}`;
-      if (inst.totalStudents) {
-        document.getElementById('inst-total-students').innerText = `${inst.totalStudents} Students`;
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
-      if (inst.activePlacementRate) {
-        document.getElementById('inst-placement-rate').innerText = `${inst.activePlacementRate} Conversion`;
+
+      function showInstToast(message) {
+        const alertBox = document.getElementById('inst-save-alert');
+        if (!alertBox) return;
+        alertBox.className = 'mt-4 p-4 border sb-modal-divider text-xs flex items-center gap-3';
+        alertBox.innerHTML = `
+          <span class="material-symbols-outlined text-base">check_circle</span>
+          <span class="font-medium">${escapeHtml(message)}</span>
+        `;
+        alertBox.classList.remove('hidden');
+        setTimeout(() => alertBox.classList.add('hidden'), 4500);
       }
-    }
 
-    function openEditInstModal() {
-      const inst = window.SkillBridgeStore.getCurrentInstitute();
-      if (inst) {
-        document.getElementById('edit-inst-name').value = inst.name || '';
-        document.getElementById('edit-inst-loc').value = inst.location || '';
-        document.getElementById('edit-inst-web').value = inst.website || '';
+      function renderProfile() {
+        if (!window.SkillBridgeStore) return;
+        const inst = window.SkillBridgeStore.getCurrentInstitute();
+        if (!inst) return;
+
+        const nameEl = document.getElementById('inst-name');
+        if (nameEl) nameEl.textContent = inst.name || 'Apex Institute of Technology';
+
+        const dossierName = document.getElementById('inst-dossier-name');
+        if (dossierName) dossierName.textContent = inst.name || 'Apex Institute of Technology';
+
+        const locEl = document.getElementById('inst-loc');
+        if (locEl) locEl.textContent = `${inst.location || 'Bengaluru, Karnataka'} \u2022 NAAC A+ Accredited`;
+
+        const contactEl = document.getElementById('inst-contact');
+        if (contactEl) contactEl.textContent = `${inst.email || 'institute@gmail.com'} \u2022 ${inst.website || 'https://apexuniv.edu'}`;
+
+        const emailEl = document.getElementById('inst-dossier-email');
+        if (emailEl) emailEl.textContent = inst.email || 'institute@gmail.com';
+
+        const totalEl = document.getElementById('inst-total-students');
+        if (totalEl && inst.totalStudents) totalEl.textContent = Number(inst.totalStudents).toLocaleString();
+
+        const rateEl = document.getElementById('inst-placement-rate');
+        if (rateEl && inst.activePlacementRate) rateEl.textContent = inst.activePlacementRate;
       }
-      document.getElementById('edit-inst-modal').classList.remove('hidden');
-    }
 
-    function closeEditInstModal() {
-      document.getElementById('edit-inst-modal').classList.add('hidden');
-    }
+      function openEditInstModal() {
+        const inst = window.SkillBridgeStore ? window.SkillBridgeStore.getCurrentInstitute() : null;
+        if (inst) {
+          document.getElementById('edit-inst-name').value = inst.name || '';
+          document.getElementById('edit-inst-loc').value = inst.location || '';
+          document.getElementById('edit-inst-web').value = inst.website || '';
+        }
+        const modal = document.getElementById('edit-inst-modal');
+        if (modal) modal.classList.remove('hidden');
+        document.documentElement.classList.add('sb-modal-open');
+        document.body.classList.add('sb-modal-open');
+      }
 
-    document.getElementById('edit-inst-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('edit-inst-name').value;
-      const location = document.getElementById('edit-inst-loc').value;
-      const website = document.getElementById('edit-inst-web').value;
+      function closeEditInstModal() {
+        const modal = document.getElementById('edit-inst-modal');
+        if (modal) modal.classList.add('hidden');
+        document.documentElement.classList.remove('sb-modal-open');
+        document.body.classList.remove('sb-modal-open');
+      }
 
-      window.SkillBridgeStore.updateInstituteProfile({ name, location, website });
-      closeEditInstModal();
-      alert('University profile updated successfully.');
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const modal = document.getElementById('edit-inst-modal');
+          if (modal && !modal.classList.contains('hidden')) closeEditInstModal();
+        }
+      }, sig ? { signal: sig } : undefined);
+
+      document.getElementById('edit-inst-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('edit-inst-name').value.trim();
+        const location = document.getElementById('edit-inst-loc').value.trim();
+        const website = document.getElementById('edit-inst-web').value.trim();
+
+        if (window.SkillBridgeStore) {
+          window.SkillBridgeStore.updateInstituteProfile({ name, location, website });
+        }
+        closeEditInstModal();
+        renderProfile();
+        showInstToast('Institute profile record updated and saved.');
+      });
+
+      window.openEditInstModal = openEditInstModal;
+      window.closeEditInstModal = closeEditInstModal;
+
       renderProfile();
-    });
-
-    window.addEventListener('skillbridge-state-change', renderProfile);
-    window.addEventListener('skillbridge:update', renderProfile);
-    document.addEventListener('DOMContentLoaded', renderProfile);
+      window.addEventListener('skillbridge-state-change', renderProfile, sig ? { signal: sig } : undefined);
+      window.addEventListener('skillbridge:update', renderProfile, sig ? { signal: sig } : undefined);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderProfile, sig ? { signal: sig } : undefined);
+      }
+    })();
   </script>
 </body>
-
 </html>
-
-
