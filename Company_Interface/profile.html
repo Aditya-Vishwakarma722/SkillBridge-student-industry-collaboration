@@ -3,179 +3,225 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
   <title>Company Profile — SkillBridge</title>
 
   <link rel="stylesheet" href="../css/sb-tailwind.css">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="company" data-sb-user="comp_abc" data-sb-page="profile.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+  <header id="sb-global-header" data-sb-role="company" data-sb-user="comp_abc" data-sb-page="profile.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-emerald text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Company</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Company_Interface/index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">space_dashboard</span>
-          <span>Dashboard</span>
-        </a>
-        <a href="../Company_Interface/opportunities.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">post_add</span>
-          <span>Listings</span>
-        </a>
-        <a href="../Company_Interface/applicants.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">groups</span>
-          <span>Candidates</span>
-        </a>
-        <a href="../Company_Interface/shortlisted.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">verified</span>
-          <span>Shortlisted</span>
-        </a>
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Company_Interface/index.html" class="sb-nav-link"><span>Dashboard</span></a>
+        <a href="../Company_Interface/opportunities.html" class="sb-nav-link"><span>Listings</span></a>
+        <a href="../Company_Interface/applicants.html" class="sb-nav-link"><span>Candidates</span></a>
+        <a href="../Company_Interface/shortlisted.html" class="sb-nav-link"><span>Shortlisted</span></a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Company_Interface/profile.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (ABC Tech Corp)">
-          <div class="w-6 h-6 bg-white/[0.05] border border-white/[0.1] rounded-[3px] flex items-center justify-center text-emerald-400"><span class="material-symbols-outlined text-[15px]">corporate_fare</span></div>
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">ABC Tech Corp</span>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
-
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Company_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Dashboard</a>
+      <a href="../Company_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Listings</a>
+      <a href="../Company_Interface/applicants.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Candidates</a>
+      <a href="../Company_Interface/shortlisted.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Shortlisted</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-20 md:space-y-24">
 
-    <!-- Profile Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-white/[0.08]">
-      <div class="flex items-center gap-5">
-        <div class="w-16 h-16 bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-3xl">corporate_fare</span>
-        </div>
-        <div class="space-y-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-2xl font-bold text-white" id="comp-name">ABC Tech</h1>
-            <span class="sb-badge sb-badge-emerald">Verified Enterprise Partner</span>
+    <!-- 1. HERO PROFILE HEADER -->
+    <section aria-labelledby="comp-name">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
+        <div class="sb-greeting-main-left">
+          <div class="sb-profile-hero-row w-full">
+            <div class="sb-profile-avatar-frame flex items-center justify-center">
+              <span class="material-symbols-outlined text-4xl opacity-85">corporate_fare</span>
+            </div>
+
+            <div class="space-y-2 min-w-0">
+              <span class="sb-hero-pill inline-block">Verified Enterprise Partner</span>
+              <h1 id="comp-name" class="sb-greeting-title">ABC Tech</h1>
+              <div class="sb-greeting-underbar" aria-hidden="true"></div>
+              <p id="comp-industry" class="sb-greeting-sub">Enterprise Software &amp; Cloud</p>
+              <p id="comp-location" class="text-[11px] font-mono opacity-55 tracking-wide pt-1">Hyderabad / Remote &bull; company@gmail.com</p>
+            </div>
           </div>
-          <p class="text-xs text-slate-300" id="comp-industry">Enterprise Software &amp; Cloud Microservices</p>
-          <p class="text-xs text-slate-400" id="comp-location">Hyderabad / Remote · company@gmail.com</p>
         </div>
-      </div>
 
-      <div class="flex items-center gap-2.5">
-        <button onclick="openEditCompanyModal()" class="sb-btn sb-btn-secondary">
-          <span class="material-symbols-outlined text-[16px]">edit</span>
-          <span>Edit Profile</span>
+        <button type="button" onclick="openEditCompanyModal()" class="sb-greeting-side sb-greeting-side-inverted text-center">
+          <span class="sb-side-kicker">Enterprise Record</span>
+          <span class="sb-side-title">Edit Profile</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
         </button>
-        <a href="opportunities.html" class="sb-btn sb-btn-primary">
-          <span class="material-symbols-outlined text-[16px]">work</span>
-          <span>Manage Postings</span>
-        </a>
       </div>
-    </div>
 
-    <!-- Details Card -->
-    <div class="sb-card p-6 space-y-4">
-      <h2 class="text-base font-bold text-white border-b border-white/[0.08] pb-3">Company Overview</h2>
-      <p class="text-xs text-slate-300 leading-relaxed" id="comp-desc">
-        ABC Tech is a premier provider of enterprise backend architectures and high-throughput microservices. Through SkillBridge, we recruit software engineering students matching exact skill vector thresholds.
-      </p>
+      <div id="comp-save-alert" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center justify-between gap-3"></div>
+    </section>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-white/[0.08] text-xs">
-        <div class="sb-card-elevated p-4 space-y-1">
-          <span class="text-slate-400 font-medium">Primary Hiring Stack:</span>
-          <p class="font-bold text-white" id="comp-stack">Java 17, Spring Boot, PostgreSQL, Docker</p>
+    <!-- 2. CORPORATE TELEMETRY SNAPSHOT -->
+    <section aria-labelledby="comp-telemetry-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Hiring Standing</span>
+        <h2 id="comp-telemetry-heading" class="sb-section-title">Recruitment Telemetry</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="sb-attached-row sb-attached-row-3">
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="prof-stat-listings">0</div>
+          <div class="sb-cell-topic">Active Postings</div>
+          <div class="sb-cell-meta">Skill-Gated Requisitions</div>
+          <a href="opportunities.html" class="sb-cell-action">Manage Postings &rarr;</a>
         </div>
-        <div class="sb-card-elevated p-4 space-y-1">
-          <span class="text-slate-400 font-medium">Hiring Track:</span>
-          <p class="font-bold text-emerald-400">Internship to PPO (Pre-Placement Offer)</p>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="prof-stat-applicants">0</div>
+          <div class="sb-cell-topic">Evaluated Applicants</div>
+          <div class="sb-cell-meta">Verified Skill Vectors</div>
+          <a href="applicants.html" class="sb-cell-action">Inspect Pipeline &rarr;</a>
+        </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="prof-stat-finalists">0</div>
+          <div class="sb-cell-topic">Shortlisted &amp; Offered</div>
+          <div class="sb-cell-meta">Proctored Screening &ge; 15/20</div>
+          <a href="shortlisted.html" class="sb-cell-action">Finalist Pool &rarr;</a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Active Openings & Candidate Thresholds Overview -->
-    <div class="sb-card p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <h2 class="text-base font-bold text-white">Current Position Drives</h2>
-        <a href="opportunities.html" class="text-xs text-indigo-400 hover:underline">All Postings &rarr;</a>
+    <!-- 3. ORGANIZATION DOSSIER -->
+    <section aria-labelledby="comp-dossier-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Enterprise Architecture</span>
+        <h2 id="comp-dossier-heading" class="sb-section-title">Organization Dossier</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="settings.html" class="sb-header-subtab">ATS &amp; Webhooks &rarr;</a>
       </div>
 
-      <div id="comp-drives-list" class="space-y-3">
-        <!-- Injected via script -->
+      <div class="sb-activity-stack">
+        <div class="sb-activity-row">
+          <div class="sb-activity-identity">
+            <div class="space-y-3">
+              <span class="sb-opp-tag sb-opp-tag-strong inline-block">Verified Corporate Recruiter</span>
+              <div class="sb-activity-name" id="comp-dossier-name">ABC Tech</div>
+              <p class="sb-profile-bio-box pt-1" id="comp-desc">
+                Leading provider of enterprise backend systems and high-throughput microservices.
+              </p>
+            </div>
+          </div>
+
+          <div class="sb-activity-details">
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Primary Engineering Stack</span>
+              <span class="sb-activity-detail-val" id="comp-stack">Java 17, Spring Boot, PostgreSQL, Docker, Python</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Conversion Track</span>
+              <span class="sb-activity-detail-val" id="comp-track">Internship to PPO (Pre-Placement Offer)</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Screening Protocol</span>
+              <span class="sb-activity-detail-val">Strict 5-Warning Lock &bull; Resume Unlock &ge; 15/20</span>
+            </div>
+            <div class="sb-activity-detail-row">
+              <span class="sb-activity-detail-label">Corporate Website</span>
+              <span class="sb-activity-detail-val font-mono" id="comp-web">https://abctech.example.com</span>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- 4. CURRENT POSITION DRIVES -->
+    <section aria-labelledby="drives-heading" class="pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Open Positions</span>
+        <h2 id="drives-heading" class="sb-section-title">Active Recruitment Drives</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="opportunities.html" class="sb-header-subtab">All Postings &rarr;</a>
+      </div>
+
+      <div id="comp-drives-list" class="sb-opp-list"></div>
+    </section>
 
   </main>
 
-  <!-- Edit Company Profile Modal -->
-  <div id="edit-comp-modal" class="sb-modal-backdrop hidden">
-    <div class="sb-modal-content p-6 sm:p-8 space-y-5 max-w-md">
-      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <h3 class="text-base font-bold text-white">Edit Company Profile</h3>
-        <button onclick="closeEditCompanyModal()" class="text-slate-400 hover:text-slate-200">
+  <div id="sb-profile-widget-wrap">
+    <a href="../Company_Interface/profile.html" id="sb-floating-profile-btn" class="active" aria-label="Company Profile (Active)" title="Company Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">corporate_fare</span>
+    </a>
+    <div id="sb-profile-tooltip">Company Profile</div>
+  </div>
+
+  <!-- Monochrome Edit Company Profile Modal -->
+  <div id="edit-comp-modal" class="sb-modal-backdrop sb-mono-modal hidden" role="dialog" aria-modal="true" aria-labelledby="edit-comp-title" onclick="if (event.target === this) closeEditCompanyModal();">
+    <div class="sb-modal-content sb-modal-content-narrow p-7 sm:p-9 space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b sb-modal-divider pb-4">
+        <div class="space-y-1">
+          <span class="sb-section-kicker">Corporate Dossier</span>
+          <h3 id="edit-comp-title" class="text-xl font-bold font-display tracking-tight">Edit Company Profile</h3>
+        </div>
+        <button type="button" onclick="closeEditCompanyModal()" class="p-1 opacity-55 hover:opacity-100 transition-opacity" aria-label="Close modal">
           <span class="material-symbols-outlined text-lg">close</span>
         </button>
       </div>
 
       <form id="edit-comp-form" class="space-y-4 text-xs">
         <div>
-          <label class="block text-slate-200 mb-1 font-medium">Organization Name</label>
-          <input type="text" id="edit-comp-name" class="sb-input" required>
+          <label for="edit-comp-name" class="block sb-activity-detail-label mb-1.5">Organization Name</label>
+          <input type="text" id="edit-comp-name" class="sb-mono-field" required>
         </div>
-
         <div>
-          <label class="block text-slate-200 mb-1 font-medium">Industry Domain</label>
-          <input type="text" id="edit-comp-industry" class="sb-input" required>
+          <label for="edit-comp-industry" class="block sb-activity-detail-label mb-1.5">Industry Domain</label>
+          <input type="text" id="edit-comp-industry" class="sb-mono-field" required>
         </div>
-
         <div>
-          <label class="block text-slate-200 mb-1 font-medium">Location</label>
-          <input type="text" id="edit-comp-location" class="sb-input" required>
+          <label for="edit-comp-location" class="block sb-activity-detail-label mb-1.5">Location</label>
+          <input type="text" id="edit-comp-location" class="sb-mono-field" required>
         </div>
-
         <div>
-          <label class="block text-slate-200 mb-1 font-medium">Company Overview</label>
-          <textarea id="edit-comp-desc" rows="3" class="sb-input" required></textarea>
+          <label for="edit-comp-website" class="block sb-activity-detail-label mb-1.5">Corporate Website</label>
+          <input type="url" id="edit-comp-website" class="sb-mono-field font-mono" required>
+        </div>
+        <div>
+          <label for="edit-comp-stack" class="block sb-activity-detail-label mb-1.5">Primary Engineering Stack</label>
+          <input type="text" id="edit-comp-stack" class="sb-mono-field" required>
+        </div>
+        <div>
+          <label for="edit-comp-desc" class="block sb-activity-detail-label mb-1.5">Company Overview</label>
+          <textarea id="edit-comp-desc" rows="3" class="sb-mono-textarea" required></textarea>
         </div>
 
-        <div class="pt-3 border-t border-white/[0.08] flex justify-end gap-2">
-          <button type="button" onclick="closeEditCompanyModal()" class="sb-btn sb-btn-secondary">Cancel</button>
-          <button type="submit" class="sb-btn sb-btn-primary">Save Changes</button>
+        <div class="pt-4 border-t sb-modal-divider flex justify-end gap-3">
+          <button type="button" onclick="closeEditCompanyModal()" class="sb-mono-btn-secondary sb-modal-btn-sm">Cancel</button>
+          <button type="submit" class="sb-mono-btn-primary sb-modal-btn-sm">Save Changes</button>
         </div>
       </form>
     </div>
@@ -183,73 +229,102 @@
 
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
   <script>
-    function renderProfile() {
-      if (!window.SkillBridgeStore) return;
-      const comp = window.SkillBridgeStore.getCurrentCompany();
-      if (!comp) return;
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
 
-      document.getElementById('comp-name').innerText = comp.name || 'ABC Tech';
-      document.getElementById('comp-industry').innerText = comp.industry || 'Enterprise Software';
-      document.getElementById('comp-location').innerText = `${comp.location || 'Hyderabad'} · ${comp.email || 'company@gmail.com'}`;
-      document.getElementById('comp-desc').innerText = comp.description || 'Enterprise hiring partner.';
+      function escapeHtml(str) {
+        return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
 
-      const state = window.SkillBridgeStore.getState();
-      const opps = (state.opportunities || []).filter(o => o.companyId === comp.id || o.companyName === comp.name);
-      const listEl = document.getElementById('comp-drives-list');
-      listEl.innerHTML = '';
+      function showToast(msg) {
+        const box = document.getElementById('comp-save-alert');
+        if (!box) return;
+        box.innerHTML = `<div class="flex items-center gap-2"><span class="material-symbols-outlined text-base">verified</span><span>${escapeHtml(msg)}</span></div><button type="button" onclick="this.parentElement.classList.add('hidden')" class="font-mono text-[11px] uppercase opacity-60 hover:opacity-100">Dismiss</button>`;
+        box.classList.remove('hidden');
+      }
 
-      if (opps.length === 0) {
-        listEl.innerHTML = '<p class="text-xs text-slate-400 py-3">No active position postings found.</p>';
-      } else {
-        opps.forEach(opp => {
-          const item = document.createElement('div');
-          item.className = 'sb-card-elevated p-3.5 flex items-center justify-between text-xs';
-          item.innerHTML = `
-            <div>
-              <div class="font-bold text-white">${opp.title}</div>
-              <div class="text-[11px] text-slate-400">${opp.type} &bull; ${opp.location} &bull; ${opp.stipend}</div>
+      function renderProfile() {
+        if (!window.SkillBridgeStore) return;
+        const data = window.SkillBridgeStore.getCompanyData();
+        const comp = data.company || {};
+
+        document.getElementById('comp-name').textContent = comp.name || 'ABC Tech';
+        document.getElementById('comp-dossier-name').textContent = comp.name || 'ABC Tech';
+        document.getElementById('comp-industry').textContent = comp.industry || 'Enterprise Software & Cloud';
+        document.getElementById('comp-location').textContent = `${comp.location || 'Hyderabad / Remote'} \u2022 ${comp.email || 'company@gmail.com'}`;
+        document.getElementById('comp-desc').textContent = comp.description || 'Enterprise corporate hiring partner.';
+        document.getElementById('comp-stack').textContent = comp.stack || 'Java 17, Spring Boot, PostgreSQL, Docker, Python';
+        document.getElementById('comp-track').textContent = comp.hiringTrack || 'Internship to PPO (Pre-Placement Offer)';
+        document.getElementById('comp-web').textContent = comp.website || 'https://abctech.example.com';
+
+        document.getElementById('prof-stat-listings').textContent = String(data.activeListings);
+        document.getElementById('prof-stat-applicants').textContent = String(data.totalApplicants);
+        document.getElementById('prof-stat-finalists').textContent = String(data.shortlistedCount + data.selectedCount);
+
+        const listEl = document.getElementById('comp-drives-list');
+        if (!listEl) return;
+
+        if (data.companyOpps.length === 0) {
+          listEl.innerHTML = `<div class="sb-empty-open"><p class="sb-empty-open-title">No Active Drives Posted</p><a href="opportunities.html" class="sb-mono-btn-primary sb-modal-btn-sm">Post Opportunity</a></div>`;
+        } else {
+          listEl.innerHTML = data.companyOpps.map(opp => `
+            <div class="sb-opp-row">
+              <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="sb-opp-title">${escapeHtml(opp.title)}</span>
+                  <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(opp.type)}</span>
+                  <span class="sb-opp-tag">${opp.openings} Openings</span>
+                </div>
+                <p class="sb-opp-meta">${escapeHtml(opp.location)} &bull; ${escapeHtml(opp.stipend)}</p>
+              </div>
+              <a href="applicants.html" class="sb-mono-btn-secondary sb-modal-btn-sm">Candidates &rarr;</a>
             </div>
-            <span class="sb-badge sb-badge-blue">${opp.openings} Openings</span>
-          `;
-          listEl.appendChild(item);
-        });
+          `).join('');
+        }
       }
-    }
 
-    function openEditCompanyModal() {
-      const comp = window.SkillBridgeStore.getCurrentCompany();
-      if (comp) {
-        document.getElementById('edit-comp-name').value = comp.name || '';
-        document.getElementById('edit-comp-industry').value = comp.industry || '';
-        document.getElementById('edit-comp-location').value = comp.location || '';
-        document.getElementById('edit-comp-desc').value = comp.description || '';
+      window.openEditCompanyModal = function () {
+        const comp = window.SkillBridgeStore && window.SkillBridgeStore.getCurrentCompany();
+        if (comp) {
+          document.getElementById('edit-comp-name').value = comp.name || '';
+          document.getElementById('edit-comp-industry').value = comp.industry || '';
+          document.getElementById('edit-comp-location').value = comp.location || '';
+          document.getElementById('edit-comp-website').value = comp.website || 'https://abctech.example.com';
+          document.getElementById('edit-comp-stack').value = comp.stack || 'Java 17, Spring Boot, PostgreSQL, Docker, Python';
+          document.getElementById('edit-comp-desc').value = comp.description || '';
+        }
+        document.getElementById('edit-comp-modal').classList.remove('hidden');
+      };
+
+      window.closeEditCompanyModal = function () {
+        document.getElementById('edit-comp-modal').classList.add('hidden');
+      };
+
+      const form = document.getElementById('edit-comp-form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('edit-comp-name').value.trim();
+          const industry = document.getElementById('edit-comp-industry').value.trim();
+          const location = document.getElementById('edit-comp-location').value.trim();
+          const website = document.getElementById('edit-comp-website').value.trim();
+          const stack = document.getElementById('edit-comp-stack').value.trim();
+          const description = document.getElementById('edit-comp-desc').value.trim();
+
+          window.SkillBridgeStore.updateCompanyProfile({ name, industry, location, website, stack, description });
+          closeEditCompanyModal();
+          showToast('Company profile updated across SkillBridge.');
+          renderProfile();
+        }, sig ? { signal: sig } : undefined);
       }
-      document.getElementById('edit-comp-modal').classList.remove('hidden');
-    }
 
-    function closeEditCompanyModal() {
-      document.getElementById('edit-comp-modal').classList.add('hidden');
-    }
-
-    document.getElementById('edit-comp-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('edit-comp-name').value;
-      const industry = document.getElementById('edit-comp-industry').value;
-      const location = document.getElementById('edit-comp-location').value;
-      const description = document.getElementById('edit-comp-desc').value;
-
-      window.SkillBridgeStore.updateCompanyProfile({ name, industry, location, description });
-      closeEditCompanyModal();
-      alert('Company profile updated successfully.');
       renderProfile();
-    });
-
-    window.addEventListener('skillbridge-state-change', renderProfile);
-    window.addEventListener('skillbridge:update', renderProfile);
-    document.addEventListener('DOMContentLoaded', renderProfile);
+      window.addEventListener('skillbridge-state-change', renderProfile, sig ? { signal: sig } : undefined);
+      window.addEventListener('skillbridge:update', renderProfile, sig ? { signal: sig } : undefined);
+    })();
   </script>
 </body>
 </html>
-
-

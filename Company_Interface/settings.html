@@ -3,167 +3,193 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Company Settings — SkillBridge</title>
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
+  <title>ATS &amp; Corporate Settings — SkillBridge</title>
 
   <link rel="stylesheet" href="../css/sb-tailwind.css">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="company" data-sb-user="comp_abc" data-sb-page="settings.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+  <header id="sb-global-header" data-sb-role="company" data-sb-user="comp_abc" data-sb-page="settings.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-emerald text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Company</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Company_Interface/index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">space_dashboard</span>
-          <span>Dashboard</span>
-        </a>
-        <a href="../Company_Interface/opportunities.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">post_add</span>
-          <span>Listings</span>
-        </a>
-        <a href="../Company_Interface/applicants.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">groups</span>
-          <span>Candidates</span>
-        </a>
-        <a href="../Company_Interface/shortlisted.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">verified</span>
-          <span>Shortlisted</span>
-        </a>
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Company_Interface/index.html" class="sb-nav-link"><span>Dashboard</span></a>
+        <a href="../Company_Interface/opportunities.html" class="sb-nav-link"><span>Listings</span></a>
+        <a href="../Company_Interface/applicants.html" class="sb-nav-link"><span>Candidates</span></a>
+        <a href="../Company_Interface/shortlisted.html" class="sb-nav-link"><span>Shortlisted</span></a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Company_Interface/profile.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (ABC Tech Corp)">
-          <div class="w-6 h-6 bg-white/[0.05] border border-white/[0.1] rounded-[3px] flex items-center justify-center text-emerald-400"><span class="material-symbols-outlined text-[15px]">corporate_fare</span></div>
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">ABC Tech Corp</span>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
-
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Company_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Dashboard</a>
+      <a href="../Company_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Listings</a>
+      <a href="../Company_Interface/applicants.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Candidates</a>
+      <a href="../Company_Interface/shortlisted.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Shortlisted</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
-
-    <!-- Header Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-white/[0.08]">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="sb-badge sb-badge-emerald">Organization Settings</span>
-          <span class="sb-badge sb-badge-blue">Enterprise Account</span>
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-16 md:space-y-20">
+    <section aria-labelledby="settings-hero-title">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
+        <div class="sb-greeting-main-left">
+          <span class="sb-section-kicker">Enterprise Integrations</span>
+          <h1 id="settings-hero-title" class="sb-greeting-title-stacked">
+            <span>ATS &amp;</span>
+            <span>Webhooks</span>
+          </h1>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Configure corporate recruiting credentials, automated resume-delivery webhooks, and external ATS synchronization rules.
+          </p>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Organization Profile &amp; ATS Integrations</h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-          Manage corporate credentials, ATS integrations, automated screening webhooks, and recruiter access.
-        </p>
+
+        <a href="profile.html" class="sb-greeting-side sb-greeting-side-right">
+          <span class="sb-side-kicker">Identity</span>
+          <span class="sb-side-title">Company Profile</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
+        </a>
       </div>
 
-      <a href="index.html" class="sb-btn sb-btn-secondary">
-        <span class="material-symbols-outlined text-[16px]">space_dashboard</span>
-        <span>Console</span>
-      </a>
-    </div>
+      <div id="settings-toast" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center justify-between gap-3"></div>
+    </section>
 
-    <!-- Settings Sections -->
-    <div class="sb-card p-6 space-y-5">
-      <h2 class="text-base font-bold text-white border-b border-white/[0.08] pb-3">Corporate Identity &amp; Verification</h2>
-      
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-        <div class="space-y-1.5">
-          <label class="text-slate-200 font-medium">Company Name</label>
-          <input type="text" value="ABC Tech Corp" class="sb-input">
-        </div>
+    <section aria-labelledby="ats-form-heading" class="space-y-6 pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Organization Preferences</span>
+        <h2 id="ats-form-heading" class="sb-section-title">Corporate Identity &amp; Sync Protocol</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
 
-        <div class="space-y-1.5">
-          <label class="text-slate-200 font-medium">Headquarters Location</label>
-          <input type="text" value="Bengaluru, Karnataka, India" class="sb-input">
-        </div>
+      <form id="comp-settings-form" class="space-y-8 text-xs">
+        <div class="sb-matrix-grid sb-matrix-grid-2">
+          <div class="sb-matrix-cell sb-gate-cell space-y-4">
+            <div class="sb-gate-header w-full">
+              <span class="sb-opp-tag sb-opp-tag-strong">Verified Enterprise Partner</span>
+              <h3 class="sb-gate-title text-left w-full">Organization Identity</h3>
+            </div>
+            <div class="space-y-4 w-full">
+              <div>
+                <label for="set-comp-name" class="block sb-activity-detail-label mb-1.5">Company Name</label>
+                <input type="text" id="set-comp-name" class="sb-mono-field" required>
+              </div>
+              <div>
+                <label for="set-comp-loc" class="block sb-activity-detail-label mb-1.5">Headquarters Location</label>
+                <input type="text" id="set-comp-loc" class="sb-mono-field" required>
+              </div>
+              <div>
+                <label for="set-recruiter-email" class="block sb-activity-detail-label mb-1.5">Recruiting Lead Email</label>
+                <input type="email" id="set-recruiter-email" class="sb-mono-field font-mono" required>
+              </div>
+            </div>
+          </div>
 
-        <div class="space-y-1.5">
-          <label class="text-slate-200 font-medium">Recruiting Lead Email</label>
-          <input type="email" value="recruitment@abctech.com" class="sb-input">
-        </div>
-
-        <div class="space-y-1.5">
-          <label class="text-slate-200 font-medium">Verification Status</label>
-          <div class="pt-1.5 flex items-center gap-2">
-            <span class="sb-badge sb-badge-emerald">Verified Enterprise Partner</span>
-            <span class="text-slate-400 text-[11px]">Verified Enterprise Partner</span>
+          <div class="sb-matrix-cell sb-gate-cell space-y-4">
+            <div class="sb-gate-header w-full">
+              <span class="sb-opp-tag sb-opp-tag-strong">JSON Payload Sync</span>
+              <h3 class="sb-gate-title text-left w-full">Automated ATS Webhooks</h3>
+            </div>
+            <div class="space-y-4 w-full">
+              <div>
+                <label for="set-ats-provider" class="block sb-activity-detail-label mb-1.5">Connected ATS Platform</label>
+                <input type="text" id="set-ats-provider" class="sb-mono-field" required>
+              </div>
+              <div>
+                <label for="set-webhook-url" class="block sb-activity-detail-label mb-1.5">Resume Delivery Webhook URL</label>
+                <input type="url" id="set-webhook-url" class="sb-mono-field font-mono" required>
+              </div>
+              <label class="flex items-center justify-between p-3 border sb-modal-divider cursor-pointer">
+                <span>Trigger Webhook on Screening Pass (&ge; 15/20)</span>
+                <input type="checkbox" id="set-webhook-active" class="w-4 h-4">
+              </label>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- ATS & Webhooks Integration -->
-    <div class="sb-card p-6 space-y-4">
-      <h2 class="text-base font-bold text-white border-b border-white/[0.08] pb-3">Automated ATS &amp; Webhook Synchronization</h2>
-      
-      <div class="space-y-3 text-xs">
-        <div class="flex items-center justify-between p-3.5 bg-[#0c1220]/70 border border-white/[0.08]">
-          <div>
-            <p class="font-bold text-white">Candidate Resume Delivery Webhook</p>
-            <p class="text-slate-400 text-[11px]">Triggers JSON payload when candidate clears screening (&ge; 15/20)</p>
-          </div>
-          <span class="sb-badge sb-badge-emerald">Active</span>
+        <div class="flex justify-end">
+          <button type="submit" class="sb-mono-btn-primary sb-modal-btn-sm">Save Preferences &rarr;</button>
         </div>
-
-        <div class="flex items-center justify-between p-3.5 bg-[#0c1220]/70 border border-white/[0.08]">
-          <div>
-            <p class="font-bold text-white">Workday &amp; Greenhouse Integration</p>
-            <p class="text-slate-400 text-[11px]">Synchronize candidate skill vectors directly to ATS job requisitions</p>
-          </div>
-          <span class="sb-badge sb-badge-blue">Connected</span>
-        </div>
-      </div>
-
-      <div class="pt-3 border-t border-white/[0.08] flex justify-end">
-        <button onclick="alert('Settings saved successfully.')" class="sb-btn sb-btn-primary text-xs px-4 py-2">
-          Save Preferences
-        </button>
-      </div>
-    </div>
-
+      </form>
+    </section>
   </main>
+
+  <div id="sb-profile-widget-wrap">
+    <a href="../Company_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Company Profile" title="Company Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">corporate_fare</span>
+    </a>
+    <div id="sb-profile-tooltip">Company Profile</div>
+  </div>
 
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+
+      function renderSettings() {
+        if (!window.SkillBridgeStore) return;
+        const comp = window.SkillBridgeStore.getCurrentCompany() || {};
+        const ats = comp.atsSettings || {};
+
+        document.getElementById('set-comp-name').value = comp.name || 'ABC Tech';
+        document.getElementById('set-comp-loc').value = comp.location || 'Hyderabad / Remote';
+        document.getElementById('set-recruiter-email').value = comp.recruiterEmail || comp.email || 'recruitment@abctech.example.com';
+        document.getElementById('set-ats-provider').value = ats.atsProvider || 'Workday & Greenhouse';
+        document.getElementById('set-webhook-url').value = ats.webhookUrl || 'https://hooks.abctech.example.com/skillbridge/resume-delivery';
+        document.getElementById('set-webhook-active').checked = ats.webhookActive !== false;
+      }
+
+      const form = document.getElementById('comp-settings-form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('set-comp-name').value.trim();
+          const location = document.getElementById('set-comp-loc').value.trim();
+          const recruiterEmail = document.getElementById('set-recruiter-email').value.trim();
+          const atsProvider = document.getElementById('set-ats-provider').value.trim();
+          const webhookUrl = document.getElementById('set-webhook-url').value.trim();
+          const webhookActive = document.getElementById('set-webhook-active').checked;
+
+          window.SkillBridgeStore.updateCompanyProfile({ name, location, recruiterEmail });
+          window.SkillBridgeStore.updateCompanyAtsSettings({ atsProvider, webhookUrl, webhookActive });
+
+          const toast = document.getElementById('settings-toast');
+          toast.innerHTML = `<div class="flex items-center gap-2"><span class="material-symbols-outlined text-base">verified</span><span>Enterprise profile and ATS webhook settings persisted successfully.</span></div><button type="button" onclick="this.parentElement.classList.add('hidden')" class="font-mono text-[11px] uppercase opacity-60 hover:opacity-100">Dismiss</button>`;
+          toast.classList.remove('hidden');
+        }, sig ? { signal: sig } : undefined);
+      }
+
+      renderSettings();
+      window.addEventListener('skillbridge-state-change', renderSettings, sig ? { signal: sig } : undefined);
+    })();
+  </script>
 </body>
 </html>
-
-

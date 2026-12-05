@@ -430,6 +430,21 @@
     '/institute_interface/profile.html'
   ]);
 
+  const MONO_COMPANY_PAGES = new Set([
+    '/company_interface/index.html',
+    '/company_interface/opportunities.html',
+    '/company_interface/applicants.html',
+    '/company_interface/shortlisted.html',
+    '/company_interface/jobs.html',
+    '/company_interface/internships.html',
+    '/company_interface/workshops.html',
+    '/company_interface/assessments.html',
+    '/company_interface/offers.html',
+    '/company_interface/messages.html',
+    '/company_interface/settings.html',
+    '/company_interface/profile.html'
+  ]);
+
   const htmlFetchCache = new Map();
   const knownCssUrls = new Set();
   const knownScriptUrls = new Set();
@@ -448,6 +463,9 @@
     if (p.endsWith('/institute_interface') || p.endsWith('/institute_interface/')) {
       return '/institute_interface/index.html';
     }
+    if (p.endsWith('/company_interface') || p.endsWith('/company_interface/')) {
+      return '/company_interface/index.html';
+    }
     return p;
   }
 
@@ -459,6 +477,7 @@
     const nextPath = normalizeMonoPath(urlObj.pathname);
     if (MONO_STUDENT_PAGES.has(currPath)) return MONO_STUDENT_PAGES.has(nextPath);
     if (MONO_INSTITUTE_PAGES.has(currPath)) return MONO_INSTITUTE_PAGES.has(nextPath);
+    if (MONO_COMPANY_PAGES.has(currPath)) return MONO_COMPANY_PAGES.has(nextPath);
     return false;
   }
 
@@ -563,7 +582,7 @@
 
     const floatingProfile = document.getElementById('sb-floating-profile-btn');
     if (floatingProfile) {
-      floatingProfile.classList.toggle('active', targetPath.includes('/profile_interface.html') || targetPath.includes('/institute_interface/profile.html'));
+      floatingProfile.classList.toggle('active', targetPath.includes('/profile_interface.html') || targetPath.includes('/institute_interface/profile.html') || targetPath.includes('/company_interface/profile.html'));
     }
   }
 

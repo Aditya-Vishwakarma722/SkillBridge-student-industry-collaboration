@@ -3,182 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Job Openings — SkillBridge</title>
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
+  <title>Full-Time Jobs — SkillBridge</title>
 
   <link rel="stylesheet" href="../css/sb-tailwind.css">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="company" data-sb-user="comp_abc" data-sb-page="jobs.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+  <header id="sb-global-header" data-sb-role="company" data-sb-user="comp_abc" data-sb-page="jobs.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-emerald text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Company</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Company_Interface/index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">space_dashboard</span>
-          <span>Dashboard</span>
-        </a>
-        <a href="../Company_Interface/opportunities.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">post_add</span>
-          <span>Listings</span>
-        </a>
-        <a href="../Company_Interface/applicants.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">groups</span>
-          <span>Candidates</span>
-        </a>
-        <a href="../Company_Interface/shortlisted.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">verified</span>
-          <span>Shortlisted</span>
-        </a>
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Company_Interface/index.html" class="sb-nav-link"><span>Dashboard</span></a>
+        <a href="../Company_Interface/opportunities.html" class="sb-nav-link"><span>Listings</span></a>
+        <a href="../Company_Interface/applicants.html" class="sb-nav-link"><span>Candidates</span></a>
+        <a href="../Company_Interface/shortlisted.html" class="sb-nav-link"><span>Shortlisted</span></a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Company_Interface/profile.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (ABC Tech Corp)">
-          <div class="w-6 h-6 bg-white/[0.05] border border-white/[0.1] rounded-[3px] flex items-center justify-center text-emerald-400"><span class="material-symbols-outlined text-[15px]">corporate_fare</span></div>
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">ABC Tech Corp</span>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
-
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Company_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Dashboard</a>
+      <a href="../Company_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Listings</a>
+      <a href="../Company_Interface/applicants.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Candidates</a>
+      <a href="../Company_Interface/shortlisted.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Shortlisted</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
-
-    <!-- Header Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-white/[0.08]">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="sb-badge sb-badge-emerald">Corporate Recruitment</span>
-          <span class="sb-badge sb-badge-blue">Full-Time Engineering</span>
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-16 md:space-y-20">
+    <section aria-labelledby="jobs-hero-title">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
+        <div class="sb-greeting-main-left">
+          <span class="sb-section-kicker">Full-Time Engineering</span>
+          <h1 id="jobs-hero-title" class="sb-greeting-title-stacked">
+            <span>Active</span>
+            <span>Job Roles</span>
+          </h1>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Full-time corporate openings protected by verified skill-vector score gates and automated proctored candidate screening.
+          </p>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Active Job Openings</h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-          Manage full-time career listings, enforce minimum skill score gates, and review candidate applicant pipelines.
-        </p>
-      </div>
 
-      <div class="flex items-center gap-2.5">
-        <a href="opportunities.html" class="sb-btn sb-btn-primary">
-          <span class="material-symbols-outlined text-[16px]">add_circle</span>
-          <span>Create Position</span>
-        </a>
-        <a href="index.html" class="sb-btn sb-btn-secondary">
-          <span class="material-symbols-outlined text-[16px]">space_dashboard</span>
-          <span>Console Overview</span>
+        <a href="opportunities.html" class="sb-greeting-side sb-greeting-side-inverted text-center">
+          <span class="sb-side-kicker">Role Builder</span>
+          <span class="sb-side-title">Manage Listings</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
       </div>
-    </div>
+    </section>
 
-    <!-- Jobs Grid -->
-    <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Populated via script -->
-    </div>
+    <section aria-labelledby="jobs-list-heading" class="space-y-6 pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker" id="jobs-count-kicker">Full-Time Postings</span>
+        <h2 id="jobs-list-heading" class="sb-section-title">Open Career Requisitions</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <div class="flex flex-wrap gap-2">
+          <a href="internships.html" class="sb-header-subtab">Internships &rarr;</a>
+          <a href="workshops.html" class="sb-header-subtab">Workshops &rarr;</a>
+        </div>
+      </div>
 
+      <div id="jobs-grid" class="sb-matrix-grid sb-matrix-grid-2"></div>
+    </section>
   </main>
+
+  <div id="sb-profile-widget-wrap">
+    <a href="../Company_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Company Profile" title="Company Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">corporate_fare</span>
+    </a>
+    <div id="sb-profile-tooltip">Company Profile</div>
+  </div>
 
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
   <script>
-    function renderJobs() {
-      if (!window.SkillBridgeStore) return;
-      const state = window.SkillBridgeStore.getState();
-      const opps = (state.opportunities || []).filter(o => o.type === 'Job');
-      const container = document.getElementById('jobs-grid');
-      container.innerHTML = '';
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
 
-      if (opps.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full sb-card p-12 text-center space-y-3">
-            <span class="material-symbols-outlined text-slate-400 text-4xl">work_outline</span>
-            <div class="text-sm text-slate-300 font-medium">No active job listings found.</div>
-            <a href="opportunities.html" class="sb-btn sb-btn-primary inline-flex mt-2">Create New Job</a>
-          </div>
-        `;
-        return;
+      function escapeHtml(str) {
+        return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      opps.forEach(job => {
-        const skillsObj = job.requiredSkills || {};
-        const skillBadges = Object.entries(skillsObj).map(([k, v]) => 
-          `<span class="sb-badge sb-badge-blue text-[10px]">${k} &ge; ${v}</span>`
-        ).join(' ');
+      function renderJobs() {
+        if (!window.SkillBridgeStore) return;
+        const data = window.SkillBridgeStore.getCompanyData();
+        const jobs = data.companyOpps.filter(o => o.type === 'Job');
+        const kicker = document.getElementById('jobs-count-kicker');
+        if (kicker) kicker.textContent = `${jobs.length} Active Job${jobs.length === 1 ? '' : 's'}`;
 
-        const card = document.createElement('div');
-        card.className = 'sb-card p-6 space-y-4 sb-card-interactive flex flex-col justify-between';
-        card.innerHTML = `
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <h3 class="text-base font-bold text-white">${job.title}</h3>
-                <p class="text-xs text-slate-400">${job.location} &bull; ${job.stipend}</p>
+        const grid = document.getElementById('jobs-grid');
+        if (!grid) return;
+
+        if (jobs.length === 0) {
+          grid.className = '';
+          grid.innerHTML = `<div class="sb-empty-open"><p class="sb-empty-open-title">No Active Job Postings</p><p class="sb-empty-open-sub">Publish a new full-time position via Listings.</p><a href="opportunities.html" class="sb-mono-btn-primary sb-modal-btn-sm">Create Job Listing</a></div>`;
+          return;
+        }
+
+        grid.className = jobs.length === 1 ? 'sb-matrix-grid sb-matrix-grid-1 max-w-xl mx-auto' : 'sb-matrix-grid sb-matrix-grid-2';
+        let html = jobs.map(job => {
+          let eligible = 0;
+          data.allStudents.forEach(s => {
+            if (window.SkillBridgeStore.evaluateEligibility(s.skills, job.requiredSkills).eligible) eligible++;
+          });
+          const reqRows = Object.entries(job.requiredSkills || {}).map(([k, v]) => `
+            <div class="sb-gate-row"><span class="sb-gate-skill">${escapeHtml(k)}</span><span class="sb-gate-score">&ge; ${v}</span></div>
+          `).join('');
+          return `
+            <div class="sb-matrix-cell sb-gate-cell">
+              <div class="sb-gate-header w-full">
+                <div class="flex items-center justify-between w-full gap-2">
+                  <span class="sb-opp-tag sb-opp-tag-strong">Full-Time Job</span>
+                  <span class="sb-opp-tag">${eligible} / ${data.allStudents.length} Eligible</span>
+                </div>
+                <h3 class="sb-gate-title text-left w-full">${escapeHtml(job.title)}</h3>
+                <span class="sb-gate-company text-left w-full">${escapeHtml(job.location)} &bull; ${escapeHtml(job.stipend)}</span>
               </div>
-              <span class="sb-badge sb-badge-emerald">Active</span>
-            </div>
-
-            <p class="text-xs text-slate-300 leading-relaxed">${job.description}</p>
-
-            <div class="space-y-1.5 pt-2 border-t border-white/[0.08]">
-              <span class="text-[11px] text-slate-400 font-medium">Required Skill Vector Gate:</span>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${skillBadges}
+              <p class="text-xs opacity-70 leading-relaxed text-left w-full">${escapeHtml(job.description)}</p>
+              <div class="sb-gate-rows w-full">${reqRows}</div>
+              <div class="sb-gate-footer w-full">
+                <span class="text-[10px] font-mono opacity-55">${job.openings} Openings &bull; ${escapeHtml(job.deadline || 'Rolling')}</span>
+                <a href="applicants.html" class="sb-mono-btn-primary sb-modal-btn-sm">View Candidates &rarr;</a>
               </div>
             </div>
-          </div>
+          `;
+        }).join('');
+        if (jobs.length > 1 && jobs.length % 2 !== 0) {
+          html += `<div class="sb-matrix-cell sb-matrix-cell-empty hidden md:flex" aria-hidden="true"></div>`;
+        }
+        grid.innerHTML = html;
+      }
 
-          <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
-            <span class="text-slate-400">${job.openings} Openings</span>
-            <a href="applicants.html" class="sb-btn sb-btn-secondary text-xs px-2.5 py-1">
-              <span>View Candidates</span>
-              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-            </a>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    window.addEventListener('skillbridge-state-change', renderJobs);
-    window.addEventListener('skillbridge:update', renderJobs);
-    document.addEventListener('DOMContentLoaded', renderJobs);
+      renderJobs();
+      window.addEventListener('skillbridge-state-change', renderJobs, sig ? { signal: sig } : undefined);
+      window.addEventListener('skillbridge:update', renderJobs, sig ? { signal: sig } : undefined);
+    })();
   </script>
 </body>
 </html>
-
-

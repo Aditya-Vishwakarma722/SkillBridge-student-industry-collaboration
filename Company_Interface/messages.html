@@ -3,176 +3,203 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Candidate Communications — SkillBridge</title>
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
+  <title>Candidate Messages &amp; Interviews — SkillBridge</title>
 
   <link rel="stylesheet" href="../css/sb-tailwind.css">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="company" data-sb-user="comp_abc" data-sb-page="messages.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+  <header id="sb-global-header" data-sb-role="company" data-sb-user="comp_abc" data-sb-page="messages.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-emerald text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Company</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Company_Interface/index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">space_dashboard</span>
-          <span>Dashboard</span>
-        </a>
-        <a href="../Company_Interface/opportunities.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">post_add</span>
-          <span>Listings</span>
-        </a>
-        <a href="../Company_Interface/applicants.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">groups</span>
-          <span>Candidates</span>
-        </a>
-        <a href="../Company_Interface/shortlisted.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">verified</span>
-          <span>Shortlisted</span>
-        </a>
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Company_Interface/index.html" class="sb-nav-link"><span>Dashboard</span></a>
+        <a href="../Company_Interface/opportunities.html" class="sb-nav-link"><span>Listings</span></a>
+        <a href="../Company_Interface/applicants.html" class="sb-nav-link"><span>Candidates</span></a>
+        <a href="../Company_Interface/shortlisted.html" class="sb-nav-link"><span>Shortlisted</span></a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Company_Interface/profile.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (ABC Tech Corp)">
-          <div class="w-6 h-6 bg-white/[0.05] border border-white/[0.1] rounded-[3px] flex items-center justify-center text-emerald-400"><span class="material-symbols-outlined text-[15px]">corporate_fare</span></div>
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">ABC Tech Corp</span>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
-
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Company_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Dashboard</a>
+      <a href="../Company_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Listings</a>
+      <a href="../Company_Interface/applicants.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Candidates</a>
+      <a href="../Company_Interface/shortlisted.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Shortlisted</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
-
-    <!-- Header Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-white/[0.08]">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="sb-badge sb-badge-blue">Direct Channel</span>
-          <span class="sb-badge sb-badge-emerald">Verified Candidates</span>
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-16 md:space-y-20">
+    <section aria-labelledby="msg-hero-title">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
+        <div class="sb-greeting-main-left">
+          <span class="sb-section-kicker">Direct Recruitment Channel</span>
+          <h1 id="msg-hero-title" class="sb-greeting-title-stacked">
+            <span>Interview</span>
+            <span>Messages</span>
+          </h1>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Schedule technical panel discussions, send assessment feedback, and coordinate joining milestones with verified applicants.
+          </p>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Candidate Communications &amp; Interviews</h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-          Coordinate technical interviews, send coding assessment feedback, and answer student inquiries.
-        </p>
+
+        <a href="applicants.html" class="sb-greeting-side sb-greeting-side-right">
+          <span class="sb-side-kicker">Pipeline</span>
+          <span class="sb-side-title">Candidates</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="threads-heading" class="space-y-6 pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Active Threads</span>
+        <h2 id="threads-heading" class="sb-section-title">Candidate Communications</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
       </div>
 
-      <a href="index.html" class="sb-btn sb-btn-secondary">
-        <span class="material-symbols-outlined text-[16px]">space_dashboard</span>
-        <span>Corporate Console</span>
-      </a>
-    </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Conversations List -->
+        <div id="msg-threads-list" class="space-y-2.5"></div>
 
-    <!-- Communication Threads -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Active Thread Window -->
+        <div class="md:col-span-2 sb-app-flat-box flex flex-col justify-between space-y-5 min-h-[400px]">
+          <div id="msg-thread-header" class="border-b sb-modal-divider pb-3 flex items-center justify-between gap-3"></div>
 
-      <!-- Left: Conversations List -->
-      <div class="sb-card p-4 space-y-3">
-        <span class="text-xs font-bold text-slate-200">Active Conversations</span>
-        
-        <div class="space-y-2">
-          <div class="p-3 bg-indigo-500/15 border border-indigo-500/30 cursor-pointer space-y-1">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">Rahul Sharma</span>
-              <span class="text-[10px] text-slate-400">10:30 AM</span>
-            </div>
-            <p class="text-[11px] text-slate-300 truncate">Screening test completed with 18/20. Resume submitted.</p>
-          </div>
+          <div id="msg-thread-history" class="space-y-3 flex-1 overflow-y-auto text-xs py-2"></div>
 
-          <div class="p-3 bg-[#0c1220]/70 border border-white/[0.08] cursor-pointer space-y-1 hover:border-white/[0.12] transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">Priya Patel</span>
-              <span class="text-[10px] text-slate-400">Yesterday</span>
-            </div>
-            <p class="text-[11px] text-slate-400 truncate">Interview schedule confirmed for Full Stack React role.</p>
-          </div>
+          <form id="msg-send-form" class="flex items-center gap-3 pt-3 border-t sb-modal-divider">
+            <input type="text" id="msg-input-box" placeholder="Type an interview schedule invite or feedback note..." class="sb-mono-field flex-1" required>
+            <button type="submit" class="sb-mono-btn-primary sb-modal-btn-sm shrink-0">Send &rarr;</button>
+          </form>
         </div>
       </div>
-
-      <!-- Right: Active Chat Window -->
-      <div class="md:col-span-2 sb-card p-6 flex flex-col justify-between space-y-4 min-h-[400px]">
-        <div class="border-b border-white/[0.08] pb-3 flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100" class="w-9 h-9 object-cover border border-white/[0.08]" alt="Rahul Sharma">
-            <div>
-              <h3 class="text-sm font-bold text-white">Rahul Sharma</h3>
-              <p class="text-[11px] text-slate-400">Applicant for Java Backend Developer &bull; Apex Institute of Technology</p>
-            </div>
-          </div>
-          <span class="sb-badge sb-badge-emerald text-[10px]">Shortlisted</span>
-        </div>
-
-        <!-- Chat history -->
-        <div class="space-y-3 flex-1 overflow-y-auto text-xs py-2">
-          <div class="flex items-start gap-2.5">
-            <div class="p-3 bg-[#0e1629] border border-white/[0.08] max-w-md text-slate-200">
-              Hello ABC Tech team, I have completed the proctored Java screening assessment with 18/20. Looking forward to discussing the backend architecture position.
-            </div>
-          </div>
-
-          <div class="flex items-start justify-end gap-2.5">
-            <div class="p-3 bg-indigo-600 text-white max-w-md shadow-sm">
-              Hi Rahul, we reviewed your verified GitHub activities and proctored assessment score (820). We would like to schedule your technical discussion this Friday.
-            </div>
-          </div>
-        </div>
-
-        <!-- Input Box -->
-        <div class="flex items-center gap-2 pt-3 border-t border-white/[0.08]">
-          <input type="text" placeholder="Type a message or interview invite..." class="w-full sb-input">
-          <button onclick="alert('Message sent to candidate.')" class="sb-btn sb-btn-primary text-xs px-3 py-2 shrink-0">
-            <span>Send</span>
-            <span class="material-symbols-outlined text-[14px]">send</span>
-          </button>
-        </div>
-
-      </div>
-
-    </div>
-
+    </section>
   </main>
+
+  <div id="sb-profile-widget-wrap">
+    <a href="../Company_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Company Profile" title="Company Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">corporate_fare</span>
+    </a>
+    <div id="sb-profile-tooltip">Company Profile</div>
+  </div>
 
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+      let activeCandidateId = null;
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      window.selectThread = function (candidateId) {
+        activeCandidateId = candidateId;
+        renderMessages();
+      };
+
+      function renderMessages() {
+        if (!window.SkillBridgeStore) return;
+        const data = window.SkillBridgeStore.getCompanyData();
+        const threads = data.messages || [];
+        if (threads.length === 0) return;
+
+        if (!activeCandidateId || !threads.some(t => t.candidateId === activeCandidateId)) {
+          activeCandidateId = threads[0].candidateId;
+        }
+
+        const listEl = document.getElementById('msg-threads-list');
+        listEl.innerHTML = threads.map(t => {
+          const last = (t.messages && t.messages[t.messages.length - 1]) || {};
+          const isActive = t.candidateId === activeCandidateId;
+          return `
+            <button type="button" onclick="selectThread('${escapeHtml(t.candidateId)}')" class="w-full text-left sb-app-flat-box cursor-pointer ${isActive ? 'sb-matrix-cell' : 'opacity-70 hover:opacity-100'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-xs">${escapeHtml(t.candidateName)}</span>
+                <span class="sb-opp-tag text-[10px]">${escapeHtml(t.status || 'Active')}</span>
+              </div>
+              <div class="text-[11px] opacity-65 mt-0.5">${escapeHtml(t.role)}</div>
+              <p class="text-[11px] opacity-55 truncate mt-1.5">${escapeHtml(last.text || '')}</p>
+            </button>
+          `;
+        }).join('');
+
+        const active = threads.find(t => t.candidateId === activeCandidateId) || threads[0];
+        document.getElementById('msg-thread-header').innerHTML = `
+          <div>
+            <div class="text-sm font-bold">${escapeHtml(active.candidateName)}</div>
+            <div class="text-[11px] font-mono opacity-65">${escapeHtml(active.role)} &bull; ${escapeHtml(active.college || 'Apex Institute of Technology')}</div>
+          </div>
+          <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(active.status || 'Active')}</span>
+        `;
+
+        document.getElementById('msg-thread-history').innerHTML = (active.messages || []).map(m => {
+          const isComp = m.sender === 'company';
+          return `
+            <div class="flex ${isComp ? 'justify-end' : 'justify-start'}">
+              <div class="p-3.5 border sb-modal-divider max-w-md space-y-1 ${isComp ? 'sb-matrix-cell' : ''}">
+                <p class="leading-relaxed">${escapeHtml(m.text)}</p>
+                <div class="text-[10px] font-mono opacity-50">${isComp ? 'ABC Tech Recruiting' : escapeHtml(active.candidateName)} &bull; ${escapeHtml(m.time || '')}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const sendForm = document.getElementById('msg-send-form');
+      if (sendForm) {
+        sendForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const input = document.getElementById('msg-input-box');
+          const text = (input.value || '').trim();
+          if (!text || !window.SkillBridgeStore) return;
+          const data = window.SkillBridgeStore.getCompanyData();
+          const active = (data.messages || []).find(t => t.candidateId === activeCandidateId);
+          window.SkillBridgeStore.sendCompanyMessage(
+            active ? active.candidateId : 'std_priya',
+            active ? active.candidateName : 'Priya Patel',
+            text,
+            active ? active.role : 'Engineering Candidate'
+          );
+          input.value = '';
+          renderMessages();
+        }, sig ? { signal: sig } : undefined);
+      }
+
+      renderMessages();
+      window.addEventListener('skillbridge-state-change', renderMessages, sig ? { signal: sig } : undefined);
+    })();
+  </script>
 </body>
 </html>
-
-
-

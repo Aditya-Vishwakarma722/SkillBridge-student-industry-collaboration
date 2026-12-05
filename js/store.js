@@ -506,7 +506,26 @@
         id: 'comp_abc', name: 'ABC Tech', email: 'company@gmail.com', password: '123',
         industry: 'Enterprise Software & Cloud', location: 'Hyderabad / Remote',
         website: 'https://abctech.example.com', description: 'Leading provider of enterprise backend systems and high-throughput microservices.',
-        avatar: 'https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=150&auto=format&fit=crop&q=80'
+        stack: 'Java 17, Spring Boot, PostgreSQL, Docker, Python',
+        hiringTrack: 'Internship to PPO (Pre-Placement Offer)',
+        recruiterEmail: 'recruitment@abctech.example.com',
+        avatar: 'https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=150&auto=format&fit=crop&q=80',
+        assessmentConfig: {
+          maxWarnings: 5,
+          penaltyPerWarning: 50,
+          examDurationMin: 20,
+          dwellMinSec: 10,
+          passingThreshold: 15,
+          webcamProctoring: true,
+          clipboardLock: true
+        },
+        atsSettings: {
+          webhookActive: true,
+          webhookUrl: 'https://hooks.abctech.example.com/skillbridge/resume-delivery',
+          atsProvider: 'Workday & Greenhouse',
+          autoShortlistScore: 17,
+          requireResumeUnlock: true
+        }
       },
       {
         id: 'comp_cyber', name: 'CyberDynamics Systems', email: 'recruitment@cyberdynamics.io', password: '123',
@@ -667,6 +686,43 @@
         opportunityId: 'opp_11', opportunityTitle: 'UI & React Systems Engineer', companyName: 'CyberDynamics Systems', companyId: 'comp_cyber',
         appliedDate: '2026-12-03', matchScore: 88, status: 'Screening', screeningScore: null, screeningTotal: 20,
         skillScoresAtApply: { 'React': 790, 'Web Development': 760, 'Git': 710 }
+      },
+      {
+        id: 'app_106', studentId: 'std_devansh', studentName: 'Devansh Joshi', college: 'Apex Institute of Technology', department: 'CSE',
+        opportunityId: 'opp_9', opportunityTitle: 'Junior Software Engineer (Java)', companyName: 'ABC Tech', companyId: 'comp_abc',
+        appliedDate: '2026-12-03', matchScore: 91, status: 'Screening', screeningScore: 17, screeningTotal: 20,
+        skillScoresAtApply: { 'Java Development': 770, 'SQL': 680, 'Git': 760 }
+      },
+      {
+        id: 'app_107', studentId: 'std_tanya', studentName: 'Tanya Verma', college: 'Apex Institute of Technology', department: 'AI/ML',
+        opportunityId: 'opp_7', opportunityTitle: 'Python Automation & QA Intern', companyName: 'Apex Labs', companyId: 'comp_abc',
+        appliedDate: '2026-12-04', matchScore: 89, status: 'Screening', screeningScore: null, screeningTotal: 20,
+        skillScoresAtApply: { 'Python Development': 720, 'Git': 690, 'SQL': 660 }
+      }
+    ],
+    companyMessages: [
+      {
+        id: 'msg_1', candidateId: 'std_priya', candidateName: 'Priya Patel', role: 'Java Backend Intern',
+        college: 'Apex Institute of Technology', status: 'Shortlisted',
+        messages: [
+          { sender: 'candidate', text: 'Hello ABC Tech team, I completed the proctored Java screening assessment with 18/20. Looking forward to discussing the backend architecture internship.', time: '10:30 AM' },
+          { sender: 'company', text: 'Hi Priya, we reviewed your verified Java & SQL scores and proctored assessment result (18/20). Your technical panel interview is scheduled for Friday 3:00 PM IST.', time: '11:15 AM' }
+        ]
+      },
+      {
+        id: 'msg_2', candidateId: 'std_devansh', candidateName: 'Devansh Joshi', role: 'Junior Software Engineer (Java)',
+        college: 'Apex Institute of Technology', status: 'Screening',
+        messages: [
+          { sender: 'candidate', text: 'Completed the proctored screening with 17/20 and zero integrity strikes. Verified PDF resume is now unlocked for engineering review.', time: 'Yesterday' }
+        ]
+      },
+      {
+        id: 'msg_3', candidateId: 'std_arjun', candidateName: 'Arjun Reddy', role: 'Junior Software Engineer (Java)',
+        college: 'Apex Institute of Technology', status: 'Selected',
+        messages: [
+          { sender: 'company', text: 'Congratulations Arjun! Your formal Full-Time Offer Letter (7.5 LPA) has been released in SkillBridge.', time: '2 days ago' },
+          { sender: 'candidate', text: 'Thank you ABC Tech team! Reviewed the offer credentials and excited to join.', time: '2 days ago' }
+        ]
       }
     ]
   };
@@ -717,6 +773,27 @@
               });
               stateToSave.applications = currentApps;
               stateToSave._sbCohortSeedV2 = true;
+              cohortUpgraded = true;
+            }
+
+            if (!parsed._sbCompanyPipelineV1) {
+              const currentApps = Array.isArray(stateToSave.applications) ? stateToSave.applications : [];
+              const existingAppIds = new Set(currentApps.map(a => a.id));
+              defaultState.applications.forEach(defApp => {
+                if (!existingAppIds.has(defApp.id)) {
+                  currentApps.push(JSON.parse(JSON.stringify(defApp)));
+                }
+              });
+              stateToSave.applications = currentApps;
+
+              if (!Array.isArray(stateToSave.companyMessages)) {
+                stateToSave.companyMessages = JSON.parse(JSON.stringify(defaultState.companyMessages));
+              }
+              stateToSave.companies = (stateToSave.companies || []).map(c => {
+                const defComp = defaultState.companies.find(d => d.id === c.id);
+                return defComp ? Object.assign({}, defComp, c) : c;
+              });
+              stateToSave._sbCompanyPipelineV1 = true;
               cohortUpgraded = true;
             }
 
@@ -1615,6 +1692,143 @@
         collegeApplications,
         placementRate: readyPercentage + '%'
       };
+    }
+
+    getCompanyData(companyId) {
+      const state = this.getState();
+      const company = companyId
+        ? (state.companies || []).find(c => c.id === companyId) || this.getCurrentCompany()
+        : this.getCurrentCompany();
+      const compId = (company && company.id) || 'comp_abc';
+      const compName = (company && company.name) || 'ABC Tech';
+
+      const companyOpps = (state.opportunities || []).filter(o =>
+        o.companyId === compId || (o.companyName || '').toLowerCase() === compName.toLowerCase()
+      );
+      const oppMap = new Map(companyOpps.map(o => [o.id, o]));
+      const studentMap = new Map((state.students || []).map(s => [s.id, s]));
+
+      const rawApps = (state.applications || []).filter(a =>
+        oppMap.has(a.opportunityId) || a.companyId === compId || (a.companyName || '').toLowerCase() === compName.toLowerCase()
+      );
+
+      const passThreshold = (company && company.assessmentConfig && company.assessmentConfig.passingThreshold) || 15;
+
+      const companyApps = rawApps.map(app => {
+        const opp = oppMap.get(app.opportunityId) || (state.opportunities || []).find(o => o.id === app.opportunityId) || null;
+        const student = studentMap.get(app.studentId) || (state.students || []).find(s => s.name === app.studentName) || null;
+        const screeningScore = app.screeningScore !== null && app.screeningScore !== undefined ? Number(app.screeningScore) : null;
+        const resumeUnlocked = Boolean((screeningScore !== null && screeningScore >= passThreshold) || app.status === 'Shortlisted' || app.status === 'Selected');
+        const requiredSkills = (opp && opp.requiredSkills) || {};
+        const candidateSkills = Object.assign({}, (student && student.skills) || {}, app.skillScoresAtApply || {});
+        const evalRes = this.evaluateEligibility(candidateSkills, requiredSkills);
+
+        return Object.assign({}, app, {
+          opp,
+          student,
+          requiredSkills,
+          candidateSkills,
+          matchScore: app.matchScore !== undefined ? app.matchScore : evalRes.matchPercentage,
+          resumeFile: (student && student.resume) || `${String(app.studentName || 'Candidate').replace(/\s+/g, '_')}_Resume.pdf`,
+          department: app.department || (student && student.department) || 'CSE',
+          year: (student && student.year) || 'Final Year',
+          cgpa: (student && student.cgpa) || '8.4',
+          violations: (student && student.violations) || 0,
+          isBanned: Boolean(student && student.isBanned),
+          resumeUnlocked,
+          passThreshold
+        });
+      });
+
+      const activeListings = companyOpps.length;
+      const openPositions = companyOpps.reduce((sum, o) => sum + (parseInt(o.openings, 10) || 0), 0);
+      const totalApplicants = companyApps.length;
+      const screeningPending = companyApps.filter(a => a.status === 'Screening' && a.screeningScore === null).length;
+      const screeningPassed = companyApps.filter(a => a.resumeUnlocked).length;
+      const shortlistedCount = companyApps.filter(a => a.status === 'Shortlisted').length;
+      const selectedCount = companyApps.filter(a => a.status === 'Selected').length;
+      const rejectedCount = companyApps.filter(a => a.status === 'Rejected').length;
+      const avgMatchScore = totalApplicants > 0
+        ? Math.round(companyApps.reduce((sum, a) => sum + (Number(a.matchScore) || 0), 0) / totalApplicants)
+        : 0;
+      const conversionRate = totalApplicants > 0
+        ? Math.round(((shortlistedCount + selectedCount) / totalApplicants) * 100)
+        : 0;
+
+      return {
+        company,
+        companyOpps,
+        companyApps,
+        allStudents: state.students || [],
+        messages: state.companyMessages || [],
+        activeListings,
+        openPositions,
+        totalApplicants,
+        screeningPending,
+        screeningPassed,
+        shortlistedCount,
+        selectedCount,
+        rejectedCount,
+        avgMatchScore,
+        conversionRate
+      };
+    }
+
+    updateCompanyAssessmentConfig(config) {
+      const state = this.getState();
+      const curr = this.getCurrentCompany();
+      const idx = (state.companies || []).findIndex(c => c.id === curr.id);
+      if (idx === -1) return false;
+      state.companies[idx].assessmentConfig = Object.assign({}, state.companies[idx].assessmentConfig || {}, config || {});
+      this.saveState(state);
+      return true;
+    }
+
+    updateCompanyAtsSettings(settings) {
+      const state = this.getState();
+      const curr = this.getCurrentCompany();
+      const idx = (state.companies || []).findIndex(c => c.id === curr.id);
+      if (idx === -1) return false;
+      state.companies[idx].atsSettings = Object.assign({}, state.companies[idx].atsSettings || {}, settings || {});
+      this.saveState(state);
+      return true;
+    }
+
+    sendScreeningInvite(applicationId) {
+      const state = this.getState();
+      const app = (state.applications || []).find(a => a.id === applicationId);
+      if (!app) return false;
+      app.screeningInvited = true;
+      app.screeningInvitedAt = new Date().toISOString().split('T')[0];
+      if (!app.status) app.status = 'Screening';
+      this.saveState(state);
+      return true;
+    }
+
+    sendCompanyMessage(candidateId, candidateName, text, role) {
+      if (!text || !text.trim()) return false;
+      const state = this.getState();
+      if (!Array.isArray(state.companyMessages)) state.companyMessages = [];
+      let thread = state.companyMessages.find(t => t.candidateId === candidateId || t.candidateName === candidateName);
+      if (!thread) {
+        thread = {
+          id: 'msg_' + Date.now(),
+          candidateId: candidateId || 'cand_' + Date.now(),
+          candidateName: candidateName || 'Candidate',
+          role: role || 'Engineering Applicant',
+          college: 'Apex Institute of Technology',
+          status: 'Active',
+          messages: []
+        };
+        state.companyMessages.unshift(thread);
+      }
+      thread.messages.push({
+        sender: 'company',
+        text: text.trim(),
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      this.saveState(state);
+      return true;
     }
 
     getAssessmentHistory(studentId) {

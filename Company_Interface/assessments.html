@@ -3,191 +3,208 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Assessment Controls — SkillBridge</title>
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
+  <title>Proctoring &amp; Assessment Rules — SkillBridge</title>
 
   <link rel="stylesheet" href="../css/sb-tailwind.css">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="company" data-sb-user="comp_abc" data-sb-page="assessments.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+  <header id="sb-global-header" data-sb-role="company" data-sb-user="comp_abc" data-sb-page="assessments.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-emerald text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Company</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Company_Interface/index.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">space_dashboard</span>
-          <span>Dashboard</span>
-        </a>
-        <a href="../Company_Interface/opportunities.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">post_add</span>
-          <span>Listings</span>
-        </a>
-        <a href="../Company_Interface/applicants.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">groups</span>
-          <span>Candidates</span>
-        </a>
-        <a href="../Company_Interface/shortlisted.html" class="flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">verified</span>
-          <span>Shortlisted</span>
-        </a>
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Company_Interface/index.html" class="sb-nav-link"><span>Dashboard</span></a>
+        <a href="../Company_Interface/opportunities.html" class="sb-nav-link"><span>Listings</span></a>
+        <a href="../Company_Interface/applicants.html" class="sb-nav-link"><span>Candidates</span></a>
+        <a href="../Company_Interface/shortlisted.html" class="sb-nav-link"><span>Shortlisted</span></a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Company_Interface/profile.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (ABC Tech Corp)">
-          <div class="w-6 h-6 bg-white/[0.05] border border-white/[0.1] rounded-[3px] flex items-center justify-center text-emerald-400"><span class="material-symbols-outlined text-[15px]">corporate_fare</span></div>
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">ABC Tech Corp</span>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
-
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Company_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Dashboard</a>
+      <a href="../Company_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Listings</a>
+      <a href="../Company_Interface/applicants.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Candidates</a>
+      <a href="../Company_Interface/shortlisted.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Shortlisted</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
-
-    <!-- Header Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-white/[0.08]">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="sb-badge sb-badge-blue">Screening Protocol</span>
-          <span class="sb-badge sb-badge-emerald">Integrity Verification</span>
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-16 md:space-y-20">
+    <section aria-labelledby="assess-hero-title">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
+        <div class="sb-greeting-main-left">
+          <span class="sb-section-kicker">Screening Protocol</span>
+          <h1 id="assess-hero-title" class="sb-greeting-title-stacked">
+            <span>Proctored</span>
+            <span>Screening</span>
+          </h1>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Configure strict anti-cheat rules, two-factor exam clocks, and passing score gates required to unlock candidate resumes.
+          </p>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Proctored Assessment Rules &amp; Thresholds</h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-          Configure anti-cheat parameters, two-factor timers, and passing score gates required before candidate resumes are delivered.
-        </p>
+
+        <a href="index.html" class="sb-greeting-side sb-greeting-side-right">
+          <span class="sb-side-kicker">Return</span>
+          <span class="sb-side-title">Console Overview</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
+        </a>
       </div>
 
-      <a href="index.html" class="sb-btn sb-btn-secondary">
-        <span class="material-symbols-outlined text-[16px]">space_dashboard</span>
-        <span>Corporate Console</span>
-      </a>
-    </div>
+      <div id="assess-toast" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center justify-between gap-3"></div>
+    </section>
 
-    <!-- Configuration Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-      <!-- Academic Integrity & Anti-Cheating Settings -->
-      <div class="sb-card p-6 space-y-5">
-        <div class="flex items-center gap-3 border-b border-white/[0.08] pb-3">
-          <div class="w-10 h-10 bg-rose-500/10 text-rose-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-xl">security</span>
-          </div>
-          <div>
-            <h2 class="text-base font-bold text-white">Integrity &amp; Anti-Cheating</h2>
-            <p class="text-xs text-slate-400">Violation triggers enforced during candidate exams</p>
-          </div>
-        </div>
-
-        <div class="space-y-3 text-xs">
-          <div class="flex items-center justify-between p-3.5 bg-[#0c1220]/70 border border-white/[0.08]">
-            <div>
-              <p class="font-bold text-white">Tab-Switch / Window Blur Detection</p>
-              <p class="text-slate-400 text-[11px]">Deducts 50 from skill score; auto-terminates on 3 strikes</p>
-            </div>
-            <span class="sb-badge sb-badge-emerald">Enabled</span>
-          </div>
-
-          <div class="flex items-center justify-between p-3.5 bg-[#0c1220]/70 border border-white/[0.08]">
-            <div>
-              <p class="font-bold text-white">Real-Time Webcam Face Tracking</p>
-              <p class="text-slate-400 text-[11px]">Verifies single-face center alignment throughout assessment</p>
-            </div>
-            <span class="sb-badge sb-badge-emerald">Active</span>
-          </div>
-
-          <div class="flex items-center justify-between p-3.5 bg-[#0c1220]/70 border border-white/[0.08]">
-            <div>
-              <p class="font-bold text-white">Copy-Paste &amp; Shortcut Interception</p>
-              <p class="text-slate-400 text-[11px]">Blocks question copying and clipboard injection</p>
-            </div>
-            <span class="sb-badge sb-badge-emerald">Enforced</span>
-          </div>
-        </div>
+    <section aria-labelledby="assess-rules-heading" class="space-y-6 pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Automated Integrity Governance</span>
+        <h2 id="assess-rules-heading" class="sb-section-title">Calibration &amp; Anti-Cheat Matrix</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
       </div>
 
-      <!-- Two-Factor Timer & Gate Thresholds -->
-      <div class="sb-card p-6 space-y-5">
-        <div class="flex items-center gap-3 border-b border-white/[0.08] pb-3">
-          <div class="w-10 h-10 bg-amber-500/10 text-amber-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-xl">timer</span>
+      <form id="assess-config-form" class="space-y-8">
+        <div class="sb-matrix-grid sb-matrix-grid-2">
+          <!-- Anti-Cheating Enforcement -->
+          <div class="sb-matrix-cell sb-gate-cell space-y-5">
+            <div class="sb-gate-header w-full">
+              <span class="sb-opp-tag sb-opp-tag-strong">Proctoring Integrity</span>
+              <h3 class="sb-gate-title text-left w-full">5-Warning Window Lock &amp; Security</h3>
+              <span class="sb-gate-company text-left w-full">Aligned with SkillBridge Student Assessment Telemetry</span>
+            </div>
+
+            <div class="space-y-4 w-full text-xs">
+              <div>
+                <label for="cfg-max-warnings" class="block sb-activity-detail-label mb-1.5">Window Blur Strike Limit</label>
+                <input type="number" id="cfg-max-warnings" class="sb-mono-field font-mono" min="1" max="10" required>
+              </div>
+              <div>
+                <label for="cfg-penalty" class="block sb-activity-detail-label mb-1.5">Skill Penalty On Termination (pts)</label>
+                <input type="number" id="cfg-penalty" class="sb-mono-field font-mono" min="0" required>
+              </div>
+              <label class="flex items-center justify-between p-3 border sb-modal-divider cursor-pointer">
+                <span>Real-Time Webcam Presence Tracking</span>
+                <input type="checkbox" id="cfg-webcam" class="w-4 h-4">
+              </label>
+              <label class="flex items-center justify-between p-3 border sb-modal-divider cursor-pointer">
+                <span>Copy-Paste &amp; Clipboard Injection Lock</span>
+                <input type="checkbox" id="cfg-clipboard" class="w-4 h-4">
+              </label>
+            </div>
           </div>
-          <div>
-            <h2 class="text-base font-bold text-white">Two-Factor Timer Calibration</h2>
-            <p class="text-xs text-slate-400">Visible exam countdown and question dwell velocity</p>
+
+          <!-- Two-Factor Timer & Resume Unlock Gate -->
+          <div class="sb-matrix-cell sb-gate-cell space-y-5">
+            <div class="sb-gate-header w-full">
+              <span class="sb-opp-tag sb-opp-tag-strong">Two-Factor Timing</span>
+              <h3 class="sb-gate-title text-left w-full">Timer Velocity &amp; Resume Gate</h3>
+              <span class="sb-gate-company text-left w-full">Automated screening verification prior to resume delivery</span>
+            </div>
+
+            <div class="space-y-4 w-full text-xs">
+              <div>
+                <label for="cfg-duration" class="block sb-activity-detail-label mb-1.5">Factor 1: Exam Duration (Minutes)</label>
+                <input type="number" id="cfg-duration" class="sb-mono-field font-mono" min="5" required>
+              </div>
+              <div>
+                <label for="cfg-dwell" class="block sb-activity-detail-label mb-1.5">Factor 2: Minimum Question Dwell (Seconds)</label>
+                <input type="number" id="cfg-dwell" class="sb-mono-field font-mono" min="3" required>
+              </div>
+              <div>
+                <label for="cfg-pass-threshold" class="block sb-activity-detail-label mb-1.5">Resume Unlock Threshold (out of 20)</label>
+                <input type="number" id="cfg-pass-threshold" class="sb-mono-field font-mono" min="1" max="20" required>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="space-y-3 text-xs">
-          <div class="flex items-center justify-between p-3.5 bg-[#0c1220]/70 border border-white/[0.08]">
-            <div>
-              <p class="font-bold text-white">Factor 1: Examination Clock</p>
-              <p class="text-slate-400 text-[11px]">Total visible time allocated for 20 questions</p>
-            </div>
-            <span class="font-mono font-bold text-amber-400 text-sm">20:00 Mins</span>
-          </div>
-
-          <div class="flex items-center justify-between p-3.5 bg-[#0c1220]/70 border border-white/[0.08]">
-            <div>
-              <p class="font-bold text-white">Factor 2: Background Question Dwell</p>
-              <p class="text-slate-400 text-[11px]">Flags rapid-guessing (&lt; 5s per complex query)</p>
-            </div>
-            <span class="font-mono font-bold text-indigo-400 text-sm">Active &ge; 10s</span>
-          </div>
-
-          <div class="flex items-center justify-between p-3.5 bg-[#0c1220]/70 border border-white/[0.08]">
-            <div>
-              <p class="font-bold text-white">Passing Score Threshold</p>
-              <p class="text-slate-400 text-[11px]">Required for automated resume delivery</p>
-            </div>
-            <span class="font-mono font-bold text-emerald-400 text-sm">&ge; 15 / 20 (75%)</span>
-          </div>
+        <div class="flex justify-end gap-3">
+          <button type="submit" class="sb-mono-btn-primary sb-modal-btn-sm">Save Screening Protocol &rarr;</button>
         </div>
-      </div>
-
-    </div>
-
+      </form>
+    </section>
   </main>
+
+  <div id="sb-profile-widget-wrap">
+    <a href="../Company_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Company Profile" title="Company Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">corporate_fare</span>
+    </a>
+    <div id="sb-profile-tooltip">Company Profile</div>
+  </div>
 
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderConfig() {
+        if (!window.SkillBridgeStore) return;
+        const comp = window.SkillBridgeStore.getCurrentCompany() || {};
+        const cfg = comp.assessmentConfig || { maxWarnings: 5, penaltyPerWarning: 50, examDurationMin: 20, dwellMinSec: 10, passingThreshold: 15, webcamProctoring: true, clipboardLock: true };
+
+        document.getElementById('cfg-max-warnings').value = cfg.maxWarnings ?? 5;
+        document.getElementById('cfg-penalty').value = cfg.penaltyPerWarning ?? 50;
+        document.getElementById('cfg-duration').value = cfg.examDurationMin ?? 20;
+        document.getElementById('cfg-dwell').value = cfg.dwellMinSec ?? 10;
+        document.getElementById('cfg-pass-threshold').value = cfg.passingThreshold ?? 15;
+        document.getElementById('cfg-webcam').checked = Boolean(cfg.webcamProctoring);
+        document.getElementById('cfg-clipboard').checked = Boolean(cfg.clipboardLock);
+      }
+
+      const form = document.getElementById('assess-config-form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const updated = {
+            maxWarnings: parseInt(document.getElementById('cfg-max-warnings').value, 10) || 5,
+            penaltyPerWarning: parseInt(document.getElementById('cfg-penalty').value, 10) || 50,
+            examDurationMin: parseInt(document.getElementById('cfg-duration').value, 10) || 20,
+            dwellMinSec: parseInt(document.getElementById('cfg-dwell').value, 10) || 10,
+            passingThreshold: parseInt(document.getElementById('cfg-pass-threshold').value, 10) || 15,
+            webcamProctoring: document.getElementById('cfg-webcam').checked,
+            clipboardLock: document.getElementById('cfg-clipboard').checked
+          };
+          window.SkillBridgeStore.updateCompanyAssessmentConfig(updated);
+          const toast = document.getElementById('assess-toast');
+          toast.innerHTML = `<div class="flex items-center gap-2"><span class="material-symbols-outlined text-base">verified</span><span>Proctored screening rules saved (Pass threshold: &ge; ${escapeHtml(updated.passingThreshold)}/20, Max strikes: ${escapeHtml(updated.maxWarnings)}).</span></div><button type="button" onclick="this.parentElement.classList.add('hidden')" class="font-mono text-[11px] uppercase opacity-60 hover:opacity-100">Dismiss</button>`;
+          toast.classList.remove('hidden');
+        }, sig ? { signal: sig } : undefined);
+      }
+
+      renderConfig();
+      window.addEventListener('skillbridge-state-change', renderConfig, sig ? { signal: sig } : undefined);
+    })();
+  </script>
 </body>
 </html>
-
-

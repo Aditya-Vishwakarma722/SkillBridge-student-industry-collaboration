@@ -3,289 +3,510 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Employer Workspace — SkillBridge</title>
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
+  <title>Company Dashboard — SkillBridge</title>
 
   <link rel="stylesheet" href="../css/sb-tailwind.css">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
   <script src="../js/theme.js"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#070b16] text-slate-100">
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
 
-  <!-- Global Navigation Header (Pre-rendered for zero transition flicker) -->
-  <header id="sb-global-header" data-sb-role="company" data-sb-user="comp_abc" data-sb-page="index.html" class="sticky top-0 z-50 w-full h-16 border-b border-white/[0.08] bg-[#080e1c]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 text-sm font-sans">
-      
-      <!-- Left: Brand Logo & Role Pill -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="../index.html" class="flex items-center gap-2.5 group hover:opacity-90">
-          <div class="relative w-8 h-8 flex items-center justify-center bg-[#0e1629] border border-white/[0.12] rounded-[4px]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 19H22" stroke="url(#sb-logo-grad)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M4 19V11C4 7.68629 6.68629 5 10 5H14C17.3137 5 20 7.68629 20 11V19" stroke="url(#sb-logo-grad)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M8 19V12M16 19V12" stroke="url(#sb-logo-grad)" stroke-width="1.6" stroke-dasharray="2 2"/>
-              <circle cx="12" cy="5" r="2" fill="#38bdf8"/>
-              <defs>
-                <linearGradient id="sb-logo-grad" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#818cf8"/>
-                  <stop offset="0.5" stop-color="#c084fc"/>
-                  <stop offset="1" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="text-[16px] font-bold tracking-tight text-white font-sans">Skill<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300">Bridge</span></span>
+  <header id="sb-global-header" data-sb-role="company" data-sb-user="comp_abc" data-sb-page="index.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
         </a>
-        <div class="hidden sm:block"><span class="sb-badge sb-badge-emerald text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Company</span></div>
       </div>
 
-      <!-- Center: Spacious Role Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-        <a href="../Company_Interface/index.html" class="sb-nav-link active flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-indigo-200 bg-indigo-500/15 border border-indigo-500/40 font-semibold rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-indigo-400">space_dashboard</span>
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Company_Interface/index.html" class="sb-nav-link active">
           <span>Dashboard</span>
         </a>
-        <a href="../Company_Interface/opportunities.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">post_add</span>
+        <a href="../Company_Interface/opportunities.html" class="sb-nav-link">
           <span>Listings</span>
         </a>
-        <a href="../Company_Interface/applicants.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">groups</span>
+        <a href="../Company_Interface/applicants.html" class="sb-nav-link">
           <span>Candidates</span>
         </a>
-        <a href="../Company_Interface/shortlisted.html" class="sb-nav-link flex items-center gap-1.5 px-3.5 py-1.5 lg:px-4 lg:py-2 text-xs tracking-tight text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium rounded-[4px]">
-          <span class="material-symbols-outlined text-[16px] text-slate-400">verified</span>
+        <a href="../Company_Interface/shortlisted.html" class="sb-nav-link">
           <span>Shortlisted</span>
         </a>
       </nav>
 
-      <!-- Right: Active Identity Capsule & Logout -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../Company_Interface/profile.html" class="flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.2] rounded-[4px] group" title="View Your Profile (ABC Tech Corp)">
-          <div class="w-6 h-6 bg-white/[0.05] border border-white/[0.1] rounded-[3px] flex items-center justify-center text-emerald-400"><span class="material-symbols-outlined text-[15px]">corporate_fare</span></div>
-          <span class="hidden lg:block text-xs font-medium text-slate-200 group-hover:text-white">ABC Tech Corp</span>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
-
-        <a href="../index.html" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-[4px] border border-transparent flex items-center justify-center" title="Exit to Portal Gateway">
-          <span class="material-symbols-outlined text-[19px]">logout</span>
-        </a>
-
-        <button id="sb-mobile-toggle" class="md:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] border border-transparent">
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
       </div>
     </div>
+
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Company_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Dashboard</a>
+      <a href="../Company_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Listings</a>
+      <a href="../Company_Interface/applicants.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Candidates</a>
+      <a href="../Company_Interface/shortlisted.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Shortlisted</a>
+    </div>
   </header>
 
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-20 md:space-y-24">
 
-    <!-- Header Banner -->
-    <div class="sb-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-white/[0.08]">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="sb-badge sb-badge-emerald">Corporate Workspace</span>
-          <span class="sb-badge sb-badge-blue" id="comp-partner-tag">ABC Tech</span>
-        </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" id="comp-header-title">
-          ABC Tech Recruitment
-        </h1>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-          Review qualified candidates filtered by verified skill benchmarks and proctored technical evaluations.
-        </p>
-      </div>
-
-      <div class="flex items-center gap-2.5">
-        <a href="opportunities.html" class="sb-btn sb-btn-primary">
-          <span class="material-symbols-outlined text-[16px]">post_add</span>
-          <span>Post New Opportunity</span>
+    <!-- 1. HERO CONSOLE STRIP -->
+    <section aria-labelledby="comp-hero-title">
+      <div class="sb-greeting-strip">
+        <a href="opportunities.html" class="sb-greeting-side sb-greeting-side-left">
+          <span class="sb-side-kicker">Skill Gates</span>
+          <span class="sb-side-title">Manage Listings</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
-        <a href="applicants.html" class="sb-btn sb-btn-secondary">
-          <span class="material-symbols-outlined text-[16px]">groups</span>
-          <span>View All Candidates</span>
+
+        <div class="sb-greeting-center">
+          <span class="sb-hero-pill">Corporate Recruitment Hub</span>
+          <span id="comp-hero-tag" class="sb-section-kicker mt-1">ABC Tech &bull; Enterprise Software &amp; Cloud</span>
+          <h1 id="comp-hero-title" class="sb-greeting-title">Talent Console</h1>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Verified skill-threshold hiring, proctored candidate screening gates (&ge; 15/20), and instant resume dossier delivery.
+          </p>
+        </div>
+
+        <a href="applicants.html" class="sb-greeting-side sb-greeting-side-right">
+          <span class="sb-side-kicker">Evaluation</span>
+          <span class="sb-side-title">Review Candidates</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
         </a>
       </div>
-    </div>
 
-    <!-- 4 Key Recruitment Metrics -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="sb-metric-box">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-medium text-slate-400">Active Listings</span>
-          <div class="w-8 h-8 bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">work</span>
+      <!-- Corporate Workspace Sub-Modules Strip -->
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-5">
+        <a href="jobs.html" class="sb-header-subtab">Jobs Board &rarr;</a>
+        <a href="internships.html" class="sb-header-subtab">Internships &rarr;</a>
+        <a href="workshops.html" class="sb-header-subtab">Workshops &rarr;</a>
+        <a href="assessments.html" class="sb-header-subtab">Proctoring Rules &rarr;</a>
+        <a href="offers.html" class="sb-header-subtab">Released Offers &rarr;</a>
+        <a href="messages.html" class="sb-header-subtab">Interviews &rarr;</a>
+        <a href="settings.html" class="sb-header-subtab">ATS &amp; Webhooks &rarr;</a>
+      </div>
+
+      <div id="comp-dash-toast" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center gap-3"></div>
+    </section>
+
+    <!-- 2. RECRUITMENT TELEMETRY + CSV EXPORT -->
+    <section aria-labelledby="metrics-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Hiring Telemetry</span>
+        <h2 id="metrics-heading" class="sb-section-title">Pipeline Metrics</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <button type="button" onclick="exportCompanyCsv()" class="sb-header-subtab cursor-pointer">
+          <span>Export Pipeline Report (CSV)</span>
+          <span>&darr;</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="sb-score-pair">
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Active Role Postings</span>
+            <div class="sb-score-num" id="stat-comp-listings">0</div>
+            <p class="sb-score-meta" id="stat-comp-openings-meta">Total Open Engineering Seats</p>
+          </div>
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Skill-Matched Applicants</span>
+            <div class="sb-score-num" id="stat-comp-applicants">0</div>
+            <p class="sb-score-meta" id="stat-comp-match-meta">Verified Eligibility Submissions</p>
           </div>
         </div>
-        <div class="text-2xl font-bold text-white" id="stat-comp-listings">2 <span class="text-xs text-slate-400 font-normal">Roles Open</span></div>
-        <p class="text-[11px] text-slate-400 mt-1">Skill thresholds enforced</p>
-      </div>
 
-      <div class="sb-metric-box">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-medium text-slate-400">Qualified Applicants</span>
-          <div class="w-8 h-8 bg-blue-500/10 text-indigo-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">people</span>
+        <div class="sb-score-pair">
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Resume Unlocked (&ge; 15/20)</span>
+            <div class="sb-score-num" id="stat-comp-screened">0</div>
+            <p class="sb-score-meta">Cleared Proctored Screening Gate</p>
+          </div>
+          <div class="sb-score-cell">
+            <span class="sb-score-tag">Shortlisted &amp; Offered</span>
+            <div class="sb-score-num" id="stat-comp-shortlisted">0</div>
+            <p class="sb-score-meta" id="stat-comp-conv-meta">Interview &amp; Offer Conversion</p>
           </div>
         </div>
-        <div class="text-2xl font-bold text-white" id="stat-comp-applicants">1 <span class="text-xs text-slate-400 font-normal">Candidate</span></div>
-        <p class="text-[11px] text-emerald-400 font-medium mt-1">100% Skill Vector Match</p>
+      </div>
+    </section>
+
+    <!-- 3. RECRUITMENT FUNNEL STRIP -->
+    <section aria-labelledby="funnel-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Stage Breakdown</span>
+        <h2 id="funnel-heading" class="sb-section-title">Hiring Funnel</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="offers.html" class="sb-header-subtab">
+          <span>Offer Rollout Ledger</span>
+          <span>&rarr;</span>
+        </a>
       </div>
 
-      <div class="sb-metric-box">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-medium text-slate-400">Screening Passed</span>
-          <div class="w-8 h-8 bg-sky-500/10 text-sky-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">verified</span>
-          </div>
-        </div>
-        <div class="text-2xl font-bold text-white" id="stat-comp-screened">1 <span class="text-xs text-slate-400 font-normal">Candidate</span></div>
-        <p class="text-[11px] text-slate-400 mt-1">Scored ≥ 15/20 on proctored test</p>
+      <div id="comp-funnel-row" class="sb-attached-row" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- 4. RECENT CANDIDATE PIPELINE -->
+    <section aria-labelledby="candidates-heading">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Screening &amp; Verification</span>
+        <h2 id="candidates-heading" class="sb-section-title">Candidate Pipeline</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="applicants.html" class="sb-header-subtab">
+          <span>Full Pipeline</span>
+          <span>&rarr;</span>
+        </a>
       </div>
 
-      <div class="sb-metric-box">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-medium text-slate-400">Shortlisted Pool</span>
-          <div class="w-8 h-8 bg-amber-500/10 text-amber-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">star</span>
-          </div>
-        </div>
-        <div class="text-2xl font-bold text-white" id="stat-comp-shortlisted">1 <span class="text-xs text-slate-400 font-normal">Ready for Offer</span></div>
-        <p class="text-[11px] text-slate-400 mt-1">Ready for final interview</p>
+      <div id="company-candidates-list" class="space-y-4">
+        <!-- Populated dynamically -->
       </div>
-    </div>
+    </section>
 
-    <!-- Active Candidate Pipeline Table/Cards -->
-    <div class="sb-card p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <div>
-          <h2 class="text-base font-bold text-white flex items-center gap-2">
-            <span class="material-symbols-outlined text-slate-200">groups</span>
-            <span>Candidate Application Pipeline</span>
-          </h2>
-          <p class="text-xs text-slate-400">Verified applicant profiles matching required threshold vectors.</p>
-        </div>
-        <a href="applicants.html" class="text-xs font-medium text-indigo-400 hover:text-indigo-400 hover:underline">Manage All Candidates &rarr;</a>
+    <!-- 5. ACTIVE ROLE POSTINGS MATRIX -->
+    <section aria-labelledby="postings-heading" class="pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Uncapped Skill Gates</span>
+        <h2 id="postings-heading" class="sb-section-title">Active Postings</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+        <a href="opportunities.html" class="sb-header-subtab">
+          <span>Create &amp; Edit Roles</span>
+          <span>&rarr;</span>
+        </a>
       </div>
 
-      <div id="company-candidates-list" class="space-y-3">
-        <!-- Populated via script -->
+      <div id="company-listings-grid" class="sb-matrix-grid sb-matrix-grid-2">
+        <!-- Populated dynamically -->
       </div>
-    </div>
-
-    <!-- Active Company Postings -->
-    <div class="sb-card p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <div>
-          <h2 class="text-base font-bold text-white flex items-center gap-2">
-            <span class="material-symbols-outlined text-slate-200">list_alt</span>
-            <span>Active Position Postings</span>
-          </h2>
-          <p class="text-xs text-slate-400">Positions with configured skill requirements.</p>
-        </div>
-        <a href="opportunities.html" class="sb-btn sb-btn-primary text-xs">Post Opportunity</a>
-      </div>
-
-      <div id="company-listings-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Populated via script -->
-      </div>
-    </div>
+    </section>
 
   </main>
 
+  <div id="sb-profile-widget-wrap">
+    <a href="../Company_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Company Profile" title="Company Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">corporate_fare</span>
+    </a>
+    <div id="sb-profile-tooltip">Company Profile</div>
+  </div>
+
+  <!-- Verified Resume & Skill Dossier Modal -->
+  <div id="dash-dossier-modal" class="sb-modal-backdrop sb-mono-modal hidden" role="dialog" aria-modal="true" aria-labelledby="dash-dossier-title" onclick="if (event.target === this) closeDashDossier();">
+    <div class="sb-modal-content sb-modal-content-wide p-7 sm:p-9 space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b sb-modal-divider pb-4">
+        <div class="space-y-1">
+          <span class="sb-section-kicker" id="dash-dossier-kicker">Verified Candidate Dossier</span>
+          <h3 id="dash-dossier-title" class="text-xl font-bold font-display tracking-tight">Candidate Dossier</h3>
+        </div>
+        <button type="button" onclick="closeDashDossier()" class="p-1 opacity-55 hover:opacity-100 transition-opacity" aria-label="Close dossier">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+      <div id="dash-dossier-body" class="space-y-5 text-xs"></div>
+    </div>
+  </div>
+
   <script src="../js/store.js"></script>
   <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
   <script>
-    function renderCompanyConsole() {
-      if (!window.SkillBridgeStore) return;
-      const comp = window.SkillBridgeStore.getCurrentCompany();
-      const state = window.SkillBridgeStore.getState();
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
 
-      const compName = (comp && comp.name) || 'ABC Tech';
-      document.getElementById('comp-partner-tag').innerText = compName;
-      document.getElementById('comp-header-title').innerText = `${compName} Recruitment`;
-
-      const compOpps = (state.opportunities || []).filter(o => o.companyId === comp.id || o.companyName === compName);
-      document.getElementById('stat-comp-listings').innerHTML = `${compOpps.length} <span class="text-xs text-slate-400 font-normal">Roles Open</span>`;
-
-      const oppIds = new Set(compOpps.map(o => o.id));
-      const compApps = (state.applications || []).filter(a => oppIds.has(a.opportunityId) || a.companyId === comp.id);
-      
-      const shortlisted = compApps.filter(a => a.status === 'Shortlisted');
-      const screened = compApps.filter(a => a.screeningScore && a.screeningScore >= 15);
-
-      document.getElementById('stat-comp-applicants').innerHTML = `${compApps.length} <span class="text-xs text-slate-400 font-normal">Candidate${compApps.length === 1 ? '' : 's'}</span>`;
-      document.getElementById('stat-comp-screened').innerHTML = `${screened.length} <span class="text-xs text-slate-400 font-normal">Candidate${screened.length === 1 ? '' : 's'}</span>`;
-      document.getElementById('stat-comp-shortlisted').innerHTML = `${shortlisted.length} <span class="text-xs text-slate-400 font-normal">Ready for Offer</span>`;
-
-      const candContainer = document.getElementById('company-candidates-list');
-      candContainer.innerHTML = '';
-
-      if (compApps.length === 0) {
-        candContainer.innerHTML = '<p class="text-xs text-slate-400 py-6 text-center">No candidates have applied to your active listings yet.</p>';
-      } else {
-        compApps.forEach(app => {
-          const card = document.createElement('div');
-          card.className = 'sb-card-elevated p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 sb-card-interactive';
-          
-          let statusBadge = '';
-          if (app.status === 'Shortlisted') statusBadge = '<span class="sb-badge sb-badge-emerald">Shortlisted</span>';
-          else if (app.status === 'Selected') statusBadge = '<span class="sb-badge sb-badge-blue">Selected / Offer</span>';
-          else statusBadge = `<span class="sb-badge sb-badge-amber">${app.status}</span>`;
-
-          card.innerHTML = `
-            <div class="space-y-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-sm font-bold text-white">${app.studentName}</span>
-                <span class="sb-badge sb-badge-muted text-[10px]">${app.college} · ${app.department || 'CSE'}</span>
-                ${statusBadge}
-              </div>
-              <p class="text-xs text-slate-300">Position: <b class="text-slate-100">${app.opportunityTitle}</b> · Applied: ${app.appliedDate}</p>
-              <div class="flex items-center gap-3 text-[11px] text-slate-400 pt-1">
-                <span>Skill Match: <b class="text-emerald-400">${app.matchScore}%</b></span>
-                <span>·</span>
-                <span>Screening Score: <b class="text-indigo-400">${app.screeningScore !== null ? `${app.screeningScore}/20` : 'Pending'}</b></span>
-              </div>
-            </div>
-
-            <div class="shrink-0 flex items-center gap-2">
-              <button onclick="updateStatus('${app.id}', 'Shortlisted')" class="sb-btn sb-btn-secondary text-xs">Shortlist</button>
-              <button onclick="updateStatus('${app.id}', 'Selected')" class="sb-btn sb-btn-primary text-xs">Extend Offer</button>
-            </div>
-          `;
-          candContainer.appendChild(card);
-        });
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
-      const listContainer = document.getElementById('company-listings-grid');
-      listContainer.innerHTML = '';
-      compOpps.forEach(opp => {
-        const item = document.createElement('div');
-        item.className = 'sb-card-elevated p-4 space-y-2';
-        item.innerHTML = `
-          <div class="flex items-start justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-white">${opp.title}</h3>
-              <p class="text-xs text-slate-400">${opp.type} · ${opp.location} · ${opp.stipend}</p>
+      function showToast(message) {
+        const box = document.getElementById('comp-dash-toast');
+        if (!box) return;
+        box.className = 'mt-4 p-4 border sb-modal-divider text-xs flex items-center justify-between gap-3';
+        box.innerHTML = `<div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-base">verified</span><span>${escapeHtml(message)}</span></div><button type="button" onclick="this.parentElement.classList.add('hidden')" class="opacity-60 hover:opacity-100 text-[11px] uppercase tracking-wider font-mono">Dismiss</button>`;
+        box.classList.remove('hidden');
+      }
+
+      function renderCompanyDashboard() {
+        if (!window.SkillBridgeStore) return;
+        const data = window.SkillBridgeStore.getCompanyData();
+        const comp = data.company || { name: 'ABC Tech', industry: 'Enterprise Software & Cloud' };
+
+        const heroTag = document.getElementById('comp-hero-tag');
+        if (heroTag) heroTag.textContent = `${comp.name} \u2022 ${comp.industry || 'Corporate Hiring Partner'}`;
+
+        const listEl = document.getElementById('stat-comp-listings');
+        if (listEl) listEl.textContent = String(data.activeListings);
+        const openMeta = document.getElementById('stat-comp-openings-meta');
+        if (openMeta) openMeta.textContent = `${data.openPositions} Open Seats Across Active Drives`;
+
+        const appEl = document.getElementById('stat-comp-applicants');
+        if (appEl) appEl.textContent = String(data.totalApplicants);
+        const matchMeta = document.getElementById('stat-comp-match-meta');
+        if (matchMeta) matchMeta.textContent = `Mean Skill Match: ${data.avgMatchScore}%`;
+
+        const scrEl = document.getElementById('stat-comp-screened');
+        if (scrEl) scrEl.textContent = String(data.screeningPassed);
+
+        const shortEl = document.getElementById('stat-comp-shortlisted');
+        if (shortEl) shortEl.textContent = String(data.shortlistedCount + data.selectedCount);
+        const convMeta = document.getElementById('stat-comp-conv-meta');
+        if (convMeta) convMeta.textContent = `${data.conversionRate}% Pipeline Conversion (${data.selectedCount} Hired)`;
+
+        // Funnel Row
+        const funnelRow = document.getElementById('comp-funnel-row');
+        if (funnelRow) {
+          const isMobile = window.innerWidth < 768;
+          funnelRow.style.gridTemplateColumns = isMobile ? '1fr' : 'repeat(4, minmax(0, 1fr))';
+          funnelRow.innerHTML = `
+            <div class="sb-attached-cell">
+              <div class="sb-cell-num">${data.screeningPending}</div>
+              <div class="sb-cell-topic">Screening Queue</div>
+              <div class="sb-cell-meta">Resume Locked Pending Test</div>
             </div>
-            <span class="sb-badge sb-badge-blue">${opp.openings} Openings</span>
+            <div class="sb-attached-cell">
+              <div class="sb-cell-num">${data.screeningPassed}</div>
+              <div class="sb-cell-topic">Passed Screening</div>
+              <div class="sb-cell-meta">&ge; ${(comp.assessmentConfig && comp.assessmentConfig.passingThreshold) || 15}/20 Score Unlocked</div>
+            </div>
+            <div class="sb-attached-cell">
+              <div class="sb-cell-num">${data.shortlistedCount}</div>
+              <div class="sb-cell-topic">Shortlisted Pool</div>
+              <div class="sb-cell-meta">Interview Track</div>
+            </div>
+            <div class="sb-attached-cell">
+              <div class="sb-cell-num">${data.selectedCount}</div>
+              <div class="sb-cell-topic">Offers Extended</div>
+              <div class="sb-cell-meta">Selected Finalists</div>
+            </div>
+          `;
+        }
+
+        // Candidate Pipeline
+        const candList = document.getElementById('company-candidates-list');
+        if (candList) {
+          const apps = data.companyApps;
+          if (apps.length === 0) {
+            candList.innerHTML = `<div class="sb-empty-open"><p class="sb-empty-open-title">No Applications Yet</p><p class="sb-empty-open-sub">Post open roles with verified skill thresholds to receive eligible student applications.</p><a href="opportunities.html" class="sb-mono-btn-primary sb-modal-btn-sm">Manage Listings &rarr;</a></div>`;
+          } else {
+            candList.innerHTML = apps.slice(0, 5).map(app => {
+              const scrText = app.screeningScore !== null ? `${app.screeningScore}/20` : 'Pending';
+              const resumeStatus = app.resumeUnlocked
+                ? `<button type="button" onclick="openDashDossier('${escapeHtml(app.id)}')" class="sb-opp-tag sb-opp-tag-strong cursor-pointer">${escapeHtml(app.resumeFile)} &bull; Inspect</button>`
+                : `<span class="sb-opp-tag">Resume Locked (&ge;${app.passThreshold}/20 req.)</span>`;
+
+              const skillEntries = Object.entries(app.requiredSkills || {});
+              const skillChips = skillEntries.map(([sk, reqVal]) => {
+                const candVal = app.candidateSkills[sk] !== undefined ? app.candidateSkills[sk] : (app.candidateSkills[sk + ' Development'] || app.candidateSkills[sk.replace(' Development', '')] || 0);
+                return `<span class="sb-opp-tag">${escapeHtml(sk)}: ${candVal} / ${reqVal}</span>`;
+              }).join('');
+
+              let actionBtns = '';
+              if (app.status !== 'Selected' && app.status !== 'Rejected') {
+                if (app.status !== 'Shortlisted') {
+                  actionBtns += `<button type="button" onclick="updateDashStatus('${escapeHtml(app.id)}', 'Shortlisted')" class="sb-mono-btn-secondary sb-modal-btn-sm">Shortlist</button>`;
+                }
+                if (app.resumeUnlocked) {
+                  actionBtns += `<button type="button" onclick="updateDashStatus('${escapeHtml(app.id)}', 'Selected')" class="sb-mono-btn-primary sb-modal-btn-sm">Extend Offer</button>`;
+                } else {
+                  actionBtns += `<button type="button" onclick="inviteDashScreening('${escapeHtml(app.id)}')" class="sb-mono-btn-primary sb-modal-btn-sm">${app.screeningInvited ? 'Resend Test' : 'Send Screening Test'}</button>`;
+                }
+              }
+
+              return `
+                <div class="sb-app-flat-box">
+                  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-2">
+                      <div class="flex items-center gap-2.5 flex-wrap">
+                        <span class="sb-opp-title">${escapeHtml(app.studentName)}</span>
+                        <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(app.status)}</span>
+                        <span class="sb-opp-tag">Match: ${app.matchScore}%</span>
+                        <span class="sb-opp-tag">Screening: ${scrText}</span>
+                      </div>
+                      <p class="sb-opp-meta">${escapeHtml(app.opportunityTitle)} &bull; ${escapeHtml(app.college)} &bull; ${escapeHtml(app.department)} &bull; CGPA ${escapeHtml(app.cgpa)}</p>
+                      <div class="flex flex-wrap gap-1.5 pt-1">${skillChips} ${resumeStatus}</div>
+                    </div>
+
+                    <div class="flex items-center gap-2 flex-wrap shrink-0">
+                      ${actionBtns}
+                      <a href="applicants.html" class="sb-mono-btn-secondary sb-modal-btn-sm">Details &rarr;</a>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+        }
+
+        // Active Postings Matrix
+        const oppsGrid = document.getElementById('company-listings-grid');
+        if (oppsGrid) {
+          const opps = data.companyOpps;
+          if (opps.length === 0) {
+            oppsGrid.className = '';
+            oppsGrid.innerHTML = `<div class="sb-empty-open"><p class="sb-empty-open-title">No Active Postings</p><a href="opportunities.html" class="sb-mono-btn-primary sb-modal-btn-sm">Create Listing</a></div>`;
+          } else {
+            oppsGrid.className = opps.length === 1 ? 'sb-matrix-grid sb-matrix-grid-1 max-w-xl mx-auto' : 'sb-matrix-grid sb-matrix-grid-2';
+            let html = opps.slice(0, 6).map(opp => {
+              let eligibleCount = 0;
+              data.allStudents.forEach(st => {
+                const res = window.SkillBridgeStore.evaluateEligibility(st.skills, opp.requiredSkills);
+                if (res && res.eligible) eligibleCount++;
+              });
+              const reqRows = Object.entries(opp.requiredSkills || {}).map(([sk, val]) => `
+                <div class="sb-gate-row">
+                  <span class="sb-gate-skill">${escapeHtml(sk)}</span>
+                  <span class="sb-gate-score">&ge; ${val}</span>
+                </div>
+              `).join('');
+              return `
+                <div class="sb-matrix-cell sb-gate-cell">
+                  <div class="sb-gate-header w-full">
+                    <div class="flex items-center justify-between w-full gap-2">
+                      <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(opp.type)}</span>
+                      <span class="sb-opp-tag">${eligibleCount} / ${data.allStudents.length} Talent Match</span>
+                    </div>
+                    <h3 class="sb-gate-title text-left w-full">${escapeHtml(opp.title)}</h3>
+                    <span class="sb-gate-company text-left w-full">${escapeHtml(opp.location)} &bull; ${escapeHtml(opp.stipend)}</span>
+                  </div>
+                  <div class="sb-gate-rows w-full">${reqRows}</div>
+                  <div class="sb-gate-footer w-full">
+                    <span class="text-[10px] font-mono opacity-55">${opp.openings} Openings &bull; ${escapeHtml(opp.deadline || 'Rolling')}</span>
+                    <a href="applicants.html" class="sb-mono-btn-secondary sb-modal-btn-sm">Candidates &rarr;</a>
+                  </div>
+                </div>
+              `;
+            }).join('');
+            if (opps.length > 1 && opps.length % 2 !== 0 && opps.slice(0, 6).length % 2 !== 0) {
+              html += `<div class="sb-matrix-cell sb-matrix-cell-empty hidden md:flex" aria-hidden="true"></div>`;
+            }
+            oppsGrid.innerHTML = html;
+          }
+        }
+      }
+
+      window.updateDashStatus = function (appId, newStatus) {
+        if (!window.SkillBridgeStore) return;
+        window.SkillBridgeStore.updateApplicationStatus(appId, newStatus);
+        showToast(`Candidate status updated to "${newStatus}".`);
+        renderCompanyDashboard();
+      };
+
+      window.inviteDashScreening = function (appId) {
+        if (!window.SkillBridgeStore) return;
+        window.SkillBridgeStore.sendScreeningInvite(appId);
+        showToast('Proctored screening test link dispatched to candidate. Resume unlocks upon scoring >= 15/20.');
+        renderCompanyDashboard();
+      };
+
+      window.openDashDossier = function (appId) {
+        if (!window.SkillBridgeStore) return;
+        const data = window.SkillBridgeStore.getCompanyData();
+        const app = data.companyApps.find(a => a.id === appId);
+        if (!app) return;
+
+        document.getElementById('dash-dossier-kicker').textContent = `${app.opportunityTitle} \u2022 Screening ${app.screeningScore || 18}/20`;
+        document.getElementById('dash-dossier-title').textContent = `${app.studentName} — Verified Resume & Skill Dossier`;
+
+        const techEntries = Object.entries(app.candidateSkills || {}).filter(([k]) => k !== 'Platform Activities');
+        const peakSkill = Math.max(100, ...techEntries.map(([, v]) => Number(v || 0)));
+        const skillBars = techEntries.map(([k, v]) => `
+          <div class="space-y-1">
+            <div class="flex justify-between font-mono text-[11px]">
+              <span>${escapeHtml(k)}</span>
+              <span class="font-bold">${v} pts</span>
+            </div>
+            <div class="sb-mono-track"><div class="sb-mono-fill" style="width:${Math.min(100, Math.round((Number(v || 0) / peakSkill) * 100))}%"></div></div>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed">${opp.description}</p>
+        `).join('');
+
+        document.getElementById('dash-dossier-body').innerHTML = `
+          <div class="p-4 border sb-modal-divider flex items-center justify-between gap-4">
+            <div>
+              <div class="font-bold text-sm">${escapeHtml(app.resumeFile)}</div>
+              <div class="opacity-65 font-mono text-[11px] mt-0.5">${escapeHtml(app.college)} &bull; ${escapeHtml(app.department)} &bull; CGPA ${escapeHtml(app.cgpa)}</div>
+            </div>
+            <span class="sb-opp-tag sb-opp-tag-strong">Unlocked (&ge; ${app.passThreshold}/20 Cleared)</span>
+          </div>
+          <div class="space-y-3">${skillBars}</div>
+          <div class="pt-4 border-t sb-modal-divider flex justify-end gap-2">
+            <button type="button" onclick="updateDashStatus('${escapeHtml(app.id)}', 'Shortlisted'); closeDashDossier();" class="sb-mono-btn-secondary sb-modal-btn-sm">Shortlist</button>
+            <button type="button" onclick="updateDashStatus('${escapeHtml(app.id)}', 'Selected'); closeDashDossier();" class="sb-mono-btn-primary sb-modal-btn-sm">Extend Offer</button>
+          </div>
         `;
-        listContainer.appendChild(item);
-      });
-    }
+        document.getElementById('dash-dossier-modal').classList.remove('hidden');
+      };
 
-    function updateStatus(appId, newStatus) {
-      window.SkillBridgeStore.updateApplicationStatus(appId, newStatus);
-      alert(`Candidate application status updated to: ${newStatus}`);
-      renderCompanyConsole();
-    }
+      window.closeDashDossier = function () {
+        document.getElementById('dash-dossier-modal').classList.add('hidden');
+      };
 
-    window.addEventListener('skillbridge-state-change', renderCompanyConsole);
-    document.addEventListener('DOMContentLoaded', renderCompanyConsole);
+      window.exportCompanyCsv = function () {
+        if (!window.SkillBridgeStore) return;
+        const data = window.SkillBridgeStore.getCompanyData();
+        const rows = [
+          ['SkillBridge Corporate Recruitment Pipeline Report', (data.company && data.company.name) || 'ABC Tech', new Date().toISOString().split('T')[0]],
+          [],
+          ['Active Listings', data.activeListings],
+          ['Open Positions', data.openPositions],
+          ['Total Applicants', data.totalApplicants],
+          ['Resume Unlocked (>=15/20)', data.screeningPassed],
+          ['Shortlisted', data.shortlistedCount],
+          ['Selected / Offers', data.selectedCount],
+          [],
+          ['Candidate', 'Role', 'College', 'Department', 'Match %', 'Screening Score', 'Resume Status', 'Pipeline Status']
+        ];
+        data.companyApps.forEach(a => {
+          rows.push([
+            a.studentName,
+            a.opportunityTitle,
+            a.college,
+            a.department,
+            a.matchScore + '%',
+            a.screeningScore !== null ? `${a.screeningScore}/20` : 'Pending',
+            a.resumeUnlocked ? a.resumeFile : 'Locked',
+            a.status
+          ]);
+        });
+        const csv = rows.map(r => r.map(c => `"${String(c == null ? '' : c).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `SkillBridge_Company_Pipeline_${new Date().toISOString().split('T')[0]}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Pipeline recruitment report CSV exported.');
+      };
+
+      renderCompanyDashboard();
+      window.addEventListener('skillbridge-state-change', renderCompanyDashboard, sig ? { signal: sig } : undefined);
+      window.addEventListener('skillbridge:update', renderCompanyDashboard, sig ? { signal: sig } : undefined);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderCompanyDashboard, sig ? { signal: sig } : undefined);
+      }
+    })();
   </script>
 </body>
 </html>
-
-
