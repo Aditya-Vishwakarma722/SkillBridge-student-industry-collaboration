@@ -1883,3 +1883,27 @@ select option {
   background-color: rgba(0, 0, 0, 0.30) !important;
   box-shadow: none !important;
 }
+
+/* Mobile & Android Touch Optimizations */
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .sb-theme-tooltip {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

@@ -125,6 +125,7 @@
         </div>
 
       </div>
+      <div id="opp-details-toast" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center justify-between gap-3"></div>
     </section>
 
     <!-- ================================================================== -->
@@ -148,6 +149,7 @@
           <div class="sb-cell-meta" id="opp-deficit-meta">Net Skill Inefficiency</div>
         </div>
       </div>
+      <div id="opp-details-toast" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center justify-between gap-3"></div>
     </section>
 
     <!-- ================================================================== -->
@@ -165,6 +167,7 @@
           <!-- Populated dynamically -->
         </div>
       </div>
+      <div id="opp-details-toast" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center justify-between gap-3"></div>
     </section>
 
   </main>
@@ -318,20 +321,26 @@
       }
     }
 
+    function showDetailsToast(msg) {
+      const box = document.getElementById('opp-details-toast');
+      if (!box) return;
+      box.innerHTML = `<div class="flex items-center gap-2"><span class="material-symbols-outlined text-base">info</span><span>${msg}</span></div><button type="button" onclick="this.parentElement.classList.add('hidden')" class="font-mono text-[11px] uppercase opacity-60 hover:opacity-100">Dismiss</button>`;
+      box.classList.remove('hidden');
+    }
+
     function applyNow(oppId) {
       const student = window.SkillBridgeStore.getCurrentStudent();
       if (!student) return;
 
       const res = window.SkillBridgeStore.applyToOpportunity(oppId);
       if (res && res.success) {
-        alert('Application submitted! Proceeding to My Applications.');
         if (window.SkillBridgeNav && window.SkillBridgeNav.navigateTo) {
           window.SkillBridgeNav.navigateTo('../Student_Interface/My_Applications.html');
         } else {
           window.location.href = '../Student_Interface/My_Applications.html';
         }
       } else {
-        alert((res && res.message) || 'Unable to apply right now.');
+        showDetailsToast((res && res.message) || 'Unable to apply right now.');
       }
     }
 

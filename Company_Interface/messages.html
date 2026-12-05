@@ -87,10 +87,10 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Conversations List -->
-        <div id="msg-threads-list" class="space-y-2.5"></div>
+        <div id="msg-threads-list" class="space-y-2.5 min-w-0"></div>
 
         <!-- Active Thread Window -->
-        <div class="md:col-span-2 sb-app-flat-box flex flex-col justify-between space-y-5 min-h-[400px]">
+        <div class="md:col-span-2 sb-app-flat-box flex flex-col justify-between space-y-5 min-h-[400px] min-w-0">
           <div id="msg-thread-header" class="border-b sb-modal-divider pb-3 flex items-center justify-between gap-3"></div>
 
           <div id="msg-thread-history" class="space-y-3 flex-1 overflow-y-auto text-xs py-2"></div>
@@ -144,13 +144,13 @@
           const last = (t.messages && t.messages[t.messages.length - 1]) || {};
           const isActive = t.candidateId === activeCandidateId;
           return `
-            <button type="button" onclick="selectThread('${escapeHtml(t.candidateId)}')" class="w-full text-left sb-app-flat-box cursor-pointer ${isActive ? 'sb-matrix-cell' : 'opacity-70 hover:opacity-100'}">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-xs">${escapeHtml(t.candidateName)}</span>
-                <span class="sb-opp-tag text-[10px]">${escapeHtml(t.status || 'Active')}</span>
+            <button type="button" onclick="selectThread('${escapeHtml(t.candidateId)}')" style="display:block;" class="w-full min-w-0 max-w-full overflow-hidden text-left sb-app-flat-box cursor-pointer ${isActive ? 'sb-matrix-cell' : 'opacity-70 hover:opacity-100'}">
+              <div class="flex items-center justify-between gap-2 min-w-0">
+                <span class="font-bold text-xs truncate">${escapeHtml(t.candidateName)}</span>
+                <span class="sb-opp-tag text-[10px] shrink-0">${escapeHtml(t.status || 'Active')}</span>
               </div>
-              <div class="text-[11px] opacity-65 mt-0.5">${escapeHtml(t.role)}</div>
-              <p class="text-[11px] opacity-55 truncate mt-1.5">${escapeHtml(last.text || '')}</p>
+              <div class="text-[11px] opacity-65 mt-0.5 truncate">${escapeHtml(t.role)}</div>
+              <p class="block w-full text-[11px] opacity-55 truncate mt-1.5">${escapeHtml(last.text || '')}</p>
             </button>
           `;
         }).join('');

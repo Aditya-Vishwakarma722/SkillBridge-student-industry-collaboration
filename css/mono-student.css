@@ -74,10 +74,27 @@ body.sb-mono-dash header#sb-global-header {
   box-shadow: none !important;
 }
 
-body.sb-mono-dash #sb-global-header > div {
+body.sb-mono-dash #sb-global-header > div:first-child {
   height: 72px !important;
   min-height: 72px !important;
   max-height: 72px !important;
+}
+
+body.sb-mono-dash #sb-mobile-menu {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 70 !important;
+  height: auto !important;
+  max-height: calc(100dvh - 72px) !important;
+  overflow-y: auto !important;
+  background: rgba(6, 6, 8, 0.98) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.78) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
 
 [data-theme="light"] body.sb-mono-dash #sb-global-header,
@@ -3183,4 +3200,117 @@ body.sb-mono-dash #sb-floating-profile-btn.active {
 [data-theme="light"] .sb-mono-danger-tag {
   border-color: rgba(225, 29, 72, 0.65);
   color: #be123c;
+}
+
+/* ======================================================================
+   ANDROID & MOBILE TOUCH ERGONOMICS / VIEWPORT SAFETY
+   ====================================================================== */
+html,
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.sb-mono-dash a,
+body.sb-mono-dash button,
+body.sb-mono-dash input,
+body.sb-mono-dash select,
+body.sb-mono-dash textarea,
+body.sb-mono-dash label {
+  touch-action: manipulation;
+}
+
+@media (hover: none), (pointer: coarse) {
+  body.sb-mono-dash #sb-profile-tooltip,
+  body.sb-mono-dash #sb-theme-tooltip,
+  .sb-theme-tooltip {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Prevent Android Chrome / WebView pinch-zoom on input focus (< 16px) */
+  body.sb-mono-dash input,
+  body.sb-mono-dash select,
+  body.sb-mono-dash textarea,
+  body.sb-mono-dash .sb-mono-field,
+  body.sb-mono-dash .sb-mono-textarea,
+  body.sb-mono-dash .sb-mono-search-input,
+  body.sb-mono-dash .sb-input {
+    font-size: 16px !important;
+  }
+
+  /* Comfortable >= 44px Android tap targets for mobile nav, filters & subtabs */
+  body.sb-mono-dash #sb-mobile-menu a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  [data-theme="light"] body.sb-mono-dash #sb-mobile-menu a {
+    border-bottom-color: rgba(0, 0, 0, 0.08);
+  }
+
+  body.sb-mono-dash #sb-mobile-menu a:last-child {
+    border-bottom: none;
+  }
+
+  .sb-flat-filter-strip {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .sb-flat-filter-btn {
+    min-height: 40px;
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .sb-header-subtab,
+  .sb-mono-btn-primary,
+  .sb-mono-btn-secondary {
+    min-height: 40px;
+  }
+
+  /* Ensure scrollable modals fit cleanly inside Android dynamic viewport with soft keyboard */
+  body.sb-mono-dash .sb-mono-modal {
+    padding: 0.75rem !important;
+    align-items: flex-end !important;
+  }
+
+  body.sb-mono-dash .sb-mono-modal .sb-modal-content,
+  body.sb-mono-dash .sb-mono-modal .sb-modal-content.sb-modal-content-narrow,
+  body.sb-mono-dash .sb-mono-modal .sb-modal-content.sb-modal-content-wide {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 88dvh !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  /* Reserve bottom clearance above Android gesture bar & floating bottom-right buttons */
+  body.sb-mono-dash main {
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.sb-mono-dash #sb-theme-widget-wrap {
+    bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px)) !important;
+    right: calc(0.85rem + env(safe-area-inset-right, 0px)) !important;
+  }
+
+  body.sb-mono-dash #sb-profile-widget-wrap {
+    bottom: calc(0.85rem + 36px + 0.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    right: calc(0.85rem + env(safe-area-inset-right, 0px)) !important;
+  }
+}
+
+/* Hide floating corner buttons while a modal is open so bottom-sheet controls never collide */
+body.sb-mono-dash.sb-modal-open #sb-profile-widget-wrap,
+body.sb-mono-dash.sb-modal-open #sb-theme-widget-wrap {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }

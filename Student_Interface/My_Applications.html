@@ -109,6 +109,7 @@
         </a>
 
       </div>
+      <div id="apps-status-toast" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center justify-between gap-3"></div>
     </section>
 
     <!-- ================================================================== -->
@@ -120,6 +121,7 @@
           <p class="sb-empty-open-title">No Active Applications</p>
         </div>
       </div>
+      <div id="apps-status-toast" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center justify-between gap-3"></div>
     </section>
 
   </main>
@@ -310,7 +312,11 @@
       const score = 18;
       window.SkillBridgeStore.submitScreeningTest(activeScreeningAppId, score);
       closeScreeningModal();
-      alert('Screening test passed with 18/20. Your status has been updated to Shortlisted.');
+      const box = document.getElementById('apps-status-toast');
+      if (box) {
+        box.innerHTML = `<div class="flex items-center gap-2"><span class="material-symbols-outlined text-base">verified</span><span>Screening test passed with 18/20. Your application has moved to Shortlisted and your resume is unlocked.</span></div><button type="button" onclick="this.parentElement.classList.add('hidden')" class="font-mono text-[11px] uppercase opacity-60 hover:opacity-100">Dismiss</button>`;
+        box.classList.remove('hidden');
+      }
       renderApplications();
     });
 

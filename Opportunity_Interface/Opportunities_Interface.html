@@ -109,6 +109,7 @@
         </a>
 
       </div>
+      <div id="opp-status-toast" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center justify-between gap-3"></div>
     </section>
 
     <!-- ================================================================== -->
@@ -131,6 +132,7 @@
         </div>
         <span id="opp-filter-meta" class="text-[10px] font-mono uppercase tracking-[0.2em] opacity-45">4 Matching Roles</span>
       </div>
+      <div id="opp-status-toast" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center justify-between gap-3"></div>
     </section>
 
     <!-- ================================================================== -->
@@ -146,6 +148,7 @@
       <div id="opportunities-grid" class="sb-matrix-grid">
         <!-- Populated dynamically via renderOpportunities() -->
       </div>
+      <div id="opp-status-toast" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center justify-between gap-3"></div>
     </section>
 
   </main>
@@ -359,6 +362,13 @@
       container.innerHTML = gridHtml;
     }
 
+    function showOppToast(msg) {
+      const box = document.getElementById('opp-status-toast');
+      if (!box) return;
+      box.innerHTML = `<div class="flex items-center gap-2"><span class="material-symbols-outlined text-base">info</span><span>${msg}</span></div><button type="button" onclick="this.parentElement.classList.add('hidden')" class="font-mono text-[11px] uppercase opacity-60 hover:opacity-100">Dismiss</button>`;
+      box.classList.remove('hidden');
+    }
+
     function applyDirect(oppId) {
       const state = window.SkillBridgeStore.getState();
       const opp = (state.opportunities || []).find(o => o.id === oppId);
@@ -366,14 +376,13 @@
 
       const res = window.SkillBridgeStore.applyToOpportunity(oppId);
       if (res && res.success) {
-        alert(`Application submitted successfully for ${opp.title}! Proceed to My Applications to complete proctored screening.`);
         if (window.SkillBridgeNav && window.SkillBridgeNav.navigateTo) {
           window.SkillBridgeNav.navigateTo('../Student_Interface/My_Applications.html');
         } else {
           window.location.href = '../Student_Interface/My_Applications.html';
         }
       } else {
-        alert((res && res.message) || 'You have already applied to this position.');
+        showOppToast((res && res.message) || 'You have already applied to this position.');
       }
     }
 

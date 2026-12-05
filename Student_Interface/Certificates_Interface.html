@@ -227,10 +227,8 @@
     }
 
     function deleteCert(certId) {
-      if (confirm('Remove this certificate from your profile?')) {
-        window.SkillBridgeStore.deleteCertificate(certId);
-        renderCerts();
-      }
+      window.SkillBridgeStore.deleteCertificate(certId);
+      renderCerts();
     }
 
     document.getElementById('add-cert-form').addEventListener('submit', (e) => {

@@ -25,6 +25,7 @@
       let pointerX = -9999;
       let pointerY = -9999;
       let pointerActive = false;
+      let lastTouchTs = 0;
       let rafId = null;
       let lastDrawTs = 0;
       let isScrolling = false;
@@ -113,8 +114,19 @@
 
       window.addEventListener('scroll', pauseDuringScroll, { passive: true });
       window.addEventListener('wheel', pauseDuringScroll, { passive: true });
+      window.addEventListener('touchstart', () => {
+        lastTouchTs = Date.now();
+        pointerActive = false;
+        pauseDuringScroll();
+      }, { passive: true });
+      window.addEventListener('touchmove', () => {
+        lastTouchTs = Date.now();
+        pointerActive = false;
+        pauseDuringScroll();
+      }, { passive: true });
       window.addEventListener('resize', resizeCanvas, { passive: true });
       window.addEventListener('mousemove', (e) => {
+        if (Date.now() - lastTouchTs < 650) return;
         pointerX = e.clientX;
         pointerY = e.clientY;
         pointerActive = true;
