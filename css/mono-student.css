@@ -1613,11 +1613,11 @@ body.sb-mono-dash .sb-mono-modal .sb-modal-content {
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.24);
   background-color: rgba(8, 8, 10, 0.88);
-  padding: 1.35rem 1.85rem;
+  padding: 1.65rem 2rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.75rem;
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
@@ -1661,6 +1661,20 @@ body.sb-mono-dash .sb-mono-modal .sb-modal-content {
 [data-theme="light"] .sb-app-flat-box:hover {
   background-color: rgba(255, 255, 255, 0.78);
   border-color: rgba(0, 0, 0, 0.36);
+}
+
+.sb-mono-panel {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background-color: rgba(8, 8, 10, 0.88);
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="light"] .sb-mono-panel {
+  border-color: rgba(0, 0, 0, 0.18);
+  background-color: rgba(246, 248, 251, 0.84);
 }
 
 .sb-app-title {

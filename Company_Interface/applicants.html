@@ -91,7 +91,7 @@
     </section>
 
     <!-- 2. FILTER CONTROLS & APPLICANT LIST -->
-    <section aria-labelledby="applicants-heading" class="space-y-6 pb-12">
+    <section aria-labelledby="applicants-heading" class="space-y-8 pb-12">
       <div class="sb-section-head">
         <span class="sb-section-kicker" id="applicants-count-kicker">Loading Candidates</span>
         <h2 id="applicants-heading" class="sb-section-title">Evaluated Applicants</h2>
@@ -102,13 +102,13 @@
         </button>
       </div>
 
-      <div class="space-y-3.5">
+      <div class="space-y-5 pb-2">
         <div class="sb-mono-search-wrap">
           <span class="material-symbols-outlined sb-mono-search-icon">search</span>
           <input type="text" id="app-search-input" class="sb-mono-search-input" placeholder="Search candidate by name, institute, branch, or applied role..." oninput="renderApplicants()">
         </div>
 
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="sb-flat-filter-strip" role="tablist" aria-label="Pipeline stage filters">
             <button type="button" onclick="setStageFilter('all')" class="sb-flat-filter-btn active" data-stage="all">All Stages</button>
             <button type="button" onclick="setStageFilter('unlocked')" class="sb-flat-filter-btn" data-stage="unlocked">Resume Unlocked (&ge; 15/20)</button>
@@ -123,7 +123,7 @@
         </div>
       </div>
 
-      <div id="applicants-container" class="space-y-4">
+      <div id="applicants-container" class="space-y-5">
         <!-- Populated dynamically -->
       </div>
     </section>
@@ -260,31 +260,29 @@
 
           return `
             <div class="sb-app-flat-box">
-              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                <div class="flex items-start gap-4 flex-1 min-w-0">
-                  <img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(app.studentName)}" class="w-12 h-12 object-cover border sb-modal-divider shrink-0">
-                  <div class="space-y-2 flex-1 min-w-0">
-                    <div class="flex items-center gap-2.5 flex-wrap">
-                      <span class="sb-opp-title">${escapeHtml(app.studentName)}</span>
-                      <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(app.status)}</span>
-                      <span class="sb-opp-tag">Applied: ${escapeHtml(app.opportunityTitle)}</span>
-                      <span class="sb-opp-tag">Screening: ${scrLabel}</span>
-                    </div>
-                    <p class="sb-opp-meta">${escapeHtml(app.college)} &bull; ${escapeHtml(app.department)} &bull; CGPA ${escapeHtml(app.cgpa)} &bull; Applied ${escapeHtml(app.appliedDate)}</p>
-                    <div class="max-w-xs space-y-1">
-                      <div class="flex justify-between font-mono text-[10px] opacity-75">
-                        <span>Verified Skill Alignment</span>
-                        <span>${app.matchScore}%</span>
-                      </div>
-                      <div class="sb-mono-track"><div class="sb-mono-fill" style="width:${Math.min(100, app.matchScore)}%"></div></div>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5 pt-1">${skillComparisons} ${resumeBlock}</div>
+              <div class="flex items-start gap-5 flex-1 min-w-0">
+                <img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(app.studentName)}" class="w-12 h-12 object-cover border sb-modal-divider shrink-0 mt-0.5">
+                <div class="space-y-3 flex-1 min-w-0">
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <span class="sb-opp-title">${escapeHtml(app.studentName)}</span>
+                    <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(app.status)}</span>
+                    <span class="sb-opp-tag">Applied: ${escapeHtml(app.opportunityTitle)}</span>
+                    <span class="sb-opp-tag">Screening: ${scrLabel}</span>
                   </div>
+                  <p class="sb-opp-meta">${escapeHtml(app.college)} &bull; ${escapeHtml(app.department)} &bull; CGPA ${escapeHtml(app.cgpa)} &bull; Applied ${escapeHtml(app.appliedDate)}</p>
+                  <div class="max-w-sm space-y-1.5 pt-0.5">
+                    <div class="flex justify-between font-mono text-[10px] opacity-75">
+                      <span>Verified Skill Alignment</span>
+                      <span>${app.matchScore}%</span>
+                    </div>
+                    <div class="sb-mono-track"><div class="sb-mono-fill" style="width:${Math.min(100, app.matchScore)}%"></div></div>
+                  </div>
+                  <div class="flex flex-wrap gap-2 pt-1.5">${skillComparisons} ${resumeBlock}</div>
                 </div>
+              </div>
 
-                <div class="flex items-center gap-2 flex-wrap shrink-0">
-                  ${actionsHtml}
-                </div>
+              <div class="flex items-center gap-2.5 flex-wrap shrink-0">
+                ${actionsHtml}
               </div>
             </div>
           `;

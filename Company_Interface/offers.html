@@ -88,7 +88,7 @@
         <a href="index.html" class="sb-header-subtab">Console Overview &rarr;</a>
       </div>
 
-      <div id="offers-list" class="space-y-4"></div>
+      <div id="offers-list" class="space-y-5"></div>
     </section>
   </main>
 
@@ -137,20 +137,18 @@
           const isOffered = app.status === 'Selected';
           return `
             <div class="sb-app-flat-box">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="space-y-1.5">
-                  <div class="flex items-center gap-2.5 flex-wrap">
-                    <span class="sb-opp-title">${escapeHtml(app.studentName)}</span>
-                    <span class="sb-opp-tag sb-opp-tag-strong">${isOffered ? 'Offer Dispatched' : 'Ready For Offer'}</span>
-                    <span class="sb-opp-tag">Match: ${app.matchScore}%</span>
-                    <span class="sb-opp-tag">Screening: ${app.screeningScore || 18}/20</span>
-                  </div>
-                  <p class="sb-opp-meta">${escapeHtml(app.opportunityTitle)} &bull; ${escapeHtml(app.college)} &bull; ${(app.opp && app.opp.stipend) || 'Competitive Package'}</p>
+              <div class="space-y-2.5 flex-1 min-w-0">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="sb-opp-title">${escapeHtml(app.studentName)}</span>
+                  <span class="sb-opp-tag sb-opp-tag-strong">${isOffered ? 'Offer Dispatched' : 'Ready For Offer'}</span>
+                  <span class="sb-opp-tag">Match: ${app.matchScore}%</span>
+                  <span class="sb-opp-tag">Screening: ${app.screeningScore || 18}/20</span>
                 </div>
+                <p class="sb-opp-meta">${escapeHtml(app.opportunityTitle)} &bull; ${escapeHtml(app.college)} &bull; ${(app.opp && app.opp.stipend) || 'Competitive Package'}</p>
+              </div>
 
-                <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" onclick="downloadOfferCredential('${escapeHtml(app.id)}', '${escapeHtml(compName)}')" class="sb-mono-btn-primary sb-modal-btn-sm">Download Offer Credential &darr;</button>
-                </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <button type="button" onclick="downloadOfferCredential('${escapeHtml(app.id)}', '${escapeHtml(compName)}')" class="sb-mono-btn-primary sb-modal-btn-sm">Download Offer Credential &darr;</button>
               </div>
             </div>
           `;

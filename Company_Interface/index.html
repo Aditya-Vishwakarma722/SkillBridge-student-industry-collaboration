@@ -92,7 +92,7 @@
       </div>
 
       <!-- Corporate Workspace Sub-Modules Strip -->
-      <div class="flex flex-wrap items-center justify-center gap-2 pt-5">
+      <div style="max-width: 680px; margin: 2rem auto 0;" class="flex flex-wrap items-center justify-center gap-3">
         <a href="jobs.html" class="sb-header-subtab">Jobs Board &rarr;</a>
         <a href="internships.html" class="sb-header-subtab">Internships &rarr;</a>
         <a href="workshops.html" class="sb-header-subtab">Workshops &rarr;</a>
@@ -175,7 +175,7 @@
         </a>
       </div>
 
-      <div id="company-candidates-list" class="space-y-4">
+      <div id="company-candidates-list" class="space-y-5">
         <!-- Populated dynamically -->
       </div>
     </section>
@@ -334,22 +334,20 @@
 
               return `
                 <div class="sb-app-flat-box">
-                  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div class="space-y-2">
-                      <div class="flex items-center gap-2.5 flex-wrap">
-                        <span class="sb-opp-title">${escapeHtml(app.studentName)}</span>
-                        <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(app.status)}</span>
-                        <span class="sb-opp-tag">Match: ${app.matchScore}%</span>
-                        <span class="sb-opp-tag">Screening: ${scrText}</span>
-                      </div>
-                      <p class="sb-opp-meta">${escapeHtml(app.opportunityTitle)} &bull; ${escapeHtml(app.college)} &bull; ${escapeHtml(app.department)} &bull; CGPA ${escapeHtml(app.cgpa)}</p>
-                      <div class="flex flex-wrap gap-1.5 pt-1">${skillChips} ${resumeStatus}</div>
+                  <div class="space-y-3 flex-1 min-w-0">
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                      <span class="sb-opp-title">${escapeHtml(app.studentName)}</span>
+                      <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(app.status)}</span>
+                      <span class="sb-opp-tag">Match: ${app.matchScore}%</span>
+                      <span class="sb-opp-tag">Screening: ${scrText}</span>
                     </div>
+                    <p class="sb-opp-meta">${escapeHtml(app.opportunityTitle)} &bull; ${escapeHtml(app.college)} &bull; ${escapeHtml(app.department)} &bull; CGPA ${escapeHtml(app.cgpa)}</p>
+                    <div class="flex flex-wrap gap-2 pt-1.5">${skillChips} ${resumeStatus}</div>
+                  </div>
 
-                    <div class="flex items-center gap-2 flex-wrap shrink-0">
-                      ${actionBtns}
-                      <a href="applicants.html" class="sb-mono-btn-secondary sb-modal-btn-sm">Details &rarr;</a>
-                    </div>
+                  <div class="flex items-center gap-2.5 flex-wrap shrink-0">
+                    ${actionBtns}
+                    <a href="applicants.html" class="sb-mono-btn-secondary sb-modal-btn-sm">Details &rarr;</a>
                   </div>
                 </div>
               `;

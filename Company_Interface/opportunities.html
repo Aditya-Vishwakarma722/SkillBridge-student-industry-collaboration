@@ -91,19 +91,19 @@
     </section>
 
     <!-- 2. FILTER BAR + ACTIVE POSTINGS MATRIX -->
-    <section aria-labelledby="postings-section-heading" class="space-y-6 pb-12">
+    <section aria-labelledby="postings-section-heading" class="space-y-8 pb-12">
       <div class="sb-section-head">
         <span class="sb-section-kicker" id="listings-count-kicker">Active Roles</span>
         <h2 id="postings-section-heading" class="sb-section-title">Posted Positions &amp; Skill Gates</h2>
         <div class="sb-underbar" aria-hidden="true"></div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
           <a href="jobs.html" class="sb-header-subtab">Jobs View &rarr;</a>
           <a href="internships.html" class="sb-header-subtab">Internships View &rarr;</a>
           <a href="workshops.html" class="sb-header-subtab">Workshops View &rarr;</a>
         </div>
       </div>
 
-      <div class="space-y-3.5">
+      <div class="space-y-5 pb-2">
         <div class="sb-mono-search-wrap">
           <span class="material-symbols-outlined sb-mono-search-icon">search</span>
           <input type="text" id="opp-search-input" class="sb-mono-search-input" placeholder="Search posted roles by title, required skill, or work location..." oninput="renderCompanyOpportunities()">
@@ -334,7 +334,7 @@
 
               <div class="sb-gate-footer w-full">
                 <span class="text-[10px] font-mono opacity-55">${opp.openings} Seats &bull; ${escapeHtml(opp.postedDate || 'Active')}</span>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-3">
                   <button type="button" onclick="removeCompanyOpp('${escapeHtml(opp.id)}')" class="sb-mono-btn-secondary sb-modal-btn-sm">Delete</button>
                   <a href="applicants.html" class="sb-mono-btn-primary sb-modal-btn-sm">Applicants &rarr;</a>
                 </div>

@@ -87,15 +87,15 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Conversations List -->
-        <div id="msg-threads-list" class="space-y-2.5 min-w-0"></div>
+        <div id="msg-threads-list" class="space-y-4 min-w-0"></div>
 
-        <!-- Active Thread Window -->
-        <div class="md:col-span-2 sb-app-flat-box flex flex-col justify-between space-y-5 min-h-[400px] min-w-0">
-          <div id="msg-thread-header" class="border-b sb-modal-divider pb-3 flex items-center justify-between gap-3"></div>
+        <!-- Active Thread Window (vertical panel, never horizontal flat-row) -->
+        <div class="md:col-span-2 sb-mono-panel justify-between space-y-6 min-h-[440px] min-w-0">
+          <div id="msg-thread-header" class="border-b sb-modal-divider pb-4 flex items-center justify-between gap-3"></div>
 
-          <div id="msg-thread-history" class="space-y-3 flex-1 overflow-y-auto text-xs py-2"></div>
+          <div id="msg-thread-history" class="space-y-4 flex-1 overflow-y-auto text-xs py-2"></div>
 
-          <form id="msg-send-form" class="flex items-center gap-3 pt-3 border-t sb-modal-divider">
+          <form id="msg-send-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-4 border-t sb-modal-divider">
             <input type="text" id="msg-input-box" placeholder="Type an interview schedule invite or feedback note..." class="sb-mono-field flex-1" required>
             <button type="submit" class="sb-mono-btn-primary sb-modal-btn-sm shrink-0">Send &rarr;</button>
           </form>
@@ -144,7 +144,7 @@
           const last = (t.messages && t.messages[t.messages.length - 1]) || {};
           const isActive = t.candidateId === activeCandidateId;
           return `
-            <button type="button" onclick="selectThread('${escapeHtml(t.candidateId)}')" style="display:block;" class="w-full min-w-0 max-w-full overflow-hidden text-left sb-app-flat-box cursor-pointer ${isActive ? 'sb-matrix-cell' : 'opacity-70 hover:opacity-100'}">
+            <button type="button" onclick="selectThread('${escapeHtml(t.candidateId)}')" style="display:block; padding:1.25rem 1.4rem;" class="w-full min-w-0 max-w-full overflow-hidden text-left sb-mono-panel cursor-pointer transition-opacity ${isActive ? 'sb-matrix-cell' : 'opacity-70 hover:opacity-100'}">
               <div class="flex items-center justify-between gap-2 min-w-0">
                 <span class="font-bold text-xs truncate">${escapeHtml(t.candidateName)}</span>
                 <span class="sb-opp-tag text-[10px] shrink-0">${escapeHtml(t.status || 'Active')}</span>

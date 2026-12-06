@@ -118,7 +118,7 @@
     </section>
 
     <!-- 3. SHORTLISTED CANDIDATES LIST -->
-    <section aria-labelledby="finalist-list-heading" class="space-y-6 pb-12">
+    <section aria-labelledby="finalist-list-heading" class="space-y-8 pb-12">
       <div class="sb-section-head">
         <span class="sb-section-kicker">Verified Resumes</span>
         <h2 id="finalist-list-heading" class="sb-section-title">Finalist Dossiers</h2>
@@ -129,7 +129,7 @@
         </a>
       </div>
 
-      <div id="shortlisted-container" class="space-y-4">
+      <div id="shortlisted-container" class="space-y-5">
         <!-- Populated dynamically -->
       </div>
     </section>
@@ -215,24 +215,22 @@
 
           return `
             <div class="sb-app-flat-box">
-              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                <div class="space-y-2 flex-1">
-                  <div class="flex items-center gap-2.5 flex-wrap">
-                    <span class="sb-opp-title">${escapeHtml(app.studentName)}</span>
-                    <span class="sb-opp-tag sb-opp-tag-strong">${isSelected ? 'Offer Dispatched' : 'Finalist Pool'}</span>
-                    <span class="sb-opp-tag">Screening: ${scr}/20</span>
-                    <span class="sb-opp-tag">Match: ${app.matchScore}%</span>
-                  </div>
-                  <p class="sb-opp-meta">${escapeHtml(app.opportunityTitle)} &bull; ${escapeHtml(app.college)} &bull; ${escapeHtml(app.department)} &bull; Resume: ${escapeHtml(app.resumeFile)}</p>
-                  <div class="flex flex-wrap gap-1.5 pt-1">${skillsSummary}</div>
+              <div class="space-y-3 flex-1 min-w-0">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="sb-opp-title">${escapeHtml(app.studentName)}</span>
+                  <span class="sb-opp-tag sb-opp-tag-strong">${isSelected ? 'Offer Dispatched' : 'Finalist Pool'}</span>
+                  <span class="sb-opp-tag">Screening: ${scr}/20</span>
+                  <span class="sb-opp-tag">Match: ${app.matchScore}%</span>
                 </div>
+                <p class="sb-opp-meta">${escapeHtml(app.opportunityTitle)} &bull; ${escapeHtml(app.college)} &bull; ${escapeHtml(app.department)} &bull; Resume: ${escapeHtml(app.resumeFile)}</p>
+                <div class="flex flex-wrap gap-2 pt-1.5">${skillsSummary}</div>
+              </div>
 
-                <div class="flex items-center gap-2 shrink-0 flex-wrap">
-                  <button type="button" onclick="openOfferModal('${escapeHtml(app.id)}')" class="sb-mono-btn-secondary sb-modal-btn-sm">Preview Offer</button>
-                  ${isSelected
-                    ? `<a href="offers.html" class="sb-mono-btn-primary sb-modal-btn-sm">Offers Ledger &rarr;</a>`
-                    : `<button type="button" onclick="extendOffer('${escapeHtml(app.id)}')" class="sb-mono-btn-primary sb-modal-btn-sm">Send Formal Offer &rarr;</button>`}
-                </div>
+              <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
+                <button type="button" onclick="openOfferModal('${escapeHtml(app.id)}')" class="sb-mono-btn-secondary sb-modal-btn-sm">Preview Offer</button>
+                ${isSelected
+                  ? `<a href="offers.html" class="sb-mono-btn-primary sb-modal-btn-sm">Offers Ledger &rarr;</a>`
+                  : `<button type="button" onclick="extendOffer('${escapeHtml(app.id)}')" class="sb-mono-btn-primary sb-modal-btn-sm">Send Formal Offer &rarr;</button>`}
               </div>
             </div>
           `;
