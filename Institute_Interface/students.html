@@ -93,13 +93,13 @@
     </section>
 
     <!-- 2. SEARCH & FILTER STRIP -->
-    <section aria-label="Filter Student Cohort" class="space-y-3.5">
+    <section aria-label="Filter Student Cohort" class="space-y-5 pb-2">
       <div class="sb-mono-search-wrap">
         <span class="material-symbols-outlined sb-mono-search-icon">search</span>
         <input type="text" id="cohort-search" oninput="filterCohortSearch()" class="sb-mono-search-input" placeholder="Search enrolled students by name, branch, skill, or moderation status...">
       </div>
 
-      <div class="flex items-center justify-between flex-wrap gap-3">
+      <div class="flex items-center justify-between flex-wrap gap-4">
         <div class="sb-flat-filter-strip" role="tablist" aria-label="Department filters">
           <button type="button" onclick="filterDept('all')" class="sb-flat-filter-btn active" data-dept="all">All Branches</button>
           <button type="button" onclick="filterDept('CSE')" class="sb-flat-filter-btn" data-dept="CSE">CSE</button>

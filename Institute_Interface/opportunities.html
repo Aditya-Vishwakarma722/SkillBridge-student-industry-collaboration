@@ -93,14 +93,14 @@
     </section>
 
     <!-- 2. CORPORATE RECRUITMENT POSTINGS -->
-    <section aria-labelledby="postings-heading" class="space-y-6">
+    <section aria-labelledby="postings-heading" class="space-y-8">
       <div class="sb-section-head">
         <span class="sb-section-kicker" id="inst-drives-count">Loading Drives</span>
         <h2 id="postings-heading" class="sb-section-title">Corporate Recruitment Postings</h2>
         <div class="sb-underbar" aria-hidden="true"></div>
       </div>
 
-      <div class="flex items-center justify-between flex-wrap gap-3">
+      <div class="flex items-center justify-between flex-wrap gap-4 pb-2">
         <div class="sb-flat-filter-strip" role="tablist" aria-label="Drive category filters">
           <button type="button" onclick="setDriveCategory('all')" class="sb-flat-filter-btn active" data-dcat="all">All Drives</button>
           <button type="button" onclick="setDriveCategory('jobs')" class="sb-flat-filter-btn" data-dcat="jobs">Full-Time Jobs</button>
@@ -116,14 +116,14 @@
     </section>
 
     <!-- 3. COHORT APPLICATION SUBMISSIONS -->
-    <section aria-labelledby="submissions-heading" class="pb-12">
+    <section aria-labelledby="submissions-heading" class="pb-12 space-y-6">
       <div class="sb-section-head">
         <span class="sb-section-kicker">Live Conversion Pipeline</span>
         <h2 id="submissions-heading" class="sb-section-title">Cohort Applications</h2>
         <div class="sb-underbar" aria-hidden="true"></div>
       </div>
 
-      <div id="inst-apps-list" class="space-y-4">
+      <div id="inst-apps-list" class="space-y-5">
         <!-- Populated dynamically -->
       </div>
     </section>
@@ -246,7 +246,7 @@
               const isStrong = app.status === 'Shortlisted' || app.status === 'Selected';
               return `
                 <div class="sb-app-flat-box">
-                  <div class="min-w-0 flex-1 space-y-1">
+                  <div class="min-w-0 flex-1 space-y-2.5">
                     <div class="flex items-center gap-2.5 flex-wrap">
                       <h3 class="sb-app-title">${escapeHtml(app.studentName)}</h3>
                       <span class="sb-opp-tag">${escapeHtml(app.department || 'CSE')}</span>
