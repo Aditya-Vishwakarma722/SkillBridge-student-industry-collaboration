@@ -10,6 +10,8 @@ public record RegisterStudentRequest(
         @NotBlank @Size(min = 3) String password,
         @NotBlank String college,
         String department,
-        String year
+        String year,
+        @NotBlank String rollNumber,
+        @NotBlank String verificationCode
 ) {
 }

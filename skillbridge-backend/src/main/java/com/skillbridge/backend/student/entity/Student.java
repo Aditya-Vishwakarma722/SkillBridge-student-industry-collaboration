@@ -31,6 +31,9 @@ public class Student extends BaseAuditEntity {
     @Column(nullable = false, length = 64)
     private String department = "CSE";
 
+    @Column(name = "roll_number", length = 64)
+    private String rollNumber;
+
     @Column(name = "academic_year", length = 64)
     private String academicYear;
 
@@ -90,6 +93,9 @@ public class Student extends BaseAuditEntity {
 
     public String getDepartment() { return department; }
     public void setDepartment(String department) { this.department = department; }
+
+    public String getRollNumber() { return rollNumber; }
+    public void setRollNumber(String rollNumber) { this.rollNumber = rollNumber; }
 
     public String getAcademicYear() { return academicYear; }
     public void setAcademicYear(String academicYear) { this.academicYear = academicYear; }

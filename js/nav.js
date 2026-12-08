@@ -183,6 +183,7 @@
           roleLinks = `
             ${linkHtml('Institute_Interface/index.html', 'Overview', 'bar_chart')}
             ${linkHtml('Institute_Interface/students.html', 'Student Cohort', 'school')}
+            ${linkHtml('Institute_Interface/verifications.html', 'Verifications', 'verified_user')}
             ${linkHtml('Institute_Interface/skill-overview.html', 'Skill Analytics', 'psychology')}
             ${linkHtml('Institute_Interface/department-performance.html', 'Departments', 'domain')}
           `;

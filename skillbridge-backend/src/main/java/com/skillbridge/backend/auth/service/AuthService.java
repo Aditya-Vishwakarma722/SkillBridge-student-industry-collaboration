@@ -49,6 +49,7 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final CustomUserDetailsService userDetailsService;
     private final JwtTokenProvider jwtTokenProvider;
+    private final StudentVerificationService studentVerificationService;
 
     @Value("${skillbridge.demo-mode:false}")
     private boolean demoMode;
@@ -62,7 +63,8 @@ public class AuthService {
                        PasswordEncoder passwordEncoder,
                        AuthenticationManager authenticationManager,
                        CustomUserDetailsService userDetailsService,
-                       JwtTokenProvider jwtTokenProvider) {
+                       JwtTokenProvider jwtTokenProvider,
+                       StudentVerificationService studentVerificationService) {
         this.userRepository = userRepository;
         this.studentRepository = studentRepository;
         this.companyRepository = companyRepository;
@@ -73,6 +75,7 @@ public class AuthService {
         this.authenticationManager = authenticationManager;
         this.userDetailsService = userDetailsService;
         this.jwtTokenProvider = jwtTokenProvider;
+        this.studentVerificationService = studentVerificationService;
     }
 
     @Transactional(readOnly = true)
@@ -94,15 +97,25 @@ public class AuthService {
             throw new BusinessRuleException("Email is already registered: " + email);
         }
 
+        var verifiedReq = studentVerificationService.verifyAndConsumeCode(
+                email, req.rollNumber(), req.college(), req.verificationCode());
+
         User user = createUser(email, req.password(), UserRole.STUDENT, req.name().trim());
         Student student = new Student();
         student.setId("std_" + UUID.randomUUID().toString().substring(0, 8));
         student.setUser(user);
-        student.setCollegeName(req.college().trim());
-        student.setDepartment(req.department() != null && !req.department().isBlank() ? req.department().trim() : "CSE");
+        student.setCollegeName(verifiedReq.getCollegeName());
+        student.setDepartment(req.department() != null && !req.department().isBlank()
+                ? req.department().trim()
+                : verifiedReq.getBranch());
+        student.setRollNumber(req.rollNumber().trim());
         student.setAcademicYear(req.year() != null && !req.year().isBlank() ? req.year().trim() : "3rd Year");
-        institutionRepository.findByNameIgnoreCase(student.getCollegeName())
-                .ifPresent(inst -> student.setInstitutionId(inst.getId()));
+        if (verifiedReq.getInstitutionId() != null) {
+            student.setInstitutionId(verifiedReq.getInstitutionId());
+        } else {
+            institutionRepository.findByNameIgnoreCase(student.getCollegeName())
+                    .ifPresent(inst -> student.setInstitutionId(inst.getId()));
+        }
         studentRepository.save(student);
 
         UserPrincipal principal = (UserPrincipal) userDetailsService.loadUserByUsername(email);

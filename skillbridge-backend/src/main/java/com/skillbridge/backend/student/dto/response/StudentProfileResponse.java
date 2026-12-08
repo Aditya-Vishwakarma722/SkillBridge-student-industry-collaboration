@@ -10,6 +10,7 @@ public record StudentProfileResponse(
         String email,
         String college,
         String department,
+        String rollNumber,
         String academicYear,
         String cgpa,
         String phone,

@@ -724,6 +724,38 @@
           { sender: 'candidate', text: 'Thank you ABC Tech team! Reviewed the offer credentials and excited to join.', time: '2 days ago' }
         ]
       }
+    ],
+    verificationRequests: [
+      {
+        id: 'svr_seed_1',
+        name: 'Nikhil Verma',
+        rollNumber: '23CS104',
+        email: 'nikhil.verma@apexuniv.edu',
+        branch: 'CSE',
+        college: 'Apex Institute of Technology',
+        institutionId: 'inst_apex',
+        status: 'PENDING',
+        verificationCode: null,
+        emailDispatched: false,
+        emailPreview: null,
+        requestedAt: '2026-12-07 10:15 AM',
+        reviewedAt: null
+      },
+      {
+        id: 'svr_seed_2',
+        name: 'Riya Deshmukh',
+        rollNumber: '23AI029',
+        email: 'riya.deshmukh@apexuniv.edu',
+        branch: 'AI/ML',
+        college: 'Apex Institute of Technology',
+        institutionId: 'inst_apex',
+        status: 'PENDING',
+        verificationCode: null,
+        emailDispatched: false,
+        emailPreview: null,
+        requestedAt: '2026-12-08 09:40 AM',
+        reviewedAt: null
+      }
     ]
   };
 
@@ -794,6 +826,14 @@
                 return defComp ? Object.assign({}, defComp, c) : c;
               });
               stateToSave._sbCompanyPipelineV1 = true;
+              cohortUpgraded = true;
+            }
+
+            if (!parsed._sbVerificationV1) {
+              if (!Array.isArray(stateToSave.verificationRequests)) {
+                stateToSave.verificationRequests = JSON.parse(JSON.stringify(defaultState.verificationRequests));
+              }
+              stateToSave._sbVerificationV1 = true;
               cohortUpgraded = true;
             }
 
@@ -947,6 +987,327 @@
         return { success: true, user };
       }
       return { success: false, message: 'No account found with this email for the selected role.' };
+    }
+
+    getInstitutions() {
+      const state = this.getState();
+      return Array.isArray(state.institutions) ? state.institutions : [];
+    }
+
+    registerInstitute(data) {
+      const state = this.getState();
+      const email = (data.email || '').trim().toLowerCase();
+      const name = (data.name || '').trim();
+      const password = data.password || '';
+      if (!name || !email || !password) {
+        return { success: false, message: 'Institute name, email, and password are required.' };
+      }
+      if ((state.institutions || []).some(i => (i.email || '').toLowerCase() === email)) {
+        return { success: false, message: 'An institute account with this email already exists.' };
+      }
+      const newInst = {
+        id: 'inst_' + Date.now(),
+        name,
+        email,
+        password,
+        location: (data.location || 'India').trim(),
+        website: (data.website || '').trim(),
+        totalStudents: 0,
+        activePlacementRate: '0%',
+        avatar: defaultState.institutions[0].avatar
+      };
+      if (!Array.isArray(state.institutions)) state.institutions = [];
+      state.institutions.push(newInst);
+      const user = {
+        id: newInst.id,
+        name: newInst.name,
+        email: newInst.email,
+        role: 'institute',
+        location: newInst.location,
+        avatar: newInst.avatar
+      };
+      state.currentUser = user;
+      this.saveState(state);
+      return { success: true, user, institution: newInst };
+    }
+
+    registerCompany(data) {
+      const state = this.getState();
+      const email = (data.email || '').trim().toLowerCase();
+      const name = (data.name || '').trim();
+      const password = data.password || '';
+      if (!name || !email || !password) {
+        return { success: false, message: 'Company name, work email, and password are required.' };
+      }
+      if ((state.companies || []).some(c => (c.email || '').toLowerCase() === email)) {
+        return { success: false, message: 'A company account with this work email already exists.' };
+      }
+      const newComp = {
+        id: 'comp_' + Date.now(),
+        name,
+        email,
+        password,
+        industry: (data.industry || 'Technology').trim(),
+        location: (data.location || 'Remote').trim(),
+        website: (data.website || '').trim(),
+        description: (data.description || 'Hiring verified engineering talent through SkillBridge.').trim(),
+        avatar: defaultState.companies[0].avatar,
+        assessmentConfig: {
+          maxWarnings: 5,
+          penaltyPerWarning: 50,
+          examDurationMin: 20,
+          dwellMinSec: 10,
+          passingThreshold: 15,
+          webcamProctoring: true,
+          clipboardLock: true
+        },
+        atsSettings: {
+          webhookActive: false,
+          webhookUrl: '',
+          atsProvider: 'Greenhouse',
+          autoShortlistScore: 17,
+          requireResumeUnlock: true
+        }
+      };
+      if (!Array.isArray(state.companies)) state.companies = [];
+      state.companies.push(newComp);
+      const user = {
+        id: newComp.id,
+        name: newComp.name,
+        email: newComp.email,
+        role: 'company',
+        industry: newComp.industry,
+        avatar: newComp.avatar
+      };
+      state.currentUser = user;
+      this.saveState(state);
+      return { success: true, user, company: newComp };
+    }
+
+    requestStudentVerification(data) {
+      const state = this.getState();
+      const name = (data.name || '').trim();
+      const rollNumber = (data.rollNumber || '').trim();
+      const email = (data.email || '').trim().toLowerCase();
+      const branch = (data.branch || '').trim();
+      const college = (data.college || '').trim();
+
+      if (!name || !rollNumber || !email || !branch || !college) {
+        return { success: false, message: 'Full name, roll number, email, branch, and college name are required.' };
+      }
+      if ((state.students || []).some(s => (s.email || '').toLowerCase() === email)) {
+        return { success: false, message: 'A student account with this email is already registered.' };
+      }
+
+      if (!Array.isArray(state.verificationRequests)) state.verificationRequests = [];
+      const matchedInst = (state.institutions || []).find(
+        i => (i.name || '').trim().toLowerCase() === college.toLowerCase()
+      );
+      const resolvedCollege = matchedInst ? matchedInst.name : college;
+      const existingPending = state.verificationRequests.find(
+        r => (r.email || '').toLowerCase() === email &&
+             (r.rollNumber || '').toLowerCase() === rollNumber.toLowerCase() &&
+             r.status === 'PENDING'
+      );
+
+      const nowStr = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      let record;
+      if (existingPending) {
+        existingPending.name = name;
+        existingPending.branch = branch;
+        existingPending.college = resolvedCollege;
+        existingPending.institutionId = matchedInst ? matchedInst.id : null;
+        existingPending.requestedAt = nowStr;
+        record = existingPending;
+      } else {
+        record = {
+          id: 'svr_' + Date.now(),
+          name,
+          rollNumber,
+          email,
+          branch,
+          college: resolvedCollege,
+          institutionId: matchedInst ? matchedInst.id : null,
+          status: 'PENDING',
+          verificationCode: null,
+          emailDispatched: false,
+          emailPreview: null,
+          requestedAt: nowStr,
+          reviewedAt: null
+        };
+        state.verificationRequests.unshift(record);
+      }
+
+      this.saveState(state);
+      return { success: true, request: record, institutionMatched: Boolean(matchedInst) };
+    }
+
+    getStudentVerificationStatus(email, rollNumber) {
+      const state = this.getState();
+      const cleanEmail = (email || '').trim().toLowerCase();
+      const cleanRoll = (rollNumber || '').trim().toLowerCase();
+      const list = Array.isArray(state.verificationRequests) ? state.verificationRequests : [];
+      const match = list.find(r =>
+        (r.email || '').toLowerCase() === cleanEmail &&
+        (!cleanRoll || (r.rollNumber || '').toLowerCase() === cleanRoll)
+      );
+      if (!match) return { found: false };
+      return {
+        found: true,
+        status: match.status,
+        college: match.college,
+        emailDispatched: Boolean(match.emailDispatched)
+      };
+    }
+
+    getInstitutionVerificationRequests(collegeName) {
+      const state = this.getState();
+      const currInst = this.getCurrentInstitute();
+      const targetName = (collegeName || (currInst && currInst.name) || 'Apex Institute of Technology').trim().toLowerCase();
+      const targetId = currInst ? currInst.id : null;
+      return (state.verificationRequests || []).filter(r =>
+        (targetId && r.institutionId === targetId) ||
+        (r.college || '').trim().toLowerCase() === targetName
+      );
+    }
+
+    approveStudentVerification(requestId) {
+      const state = this.getState();
+      const currInst = this.getCurrentInstitute();
+      const list = Array.isArray(state.verificationRequests) ? state.verificationRequests : [];
+      const idx = list.findIndex(r => r.id === requestId);
+      if (idx === -1) return { success: false, message: 'Verification request not found.' };
+      const req = list[idx];
+      if (req.status === 'CONSUMED') {
+        return { success: false, message: 'This verification code was already used to activate an account.' };
+      }
+
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let suffix = '';
+      for (let i = 0; i < 6; i++) {
+        suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      const code = 'SBV-' + suffix;
+      const instName = (currInst && currInst.name) || req.college;
+      const emailPreview =
+        `To: ${req.email}\n` +
+        `Subject: SkillBridge Institute Verification Approved — Code ${code}\n\n` +
+        `Hello ${req.name},\n\n` +
+        `${instName} has verified your enrollment (Roll No: ${req.rollNumber}, Branch: ${req.branch}).\n` +
+        `Enter this confirmation code during SkillBridge Student Sign Up:\n\n` +
+        `    ${code}\n\n` +
+        `Regards,\n${instName} Placement Cell`;
+
+      req.status = 'APPROVED';
+      req.verificationCode = code;
+      req.emailDispatched = true;
+      req.emailPreview = emailPreview;
+      req.institutionId = currInst ? currInst.id : req.institutionId;
+      req.college = instName;
+      req.reviewedAt = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+      this.saveState(state);
+      return { success: true, request: req };
+    }
+
+    rejectStudentVerification(requestId) {
+      const state = this.getState();
+      const list = Array.isArray(state.verificationRequests) ? state.verificationRequests : [];
+      const idx = list.findIndex(r => r.id === requestId);
+      if (idx === -1) return { success: false, message: 'Verification request not found.' };
+      list[idx].status = 'REJECTED';
+      list[idx].verificationCode = null;
+      list[idx].emailDispatched = false;
+      list[idx].reviewedAt = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      this.saveState(state);
+      return { success: true, request: list[idx] };
+    }
+
+    registerStudentWithVerification(data) {
+      const state = this.getState();
+      const name = (data.name || '').trim();
+      const rollNumber = (data.rollNumber || '').trim();
+      const email = (data.email || '').trim().toLowerCase();
+      const branch = (data.branch || '').trim();
+      const college = (data.college || '').trim();
+      const password = data.password || '';
+      const code = (data.verificationCode || '').trim().toUpperCase();
+
+      if (!name || !rollNumber || !email || !branch || !college || !password || !code) {
+        return { success: false, message: 'All fields including the institute confirmation code are required.' };
+      }
+      if ((state.students || []).some(s => (s.email || '').toLowerCase() === email)) {
+        return { success: false, message: 'A student account with this email already exists.' };
+      }
+
+      const requests = Array.isArray(state.verificationRequests) ? state.verificationRequests : [];
+      const req = requests.find(r =>
+        (r.email || '').toLowerCase() === email &&
+        (r.rollNumber || '').toLowerCase() === rollNumber.toLowerCase()
+      );
+      if (!req) {
+        return { success: false, message: 'No institute verification request found for this email and roll number.' };
+      }
+      if (req.status === 'PENDING') {
+        return { success: false, message: `Your institute (${req.college}) has not verified your request yet.` };
+      }
+      if (req.status === 'REJECTED') {
+        return { success: false, message: `Your verification request was declined by ${req.college}.` };
+      }
+      if (req.status === 'CONSUMED') {
+        return { success: false, message: 'This confirmation code has already been used.' };
+      }
+      if ((req.college || '').trim().toLowerCase() !== college.toLowerCase()) {
+        return { success: false, message: `College name must match the verified request (${req.college}).` };
+      }
+      if ((req.verificationCode || '').toUpperCase() !== code) {
+        return { success: false, message: 'Invalid confirmation code. Check the confirmation email from your institute.' };
+      }
+
+      req.status = 'CONSUMED';
+      const handle = email.split('@')[0].replace(/[^a-z0-9_-]/gi, '') || 'student';
+      const platMetrics = generatePlatformMetrics(handle, 'portfolio-app', handle, handle);
+      const newStudent = {
+        id: 'std_' + Date.now(),
+        name,
+        rollNumber,
+        email,
+        password,
+        college: req.college,
+        department: branch,
+        year: (data.year || '3rd Year').trim(),
+        cgpa: '8.0',
+        phone: '',
+        bio: `${branch} student at ${req.college} (Roll No: ${rollNumber}).`,
+        resume: null,
+        github: `https://github.com/${handle}`,
+        githubRepo: '',
+        leetcode: `https://leetcode.com/u/${handle}`,
+        hackerrank: `https://hackerrank.com/profile/${handle}`,
+        linkedin: '',
+        skills: { 'Platform Activities': platMetrics.totalScore },
+        platformActivities: platMetrics,
+        certificates: [],
+        violations: 0,
+        violationLogs: [],
+        banStatus: null,
+        avatar: defaultState.students[0].avatar
+      };
+
+      if (!Array.isArray(state.students)) state.students = [];
+      state.students.push(newStudent);
+
+      const user = {
+        id: newStudent.id,
+        name: newStudent.name,
+        email: newStudent.email,
+        role: 'student',
+        college: newStudent.college,
+        avatar: newStudent.avatar
+      };
+      state.currentUser = user;
+      this.saveState(state);
+      return { success: true, user, student: newStudent };
     }
 
     setCurrentRole(role, specificId) {

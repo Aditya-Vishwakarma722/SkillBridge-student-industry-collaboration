@@ -1,5 +1,7 @@
 package com.skillbridge.backend.institute.controller;
 
+import com.skillbridge.backend.auth.dto.response.StudentVerificationResponse;
+import com.skillbridge.backend.auth.service.StudentVerificationService;
 import com.skillbridge.backend.common.model.ApiResponse;
 import com.skillbridge.backend.institute.dto.request.AssignTrainingRequest;
 import com.skillbridge.backend.institute.dto.response.InstituteDashboardResponse;
@@ -26,9 +28,12 @@ import java.util.List;
 public class InstituteController {
 
     private final InstituteAnalyticsService analyticsService;
+    private final StudentVerificationService verificationService;
 
-    public InstituteController(InstituteAnalyticsService analyticsService) {
+    public InstituteController(InstituteAnalyticsService analyticsService,
+                               StudentVerificationService verificationService) {
         this.analyticsService = analyticsService;
+        this.verificationService = verificationService;
     }
 
     @GetMapping("/me/dashboard")
@@ -60,5 +65,30 @@ public class InstituteController {
     public ResponseEntity<ApiResponse<ViolationStatusResponse>> unbanStudent(@PathVariable String studentId) {
         return ResponseEntity.ok(ApiResponse.ok("Student account unbanned",
                 analyticsService.unbanStudent(studentId)));
+    }
+
+    @GetMapping("/me/verifications")
+    @PreAuthorize("hasRole('INSTITUTE')")
+    public ResponseEntity<ApiResponse<List<StudentVerificationResponse>>> listVerificationRequests(
+            @AuthenticationPrincipal UserPrincipal principal) {
+        return ResponseEntity.ok(ApiResponse.ok(verificationService.listForInstitution(principal.getActorId())));
+    }
+
+    @PostMapping("/me/verifications/{requestId}/approve")
+    @PreAuthorize("hasRole('INSTITUTE')")
+    public ResponseEntity<ApiResponse<StudentVerificationResponse>> approveVerificationRequest(
+            @AuthenticationPrincipal UserPrincipal principal,
+            @PathVariable String requestId) {
+        return ResponseEntity.ok(ApiResponse.ok("Student verified and confirmation email sent",
+                verificationService.approveAndSendEmail(principal.getActorId(), principal.getUserId(), requestId)));
+    }
+
+    @PostMapping("/me/verifications/{requestId}/reject")
+    @PreAuthorize("hasRole('INSTITUTE')")
+    public ResponseEntity<ApiResponse<StudentVerificationResponse>> rejectVerificationRequest(
+            @AuthenticationPrincipal UserPrincipal principal,
+            @PathVariable String requestId) {
+        return ResponseEntity.ok(ApiResponse.ok("Verification request rejected",
+                verificationService.rejectRequest(principal.getActorId(), principal.getUserId(), requestId)));
     }
 }

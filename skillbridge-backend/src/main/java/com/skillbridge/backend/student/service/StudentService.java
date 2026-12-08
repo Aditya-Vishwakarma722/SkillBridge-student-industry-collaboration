@@ -176,6 +176,7 @@ public class StudentService {
                 s.getUser().getEmail(),
                 s.getCollegeName(),
                 s.getDepartment(),
+                s.getRollNumber(),
                 s.getAcademicYear(),
                 s.getCgpa(),
                 s.getPhone(),

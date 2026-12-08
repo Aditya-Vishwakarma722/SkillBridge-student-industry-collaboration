@@ -97,11 +97,14 @@ class SkillBridgeEndToEndScenarioTest {
                 finCoreInternId, finCoreSeniorJobId, quantumPythonRoleId, quantumMlJobId, quantumWorkshopId));
 
         // ---------------------------------------------------------------------
-        // 3. Register Diverse Student Profiles Across Institutes & Departments
+        // 3. Register Diverse Student Profiles via Institute Verification Code
         // ---------------------------------------------------------------------
-        ActorSession aarav = registerStudent("Aarav Mehta", "aarav.mehta@iitm.ac.in", "IIT Madras", "CSE", "3rd Year");
-        ActorSession diya = registerStudent("Diya Kulkarni", "diya.k@nitt.edu", "NIT Trichy", "AI/ML", "4th Year");
-        ActorSession karan = registerStudent("Karan Malhotra", "karan.m@iitm.ac.in", "IIT Madras", "ECE", "3rd Year");
+        ActorSession aarav = registerStudentWithInstituteVerification(
+                "Aarav Mehta", "23CS041", "aarav.mehta@iitm.ac.in", "IIT Madras", iitMadras.token, "CSE", "3rd Year");
+        ActorSession diya = registerStudentWithInstituteVerification(
+                "Diya Kulkarni", "22AI018", "diya.k@nitt.edu", "NIT Trichy", nitTrichy.token, "AI/ML", "4th Year");
+        ActorSession karan = registerStudentWithInstituteVerification(
+                "Karan Malhotra", "23EC077", "karan.m@iitm.ac.in", "IIT Madras", iitMadras.token, "ECE", "3rd Year");
 
         // Update profiles, add certificates, sync external coding platforms
         mockMvc.perform(put("/api/v1/students/me")
@@ -492,15 +495,59 @@ class SkillBridgeEndToEndScenarioTest {
         return extractActor(res);
     }
 
-    private ActorSession registerStudent(String name, String email, String college, String department, String year) throws Exception {
-        MvcResult res = mockMvc.perform(post("/api/v1/auth/register/student")
+    private ActorSession registerStudentWithInstituteVerification(String name, String rollNumber, String email,
+                                                                  String college, String instituteToken,
+                                                                  String branch, String year) throws Exception {
+        // Step 1: Student sends verification request during sign up
+        MvcResult reqRes = mockMvc.perform(post("/api/v1/auth/student-verification/request")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "fullName", name,
+                                "rollNumber", rollNumber,
+                                "email", email,
+                                "branch", branch,
+                                "collegeName", college))))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.status").value("PENDING"))
+                .andReturn();
+        String requestId = objectMapper.readTree(reqRes.getResponse().getContentAsString()).at("/data/id").asString();
+
+        // Step 2: Attempting registration before approval or with wrong code is rejected
+        mockMvc.perform(post("/api/v1/auth/register/student")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of(
                                 "name", name, "email", email, "password", "pass123",
-                                "college", college, "department", department, "year", year))))
+                                "college", college, "department", branch, "year", year,
+                                "rollNumber", rollNumber, "verificationCode", "SBV-WRONG1"))))
+                .andExpect(status().isBadRequest());
+
+        // Step 3: Institute reviews incoming requests and approves + dispatches confirmation email with code
+        mockMvc.perform(get("/api/v1/institutes/me/verifications")
+                        .header("Authorization", "Bearer " + instituteToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].id").value(requestId));
+
+        MvcResult approveRes = mockMvc.perform(post("/api/v1/institutes/me/verifications/" + requestId + "/approve")
+                        .header("Authorization", "Bearer " + instituteToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status").value("APPROVED"))
+                .andExpect(jsonPath("$.data.emailDispatched").value(true))
+                .andReturn();
+
+        String code = objectMapper.readTree(approveRes.getResponse().getContentAsString())
+                .at("/data/verificationCode").asString();
+        assertThat(code).startsWith("SBV-");
+
+        // Step 4: Student completes Sign Up using the confirmation code from the institute email
+        MvcResult regRes = mockMvc.perform(post("/api/v1/auth/register/student")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "name", name, "email", email, "password", "pass123",
+                                "college", college, "department", branch, "year", year,
+                                "rollNumber", rollNumber, "verificationCode", code))))
                 .andExpect(status().isCreated())
                 .andReturn();
-        return extractActor(res);
+        return extractActor(regRes);
     }
 
     private ActorSession login(String email, String password, String role) throws Exception {

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
+  <title>Student Verifications — SkillBridge</title>
+
+  <link rel="stylesheet" href="../css/sb-tailwind.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
+
+  <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="verifications.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Institute_Interface/index.html" class="sb-nav-link">
+          <span>Overview</span>
+        </a>
+        <a href="../Institute_Interface/students.html" class="sb-nav-link">
+          <span>Student Cohort</span>
+        </a>
+        <a href="../Institute_Interface/verifications.html" class="sb-nav-link active">
+          <span>Verifications</span>
+        </a>
+        <a href="../Institute_Interface/skill-overview.html" class="sb-nav-link">
+          <span>Skill Analytics</span>
+        </a>
+        <a href="../Institute_Interface/department-performance.html" class="sb-nav-link">
+          <span>Departments</span>
+        </a>
+        <a href="../Institute_Interface/opportunities.html" class="sb-nav-link">
+          <span>Placement Drives</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+        </a>
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Institute_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Overview</a>
+      <a href="../Institute_Interface/students.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Student Cohort</a>
+      <a href="../Institute_Interface/verifications.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Verifications</a>
+      <a href="../Institute_Interface/skill-overview.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Skill Analytics</a>
+      <a href="../Institute_Interface/department-performance.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Departments</a>
+      <a href="../Institute_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Placement Drives</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-16 md:space-y-20">
+
+    <!-- 1. HERO HEADER -->
+    <section aria-labelledby="verif-hero-title">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
+        <div class="sb-greeting-main-left">
+          <span class="sb-section-kicker" id="verif-inst-tag">Institute Enrollment Gate</span>
+          <h1 id="verif-hero-title" class="sb-greeting-title-stacked">
+            <span>Student</span>
+            <span>Verifications</span>
+          </h1>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Review incoming student sign-up verification requests, confirm roll numbers and branches against institutional records, and dispatch confirmation email codes.
+          </p>
+        </div>
+
+        <a href="students.html" class="sb-greeting-side sb-greeting-side-right">
+          <span class="sb-side-kicker">Registry</span>
+          <span class="sb-side-title">Student Cohort</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. SUMMARY TELEMETRY -->
+    <section aria-label="Verification Metrics">
+      <div class="sb-attached-row sb-attached-row-5" style="grid-template-columns: repeat(4, minmax(0, 1fr));" id="verif-metrics-row">
+        <div class="sb-score-cell">
+          <span class="sb-score-tag">Pending Review</span>
+          <div class="sb-score-num" id="verif-cnt-pending">0</div>
+          <p class="sb-score-meta">Awaiting college confirmation</p>
+        </div>
+        <div class="sb-score-cell">
+          <span class="sb-score-tag">Codes Dispatched</span>
+          <div class="sb-score-num" id="verif-cnt-approved">0</div>
+          <p class="sb-score-meta">Confirmation emails sent</p>
+        </div>
+        <div class="sb-score-cell">
+          <span class="sb-score-tag">Activated Accounts</span>
+          <div class="sb-score-num" id="verif-cnt-consumed">0</div>
+          <p class="sb-score-meta">Completed student sign ups</p>
+        </div>
+        <div class="sb-score-cell">
+          <span class="sb-score-tag">Rejected</span>
+          <div class="sb-score-num" id="verif-cnt-rejected">0</div>
+          <p class="sb-score-meta">Declined enrollment claims</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEARCH & STATUS FILTER -->
+    <section aria-label="Filter Verification Requests" class="space-y-5">
+      <div class="sb-mono-search-wrap">
+        <span class="material-symbols-outlined sb-mono-search-icon">search</span>
+        <input type="text" id="verif-search" oninput="renderVerificationRequests()" class="sb-mono-search-input" placeholder="Search requests by student name, roll number, email, or branch...">
+      </div>
+
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <div class="sb-flat-filter-strip" role="tablist" aria-label="Request status filters">
+          <button type="button" onclick="setVerifFilter('ALL')" class="sb-flat-filter-btn active" data-vf="ALL">All Requests</button>
+          <button type="button" onclick="setVerifFilter('PENDING')" class="sb-flat-filter-btn" data-vf="PENDING">Pending</button>
+          <button type="button" onclick="setVerifFilter('APPROVED')" class="sb-flat-filter-btn" data-vf="APPROVED">Email Sent</button>
+          <button type="button" onclick="setVerifFilter('CONSUMED')" class="sb-flat-filter-btn" data-vf="CONSUMED">Activated</button>
+          <button type="button" onclick="setVerifFilter('REJECTED')" class="sb-flat-filter-btn" data-vf="REJECTED">Rejected</button>
+        </div>
+        <span class="text-[10px] font-mono uppercase tracking-[0.2em] opacity-45" id="verif-count-text">0 Requests</span>
+      </div>
+    </section>
+
+    <!-- 4. VERIFICATION REQUEST LIST -->
+    <section aria-labelledby="verif-list-heading" class="pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Incoming Sign-Up Queue</span>
+        <h2 id="verif-list-heading" class="sb-section-title">Verification Requests</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div id="verif-requests-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <div id="sb-profile-widget-wrap">
+    <a href="../Institute_Interface/profile.html" id="sb-floating-profile-btn" aria-label="Open Institute Profile" title="Institute Profile">
+      <span class="material-symbols-outlined" style="font-size: 17px; line-height: 1;">account_balance</span>
+    </a>
+    <div id="sb-profile-tooltip">Institute Profile</div>
+  </div>
+
+  <!-- Confirmation Email Dispatch Modal -->
+  <div id="email-preview-modal" class="sb-modal-backdrop sb-mono-modal hidden" role="dialog" aria-modal="true" aria-labelledby="email-modal-title" onclick="if (event.target === this) closeEmailModal();">
+    <div class="sb-modal-content p-7 sm:p-9 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b sb-modal-divider pb-4">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-emerald-400">Confirmation Email Dispatched</span>
+          <h3 id="email-modal-title" class="font-display text-xl sm:text-2xl font-extrabold tracking-tight mt-1">Verification Code Issued</h3>
+        </div>
+        <button type="button" onclick="closeEmailModal()" class="p-1 opacity-55 hover:opacity-100" aria-label="Close modal">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <div class="border border-emerald-500/40 bg-emerald-500/10 p-4 flex items-center justify-between gap-4 flex-wrap">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-wider opacity-70 block">Student Sign-Up Confirmation Code</span>
+          <span id="email-modal-code" class="font-mono text-xl font-bold tracking-widest text-emerald-300">SBV-XXXXXX</span>
+        </div>
+        <button type="button" id="email-copy-btn" onclick="copyIssuedCode()" class="sb-mono-btn-primary sb-modal-btn-sm">Copy Code</button>
+      </div>
+
+      <div class="space-y-2">
+        <span class="text-[10px] font-mono uppercase tracking-widest opacity-55 block">Dispatched Email Preview</span>
+        <pre id="email-modal-body" class="p-4 border border-current/15 bg-black/30 font-mono text-xs whitespace-pre-wrap leading-relaxed"></pre>
+      </div>
+
+      <div class="pt-3 border-t sb-modal-divider flex justify-end">
+        <button type="button" onclick="closeEmailModal()" class="sb-mono-btn-secondary sb-modal-btn-sm">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+      let activeFilter = 'ALL';
+      let currentModalCode = '';
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      window.setVerifFilter = function (filter) {
+        activeFilter = filter;
+        document.querySelectorAll('.sb-flat-filter-btn[data-vf]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.vf === filter);
+        });
+        renderVerificationRequests();
+      };
+
+      window.renderVerificationRequests = function () {
+        if (!window.SkillBridgeStore) return;
+        const inst = window.SkillBridgeStore.getCurrentInstitute();
+        const instName = (inst && inst.name) || 'Apex Institute of Technology';
+        const tagEl = document.getElementById('verif-inst-tag');
+        if (tagEl) tagEl.textContent = `${instName} • Enrollment Verification`;
+
+        const allReqs = window.SkillBridgeStore.getInstitutionVerificationRequests(instName);
+        const pending = allReqs.filter(r => r.status === 'PENDING').length;
+        const approved = allReqs.filter(r => r.status === 'APPROVED').length;
+        const consumed = allReqs.filter(r => r.status === 'CONSUMED').length;
+        const rejected = allReqs.filter(r => r.status === 'REJECTED').length;
+
+        document.getElementById('verif-cnt-pending').textContent = pending;
+        document.getElementById('verif-cnt-approved').textContent = approved;
+        document.getElementById('verif-cnt-consumed').textContent = consumed;
+        document.getElementById('verif-cnt-rejected').textContent = rejected;
+
+        const q = (document.getElementById('verif-search').value || '').trim().toLowerCase();
+        const filtered = allReqs.filter(r => {
+          const matchesStatus = activeFilter === 'ALL' || r.status === activeFilter;
+          const matchesQuery = !q ||
+            (r.name || '').toLowerCase().includes(q) ||
+            (r.rollNumber || '').toLowerCase().includes(q) ||
+            (r.email || '').toLowerCase().includes(q) ||
+            (r.branch || '').toLowerCase().includes(q);
+          return matchesStatus && matchesQuery;
+        });
+
+        document.getElementById('verif-count-text').textContent = `${filtered.length} Request${filtered.length === 1 ? '' : 's'}`;
+
+        const listEl = document.getElementById('verif-requests-list');
+        if (!filtered.length) {
+          listEl.innerHTML = `
+            <div class="col-span-full border border-current/15 p-10 text-center space-y-2">
+              <div class="font-display text-lg font-bold">No verification requests match this filter</div>
+              <p class="text-xs opacity-60">Incoming student sign-up verification requests for ${esc(instName)} will appear here automatically.</p>
+            </div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(r => {
+          const badgeClass = r.status === 'APPROVED' || r.status === 'CONSUMED'
+            ? 'text-emerald-400 border-emerald-500/40'
+            : (r.status === 'REJECTED' ? 'text-rose-400 border-rose-500/40' : 'text-amber-300 border-amber-400/40');
+          const statusLabel = r.status === 'APPROVED'
+            ? 'EMAIL SENT'
+            : (r.status === 'CONSUMED' ? 'ACTIVATED' : r.status);
+
+          let actionsHtml = '';
+          if (r.status === 'PENDING') {
+            actionsHtml = `
+              <div class="flex items-center gap-3 pt-2 flex-wrap">
+                <button type="button" onclick="handleApprove('${esc(r.id)}')" class="sb-mono-btn-primary sb-modal-btn-sm">
+                  Verify &amp; Send Confirmation Email
+                </button>
+                <button type="button" onclick="handleReject('${esc(r.id)}')" class="sb-mono-btn-secondary sb-modal-btn-sm">
+                  Reject
+                </button>
+              </div>`;
+          } else if (r.status === 'APPROVED' || r.status === 'CONSUMED') {
+            actionsHtml = `
+              <div class="border border-current/15 p-3 flex items-center justify-between gap-3 flex-wrap mt-2">
+                <div class="font-mono text-xs">
+                  <span class="opacity-60">Code:</span> <strong>${esc(r.verificationCode || '')}</strong>
+                </div>
+                <button type="button" onclick="openEmailForRequest('${esc(r.id)}')" class="sb-mono-btn-secondary sb-modal-btn-sm">
+                  View Confirmation Email
+                </button>
+              </div>`;
+          }
+
+          return `
+            <article class="border border-current/18 p-6 space-y-4 bg-current/[0.015]">
+              <div class="flex items-start justify-between gap-3 border-b border-current/10 pb-3">
+                <div>
+                  <h3 class="font-display text-lg font-extrabold tracking-tight">${esc(r.name)}</h3>
+                  <p class="font-mono text-xs opacity-65 mt-0.5">${esc(r.email)}</p>
+                </div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 border ${badgeClass}">${esc(statusLabel)}</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 text-xs font-mono">
+                <div>
+                  <span class="opacity-50 block text-[10px] uppercase">Roll No</span>
+                  <strong>${esc(r.rollNumber)}</strong>
+                </div>
+                <div>
+                  <span class="opacity-50 block text-[10px] uppercase">Branch</span>
+                  <strong>${esc(r.branch)}</strong>
+                </div>
+                <div>
+                  <span class="opacity-50 block text-[10px] uppercase">Requested</span>
+                  <span>${esc(r.requestedAt || 'Just now')}</span>
+                </div>
+              </div>
+
+              <div class="text-xs opacity-70">
+                <span class="font-mono text-[10px] uppercase opacity-60">College:</span> ${esc(r.college)}
+              </div>
+
+              ${actionsHtml}
+            </article>
+          `;
+        }).join('');
+      };
+
+      window.handleApprove = function (requestId) {
+        const res = window.SkillBridgeStore.approveStudentVerification(requestId);
+        if (!res || !res.success) return;
+        renderVerificationRequests();
+        showEmailModal(res.request);
+      };
+
+      window.handleReject = function (requestId) {
+        const res = window.SkillBridgeStore.rejectStudentVerification(requestId);
+        if (!res || !res.success) return;
+        renderVerificationRequests();
+      };
+
+      window.openEmailForRequest = function (requestId) {
+        const inst = window.SkillBridgeStore.getCurrentInstitute();
+        const req = window.SkillBridgeStore.getInstitutionVerificationRequests(inst && inst.name)
+          .find(r => r.id === requestId);
+        if (req) showEmailModal(req);
+      };
+
+      function showEmailModal(req) {
+        currentModalCode = req.verificationCode || '';
+        document.getElementById('email-modal-code').textContent = currentModalCode;
+        document.getElementById('email-modal-body').textContent = req.emailPreview || '';
+        document.getElementById('email-copy-btn').textContent = 'Copy Code';
+        document.getElementById('email-preview-modal').classList.remove('hidden');
+      }
+
+      window.closeEmailModal = function () {
+        document.getElementById('email-preview-modal').classList.add('hidden');
+      };
+
+      window.copyIssuedCode = function () {
+        if (!currentModalCode) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentModalCode).catch(() => {});
+        }
+        document.getElementById('email-copy-btn').textContent = 'Copied!';
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderVerificationRequests();
+        if (window.SkillBridgeStore) {
+          const unsub = window.SkillBridgeStore.subscribe(() => renderVerificationRequests());
+          window.addEventListener('beforeunload', unsub);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

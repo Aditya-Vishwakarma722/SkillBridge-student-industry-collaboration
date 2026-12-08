@@ -437,14 +437,21 @@
 
     .role-block.is-selected .role-stage-wrap {
       width: 100%;
-      max-width: 360px;
+      max-width: 390px;
       height: auto;
-      padding: 1.5rem 1.25rem;
+      padding: 1.25rem 1.25rem;
       background: transparent !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       border: 0 solid transparent !important;
       box-shadow: none !important;
+    }
+
+    .role-block.is-selected {
+      overflow-y: auto !important;
+      align-items: safe center;
+      padding-top: 4.25rem;
+      padding-bottom: 2rem;
     }
 
     [data-theme="light"] .role-block.is-selected .role-stage-wrap {
@@ -532,7 +539,7 @@
       display: grid;
       grid-template-rows: 0fr;
       width: 100%;
-      max-width: 310px;
+      max-width: 340px;
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -540,6 +547,129 @@
         opacity 0.16s ease 0s,
         transform 0.22s ease 0s,
         grid-template-rows 0.42s var(--sb-ease-fluent) 0.08s;
+    }
+
+    .sb-auth-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    [data-theme="light"] .sb-auth-mode-tabs {
+      border-color: rgba(0, 0, 0, 0.18);
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    .sb-auth-mode-btn {
+      padding: 0.48rem 0.75rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sb-auth-mode-btn.is-active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    [data-theme="light"] .sb-auth-mode-btn {
+      color: rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="light"] .sb-auth-mode-btn.is-active {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .sb-auth-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 420px) {
+      .sb-auth-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sb-auth-select {
+      appearance: none;
+      background-color: rgba(255, 255, 255, 0.05) !important;
+    }
+
+    .sb-auth-select option {
+      background-color: #0d0d0d;
+      color: #ffffff;
+    }
+
+    [data-theme="light"] .sb-auth-select option {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .sb-auth-info {
+      display: none;
+      font-size: 11px;
+      line-height: 1.45;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background-color: rgba(16, 185, 129, 0.1);
+      color: #d1fae5;
+      text-align: left;
+    }
+
+    .sb-auth-info.is-visible {
+      display: block;
+    }
+
+    [data-theme="light"] .sb-auth-info {
+      border-color: rgba(5, 150, 105, 0.45);
+      background-color: rgba(16, 185, 129, 0.12);
+      color: #064e3b;
+    }
+
+    .sb-auth-secondary-btn {
+      width: 100%;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sb-auth-secondary-btn:hover {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    [data-theme="light"] .sb-auth-secondary-btn {
+      color: rgba(0, 0, 0, 0.78);
+      border-color: rgba(0, 0, 0, 0.22);
+    }
+
+    [data-theme="light"] .sb-auth-secondary-btn:hover {
+      border-color: #000000;
+      color: #000000;
     }
 
     .role-block.is-selected .role-form-shell {
@@ -986,10 +1116,15 @@
           <div class="role-accent-line mt-3.5 sm:mt-4 w-6 h-[1.5px]"></div>
         </div>
 
-        <!-- Minimal Authentic Login Box -->
+        <!-- Minimal Authentic Login & Sign Up Box -->
         <div class="role-form-shell">
           <div class="role-form-inner">
-            <form class="sb-auth-form" onsubmit="handleAuthSubmit(event, 'institute')">
+            <div class="sb-auth-mode-tabs" role="tablist" aria-label="Institute Auth Mode">
+              <button type="button" class="sb-auth-mode-btn is-active" id="tab-signin-institute" onclick="switchAuthMode('institute', 'signin')">Sign In</button>
+              <button type="button" class="sb-auth-mode-btn" id="tab-signup-institute" onclick="switchAuthMode('institute', 'signup')">Sign Up</button>
+            </div>
+
+            <form id="form-signin-institute" class="sb-auth-form" onsubmit="handleAuthSubmit(event, 'institute')">
               <div class="sb-auth-field">
                 <label class="sb-auth-label" for="email-institute">Institutional Email</label>
                 <div class="sb-auth-input-wrap">
@@ -1012,6 +1147,41 @@
               <div id="error-institute" class="sb-auth-error" role="alert"></div>
               <button type="submit" class="sb-auth-submit" id="submit-institute">
                 <span>Sign In</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </button>
+            </form>
+
+            <form id="form-signup-institute" class="sb-auth-form hidden" onsubmit="handleInstituteSignup(event)">
+              <div class="sb-auth-field">
+                <label class="sb-auth-label" for="su-inst-name">Institute Name</label>
+                <input id="su-inst-name" type="text" required class="sb-auth-input" placeholder="e.g. IIT Madras" />
+              </div>
+              <div class="sb-auth-field">
+                <label class="sb-auth-label" for="su-inst-email">Institutional Email</label>
+                <input id="su-inst-email" type="email" required class="sb-auth-input" placeholder="placement@college.edu" />
+              </div>
+              <div class="sb-auth-grid-2">
+                <div class="sb-auth-field">
+                  <label class="sb-auth-label" for="su-inst-location">Location</label>
+                  <input id="su-inst-location" type="text" required class="sb-auth-input" placeholder="Bengaluru, KA" />
+                </div>
+                <div class="sb-auth-field">
+                  <label class="sb-auth-label" for="su-inst-website">Website</label>
+                  <input id="su-inst-website" type="text" class="sb-auth-input" placeholder="https://college.edu" />
+                </div>
+              </div>
+              <div class="sb-auth-field">
+                <label class="sb-auth-label" for="su-inst-password">Password</label>
+                <div class="sb-auth-input-wrap">
+                  <input id="su-inst-password" type="password" required minlength="3" class="sb-auth-input sb-auth-input-pwd" placeholder="Create password" />
+                  <button type="button" class="sb-auth-eye-btn" onclick="togglePwd('su-inst-password', this)" aria-label="Toggle password visibility">
+                    <span class="material-symbols-outlined text-[16px]">visibility</span>
+                  </button>
+                </div>
+              </div>
+              <div id="error-signup-institute" class="sb-auth-error" role="alert"></div>
+              <button type="submit" class="sb-auth-submit" id="submit-signup-institute">
+                <span>Create Institute Account</span>
                 <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
               </button>
             </form>
@@ -1065,10 +1235,15 @@
           <div class="role-accent-line mt-3.5 sm:mt-4 w-6 h-[1.5px]"></div>
         </div>
 
-        <!-- Minimal Authentic Login Box -->
+        <!-- Minimal Authentic Login & Verified Sign Up Box -->
         <div class="role-form-shell">
           <div class="role-form-inner">
-            <form class="sb-auth-form" onsubmit="handleAuthSubmit(event, 'student')">
+            <div class="sb-auth-mode-tabs" role="tablist" aria-label="Student Auth Mode">
+              <button type="button" class="sb-auth-mode-btn is-active" id="tab-signin-student" onclick="switchAuthMode('student', 'signin')">Sign In</button>
+              <button type="button" class="sb-auth-mode-btn" id="tab-signup-student" onclick="switchAuthMode('student', 'signup')">Sign Up</button>
+            </div>
+
+            <form id="form-signin-student" class="sb-auth-form" onsubmit="handleAuthSubmit(event, 'student')">
               <div class="sb-auth-field">
                 <label class="sb-auth-label" for="email-student">Student Email</label>
                 <div class="sb-auth-input-wrap">
@@ -1093,6 +1268,83 @@
                 <span>Sign In</span>
                 <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
               </button>
+            </form>
+
+            <!-- Student Verified Sign Up (Step 1: Send Verification Request to Institute -> Step 2: Enter Confirmation Code) -->
+            <form id="form-signup-student" class="sb-auth-form hidden" onsubmit="handleStudentSignupSubmit(event)">
+              <div id="student-signup-step1" class="flex flex-col gap-2.5">
+                <div class="sb-auth-grid-2">
+                  <div class="sb-auth-field">
+                    <label class="sb-auth-label" for="su-std-name">Full Name</label>
+                    <input id="su-std-name" type="text" required class="sb-auth-input" placeholder="Aarav Mehta" />
+                  </div>
+                  <div class="sb-auth-field">
+                    <label class="sb-auth-label" for="su-std-roll">Roll Number</label>
+                    <input id="su-std-roll" type="text" required class="sb-auth-input" placeholder="23CS041" />
+                  </div>
+                </div>
+                <div class="sb-auth-field">
+                  <label class="sb-auth-label" for="su-std-email">Student Email</label>
+                  <input id="su-std-email" type="email" required class="sb-auth-input" placeholder="aarav@apexuniv.edu" />
+                </div>
+                <div class="sb-auth-grid-2">
+                  <div class="sb-auth-field">
+                    <label class="sb-auth-label" for="su-std-branch">Branch</label>
+                    <select id="su-std-branch" required class="sb-auth-input sb-auth-select">
+                      <option value="CSE">CSE</option>
+                      <option value="IT">IT</option>
+                      <option value="ECE">ECE</option>
+                      <option value="AI/ML">AI/ML</option>
+                      <option value="EEE">EEE</option>
+                      <option value="Mechanical">Mechanical</option>
+                      <option value="Civil">Civil</option>
+                    </select>
+                  </div>
+                  <div class="sb-auth-field">
+                    <label class="sb-auth-label" for="su-std-password">Password</label>
+                    <div class="sb-auth-input-wrap">
+                      <input id="su-std-password" type="password" required minlength="3" class="sb-auth-input sb-auth-input-pwd" placeholder="Min 3 chars" />
+                      <button type="button" class="sb-auth-eye-btn" onclick="togglePwd('su-std-password', this)" aria-label="Toggle password visibility">
+                        <span class="material-symbols-outlined text-[16px]">visibility</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="sb-auth-field">
+                  <label class="sb-auth-label" for="su-std-college">College Name</label>
+                  <input id="su-std-college" type="text" list="sb-college-datalist" required class="sb-auth-input" placeholder="Apex Institute of Technology" />
+                  <datalist id="sb-college-datalist"></datalist>
+                </div>
+                <div id="info-signup-student" class="sb-auth-info" role="status"></div>
+                <div id="error-signup-student" class="sb-auth-error" role="alert"></div>
+                <button type="button" class="sb-auth-submit" id="btn-std-send-verify" onclick="handleSendInstituteVerification()">
+                  <span>Send Verification Request</span>
+                  <span class="material-symbols-outlined text-[16px]">send</span>
+                </button>
+                <div class="sb-auth-meta-row">
+                  <span class="opacity-65">Institute approval required</span>
+                  <button type="button" class="sb-auth-demo-btn" onclick="showStudentCodeStep()">Have confirmation code?</button>
+                </div>
+              </div>
+
+              <div id="student-signup-step2" class="hidden flex flex-col gap-2.5">
+                <div id="info-step2-student" class="sb-auth-info is-visible" role="status">
+                  Verification request sent to your institute. Once your college verifies your roll number &amp; branch, enter the confirmation code sent to your email.
+                </div>
+                <div class="sb-auth-field">
+                  <label class="sb-auth-label" for="su-std-code">Institute Confirmation Code</label>
+                  <input id="su-std-code" type="text" class="sb-auth-input font-mono uppercase tracking-widest" placeholder="SBV-XXXXXX" />
+                </div>
+                <div id="error-step2-student" class="sb-auth-error" role="alert"></div>
+                <button type="submit" class="sb-auth-submit" id="submit-signup-student">
+                  <span>Verify Code &amp; Sign Up</span>
+                  <span class="material-symbols-outlined text-[16px]">verified</span>
+                </button>
+                <div class="sb-auth-grid-2">
+                  <button type="button" class="sb-auth-secondary-btn" onclick="checkStudentVerificationStatus()">Check Status</button>
+                  <button type="button" class="sb-auth-secondary-btn" onclick="backToStudentDetailsStep()">Edit Details</button>
+                </div>
+              </div>
             </form>
           </div>
         </div>
@@ -1144,10 +1396,15 @@
           <div class="role-accent-line mt-3.5 sm:mt-4 w-6 h-[1.5px]"></div>
         </div>
 
-        <!-- Minimal Authentic Login Box -->
+        <!-- Minimal Authentic Login & Sign Up Box -->
         <div class="role-form-shell">
           <div class="role-form-inner">
-            <form class="sb-auth-form" onsubmit="handleAuthSubmit(event, 'company')">
+            <div class="sb-auth-mode-tabs" role="tablist" aria-label="Company Auth Mode">
+              <button type="button" class="sb-auth-mode-btn is-active" id="tab-signin-company" onclick="switchAuthMode('company', 'signin')">Sign In</button>
+              <button type="button" class="sb-auth-mode-btn" id="tab-signup-company" onclick="switchAuthMode('company', 'signup')">Sign Up</button>
+            </div>
+
+            <form id="form-signin-company" class="sb-auth-form" onsubmit="handleAuthSubmit(event, 'company')">
               <div class="sb-auth-field">
                 <label class="sb-auth-label" for="email-company">Work Email</label>
                 <div class="sb-auth-input-wrap">
@@ -1170,6 +1427,41 @@
               <div id="error-company" class="sb-auth-error" role="alert"></div>
               <button type="submit" class="sb-auth-submit" id="submit-company">
                 <span>Sign In</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </button>
+            </form>
+
+            <form id="form-signup-company" class="sb-auth-form hidden" onsubmit="handleCompanySignup(event)">
+              <div class="sb-auth-field">
+                <label class="sb-auth-label" for="su-comp-name">Company Name</label>
+                <input id="su-comp-name" type="text" required class="sb-auth-input" placeholder="e.g. FinCore Cloud" />
+              </div>
+              <div class="sb-auth-field">
+                <label class="sb-auth-label" for="su-comp-email">Work Email</label>
+                <input id="su-comp-email" type="email" required class="sb-auth-input" placeholder="talent@company.com" />
+              </div>
+              <div class="sb-auth-grid-2">
+                <div class="sb-auth-field">
+                  <label class="sb-auth-label" for="su-comp-industry">Industry</label>
+                  <input id="su-comp-industry" type="text" required class="sb-auth-input" placeholder="FinTech / Cloud" />
+                </div>
+                <div class="sb-auth-field">
+                  <label class="sb-auth-label" for="su-comp-location">Location</label>
+                  <input id="su-comp-location" type="text" required class="sb-auth-input" placeholder="Hyderabad / Remote" />
+                </div>
+              </div>
+              <div class="sb-auth-field">
+                <label class="sb-auth-label" for="su-comp-password">Password</label>
+                <div class="sb-auth-input-wrap">
+                  <input id="su-comp-password" type="password" required minlength="3" class="sb-auth-input sb-auth-input-pwd" placeholder="Create password" />
+                  <button type="button" class="sb-auth-eye-btn" onclick="togglePwd('su-comp-password', this)" aria-label="Toggle password visibility">
+                    <span class="material-symbols-outlined text-[16px]">visibility</span>
+                  </button>
+                </div>
+              </div>
+              <div id="error-signup-company" class="sb-auth-error" role="alert"></div>
+              <button type="submit" class="sb-auth-submit" id="submit-signup-company">
+                <span>Create Company Account</span>
                 <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
               </button>
             </form>
@@ -1290,18 +1582,181 @@
       clearError(role);
     }
 
-    function showError(role, message) {
-      const el = document.getElementById(`error-${role}`);
+    function showError(role, message, targetId) {
+      const el = document.getElementById(targetId || `error-${role}`);
       if (!el) return;
       el.textContent = message;
       el.classList.add('is-visible');
     }
 
-    function clearError(role) {
-      const el = document.getElementById(`error-${role}`);
+    function clearError(role, targetId) {
+      const el = document.getElementById(targetId || `error-${role}`);
       if (!el) return;
       el.textContent = '';
       el.classList.remove('is-visible');
+    }
+
+    function showInfo(targetId, message) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add('is-visible');
+    }
+
+    function hideInfo(targetId) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      el.classList.remove('is-visible');
+    }
+
+    function populateCollegeDatalist() {
+      const dl = document.getElementById('sb-college-datalist');
+      if (!dl || !window.SkillBridgeStore || typeof window.SkillBridgeStore.getInstitutions !== 'function') return;
+      const list = window.SkillBridgeStore.getInstitutions();
+      dl.innerHTML = list.map(i => `<option value="${String(i.name || '').replace(/"/g, '&quot;')}"></option>`).join('');
+    }
+
+    function switchAuthMode(role, mode) {
+      const signinForm = document.getElementById(`form-signin-${role}`);
+      const signupForm = document.getElementById(`form-signup-${role}`);
+      const signinTab = document.getElementById(`tab-signin-${role}`);
+      const signupTab = document.getElementById(`tab-signup-${role}`);
+      if (signinForm) signinForm.classList.toggle('hidden', mode !== 'signin');
+      if (signupForm) signupForm.classList.toggle('hidden', mode !== 'signup');
+      if (signinTab) signinTab.classList.toggle('is-active', mode === 'signin');
+      if (signupTab) signupTab.classList.toggle('is-active', mode === 'signup');
+      clearError(role);
+      clearError(role, `error-signup-${role}`);
+      if (role === 'student' && mode === 'signup') {
+        populateCollegeDatalist();
+      }
+    }
+
+    function handleInstituteSignup(event) {
+      event.preventDefault();
+      clearError('institute', 'error-signup-institute');
+      const name = (document.getElementById('su-inst-name').value || '').trim();
+      const email = (document.getElementById('su-inst-email').value || '').trim();
+      const location = (document.getElementById('su-inst-location').value || '').trim();
+      const website = (document.getElementById('su-inst-website').value || '').trim();
+      const password = document.getElementById('su-inst-password').value || '';
+
+      const res = window.SkillBridgeStore.registerInstitute({ name, email, location, website, password });
+      if (!res || !res.success) {
+        showError('institute', (res && res.message) || 'Could not create institute account.', 'error-signup-institute');
+        return;
+      }
+      window.location.href = roleMeta.institute.targetUrl;
+    }
+
+    function handleCompanySignup(event) {
+      event.preventDefault();
+      clearError('company', 'error-signup-company');
+      const name = (document.getElementById('su-comp-name').value || '').trim();
+      const email = (document.getElementById('su-comp-email').value || '').trim();
+      const industry = (document.getElementById('su-comp-industry').value || '').trim();
+      const location = (document.getElementById('su-comp-location').value || '').trim();
+      const password = document.getElementById('su-comp-password').value || '';
+
+      const res = window.SkillBridgeStore.registerCompany({ name, email, industry, location, password });
+      if (!res || !res.success) {
+        showError('company', (res && res.message) || 'Could not create company account.', 'error-signup-company');
+        return;
+      }
+      window.location.href = roleMeta.company.targetUrl;
+    }
+
+    function showStudentCodeStep(customMessage) {
+      clearError('student', 'error-signup-student');
+      clearError('student', 'error-step2-student');
+      const email = (document.getElementById('su-std-email').value || '').trim();
+      const college = (document.getElementById('su-std-college').value || '').trim();
+      if (customMessage) {
+        showInfo('info-step2-student', customMessage);
+      } else {
+        showInfo('info-step2-student', `Enter the confirmation code sent to ${email || 'your email'} after ${college || 'your college'} approves your enrollment.`);
+      }
+      document.getElementById('student-signup-step1').classList.add('hidden');
+      document.getElementById('student-signup-step2').classList.remove('hidden');
+    }
+
+    function backToStudentDetailsStep() {
+      clearError('student', 'error-step2-student');
+      document.getElementById('student-signup-step2').classList.add('hidden');
+      document.getElementById('student-signup-step1').classList.remove('hidden');
+    }
+
+    function handleSendInstituteVerification() {
+      clearError('student', 'error-signup-student');
+      hideInfo('info-signup-student');
+
+      const name = (document.getElementById('su-std-name').value || '').trim();
+      const rollNumber = (document.getElementById('su-std-roll').value || '').trim();
+      const email = (document.getElementById('su-std-email').value || '').trim();
+      const branch = (document.getElementById('su-std-branch').value || '').trim();
+      const college = (document.getElementById('su-std-college').value || '').trim();
+      const password = document.getElementById('su-std-password').value || '';
+
+      if (!name || !rollNumber || !email || !branch || !college || !password) {
+        showError('student', 'Please complete Name, Roll Number, Email, Branch, College Name, and Password before sending verification.', 'error-signup-student');
+        return;
+      }
+
+      const res = window.SkillBridgeStore.requestStudentVerification({ name, rollNumber, email, branch, college });
+      if (!res || !res.success) {
+        showError('student', (res && res.message) || 'Failed to send verification request.', 'error-signup-student');
+        return;
+      }
+
+      showStudentCodeStep(
+        `Verification request sent to ${res.request.college} (Roll No: ${res.request.rollNumber}, Branch: ${res.request.branch}). Once the college verifies and sends your confirmation email to ${res.request.email}, enter the code below.`
+      );
+    }
+
+    function checkStudentVerificationStatus() {
+      clearError('student', 'error-step2-student');
+      const email = (document.getElementById('su-std-email').value || '').trim();
+      const rollNumber = (document.getElementById('su-std-roll').value || '').trim();
+      if (!email) {
+        showError('student', 'Enter your student email in details first.', 'error-step2-student');
+        return;
+      }
+      const status = window.SkillBridgeStore.getStudentVerificationStatus(email, rollNumber);
+      if (!status.found) {
+        showError('student', 'No verification request found for this email and roll number.', 'error-step2-student');
+        return;
+      }
+      if (status.status === 'PENDING') {
+        showInfo('info-step2-student', `Status: PENDING review by ${status.college}. Ask your Institute Placement Cell to approve your request in their Verifications section.`);
+      } else if (status.status === 'APPROVED') {
+        showInfo('info-step2-student', `Status: APPROVED by ${status.college}! Confirmation email dispatched to ${email}. Enter the code from that email below.`);
+      } else if (status.status === 'REJECTED') {
+        showError('student', `Your verification request was declined by ${status.college}.`, 'error-step2-student');
+      } else {
+        showInfo('info-step2-student', `Status: ${status.status}.`);
+      }
+    }
+
+    function handleStudentSignupSubmit(event) {
+      event.preventDefault();
+      clearError('student', 'error-step2-student');
+
+      const name = (document.getElementById('su-std-name').value || '').trim();
+      const rollNumber = (document.getElementById('su-std-roll').value || '').trim();
+      const email = (document.getElementById('su-std-email').value || '').trim();
+      const branch = (document.getElementById('su-std-branch').value || '').trim();
+      const college = (document.getElementById('su-std-college').value || '').trim();
+      const password = document.getElementById('su-std-password').value || '';
+      const verificationCode = (document.getElementById('su-std-code').value || '').trim();
+
+      const res = window.SkillBridgeStore.registerStudentWithVerification({
+        name, rollNumber, email, branch, college, password, verificationCode
+      });
+      if (!res || !res.success) {
+        showError('student', (res && res.message) || 'Verification failed.', 'error-step2-student');
+        return;
+      }
+      window.location.href = roleMeta.student.targetUrl;
     }
 
     function handleAuthSubmit(event, role) {
