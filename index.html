@@ -450,8 +450,8 @@
     .role-block.is-selected {
       overflow-y: auto !important;
       align-items: safe center;
-      padding-top: 4.25rem;
-      padding-bottom: 2rem;
+      padding-top: 5.75rem;
+      padding-bottom: 2.25rem;
     }
 
     [data-theme="light"] .role-block.is-selected .role-stage-wrap {
@@ -539,7 +539,7 @@
       display: grid;
       grid-template-rows: 0fr;
       width: 100%;
-      max-width: 340px;
+      max-width: 320px;
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -552,8 +552,8 @@
     .sb-auth-mode-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      margin-top: 1rem;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      margin-top: 1.05rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.03);
     }
 
@@ -563,17 +563,21 @@
     }
 
     .sb-auth-mode-btn {
-      padding: 0.48rem 0.75rem;
+      height: 32px;
       font-family: 'Outfit', sans-serif;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.5);
       background: transparent;
       border: none;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sb-auth-mode-btn:hover:not(.is-active) {
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .sb-auth-mode-btn.is-active {
@@ -582,7 +586,11 @@
     }
 
     [data-theme="light"] .sb-auth-mode-btn {
-      color: rgba(0, 0, 0, 0.55);
+      color: rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="light"] .sb-auth-mode-btn:hover:not(.is-active) {
+      color: rgba(0, 0, 0, 0.85);
     }
 
     [data-theme="light"] .sb-auth-mode-btn.is-active {
@@ -742,10 +750,16 @@
        MINIMAL AUTHENTIC MONOCHROME FORM CONTROLS
        ====================================================================== */
     .sb-auth-form {
-      padding-top: 1.25rem;
+      padding-top: 1.15rem;
       display: flex;
       flex-direction: column;
       gap: 0.8rem;
+    }
+
+    .sb-auth-form.hidden,
+    #student-signup-step1.hidden,
+    #student-signup-step2.hidden {
+      display: none !important;
     }
 
     .sb-auth-field {
@@ -1107,7 +1121,7 @@
       <!-- Frameless Content Directly on the Bar -->
       <div class="role-stage-wrap">
         <div class="role-header-group">
-          <span class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
+          <span id="subhead-institute" class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
             Sign in as
           </span>
           <h2 class="role-title luminal-title text-2xl sm:text-3xl md:text-[32px] lg:text-[38px] mt-3.5 sm:mt-4">
@@ -1119,7 +1133,7 @@
         <!-- Minimal Authentic Login & Sign Up Box -->
         <div class="role-form-shell">
           <div class="role-form-inner">
-            <div class="sb-auth-mode-tabs" role="tablist" aria-label="Institute Auth Mode">
+            <div class="sb-auth-mode-tabs" role="tablist" aria-label="Institute Sign In or Sign Up">
               <button type="button" class="sb-auth-mode-btn is-active" id="tab-signin-institute" onclick="switchAuthMode('institute', 'signin')">Sign In</button>
               <button type="button" class="sb-auth-mode-btn" id="tab-signup-institute" onclick="switchAuthMode('institute', 'signup')">Sign Up</button>
             </div>
@@ -1226,7 +1240,7 @@
       <!-- Frameless Content Directly on the Bar -->
       <div class="role-stage-wrap">
         <div class="role-header-group">
-          <span class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
+          <span id="subhead-student" class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
             Sign in as
           </span>
           <h2 class="role-title luminal-title text-2xl sm:text-3xl md:text-[32px] lg:text-[38px] mt-3.5 sm:mt-4">
@@ -1238,7 +1252,7 @@
         <!-- Minimal Authentic Login & Verified Sign Up Box -->
         <div class="role-form-shell">
           <div class="role-form-inner">
-            <div class="sb-auth-mode-tabs" role="tablist" aria-label="Student Auth Mode">
+            <div class="sb-auth-mode-tabs" role="tablist" aria-label="Student Sign In or Sign Up">
               <button type="button" class="sb-auth-mode-btn is-active" id="tab-signin-student" onclick="switchAuthMode('student', 'signin')">Sign In</button>
               <button type="button" class="sb-auth-mode-btn" id="tab-signup-student" onclick="switchAuthMode('student', 'signup')">Sign Up</button>
             </div>
@@ -1387,7 +1401,7 @@
       <!-- Frameless Content Directly on the Bar -->
       <div class="role-stage-wrap">
         <div class="role-header-group">
-          <span class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
+          <span id="subhead-company" class="role-subhead text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase">
             Sign in as
           </span>
           <h2 class="role-title luminal-title text-2xl sm:text-3xl md:text-[32px] lg:text-[38px] mt-3.5 sm:mt-4">
@@ -1399,7 +1413,7 @@
         <!-- Minimal Authentic Login & Sign Up Box -->
         <div class="role-form-shell">
           <div class="role-form-inner">
-            <div class="sb-auth-mode-tabs" role="tablist" aria-label="Company Auth Mode">
+            <div class="sb-auth-mode-tabs" role="tablist" aria-label="Company Sign In or Sign Up">
               <button type="button" class="sb-auth-mode-btn is-active" id="tab-signin-company" onclick="switchAuthMode('company', 'signin')">Sign In</button>
               <button type="button" class="sb-auth-mode-btn" id="tab-signup-company" onclick="switchAuthMode('company', 'signup')">Sign Up</button>
             </div>
@@ -1475,6 +1489,7 @@
   <script src="js/store.js"></script>
   <script>
     let activeSelectedRole = null;
+    const roleModes = { institute: 'signin', student: 'signin', company: 'signin' };
     const roleOrder = ['institute', 'student', 'company'];
 
     const roleMeta = {
@@ -1535,8 +1550,11 @@
 
       setTimeout(() => {
         if (activeSelectedRole === role) {
-          const emailEl = document.getElementById(`email-${role}`);
-          if (emailEl) emailEl.focus({ preventScroll: true });
+          const targetId = roleModes[role] === 'signup'
+            ? (role === 'institute' ? 'su-inst-name' : (role === 'student' ? 'su-std-name' : 'su-comp-name'))
+            : `email-${role}`;
+          const focusEl = document.getElementById(targetId);
+          if (focusEl) focusEl.focus({ preventScroll: true });
         }
       }, 420);
     }
@@ -1617,17 +1635,25 @@
     }
 
     function switchAuthMode(role, mode) {
+      const nextMode = mode === 'signup' ? 'signup' : 'signin';
+      roleModes[role] = nextMode;
+
+      const sub = document.getElementById(`subhead-${role}`);
+      if (sub) sub.textContent = nextMode === 'signup' ? 'Sign up as' : 'Sign in as';
+
       const signinForm = document.getElementById(`form-signin-${role}`);
       const signupForm = document.getElementById(`form-signup-${role}`);
       const signinTab = document.getElementById(`tab-signin-${role}`);
       const signupTab = document.getElementById(`tab-signup-${role}`);
-      if (signinForm) signinForm.classList.toggle('hidden', mode !== 'signin');
-      if (signupForm) signupForm.classList.toggle('hidden', mode !== 'signup');
-      if (signinTab) signinTab.classList.toggle('is-active', mode === 'signin');
-      if (signupTab) signupTab.classList.toggle('is-active', mode === 'signup');
+
+      if (signinForm) signinForm.classList.toggle('hidden', nextMode !== 'signin');
+      if (signupForm) signupForm.classList.toggle('hidden', nextMode !== 'signup');
+      if (signinTab) signinTab.classList.toggle('is-active', nextMode === 'signin');
+      if (signupTab) signupTab.classList.toggle('is-active', nextMode === 'signup');
+
       clearError(role);
       clearError(role, `error-signup-${role}`);
-      if (role === 'student' && mode === 'signup') {
+      if (role === 'student' && nextMode === 'signup') {
         populateCollegeDatalist();
       }
     }
@@ -1808,7 +1834,11 @@
       try {
         const params = new URLSearchParams(window.location.search);
         const initialRole = params.get('role');
+        const initialMode = params.get('mode');
         if (initialRole && roleMeta[initialRole]) {
+          if (initialMode === 'signup' || initialMode === 'signin') {
+            switchAuthMode(initialRole, initialMode);
+          }
           requestAnimationFrame(() => selectRole(initialRole));
         }
       } catch (e) {}
