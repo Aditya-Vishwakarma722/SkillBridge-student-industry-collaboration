@@ -132,8 +132,14 @@
       function renderMessages() {
         if (!window.SkillBridgeStore) return;
         const data = window.SkillBridgeStore.getCompanyData();
+        const companyDisplayName = (data.company && data.company.name) || 'Recruiting Team';
         const threads = data.messages || [];
-        if (threads.length === 0) return;
+        if (threads.length === 0) {
+          document.getElementById('msg-threads-list').innerHTML = `<div class="p-4 text-xs opacity-60">No candidate conversations yet. Shortlist or message an applicant to start a thread.</div>`;
+          document.getElementById('msg-thread-header').innerHTML = `<div class="text-xs opacity-60">${escapeHtml(companyDisplayName)} Recruiting Desk</div>`;
+          document.getElementById('msg-thread-history').innerHTML = `<div class="text-xs opacity-50">Select an active thread once candidates enter your pipeline.</div>`;
+          return;
+        }
 
         if (!activeCandidateId || !threads.some(t => t.candidateId === activeCandidateId)) {
           activeCandidateId = threads[0].candidateId;
@@ -170,7 +176,7 @@
             <div class="flex ${isComp ? 'justify-end' : 'justify-start'}">
               <div class="p-3.5 border sb-modal-divider max-w-md space-y-1 ${isComp ? 'sb-matrix-cell' : ''}">
                 <p class="leading-relaxed">${escapeHtml(m.text)}</p>
-                <div class="text-[10px] font-mono opacity-50">${isComp ? 'ABC Tech Recruiting' : escapeHtml(active.candidateName)} &bull; ${escapeHtml(m.time || '')}</div>
+                <div class="text-[10px] font-mono opacity-50">${isComp ? escapeHtml(companyDisplayName + ' Recruiting') : escapeHtml(active.candidateName)} &bull; ${escapeHtml(m.time || '')}</div>
               </div>
             </div>
           `;

@@ -248,7 +248,7 @@
         if (cohortMetaEl) cohortMetaEl.textContent = `${data.deptBreakdown.length} Branches \u2022 ${inst && inst.totalStudents ? Number(inst.totalStudents).toLocaleString() + ' Campus Intake' : 'Live Synced Profiles'}`;
 
         const meanEl = document.getElementById('inst-metric-mean');
-        if (meanEl) meanEl.textContent = String(data.meanSkillScore || 700);
+        if (meanEl) meanEl.textContent = String(data.meanSkillScore != null ? data.meanSkillScore : 0);
 
         const readyEl = document.getElementById('inst-metric-readiness');
         if (readyEl) readyEl.textContent = `${data.readyPercentage}%`;

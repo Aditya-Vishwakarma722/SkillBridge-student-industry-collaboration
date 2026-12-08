@@ -1527,9 +1527,6 @@
 
       try {
         localStorage.setItem('sb_selected_role', role);
-        if (window.SkillBridgeStore && typeof window.SkillBridgeStore.setRole === 'function') {
-          window.SkillBridgeStore.setRole(role);
-        }
       } catch (e) {}
 
       roleOrder.forEach(r => {

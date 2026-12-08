@@ -292,11 +292,20 @@
         const emailEl = document.getElementById('inst-dossier-email');
         if (emailEl) emailEl.textContent = inst.email || 'institute@gmail.com';
 
+        const cohortData = window.SkillBridgeStore.getInstitutionData(inst.name || 'Apex Institute of Technology');
+        const totalStudentsVal = (inst.totalStudents != null && Number(inst.totalStudents) > 0)
+          ? Number(inst.totalStudents)
+          : (cohortData ? cohortData.totalStudents : 0);
         const totalEl = document.getElementById('inst-total-students');
-        if (totalEl && inst.totalStudents) totalEl.textContent = Number(inst.totalStudents).toLocaleString();
+        if (totalEl) totalEl.textContent = Number(totalStudentsVal).toLocaleString();
 
         const rateEl = document.getElementById('inst-placement-rate');
-        if (rateEl && inst.activePlacementRate) rateEl.textContent = inst.activePlacementRate;
+        if (rateEl) {
+          const rateVal = (cohortData && cohortData.totalStudents > 0)
+            ? cohortData.placementRate
+            : (inst.activePlacementRate || '0%');
+          rateEl.textContent = rateVal;
+        }
       }
 
       function openEditInstModal() {

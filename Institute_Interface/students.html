@@ -220,7 +220,8 @@
         const state = window.SkillBridgeStore.getState();
         const inst = window.SkillBridgeStore.getCurrentInstitute();
         const instName = (inst && inst.name) || 'Apex Institute of Technology';
-        const students = (state.students || []).filter(s => s.college === instName || s.college === 'Apex Institute of Technology');
+        const targetLower = instName.trim().toLowerCase();
+        const students = (state.students || []).filter(s => (s.college || '').trim().toLowerCase() === targetLower);
 
         const queryEl = document.getElementById('cohort-search');
         const q = (queryEl ? queryEl.value : '').trim().toLowerCase();
@@ -235,6 +236,7 @@
           const skillNames = Object.keys(s.skills || {}).join(' ').toLowerCase();
           const matchesQuery = !q ||
             (s.name || '').toLowerCase().includes(q) ||
+            (s.rollNumber || '').toLowerCase().includes(q) ||
             (s.department || '').toLowerCase().includes(q) ||
             skillNames.includes(q) ||
             (isBanned && 'banned'.includes(q));

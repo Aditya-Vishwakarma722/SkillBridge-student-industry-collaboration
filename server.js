@@ -55,7 +55,7 @@ function sendJson(res, status, obj) {
 function execAsync(cmd, args, opts = {}) {
   return new Promise((resolve) => {
     const start = Date.now();
-    execFile(cmd, args, {
+    const child = execFile(cmd, args, {
       cwd: opts.cwd,
       timeout: opts.timeout || 5000,
       maxBuffer: 2 * 1024 * 1024,
@@ -70,6 +70,12 @@ function execAsync(cmd, args, opts = {}) {
         elapsedMs: Date.now() - start
       });
     });
+    if (child && child.stdin) {
+      if (typeof opts.stdin === 'string' && opts.stdin.length > 0) {
+        child.stdin.write(opts.stdin);
+      }
+      child.stdin.end();
+    }
   });
 }
 
@@ -111,14 +117,14 @@ async function runViaJudge0CE(language, sourceCode, stdin) {
   };
 }
 
-async function runViaNativeCompiler(language, sourceCode) {
+async function runViaNativeCompiler(language, sourceCode, stdin = '') {
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sb_exec_'));
   const t0 = Date.now();
   try {
     if (language === 'javascript') {
       const file = path.join(workDir, 'main.js');
       fs.writeFileSync(file, sourceCode, 'utf8');
-      const r = await execAsync('node', [file], { cwd: workDir, timeout: 4500 });
+      const r = await execAsync('node', [file], { cwd: workDir, timeout: 4500, stdin });
       return {
         ok: r.ok,
         statusDescription: r.ok ? 'Accepted' : (r.killed ? 'Time Limit Exceeded' : 'Runtime Error'),
@@ -133,7 +139,7 @@ async function runViaNativeCompiler(language, sourceCode) {
     if (language === 'python') {
       const file = path.join(workDir, 'main.py');
       fs.writeFileSync(file, sourceCode, 'utf8');
-      const r = await execAsync('python', [file], { cwd: workDir, timeout: 4500 });
+      const r = await execAsync('python', [file], { cwd: workDir, timeout: 4500, stdin });
       return {
         ok: r.ok,
         statusDescription: r.ok ? 'Accepted' : (r.killed ? 'Time Limit Exceeded' : 'Runtime Error'),
@@ -161,7 +167,7 @@ async function runViaNativeCompiler(language, sourceCode) {
           engine: 'Local Sandbox (GCC C)'
         };
       }
-      const run = await execAsync(bin, [], { cwd: workDir, timeout: 4500 });
+      const run = await execAsync(bin, [], { cwd: workDir, timeout: 4500, stdin });
       return {
         ok: run.ok,
         statusDescription: run.ok ? 'Accepted' : (run.killed ? 'Time Limit Exceeded' : 'Runtime Error'),
@@ -189,7 +195,7 @@ async function runViaNativeCompiler(language, sourceCode) {
           engine: 'Local Sandbox (G++ C++17)'
         };
       }
-      const run = await execAsync(bin, [], { cwd: workDir, timeout: 4500 });
+      const run = await execAsync(bin, [], { cwd: workDir, timeout: 4500, stdin });
       return {
         ok: run.ok,
         statusDescription: run.ok ? 'Accepted' : (run.killed ? 'Time Limit Exceeded' : 'Runtime Error'),
@@ -216,7 +222,7 @@ async function runViaNativeCompiler(language, sourceCode) {
           engine: 'Local Sandbox (OpenJDK)'
         };
       }
-      const run = await execAsync('java', ['-cp', workDir, 'Main'], { cwd: workDir, timeout: 4500 });
+      const run = await execAsync('java', ['-cp', workDir, 'Main'], { cwd: workDir, timeout: 4500, stdin });
       return {
         ok: run.ok,
         statusDescription: run.ok ? 'Accepted' : (run.killed ? 'Time Limit Exceeded' : 'Runtime Error'),
@@ -281,7 +287,7 @@ const server = http.createServer(async (req, res) => {
         try {
           result = await runViaJudge0CE(language, sourceCode, stdin);
         } catch (remoteErr) {
-          result = await runViaNativeCompiler(language, sourceCode);
+          result = await runViaNativeCompiler(language, sourceCode, stdin);
           result.fallbackReason = remoteErr.message;
         }
 

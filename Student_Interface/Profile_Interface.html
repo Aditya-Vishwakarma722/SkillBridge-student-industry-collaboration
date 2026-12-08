@@ -421,9 +421,10 @@
       const skillEntries = Object.entries(std.skills || {}).filter(([k]) => k !== 'Platform Activities');
       const avgSkill = skillEntries.length > 0
         ? Math.round(skillEntries.reduce((acc, [, v]) => acc + Number(v || 0), 0) / skillEntries.length)
-        : 650;
-      const actScore = (std.platformActivities && std.platformActivities.totalScore) ||
-        (std.skills && std.skills['Platform Activities']) || 699;
+        : 0;
+      const actScore = (std.platformActivities && typeof std.platformActivities.totalScore === 'number')
+        ? std.platformActivities.totalScore
+        : ((std.skills && typeof std.skills['Platform Activities'] === 'number') ? std.skills['Platform Activities'] : 0);
 
       const meanScoreEl = document.getElementById('prof-mean-score');
       if (meanScoreEl) meanScoreEl.textContent = String(avgSkill);

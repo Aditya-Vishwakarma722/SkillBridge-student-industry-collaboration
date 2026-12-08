@@ -918,75 +918,74 @@
 
     login(email, passwordOrRole, role) {
       let roleToUse = role;
-      if (!roleToUse && (passwordOrRole === 'student' || passwordOrRole === 'company' || passwordOrRole === 'institute')) {
+      const isRoleOnlySwitch = !role && (passwordOrRole === 'student' || passwordOrRole === 'company' || passwordOrRole === 'institute');
+      if (isRoleOnlySwitch) {
         roleToUse = passwordOrRole;
       }
+      const suppliedPassword = (!isRoleOnlySwitch && passwordOrRole !== undefined && passwordOrRole !== null)
+        ? String(passwordOrRole)
+        : null;
 
       const state = this.getState();
-      let user = null;
+      let account = null;
+      let resolvedRole = roleToUse;
       const emailLower = (email || '').toLowerCase().trim();
 
-      if (roleToUse === 'student') {
-        const student = state.students.find(s => s.email.toLowerCase() === emailLower);
-        if (student) {
-          user = {
-            id: student.id, name: student.name, email: student.email, role: 'student',
-            college: student.college, avatar: student.avatar || defaultState.students[0].avatar
+      const buildSessionUser = (rec, r) => {
+        if (r === 'student') {
+          return {
+            id: rec.id, name: rec.name, email: rec.email, role: 'student',
+            college: rec.college, avatar: rec.avatar || defaultState.students[0].avatar
           };
         }
-      } else if (roleToUse === 'company') {
-        const company = state.companies.find(c => c.email.toLowerCase() === emailLower);
-        if (company) {
-          user = {
-            id: company.id, name: company.name, email: company.email, role: 'company',
-            industry: company.industry, avatar: company.avatar || defaultState.companies[0].avatar
+        if (r === 'company') {
+          return {
+            id: rec.id, name: rec.name, email: rec.email, role: 'company',
+            industry: rec.industry, avatar: rec.avatar || defaultState.companies[0].avatar
           };
         }
-      } else if (roleToUse === 'institute') {
-        const inst = state.institutions.find(i => i.email.toLowerCase() === emailLower);
-        if (inst) {
-          user = {
-            id: inst.id, name: inst.name, email: inst.email, role: 'institute',
-            location: inst.location, avatar: inst.avatar || defaultState.institutions[0].avatar
-          };
-        }
-      }
+        return {
+          id: rec.id, name: rec.name, email: rec.email, role: 'institute',
+          location: rec.location, avatar: rec.avatar || defaultState.institutions[0].avatar
+        };
+      };
 
-      // Auto-detect by email if role was unspecified or not matched in expected bucket
-      if (!user) {
-        const std = state.students.find(s => s.email.toLowerCase() === emailLower);
-        if (std) {
-          user = {
-            id: std.id, name: std.name, email: std.email, role: 'student',
-            college: std.college, avatar: std.avatar || defaultState.students[0].avatar
-          };
-        } else {
-          const comp = state.companies.find(c => c.email.toLowerCase() === emailLower);
-          if (comp) {
-            user = {
-              id: comp.id, name: comp.name, email: comp.email, role: 'company',
-              industry: comp.industry, avatar: comp.avatar || defaultState.companies[0].avatar
-            };
-          } else {
-            const inst = state.institutions.find(i => i.email.toLowerCase() === emailLower);
-            if (inst) {
-              user = {
-                id: inst.id, name: inst.name, email: inst.email, role: 'institute',
-                location: inst.location, avatar: inst.avatar || defaultState.institutions[0].avatar
-              };
-            }
+      if (roleToUse === 'student') {
+        account = (state.students || []).find(s => (s.email || '').toLowerCase() === emailLower) || null;
+      } else if (roleToUse === 'company') {
+        account = (state.companies || []).find(c => (c.email || '').toLowerCase() === emailLower) || null;
+      } else if (roleToUse === 'institute') {
+        account = (state.institutions || []).find(i => (i.email || '').toLowerCase() === emailLower) || null;
+      } else {
+        // Auto-detect only when no explicit role was requested
+        const std = (state.students || []).find(s => (s.email || '').toLowerCase() === emailLower);
+        if (std) { account = std; resolvedRole = 'student'; }
+        else {
+          const comp = (state.companies || []).find(c => (c.email || '').toLowerCase() === emailLower);
+          if (comp) { account = comp; resolvedRole = 'company'; }
+          else {
+            const inst = (state.institutions || []).find(i => (i.email || '').toLowerCase() === emailLower);
+            if (inst) { account = inst; resolvedRole = 'institute'; }
           }
         }
       }
 
-
-
-      if (user) {
-        state.currentUser = user;
-        this.saveState(state);
-        return { success: true, user };
+      if (!account) {
+        const label = roleToUse ? `${roleToUse} ` : '';
+        return { success: false, message: `No ${label}account found with this email.` };
       }
-      return { success: false, message: 'No account found with this email for the selected role.' };
+
+      if (suppliedPassword !== null) {
+        const expectedPassword = account.password !== undefined && account.password !== null ? String(account.password) : '123';
+        if (suppliedPassword !== expectedPassword) {
+          return { success: false, message: 'Incorrect password for this account.' };
+        }
+      }
+
+      const user = buildSessionUser(account, resolvedRole);
+      state.currentUser = user;
+      this.saveState(state);
+      return { success: true, user };
     }
 
     getInstitutions() {
