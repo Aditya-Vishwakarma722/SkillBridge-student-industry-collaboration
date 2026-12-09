@@ -319,7 +319,7 @@
               </div>
 
               <div class="text-xs opacity-70">
-                <span class="font-mono text-[10px] uppercase opacity-60">College:</span> ${esc(r.college)}
+                <span class="font-mono text-[10px] uppercase opacity-60">College:</span> ${esc(r.college)}${r.collegeEmail ? ` <span class="font-mono opacity-60">(${esc(r.collegeEmail)})</span>` : ''}
               </div>
 
               ${actionsHtml}

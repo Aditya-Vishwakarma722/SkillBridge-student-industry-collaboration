@@ -98,7 +98,7 @@ public class AuthService {
         }
 
         var verifiedReq = studentVerificationService.verifyAndConsumeCode(
-                email, req.rollNumber(), req.college(), req.verificationCode());
+                email, req.rollNumber(), req.collegeEmail(), req.college(), req.verificationCode());
 
         User user = createUser(email, req.password(), UserRole.STUDENT, req.name().trim());
         Student student = new Student();

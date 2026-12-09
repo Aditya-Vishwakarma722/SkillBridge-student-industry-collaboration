@@ -194,6 +194,75 @@ class SkillBridgeFlowIntegrationTest {
                 .andExpect(jsonPath("$.data.studentId").value("std_priya"));
     }
 
+    @Test
+    void studentSignupLinksCollegeByCollegeEmailAndVerifiesCode() throws Exception {
+        // 1. Register a distinct institute with a College Email
+        String instPayload = objectMapper.writeValueAsString(Map.of(
+                "name", "VIT Vellore",
+                "email", "placement.vit@gmail.com",
+                "password", "vit123",
+                "location", "Vellore, TN",
+                "website", "https://vit.ac.in"
+        ));
+        MvcResult instRes = mockMvc.perform(post("/api/v1/auth/register/institute")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(instPayload))
+                .andExpect(status().isCreated())
+                .andReturn();
+        String vitToken = objectMapper.readTree(instRes.getResponse().getContentAsString())
+                .at("/data/accessToken").asString();
+
+        // 2. Resolve college solely via College Email (exact match, works even for @gmail.com)
+        mockMvc.perform(get("/api/v1/auth/institutes/resolve")
+                        .param("collegeEmail", "placement.vit@gmail.com"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.name").value("VIT Vellore"));
+
+        // 3. Submit student verification request passing ONLY collegeEmail (no collegeName)
+        String verifyReqPayload = objectMapper.writeValueAsString(Map.of(
+                "fullName", "Siddharth Nair",
+                "rollNumber", "23BCE1042",
+                "email", "siddharth@student.org",
+                "branch", "CSE",
+                "collegeEmail", "placement.vit@gmail.com"
+        ));
+        MvcResult verRes = mockMvc.perform(post("/api/v1/auth/student-verification/request")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(verifyReqPayload))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.collegeName").value("VIT Vellore"))
+                .andExpect(jsonPath("$.data.collegeEmail").value("placement.vit@gmail.com"))
+                .andReturn();
+        String reqId = objectMapper.readTree(verRes.getResponse().getContentAsString())
+                .at("/data/id").asString();
+
+        // 4. Institute approves & issues verification code
+        MvcResult approveRes = mockMvc.perform(post("/api/v1/institutes/me/verifications/" + reqId + "/approve")
+                        .header("Authorization", "Bearer " + vitToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status").value("APPROVED"))
+                .andReturn();
+        String code = objectMapper.readTree(approveRes.getResponse().getContentAsString())
+                .at("/data/verificationCode").asString();
+        assertThat(code).startsWith("SBV-");
+
+        // 5. Complete student sign up supplying collegeEmail instead of college name
+        String regPayload = objectMapper.writeValueAsString(Map.of(
+                "name", "Siddharth Nair",
+                "email", "siddharth@student.org",
+                "password", "stud123",
+                "collegeEmail", "placement.vit@gmail.com",
+                "department", "CSE",
+                "rollNumber", "23BCE1042",
+                "verificationCode", code
+        ));
+        mockMvc.perform(post("/api/v1/auth/register/student")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(regPayload))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.user.contextLabel").value("VIT Vellore"));
+    }
+
     private String loginAndGetAccessToken(String email, String password, String role) throws Exception {
         String body = objectMapper.writeValueAsString(Map.of(
                 "email", email,

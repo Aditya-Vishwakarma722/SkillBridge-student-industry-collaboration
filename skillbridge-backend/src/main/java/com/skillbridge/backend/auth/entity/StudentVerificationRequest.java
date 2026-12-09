@@ -31,6 +31,9 @@ public class StudentVerificationRequest extends BaseAuditEntity {
     @Column(name = "college_name", nullable = false)
     private String collegeName;
 
+    @Column(name = "college_email")
+    private String collegeEmail;
+
     @Column(name = "institution_id", length = 64)
     private String institutionId;
 
@@ -69,6 +72,9 @@ public class StudentVerificationRequest extends BaseAuditEntity {
 
     public String getCollegeName() { return collegeName; }
     public void setCollegeName(String collegeName) { this.collegeName = collegeName; }
+
+    public String getCollegeEmail() { return collegeEmail; }
+    public void setCollegeEmail(String collegeEmail) { this.collegeEmail = collegeEmail; }
 
     public String getInstitutionId() { return institutionId; }
     public void setInstitutionId(String institutionId) { this.institutionId = institutionId; }

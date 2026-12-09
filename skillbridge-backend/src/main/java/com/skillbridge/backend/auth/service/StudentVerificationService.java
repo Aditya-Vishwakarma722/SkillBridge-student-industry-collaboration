@@ -15,10 +15,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.net.URI;
 import java.security.SecureRandom;
 import java.time.Instant;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 
 @Service
@@ -26,6 +28,10 @@ public class StudentVerificationService {
 
     private static final Logger log = LoggerFactory.getLogger(StudentVerificationService.class);
     private static final String CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    private static final Set<String> PUBLIC_EMAIL_DOMAINS = Set.of(
+            "gmail.com", "googlemail.com", "yahoo.com", "outlook.com",
+            "hotmail.com", "icloud.com", "live.com", "proton.me", "protonmail.com"
+    );
 
     private final StudentVerificationRequestRepository requestRepository;
     private final InstitutionRepository institutionRepository;
@@ -40,6 +46,52 @@ public class StudentVerificationService {
         this.userRepository = userRepository;
     }
 
+    @Transactional(readOnly = true)
+    public Institution resolveInstitutionByCollegeEmail(String rawCollegeEmail) {
+        if (rawCollegeEmail == null || rawCollegeEmail.isBlank()) {
+            throw new BusinessRuleException("College Email is required to resolve your college.");
+        }
+        String cleanEmail = rawCollegeEmail.trim().toLowerCase(Locale.ROOT);
+        Institution exact = institutionRepository.findByUserEmailIgnoreCase(cleanEmail).orElse(null);
+        if (exact != null) {
+            return exact;
+        }
+
+        int atIdx = cleanEmail.indexOf('@');
+        if (atIdx > 0 && atIdx < cleanEmail.length() - 1) {
+            String domain = cleanEmail.substring(atIdx + 1).trim();
+            if (!domain.isEmpty() && !PUBLIC_EMAIL_DOMAINS.contains(domain)) {
+                for (Institution candidate : institutionRepository.findAllWithUser()) {
+                    String instEmail = candidate.getUser().getEmail();
+                    if (instEmail != null) {
+                        int instAt = instEmail.indexOf('@');
+                        if (instAt > 0 && instEmail.substring(instAt + 1).trim().equalsIgnoreCase(domain)) {
+                            return candidate;
+                        }
+                    }
+                    String siteHost = extractHost(candidate.getWebsite());
+                    if (siteHost != null && siteHost.equalsIgnoreCase(domain)) {
+                        return candidate;
+                    }
+                }
+            }
+        }
+
+        throw new ResourceNotFoundException("No registered institute found for College Email: " + cleanEmail);
+    }
+
+    private String extractHost(String website) {
+        if (website == null || website.isBlank()) return null;
+        try {
+            String normalized = website.contains("://") ? website.trim() : "https://" + website.trim();
+            String host = URI.create(normalized).getHost();
+            if (host == null) return null;
+            return host.toLowerCase(Locale.ROOT).replaceFirst("^www\\.", "");
+        } catch (IllegalArgumentException ignored) {
+            return null;
+        }
+    }
+
     @Transactional
     public StudentVerificationResponse submitRequest(CreateStudentVerificationRequest req) {
         String email = req.email().trim().toLowerCase(Locale.ROOT);
@@ -48,8 +100,22 @@ public class StudentVerificationService {
         }
 
         String roll = req.rollNumber().trim();
-        String college = req.collegeName().trim();
-        Institution inst = institutionRepository.findByNameIgnoreCase(college).orElse(null);
+        Institution inst;
+        String resolvedCollegeName;
+        String resolvedCollegeEmail;
+
+        if (req.collegeEmail() != null && !req.collegeEmail().isBlank()) {
+            inst = resolveInstitutionByCollegeEmail(req.collegeEmail());
+            resolvedCollegeName = inst.getName();
+            resolvedCollegeEmail = inst.getUser().getEmail();
+        } else if (req.collegeName() != null && !req.collegeName().isBlank()) {
+            String college = req.collegeName().trim();
+            inst = institutionRepository.findByNameIgnoreCase(college).orElse(null);
+            resolvedCollegeName = inst != null ? inst.getName() : college;
+            resolvedCollegeEmail = (inst != null && inst.getUser() != null) ? inst.getUser().getEmail() : null;
+        } else {
+            throw new BusinessRuleException("College Email is required to link your college.");
+        }
 
         StudentVerificationRequest entity = requestRepository
                 .findTopByEmailIgnoreCaseAndRollNumberIgnoreCaseOrderByCreatedAtDesc(email, roll)
@@ -64,7 +130,8 @@ public class StudentVerificationService {
         entity.setRollNumber(roll);
         entity.setEmail(email);
         entity.setBranch(req.branch().trim());
-        entity.setCollegeName(inst != null ? inst.getName() : college);
+        entity.setCollegeName(resolvedCollegeName);
+        entity.setCollegeEmail(resolvedCollegeEmail);
         entity.setInstitutionId(inst != null ? inst.getId() : null);
         entity.setStatus("PENDING");
         entity.setVerificationCode(null);
@@ -122,6 +189,11 @@ public class StudentVerificationService {
 
         req.setInstitutionId(inst.getId());
         req.setCollegeName(inst.getName());
+        if (req.getCollegeEmail() == null || req.getCollegeEmail().isBlank()) {
+            institutionRepository.findById(inst.getId())
+                    .map(i -> i.getUser() != null ? i.getUser().getEmail() : null)
+                    .ifPresent(req::setCollegeEmail);
+        }
         req.setStatus("APPROVED");
         req.setVerificationCode(code);
         req.setEmailDispatched(true);
@@ -154,7 +226,7 @@ public class StudentVerificationService {
     }
 
     @Transactional
-    public StudentVerificationRequest verifyAndConsumeCode(String email, String rollNumber, String collegeName, String code) {
+    public StudentVerificationRequest verifyAndConsumeCode(String email, String rollNumber, String collegeEmail, String collegeName, String code) {
         String cleanEmail = email.trim().toLowerCase(Locale.ROOT);
         String cleanRoll = rollNumber.trim();
         String cleanCode = code.trim().toUpperCase(Locale.ROOT);
@@ -173,7 +245,14 @@ public class StudentVerificationService {
         if ("CONSUMED".equalsIgnoreCase(req.getStatus())) {
             throw new BusinessRuleException("This verification code has already been used.");
         }
-        if (!req.getCollegeName().equalsIgnoreCase(collegeName.trim())) {
+        if (collegeEmail != null && !collegeEmail.isBlank()) {
+            Institution resolved = resolveInstitutionByCollegeEmail(collegeEmail);
+            boolean idMatch = req.getInstitutionId() != null && req.getInstitutionId().equals(resolved.getId());
+            boolean emailMatch = req.getCollegeEmail() != null && req.getCollegeEmail().equalsIgnoreCase(resolved.getUser().getEmail());
+            if (!idMatch && !emailMatch && !req.getCollegeName().equalsIgnoreCase(resolved.getName())) {
+                throw new BusinessRuleException("College Email does not match the verified request (" + req.getCollegeName() + ").");
+            }
+        } else if (collegeName == null || collegeName.isBlank() || !req.getCollegeName().equalsIgnoreCase(collegeName.trim())) {
             throw new BusinessRuleException("College name does not match the verified request (" + req.getCollegeName() + ").");
         }
         if (req.getVerificationCode() == null || !req.getVerificationCode().equalsIgnoreCase(cleanCode)) {
@@ -207,6 +286,7 @@ public class StudentVerificationService {
                 r.getEmail(),
                 r.getBranch(),
                 r.getCollegeName(),
+                r.getCollegeEmail(),
                 r.getInstitutionId(),
                 r.getStatus(),
                 null,
@@ -225,6 +305,7 @@ public class StudentVerificationService {
                 r.getEmail(),
                 r.getBranch(),
                 r.getCollegeName(),
+                r.getCollegeEmail(),
                 r.getInstitutionId(),
                 r.getStatus(),
                 r.getVerificationCode(),

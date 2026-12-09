@@ -47,14 +47,27 @@ public class AuthController {
 
     @GetMapping("/institutes")
     public ResponseEntity<ApiResponse<List<Map<String, String>>>> listInstitutes() {
-        List<Map<String, String>> list = institutionRepository.findAll().stream()
+        List<Map<String, String>> list = institutionRepository.findAllWithUser().stream()
                 .map(i -> Map.of(
                         "id", i.getId(),
                         "name", i.getName(),
+                        "email", i.getUser() != null && i.getUser().getEmail() != null ? i.getUser().getEmail() : "",
                         "location", i.getLocation() != null ? i.getLocation() : ""
                 ))
                 .toList();
         return ResponseEntity.ok(ApiResponse.ok(list));
+    }
+
+    @GetMapping("/institutes/resolve")
+    public ResponseEntity<ApiResponse<Map<String, String>>> resolveInstituteByEmail(
+            @RequestParam String collegeEmail) {
+        var inst = verificationService.resolveInstitutionByCollegeEmail(collegeEmail);
+        return ResponseEntity.ok(ApiResponse.ok(Map.of(
+                "id", inst.getId(),
+                "name", inst.getName(),
+                "email", inst.getUser().getEmail(),
+                "location", inst.getLocation() != null ? inst.getLocation() : ""
+        )));
     }
 
     @PostMapping("/student-verification/request")

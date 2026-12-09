@@ -9,6 +9,7 @@ public record StudentVerificationResponse(
         String email,
         String branch,
         String collegeName,
+        String collegeEmail,
         String institutionId,
         String status,
         String verificationCode,

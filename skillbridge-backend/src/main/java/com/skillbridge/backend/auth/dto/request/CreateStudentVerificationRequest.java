@@ -8,6 +8,7 @@ public record CreateStudentVerificationRequest(
         @NotBlank String rollNumber,
         @NotBlank @Email String email,
         @NotBlank String branch,
-        @NotBlank String collegeName
+        @Email String collegeEmail,
+        String collegeName
 ) {
 }

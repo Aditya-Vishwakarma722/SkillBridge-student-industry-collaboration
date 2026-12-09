@@ -733,6 +733,7 @@
         email: 'nikhil.verma@apexuniv.edu',
         branch: 'CSE',
         college: 'Apex Institute of Technology',
+        collegeEmail: 'institute@gmail.com',
         institutionId: 'inst_apex',
         status: 'PENDING',
         verificationCode: null,
@@ -748,6 +749,7 @@
         email: 'riya.deshmukh@apexuniv.edu',
         branch: 'AI/ML',
         college: 'Apex Institute of Technology',
+        collegeEmail: 'institute@gmail.com',
         institutionId: 'inst_apex',
         status: 'PENDING',
         verificationCode: null,
@@ -1083,26 +1085,71 @@
       return { success: true, user, company: newComp };
     }
 
+    findInstitutionByEmail(collegeEmail) {
+      const cleanEmail = (collegeEmail || '').trim().toLowerCase();
+      if (!cleanEmail) return { matched: false, institution: null };
+      const institutions = this.getInstitutions();
+      const exact = institutions.find(i => (i.email || '').trim().toLowerCase() === cleanEmail);
+      if (exact) return { matched: true, institution: exact, matchType: 'exact' };
+
+      const atIdx = cleanEmail.indexOf('@');
+      const publicDomains = new Set([
+        'gmail.com', 'googlemail.com', 'yahoo.com', 'outlook.com',
+        'hotmail.com', 'icloud.com', 'live.com', 'proton.me', 'protonmail.com'
+      ]);
+      if (atIdx > 0 && atIdx < cleanEmail.length - 1) {
+        const domain = cleanEmail.slice(atIdx + 1).trim();
+        if (domain && !publicDomains.has(domain)) {
+          const byDomain = institutions.find(i => {
+            const instEmail = (i.email || '').trim().toLowerCase();
+            const instAt = instEmail.indexOf('@');
+            if (instAt > 0 && instEmail.slice(instAt + 1) === domain) return true;
+            if (i.website) {
+              try {
+                const rawSite = /^https?:\/\//i.test(i.website.trim()) ? i.website.trim() : 'https://' + i.website.trim();
+                const host = new URL(rawSite).hostname.replace(/^www\./i, '').toLowerCase();
+                if (host === domain) return true;
+              } catch (e) {}
+            }
+            return false;
+          });
+          if (byDomain) return { matched: true, institution: byDomain, matchType: 'domain' };
+        }
+      }
+      return { matched: false, institution: null };
+    }
+
     requestStudentVerification(data) {
       const state = this.getState();
       const name = (data.name || '').trim();
       const rollNumber = (data.rollNumber || '').trim();
       const email = (data.email || '').trim().toLowerCase();
       const branch = (data.branch || '').trim();
+      const collegeEmail = (data.collegeEmail || '').trim().toLowerCase();
       const college = (data.college || '').trim();
 
-      if (!name || !rollNumber || !email || !branch || !college) {
-        return { success: false, message: 'Full name, roll number, email, branch, and college name are required.' };
+      if (!name || !rollNumber || !email || !branch || (!collegeEmail && !college)) {
+        return { success: false, message: 'Full name, roll number, email, branch, and College Email are required.' };
       }
       if ((state.students || []).some(s => (s.email || '').toLowerCase() === email)) {
         return { success: false, message: 'A student account with this email is already registered.' };
       }
 
       if (!Array.isArray(state.verificationRequests)) state.verificationRequests = [];
-      const matchedInst = (state.institutions || []).find(
-        i => (i.name || '').trim().toLowerCase() === college.toLowerCase()
-      );
+      let matchedInst = null;
+      if (collegeEmail) {
+        matchedInst = this.findInstitutionByEmail(collegeEmail).institution;
+        if (!matchedInst) {
+          return { success: false, message: `No registered college found for College Email: ${collegeEmail}` };
+        }
+      } else {
+        matchedInst = (state.institutions || []).find(
+          i => (i.name || '').trim().toLowerCase() === college.toLowerCase()
+        ) || null;
+      }
+
       const resolvedCollege = matchedInst ? matchedInst.name : college;
+      const resolvedCollegeEmail = matchedInst ? (matchedInst.email || collegeEmail) : collegeEmail;
       const existingPending = state.verificationRequests.find(
         r => (r.email || '').toLowerCase() === email &&
              (r.rollNumber || '').toLowerCase() === rollNumber.toLowerCase() &&
@@ -1115,6 +1162,7 @@
         existingPending.name = name;
         existingPending.branch = branch;
         existingPending.college = resolvedCollege;
+        existingPending.collegeEmail = resolvedCollegeEmail;
         existingPending.institutionId = matchedInst ? matchedInst.id : null;
         existingPending.requestedAt = nowStr;
         record = existingPending;
@@ -1126,6 +1174,7 @@
           email,
           branch,
           college: resolvedCollege,
+          collegeEmail: resolvedCollegeEmail,
           institutionId: matchedInst ? matchedInst.id : null,
           status: 'PENDING',
           verificationCode: null,
@@ -1164,8 +1213,10 @@
       const currInst = this.getCurrentInstitute();
       const targetName = (collegeName || (currInst && currInst.name) || 'Apex Institute of Technology').trim().toLowerCase();
       const targetId = currInst ? currInst.id : null;
+      const targetEmail = currInst && currInst.email ? currInst.email.trim().toLowerCase() : null;
       return (state.verificationRequests || []).filter(r =>
         (targetId && r.institutionId === targetId) ||
+        (targetEmail && (r.collegeEmail || '').trim().toLowerCase() === targetEmail) ||
         (r.college || '').trim().toLowerCase() === targetName
       );
     }
@@ -1203,6 +1254,7 @@
       req.emailPreview = emailPreview;
       req.institutionId = currInst ? currInst.id : req.institutionId;
       req.college = instName;
+      if (currInst && currInst.email) req.collegeEmail = currInst.email;
       req.reviewedAt = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
       this.saveState(state);
@@ -1228,12 +1280,13 @@
       const rollNumber = (data.rollNumber || '').trim();
       const email = (data.email || '').trim().toLowerCase();
       const branch = (data.branch || '').trim();
+      const collegeEmail = (data.collegeEmail || '').trim().toLowerCase();
       const college = (data.college || '').trim();
       const password = data.password || '';
       const code = (data.verificationCode || '').trim().toUpperCase();
 
-      if (!name || !rollNumber || !email || !branch || !college || !password || !code) {
-        return { success: false, message: 'All fields including the institute confirmation code are required.' };
+      if (!name || !rollNumber || !email || !branch || (!collegeEmail && !college) || !password || !code) {
+        return { success: false, message: 'All fields including College Email and the institute confirmation code are required.' };
       }
       if ((state.students || []).some(s => (s.email || '').toLowerCase() === email)) {
         return { success: false, message: 'A student account with this email already exists.' };
@@ -1256,7 +1309,18 @@
       if (req.status === 'CONSUMED') {
         return { success: false, message: 'This confirmation code has already been used.' };
       }
-      if ((req.college || '').trim().toLowerCase() !== college.toLowerCase()) {
+      if (collegeEmail) {
+        const matched = this.findInstitutionByEmail(collegeEmail).institution;
+        if (!matched) {
+          return { success: false, message: `No registered college found for College Email: ${collegeEmail}` };
+        }
+        const idMatches = req.institutionId && req.institutionId === matched.id;
+        const emailMatches = req.collegeEmail && req.collegeEmail.toLowerCase() === (matched.email || '').toLowerCase();
+        const nameMatches = (req.college || '').trim().toLowerCase() === (matched.name || '').trim().toLowerCase();
+        if (!idMatches && !emailMatches && !nameMatches) {
+          return { success: false, message: `College Email must match the verified college (${req.college}).` };
+        }
+      } else if ((req.college || '').trim().toLowerCase() !== college.toLowerCase()) {
         return { success: false, message: `College name must match the verified request (${req.college}).` };
       }
       if ((req.verificationCode || '').toUpperCase() !== code) {
