@@ -758,6 +758,9 @@ body.sb-mono-dash #sb-global-header .sb-logout-btn:hover {
   .sb-attached-row-5 {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
+  .sb-attached-row-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .sb-attached-row-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -775,6 +778,7 @@ body.sb-mono-dash #sb-global-header .sb-logout-btn:hover {
 
 @media (max-width: 767px) {
   .sb-attached-row-5,
+  .sb-attached-row-4,
   .sb-attached-row-3 {
     grid-template-columns: 1fr;
   }
@@ -3193,21 +3197,16 @@ body.sb-mono-dash #sb-floating-profile-btn.active {
   flex: 1 1 auto;
   width: 100%;
   opacity: 1;
-  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-anchor: none;
 }
 
 .sb-view-stage.sb-view-leaving {
   opacity: 0;
-  transform: translateY(7px);
-  transition-duration: 0.13s;
   pointer-events: none;
 }
 
 .sb-view-stage.sb-view-entering {
   opacity: 0;
-  transform: translateY(10px);
-  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

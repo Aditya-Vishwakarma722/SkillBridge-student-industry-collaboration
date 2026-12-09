@@ -186,6 +186,7 @@
             ${linkHtml('Institute_Interface/verifications.html', 'Verifications', 'verified_user')}
             ${linkHtml('Institute_Interface/skill-overview.html', 'Skill Analytics', 'psychology')}
             ${linkHtml('Institute_Interface/department-performance.html', 'Departments', 'domain')}
+            ${linkHtml('Institute_Interface/opportunities.html', 'Placement Drives', 'work')}
           `;
         }
 
@@ -425,6 +426,7 @@
   const MONO_INSTITUTE_PAGES = new Set([
     '/institute_interface/index.html',
     '/institute_interface/students.html',
+    '/institute_interface/verifications.html',
     '/institute_interface/skill-overview.html',
     '/institute_interface/department-performance.html',
     '/institute_interface/opportunities.html',
@@ -679,16 +681,23 @@
     syncPersistentChrome(targetUrl, null);
 
     // Cancel any in-flight animations cleanly before starting smooth exit
-    if (activeEnterAnim) { try { activeEnterAnim.cancel(); } catch (_) {} activeEnterAnim = null; }
+    if (activeEnterAnim) {
+      if (Array.isArray(activeEnterAnim)) {
+        activeEnterAnim.forEach(a => { try { a.cancel(); } catch (_) {} });
+      } else {
+        try { activeEnterAnim.cancel(); } catch (_) {}
+      }
+      activeEnterAnim = null;
+    }
     if (activeLeaveAnim) { try { activeLeaveAnim.cancel(); } catch (_) {} activeLeaveAnim = null; }
 
     let exitFinished = Promise.resolve();
     if (!reducedMotion && typeof stage.animate === 'function') {
       activeLeaveAnim = stage.animate([
-        { opacity: 1, transform: 'translate3d(0, 0, 0)' },
-        { opacity: 0, transform: 'translate3d(0, -10px, 0)' }
+        { opacity: 1 },
+        { opacity: 0 }
       ], {
-        duration: 165,
+        duration: 135,
         easing: 'cubic-bezier(0.4, 0, 1, 1)',
         fill: 'forwards'
       });
@@ -710,6 +719,10 @@
 
     if (navSeq !== activeNavSeq) return;
 
+    // Hold opacity explicitly at 0 while cancelling the forwards-fill exit animation to prevent 1-frame flash
+    stage.style.opacity = '0';
+    if (activeLeaveAnim) { try { activeLeaveAnim.cancel(); } catch (_) {} activeLeaveAnim = null; }
+
     const parser = new DOMParser();
     const parsedDoc = parser.parseFromString(htmlText, 'text/html');
 
@@ -730,8 +743,12 @@
     document.body.classList.remove('sb-modal-open');
     document.body.style.top = '';
 
-    // Reset scroll while view stage is invisible so sticky header stays rock-solid at y=0
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    // Reset scroll cleanly while view stage is invisible so sticky header stays locked at y=0
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch (_) {
+      window.scrollTo(0, 0);
+    }
 
     // Push URL BEFORE running scripts so URLSearchParams / relative links match destination
     if (opts.pushState !== false) {
@@ -754,22 +771,37 @@
     await executeTargetScripts(parsedDoc, targetUrl);
     if (navSeq !== activeNavSeq) return;
 
-    // Smoothly fade + slide in hydrated new section on next paint frame
+    // Smoothly fade in stage (no transform on stage so fixed modals remain viewport-anchored) and glide <main>
     requestAnimationFrame(() => {
       if (navSeq !== activeNavSeq) return;
-      if (activeLeaveAnim) { try { activeLeaveAnim.cancel(); } catch (_) {} activeLeaveAnim = null; }
       stage.style.opacity = '';
 
       if (!reducedMotion && typeof stage.animate === 'function') {
-        activeEnterAnim = stage.animate([
-          { opacity: 0, transform: 'translate3d(0, 22px, 0)' },
-          { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+        const anims = [];
+        const stageAnim = stage.animate([
+          { opacity: 0 },
+          { opacity: 1 }
         ], {
-          duration: 380,
-          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          duration: 240,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
           fill: 'none'
         });
-        activeEnterAnim.finished.then(() => {
+        anims.push(stageAnim);
+
+        const mainEl = stage.querySelector('main');
+        if (mainEl && typeof mainEl.animate === 'function') {
+          anims.push(mainEl.animate([
+            { transform: 'translate3d(0, 10px, 0)' },
+            { transform: 'translate3d(0, 0, 0)' }
+          ], {
+            duration: 260,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'none'
+          }));
+        }
+
+        activeEnterAnim = anims;
+        stageAnim.finished.then(() => {
           if (navSeq === activeNavSeq) activeEnterAnim = null;
         }).catch(() => {});
       }
@@ -812,7 +844,11 @@
       if (!isMonoPortalUrl(targetUrl)) return;
 
       e.preventDefault();
-      if (targetUrl.href === window.location.href) return;
+      if (targetUrl.href === window.location.href) {
+        const mobileMenu = document.getElementById('sb-mobile-menu');
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+        return;
+      }
       softNavigate(targetUrl.href, { pushState: true });
     });
 

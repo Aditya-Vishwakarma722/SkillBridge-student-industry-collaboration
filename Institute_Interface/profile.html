@@ -260,16 +260,22 @@
           .replace(/"/g, '&quot;');
       }
 
+      let toastTimer = null;
+
       function showInstToast(message) {
         const alertBox = document.getElementById('inst-save-alert');
         if (!alertBox) return;
+        clearTimeout(toastTimer);
         alertBox.className = 'mt-4 p-4 border sb-modal-divider text-xs flex items-center gap-3';
         alertBox.innerHTML = `
           <span class="material-symbols-outlined text-base">check_circle</span>
           <span class="font-medium">${escapeHtml(message)}</span>
         `;
         alertBox.classList.remove('hidden');
-        setTimeout(() => alertBox.classList.add('hidden'), 4500);
+        toastTimer = setTimeout(() => alertBox.classList.add('hidden'), 4500);
+      }
+      if (window.SkillBridgeNav && typeof window.SkillBridgeNav.onPageLeave === 'function') {
+        window.SkillBridgeNav.onPageLeave(() => clearTimeout(toastTimer));
       }
 
       function renderProfile() {
@@ -347,7 +353,7 @@
         closeEditInstModal();
         renderProfile();
         showInstToast('Institute profile record updated and saved.');
-      });
+      }, sig ? { signal: sig } : undefined);
 
       window.openEditInstModal = openEditInstModal;
       window.closeEditInstModal = closeEditInstModal;

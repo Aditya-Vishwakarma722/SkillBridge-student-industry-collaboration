@@ -153,7 +153,7 @@
         </a>
       </div>
 
-      <div class="sb-attached-row sb-attached-row-5" style="grid-template-columns: repeat(4, minmax(0, 1fr));" id="inst-funnel-row">
+      <div class="sb-attached-row sb-attached-row-4" id="inst-funnel-row">
         <!-- Populated dynamically: Total Applied, Screening Pending, Shortlisted, Selected/Placed -->
       </div>
     </section>
@@ -268,8 +268,6 @@
         // Placement Funnel Row
         const funnelRow = document.getElementById('inst-funnel-row');
         if (funnelRow && data.funnel) {
-          const isMobile = window.innerWidth < 768;
-          funnelRow.style.gridTemplateColumns = isMobile ? '1fr' : 'repeat(4, minmax(0, 1fr))';
           funnelRow.innerHTML = `
             <div class="sb-attached-cell">
               <div class="sb-cell-num">${data.funnel.applied}</div>

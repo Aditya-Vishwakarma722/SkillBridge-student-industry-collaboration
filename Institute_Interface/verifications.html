@@ -98,7 +98,7 @@
 
     <!-- 2. SUMMARY TELEMETRY -->
     <section aria-label="Verification Metrics">
-      <div class="sb-attached-row sb-attached-row-5" style="grid-template-columns: repeat(4, minmax(0, 1fr));" id="verif-metrics-row">
+      <div class="sb-attached-row sb-attached-row-4" id="verif-metrics-row">
         <div class="sb-score-cell">
           <span class="sb-score-tag">Pending Review</span>
           <div class="sb-score-num" id="verif-cnt-pending">0</div>
@@ -354,10 +354,15 @@
         document.getElementById('email-modal-body').textContent = req.emailPreview || '';
         document.getElementById('email-copy-btn').textContent = 'Copy Code';
         document.getElementById('email-preview-modal').classList.remove('hidden');
+        document.documentElement.classList.add('sb-modal-open');
+        document.body.classList.add('sb-modal-open');
       }
 
       window.closeEmailModal = function () {
-        document.getElementById('email-preview-modal').classList.add('hidden');
+        const modal = document.getElementById('email-preview-modal');
+        if (modal) modal.classList.add('hidden');
+        document.documentElement.classList.remove('sb-modal-open');
+        document.body.classList.remove('sb-modal-open');
       };
 
       window.copyIssuedCode = function () {
@@ -368,13 +373,27 @@
         document.getElementById('email-copy-btn').textContent = 'Copied!';
       };
 
-      document.addEventListener('DOMContentLoaded', () => {
-        renderVerificationRequests();
-        if (window.SkillBridgeStore) {
-          const unsub = window.SkillBridgeStore.subscribe(() => renderVerificationRequests());
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const modal = document.getElementById('email-preview-modal');
+          if (modal && !modal.classList.contains('hidden')) window.closeEmailModal();
+        }
+      }, sig ? { signal: sig } : undefined);
+
+      renderVerificationRequests();
+      window.addEventListener('skillbridge-state-change', renderVerificationRequests, sig ? { signal: sig } : undefined);
+      window.addEventListener('skillbridge:update', renderVerificationRequests, sig ? { signal: sig } : undefined);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderVerificationRequests, sig ? { signal: sig } : undefined);
+      }
+      if (window.SkillBridgeStore && typeof window.SkillBridgeStore.subscribe === 'function') {
+        const unsub = window.SkillBridgeStore.subscribe(() => renderVerificationRequests());
+        if (window.SkillBridgeNav && typeof window.SkillBridgeNav.onPageLeave === 'function') {
+          window.SkillBridgeNav.onPageLeave(unsub);
+        } else {
           window.addEventListener('beforeunload', unsub);
         }
-      });
+      }
     })();
   </script>
 </body>
