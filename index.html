@@ -194,7 +194,11 @@
     }
 
     [data-theme="light"] .role-block.is-selected .role-overlay {
-      background: linear-gradient(to top, rgba(220, 226, 234, 0.84) 0%, rgba(220, 226, 234, 0.62) 50%, rgba(220, 226, 234, 0.84) 100%) !important;
+      background: linear-gradient(to top, rgba(220, 226, 234, 0.88) 0%, rgba(220, 226, 234, 0.72) 50%, rgba(220, 226, 234, 0.88) 100%) !important;
+    }
+
+    .role-block.is-selected .role-overlay {
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.68) 50%, rgba(0, 0, 0, 0.88) 100%) !important;
     }
 
     /* Typography Scaling & Spacing Inside Sliding Bars */
@@ -437,7 +441,7 @@
 
     .role-block.is-selected .role-stage-wrap {
       width: 100%;
-      max-width: 410px;
+      max-width: 452px;
       height: auto;
       padding: 0.75rem 1.25rem;
       background: transparent !important;
@@ -495,8 +499,8 @@
         margin-top: 0 !important;
       }
       .role-block.is-selected .role-stage-wrap {
-        max-width: 360px;
-        padding: 0.5rem 1rem;
+        max-width: 416px;
+        padding: 0.75rem 1.25rem;
       }
       .role-block.is-selected {
         overflow: hidden !important;
@@ -516,21 +520,25 @@
       }
       .role-block.is-selected .luminal-title {
         font-size: 1.35rem !important;
-        margin-top: 0.2rem !important;
+        margin-top: 0.25rem !important;
       }
       .role-block.is-selected .role-accent-line {
-        margin-top: 0.35rem !important;
+        margin-top: 0.45rem !important;
       }
       .sb-auth-card {
-        margin-top: 0.65rem !important;
-        padding: 0.9rem 1rem !important;
+        margin-top: 1.05rem !important;
+        padding: 0 !important;
       }
       .sb-auth-form {
-        padding-top: 0.75rem !important;
-        gap: 0.55rem !important;
+        padding-top: 1.15rem !important;
+        gap: 1.05rem !important;
+      }
+      .sb-auth-form-compact {
+        padding-top: 1.0rem !important;
+        gap: 0.95rem !important;
       }
       .sb-auth-input {
-        height: 38px !important;
+        height: 36px !important;
         font-size: 16px !important;
       }
       .sb-auth-submit {
@@ -539,12 +547,12 @@
       }
     }
 
-    /* Smooth CSS Grid Accordion Reveal for Authentic Credential Container */
+    /* Smooth CSS Grid Accordion Reveal for Floating Frameless Credential Section */
     .role-form-shell {
       display: grid;
       grid-template-rows: 0fr;
       width: 100%;
-      max-width: 372px;
+      max-width: 428px;
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -555,54 +563,64 @@
     }
 
     .sb-auth-card {
-      margin-top: 0.9rem;
-      padding: 1.1rem 1.2rem 1.15rem;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(8, 8, 10, 0.80);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      margin-top: 1.3rem;
+      padding: 0;
+      border: none;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
 
     [data-theme="light"] .sb-auth-card {
-      border-color: rgba(0, 0, 0, 0.16);
-      background: rgba(246, 248, 251, 0.88);
+      border: none;
+      background: transparent;
     }
 
     .sb-auth-mode-tabs {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .sb-auth-mode-tabs::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 50%;
+      height: 1.5px;
+      background: #ffffff;
+      transform: translateX(0%);
+      transition: transform 0.36s var(--sb-ease-fluent);
+      pointer-events: none;
+    }
+
+    .sb-auth-mode-tabs[data-mode="signup"]::before {
+      transform: translateX(100%);
     }
 
     [data-theme="light"] .sb-auth-mode-tabs {
       border-bottom-color: rgba(0, 0, 0, 0.14);
     }
 
+    [data-theme="light"] .sb-auth-mode-tabs::before {
+      background: #000000;
+    }
+
     .sb-auth-mode-btn {
       position: relative;
-      height: 32px;
+      height: 30px;
       font-family: 'Outfit', sans-serif;
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.45);
+      color: rgba(255, 255, 255, 0.42);
       background: transparent;
       border: none;
       cursor: pointer;
-      transition: color 0.2s ease;
-    }
-
-    .sb-auth-mode-btn::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 2px;
-      background: #ffffff;
-      transform: scaleX(0);
-      transition: transform 0.28s var(--sb-ease-fluent);
+      transition: color 0.25s ease;
     }
 
     .sb-auth-mode-btn:hover:not(.is-active) {
@@ -613,16 +631,8 @@
       color: #ffffff;
     }
 
-    .sb-auth-mode-btn.is-active::after {
-      transform: scaleX(1);
-    }
-
     [data-theme="light"] .sb-auth-mode-btn {
-      color: rgba(0, 0, 0, 0.45);
-    }
-
-    [data-theme="light"] .sb-auth-mode-btn::after {
-      background: #000000;
+      color: rgba(0, 0, 0, 0.42);
     }
 
     [data-theme="light"] .sb-auth-mode-btn:hover:not(.is-active) {
@@ -636,7 +646,7 @@
     .sb-auth-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.6rem;
+      gap: 1.55rem;
     }
 
     @media (max-width: 340px) {
@@ -645,18 +655,99 @@
       }
     }
 
-    .sb-auth-select {
-      appearance: none;
-      background-color: rgba(255, 255, 255, 0.05) !important;
+    .sb-auth-grid-2:has(.is-open) {
+      position: relative;
+      z-index: 40;
     }
 
-    .sb-auth-select option {
-      background-color: #0d0d0d;
+    .sb-auth-select-field.is-open {
+      position: relative;
+      z-index: 40;
+    }
+
+    .sb-auth-select-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      padding-right: 1.5rem !important;
+      cursor: pointer;
+    }
+
+    .sb-auth-select-chevron {
+      position: absolute;
+      right: 0.1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px !important;
+      color: rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+      transition: transform 0.22s var(--sb-ease-fluent), color 0.2s ease;
+    }
+
+    .sb-auth-select-field.is-open .sb-auth-select-chevron {
+      transform: translateY(-50%) rotate(180deg);
       color: #ffffff;
     }
 
-    [data-theme="light"] .sb-auth-select option {
-      background-color: #ffffff;
+    [data-theme="light"] .sb-auth-select-chevron {
+      color: rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="light"] .sb-auth-select-field.is-open .sb-auth-select-chevron {
+      color: #000000;
+    }
+
+    .sb-auth-select-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      background-color: rgba(12, 12, 14, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.2rem 0;
+    }
+
+    .sb-auth-select-field.is-open .sb-auth-select-menu {
+      display: flex;
+    }
+
+    [data-theme="light"] .sb-auth-select-menu {
+      background-color: rgba(255, 255, 255, 0.98);
+      border-color: rgba(0, 0, 0, 0.18);
+    }
+
+    .sb-auth-select-option {
+      width: 100%;
+      padding: 0.36rem 0.6rem;
+      text-align: left;
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      color: rgba(255, 255, 255, 0.78);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .sb-auth-select-option:hover,
+    .sb-auth-select-option.is-selected {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    [data-theme="light"] .sb-auth-select-option {
+      color: rgba(0, 0, 0, 0.78);
+    }
+
+    [data-theme="light"] .sb-auth-select-option:hover,
+    [data-theme="light"] .sb-auth-select-option.is-selected {
+      background-color: rgba(0, 0, 0, 0.08);
       color: #000000;
     }
 
@@ -782,32 +873,59 @@
     }
 
     /* ======================================================================
-       MINIMAL AUTHENTIC MONOCHROME FORM CONTROLS
+       FLOATING ARTISTIC MINIMAL FORM CONTROLS (Frameless Underline Style)
        ====================================================================== */
+    @keyframes sbFloatIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .role-block.is-selected .sb-auth-form:not(.hidden) > * {
+      animation: sbFloatIn 0.48s var(--sb-ease-fluent) both;
+    }
+
+    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(1) { animation-delay: 0.05s; }
+    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(2) { animation-delay: 0.10s; }
+    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(3) { animation-delay: 0.15s; }
+    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(4) { animation-delay: 0.20s; }
+    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(5) { animation-delay: 0.25s; }
+    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(6) { animation-delay: 0.30s; }
+
     .sb-auth-form {
-      padding-top: 0.85rem;
+      padding-top: 1.35rem;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 1.25rem;
     }
 
     .sb-auth-form-compact {
-      gap: 0.55rem;
+      padding-top: 1.15rem;
+      gap: 1.0rem;
     }
 
     .sb-auth-form-compact .sb-auth-input {
-      height: 34px;
-      padding: 0 0.65rem;
+      height: 33px;
+      padding: 0 0.15rem;
       font-size: 12.5px;
     }
 
+    .sb-auth-form-compact .sb-auth-input-icon {
+      padding-left: 1.55rem !important;
+    }
+
     .sb-auth-form-compact .sb-auth-input-pwd {
-      padding-right: 2.1rem !important;
+      padding-right: 1.95rem !important;
     }
 
     .sb-auth-form-compact .sb-auth-submit {
-      height: 37px;
-      margin-top: 0.05rem;
+      height: 40px;
+      margin-top: 0.35rem;
     }
 
     .sb-auth-form.hidden,
@@ -819,7 +937,7 @@
     .sb-auth-field {
       display: flex;
       flex-direction: column;
-      gap: 0.26rem;
+      gap: 0.3rem;
       text-align: left;
       min-width: 0;
     }
@@ -832,144 +950,157 @@
     }
 
     .sb-auth-label {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.62);
+      color: rgba(255, 255, 255, 0.52);
+      transition: color 0.25s ease;
+    }
+
+    .sb-auth-field:focus-within .sb-auth-label {
+      color: #ffffff;
     }
 
     [data-theme="light"] .sb-auth-label {
-      color: rgba(0, 0, 0, 0.62);
+      color: rgba(0, 0, 0, 0.54);
+    }
+
+    [data-theme="light"] .sb-auth-field:focus-within .sb-auth-label {
+      color: #000000;
     }
 
     .sb-auth-input-wrap {
       position: relative;
+      width: 100%;
       display: flex;
       align-items: center;
+    }
+
+    .sb-auth-input-wrap::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: #ffffff;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.24s var(--sb-ease-fluent);
+      pointer-events: none;
+    }
+
+    .sb-auth-input-wrap:focus-within::after {
+      transform: scaleX(1);
+    }
+
+    [data-theme="light"] .sb-auth-input-wrap::after {
+      background: #000000;
     }
 
     .sb-auth-field-icon {
       position: absolute;
-      left: 0.7rem;
+      left: 0.1rem;
       top: 50%;
       transform: translateY(-50%);
       font-size: 15px !important;
-      color: rgba(255, 255, 255, 0.38);
+      color: rgba(255, 255, 255, 0.42);
       pointer-events: none;
-      transition: color 0.2s ease;
+      transition: color 0.25s ease, transform 0.25s var(--sb-ease-fluent);
     }
 
     .sb-auth-input-wrap:focus-within .sb-auth-field-icon {
-      color: rgba(255, 255, 255, 0.85);
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.06);
     }
 
     [data-theme="light"] .sb-auth-field-icon {
-      color: rgba(0, 0, 0, 0.4);
+      color: rgba(0, 0, 0, 0.44);
     }
 
     [data-theme="light"] .sb-auth-input-wrap:focus-within .sb-auth-field-icon {
-      color: rgba(0, 0, 0, 0.85);
+      color: #000000;
     }
 
-    .sb-auth-input {
+    #main-login-container .sb-auth-input {
       width: 100%;
-      height: 38px;
-      padding: 0 0.75rem;
+      height: 36px;
+      padding: 0 0.15rem !important;
       font-size: 13px;
       font-family: 'Inter', sans-serif;
       color: #ffffff !important;
-      background-color: rgba(255, 255, 255, 0.04) !important;
-      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      background-color: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24) !important;
       border-radius: 0 !important;
       outline: none !important;
       box-shadow: none !important;
-      transition: border-color 0.25s ease, background-color 0.25s ease;
+      transition: border-color 0.28s ease;
     }
 
-    .sb-auth-input-icon {
-      padding-left: 2.15rem !important;
+    #main-login-container .sb-auth-form-compact .sb-auth-input {
+      height: 33px;
+      font-size: 12.5px;
     }
 
-    .sb-auth-input-pwd {
-      padding-right: 2.3rem !important;
+    #main-login-container .sb-auth-input:-webkit-autofill,
+    #main-login-container .sb-auth-input:-webkit-autofill:hover,
+    #main-login-container .sb-auth-input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 30px transparent inset !important;
+      -webkit-text-fill-color: #ffffff !important;
+      transition: background-color 9999s ease-in-out 0s;
     }
 
-    .sb-auth-check-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      cursor: pointer;
-      user-select: none;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.62);
+    [data-theme="light"] #main-login-container .sb-auth-input:-webkit-autofill,
+    [data-theme="light"] #main-login-container .sb-auth-input:-webkit-autofill:hover,
+    [data-theme="light"] #main-login-container .sb-auth-input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #000000 !important;
     }
 
-    .sb-auth-check-label input[type="checkbox"] {
-      appearance: auto !important;
-      -webkit-appearance: checkbox !important;
-      width: 13px;
-      height: 13px;
-      margin: 0;
-      accent-color: #ffffff !important;
+    #main-login-container .sb-auth-input-icon {
+      padding-left: 1.65rem !important;
+    }
+
+    #main-login-container .sb-auth-input-pwd {
+      padding-right: 2rem !important;
+    }
+
+    #main-login-container .sb-auth-select-btn {
+      padding-right: 1.5rem !important;
+    }
+
+    #main-login-container .sb-auth-input::placeholder {
+      color: rgba(255, 255, 255, 0.34) !important;
+    }
+
+    #main-login-container .sb-auth-input:focus {
       background-color: transparent !important;
       border: none !important;
-      border-radius: 0 !important;
-      cursor: pointer;
-    }
-
-    [data-theme="light"] .sb-auth-check-label {
-      color: rgba(0, 0, 0, 0.65);
-    }
-
-    [data-theme="light"] .sb-auth-check-label input[type="checkbox"] {
-      accent-color: #000000 !important;
-    }
-
-    .sb-auth-security-foot {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      padding-top: 0.25rem;
-      font-size: 9.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.36);
-    }
-
-    [data-theme="light"] .sb-auth-security-foot {
-      color: rgba(0, 0, 0, 0.42);
-    }
-
-    .sb-auth-input::placeholder {
-      color: rgba(255, 255, 255, 0.3);
-    }
-
-    .sb-auth-input:focus {
-      background-color: rgba(255, 255, 255, 0.08) !important;
-      border-color: #ffffff !important;
+      border-bottom: 1px solid #ffffff !important;
       outline: none !important;
       box-shadow: none !important;
       --tw-ring-shadow: 0 0 #0000 !important;
       --tw-ring-color: transparent !important;
     }
 
-    [data-theme="light"] .sb-auth-input {
+    [data-theme="light"] #main-login-container .sb-auth-input {
       color: #000000 !important;
-      background-color: rgba(255, 255, 255, 0.72) !important;
-      border: 1px solid rgba(0, 0, 0, 0.16) !important;
+      background-color: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.26) !important;
       outline: none !important;
       box-shadow: none !important;
     }
 
-    [data-theme="light"] .sb-auth-input::placeholder {
-      color: rgba(0, 0, 0, 0.35);
+    [data-theme="light"] #main-login-container .sb-auth-input::placeholder {
+      color: rgba(0, 0, 0, 0.38) !important;
     }
 
-    [data-theme="light"] .sb-auth-input:focus {
-      background-color: #ffffff !important;
-      border-color: #000000 !important;
+    [data-theme="light"] #main-login-container .sb-auth-input:focus {
+      background-color: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid #000000 !important;
       outline: none !important;
       box-shadow: none !important;
       --tw-ring-shadow: 0 0 #0000 !important;
@@ -978,7 +1109,7 @@
 
     .sb-auth-eye-btn {
       position: absolute;
-      right: 0.5rem;
+      right: 0.1rem;
       top: 50%;
       transform: translateY(-50%);
       color: rgba(255, 255, 255, 0.45);
@@ -1005,15 +1136,91 @@
     }
 
     .sb-auth-meta-row {
+      margin-top: 0.15rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.5);
+      color: rgba(255, 255, 255, 0.56);
     }
 
     [data-theme="light"] .sb-auth-meta-row {
-      color: rgba(0, 0, 0, 0.52);
+      color: rgba(0, 0, 0, 0.58);
+    }
+
+    .sb-auth-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sb-auth-check-label input[type="checkbox"] {
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      background-image: none !important;
+      position: relative;
+      width: 13px !important;
+      height: 13px !important;
+      min-width: 13px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border: 1px solid rgba(255, 255, 255, 0.35) !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sb-auth-check-label input[type="checkbox"]:checked {
+      background-color: #ffffff !important;
+      border-color: #ffffff !important;
+    }
+
+    .sb-auth-check-label input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 3.5px;
+      top: 1px;
+      width: 4px;
+      height: 7.5px;
+      border-right: 1.75px solid #000000;
+      border-bottom: 1.75px solid #000000;
+      transform: rotate(45deg);
+    }
+
+    [data-theme="light"] .sb-auth-check-label input[type="checkbox"] {
+      border-color: rgba(0, 0, 0, 0.38) !important;
+      background-color: transparent !important;
+    }
+
+    [data-theme="light"] .sb-auth-check-label input[type="checkbox"]:checked {
+      background-color: #000000 !important;
+      border-color: #000000 !important;
+    }
+
+    [data-theme="light"] .sb-auth-check-label input[type="checkbox"]:checked::after {
+      border-color: #ffffff;
+    }
+
+    .sb-auth-security-foot {
+      margin-top: 0.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    [data-theme="light"] .sb-auth-security-foot {
+      color: rgba(0, 0, 0, 0.45);
     }
 
     .sb-auth-demo-btn {
@@ -1061,28 +1268,44 @@
     }
 
     .sb-auth-submit {
-      margin-top: 0.15rem;
+      margin-top: 0.25rem;
       width: 100%;
       height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       font-family: 'Outfit', sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      background-color: #ffffff;
-      color: #000000;
-      border: 1px solid #ffffff;
+      background-color: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.48);
       border-radius: 0 !important;
       cursor: pointer;
-      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--sb-ease-fluent);
+      transition:
+        background-color 0.28s var(--sb-ease-fluent),
+        color 0.28s var(--sb-ease-fluent),
+        border-color 0.28s ease,
+        transform 0.2s var(--sb-ease-fluent);
+    }
+
+    .sb-auth-submit .material-symbols-outlined {
+      transition: transform 0.28s var(--sb-ease-fluent);
     }
 
     .sb-auth-submit:hover {
-      background-color: rgba(255, 255, 255, 0.88);
+      background-color: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    .sb-auth-submit:hover .material-symbols-outlined {
+      transform: translateX(3px);
     }
 
     .sb-auth-submit:active {
@@ -1090,13 +1313,15 @@
     }
 
     [data-theme="light"] .sb-auth-submit {
-      background-color: #000000;
-      color: #ffffff;
-      border-color: #000000;
+      background-color: rgba(0, 0, 0, 0.05);
+      color: #000000;
+      border-color: rgba(0, 0, 0, 0.45);
     }
 
     [data-theme="light"] .sb-auth-submit:hover {
-      background-color: rgba(0, 0, 0, 0.84);
+      background-color: #000000;
+      color: #ffffff;
+      border-color: #000000;
     }
 
     /* Keep floating login brand logo strictly pill-shaped (override global header bar styles) */
@@ -1452,7 +1677,7 @@
 
               <!-- Student Verified Sign Up (Compact 3-Row Layout, Zero Scroll) -->
               <form id="form-signup-student" class="sb-auth-form sb-auth-form-compact hidden" onsubmit="handleStudentSignupSubmit(event)">
-                <div id="student-signup-step1" class="flex flex-col gap-2">
+                <div id="student-signup-step1" class="flex flex-col gap-4">
                   <div class="sb-auth-grid-2">
                     <div class="sb-auth-field">
                       <label class="sb-auth-label" for="su-std-name">Full Name</label>
@@ -1468,30 +1693,39 @@
                       <label class="sb-auth-label" for="su-std-email">Student Email</label>
                       <input id="su-std-email" type="email" required autocomplete="email" class="sb-auth-input" placeholder="aarav@college.edu" />
                     </div>
-                    <div class="sb-auth-field">
-                      <label class="sb-auth-label" for="su-std-branch">Branch</label>
-                      <select id="su-std-branch" required class="sb-auth-input sb-auth-select">
-                        <option value="CSE">CSE</option>
-                        <option value="IT">IT</option>
-                        <option value="ECE">ECE</option>
-                        <option value="AI/ML">AI/ML</option>
-                        <option value="EEE">EEE</option>
-                        <option value="Mechanical">Mechanical</option>
-                        <option value="Civil">Civil</option>
-                      </select>
+                    <div class="sb-auth-field sb-auth-select-field" id="std-branch-field">
+                      <label class="sb-auth-label" for="su-std-branch-btn">Branch</label>
+                      <div class="sb-auth-input-wrap">
+                        <input id="su-std-branch" type="hidden" value="CSE" />
+                        <button type="button" id="su-std-branch-btn" class="sb-auth-input sb-auth-select-btn" aria-haspopup="listbox" aria-expanded="false" onclick="toggleBranchMenu(event)">
+                          <span id="su-std-branch-text">CSE</span>
+                        </button>
+                        <span class="material-symbols-outlined sb-auth-select-chevron">expand_more</span>
+                        <div id="su-std-branch-menu" class="sb-auth-select-menu" role="listbox" aria-label="Branch">
+                          <button type="button" class="sb-auth-select-option is-selected" role="option" aria-selected="true" onclick="selectStudentBranch('CSE', event)">CSE</button>
+                          <button type="button" class="sb-auth-select-option" role="option" aria-selected="false" onclick="selectStudentBranch('IT', event)">IT</button>
+                          <button type="button" class="sb-auth-select-option" role="option" aria-selected="false" onclick="selectStudentBranch('ECE', event)">ECE</button>
+                          <button type="button" class="sb-auth-select-option" role="option" aria-selected="false" onclick="selectStudentBranch('AI/ML', event)">AI/ML</button>
+                          <button type="button" class="sb-auth-select-option" role="option" aria-selected="false" onclick="selectStudentBranch('EEE', event)">EEE</button>
+                          <button type="button" class="sb-auth-select-option" role="option" aria-selected="false" onclick="selectStudentBranch('Mechanical', event)">Mechanical</button>
+                          <button type="button" class="sb-auth-select-option" role="option" aria-selected="false" onclick="selectStudentBranch('Civil', event)">Civil</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
                   <div class="sb-auth-grid-2">
                     <div class="sb-auth-field">
                       <label class="sb-auth-label" for="su-std-college-email">College Email</label>
-                      <input id="su-std-college-email" type="email" list="sb-college-email-datalist" required class="sb-auth-input" placeholder="placement@college.edu" oninput="resolveCollegeByEmail()" />
+                      <div class="sb-auth-input-wrap">
+                        <input id="su-std-college-email" type="email" list="sb-college-email-datalist" required class="sb-auth-input" placeholder="office@college.edu" oninput="resolveCollegeByEmail()" />
+                      </div>
                       <datalist id="sb-college-email-datalist"></datalist>
                       <input id="su-std-college" type="hidden" />
                     </div>
                     <div class="sb-auth-field">
                       <label class="sb-auth-label" for="su-std-password">Password</label>
                       <div class="sb-auth-input-wrap">
-                        <input id="su-std-password" type="password" required minlength="3" autocomplete="new-password" class="sb-auth-input sb-auth-input-pwd" placeholder="Create password" />
+                        <input id="su-std-password" type="password" required minlength="3" autocomplete="new-password" class="sb-auth-input sb-auth-input-pwd" placeholder="Password" />
                         <button type="button" class="sb-auth-eye-btn" onclick="togglePwd('su-std-password', this)" aria-label="Toggle password visibility">
                           <span class="material-symbols-outlined text-[16px]">visibility</span>
                         </button>
@@ -1511,7 +1745,7 @@
                   </div>
                 </div>
 
-                <div id="student-signup-step2" class="hidden flex flex-col gap-2">
+                <div id="student-signup-step2" class="hidden flex flex-col gap-4">
                   <div id="info-step2-student" class="sb-auth-info is-visible" role="status">
                     Verification request sent to your institute. Once your college verifies your roll number &amp; branch, enter the confirmation code sent to your email.
                   </div>
@@ -1871,6 +2105,8 @@
       const signupForm = document.getElementById(`form-signup-${role}`);
       const signinTab = document.getElementById(`tab-signin-${role}`);
       const signupTab = document.getElementById(`tab-signup-${role}`);
+      const tabBar = signinTab ? signinTab.closest('.sb-auth-mode-tabs') : null;
+      if (tabBar) tabBar.setAttribute('data-mode', nextMode);
 
       if (signinForm) signinForm.classList.toggle('hidden', nextMode !== 'signin');
       if (signupForm) signupForm.classList.toggle('hidden', nextMode !== 'signup');
@@ -1939,6 +2175,45 @@
       document.getElementById('student-signup-step2').classList.add('hidden');
       document.getElementById('student-signup-step1').classList.remove('hidden');
     }
+
+    function closeBranchMenu() {
+      const field = document.getElementById('std-branch-field');
+      const btn = document.getElementById('su-std-branch-btn');
+      if (field) field.classList.remove('is-open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleBranchMenu(event) {
+      if (event) event.stopPropagation();
+      const field = document.getElementById('std-branch-field');
+      const btn = document.getElementById('su-std-branch-btn');
+      if (!field || !btn) return;
+      const opening = !field.classList.contains('is-open');
+      field.classList.toggle('is-open', opening);
+      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    }
+
+    function selectStudentBranch(val, event) {
+      if (event) event.stopPropagation();
+      const hidden = document.getElementById('su-std-branch');
+      const label = document.getElementById('su-std-branch-text');
+      const menu = document.getElementById('su-std-branch-menu');
+      if (hidden) hidden.value = val;
+      if (label) label.textContent = val;
+      if (menu) {
+        menu.querySelectorAll('.sb-auth-select-option').forEach((opt) => {
+          const match = opt.textContent.trim() === val;
+          opt.classList.toggle('is-selected', match);
+          opt.setAttribute('aria-selected', match ? 'true' : 'false');
+        });
+      }
+      closeBranchMenu();
+    }
+
+    document.addEventListener('click', (e) => {
+      const field = document.getElementById('std-branch-field');
+      if (field && !field.contains(e.target)) closeBranchMenu();
+    });
 
     function handleSendInstituteVerification() {
       clearError('student', 'error-signup-student');
