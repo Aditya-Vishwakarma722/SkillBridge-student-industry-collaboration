@@ -50,15 +50,14 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      contain: layout style;
       cursor: pointer;
       z-index: 10;
-      will-change: left, width, top, height;
       transition:
-        left 0.72s var(--sb-ease-fluent),
-        width 0.72s var(--sb-ease-fluent),
-        top 0.72s var(--sb-ease-fluent),
-        height 0.72s var(--sb-ease-fluent),
-        background-color 0.45s ease;
+        left 0.54s var(--sb-ease-fluent),
+        width 0.54s var(--sb-ease-fluent),
+        top 0.54s var(--sb-ease-fluent),
+        height 0.54s var(--sb-ease-fluent);
     }
 
     /* Resting 3-Column Positions */
@@ -208,14 +207,14 @@
       letter-spacing: 0.08em;
       color: #ffffff;
       text-shadow: none;
-      transition: all 0.55s var(--sb-ease-fluent);
+      transition: transform 0.42s var(--sb-ease-fluent), color 0.28s ease, opacity 0.28s ease;
     }
 
     .role-block:not(.is-selected):hover .luminal-title {
       color: #ffffff !important;
       -webkit-text-fill-color: #ffffff !important;
       text-shadow: 0 1px 6px rgba(255, 255, 255, 0.16) !important;
-      transform: scale(1.03);
+      transform: translate3d(0, 0, 0) scale(1.03);
     }
 
     /* Compressed Side Bar Label Styling */
@@ -258,13 +257,12 @@
     /* Subhead Monochrome Transitions */
     .role-subhead {
       color: rgba(255, 255, 255, 0.55);
-      transition: all 0.45s var(--sb-ease-fluent);
+      transition: color 0.28s ease, opacity 0.28s ease;
       white-space: nowrap;
     }
 
     .role-block:not(.is-selected):hover .role-subhead {
       color: #ffffff !important;
-      letter-spacing: 0.36em;
     }
 
     .role-block.is-collapsed .role-subhead {
@@ -274,8 +272,7 @@
     }
 
     .role-block.is-collapsed:hover .role-subhead {
-      letter-spacing: 0.24em !important;
-      color: rgba(255, 255, 255, 0.75) !important;
+      color: rgba(255, 255, 255, 0.78) !important;
     }
 
     [data-theme="light"] .role-subhead {
@@ -284,7 +281,6 @@
 
     [data-theme="light"] .role-block:not(.is-selected):hover .role-subhead {
       color: #000000 !important;
-      letter-spacing: 0.36em;
     }
 
     [data-theme="light"] .role-block.is-collapsed .role-subhead {
@@ -298,7 +294,7 @@
     /* Accent Line Transitions */
     .role-accent-line {
       background-color: rgba(255, 255, 255, 0.2);
-      transition: all 0.5s var(--sb-ease-fluent);
+      transition: width 0.38s var(--sb-ease-fluent), opacity 0.3s ease, background-color 0.3s ease;
     }
 
     .role-block:not(.is-selected):hover .role-accent-line {
@@ -336,19 +332,22 @@
       background-color: rgba(0, 0, 0, 0.35) !important;
     }
 
-    /* Subtle, Natural Background Photography Across Bars */
+    /* Subtle, Natural Background Photography Across Bars (GPU-composited) */
     .role-bg-img {
       filter: brightness(0.95);
-      transition: opacity 0.6s var(--sb-ease-fluent), transform 0.75s var(--sb-ease-fluent), filter 0.5s ease-out;
+      transform: translate3d(0, 0, 0) scale(1);
+      backface-visibility: hidden;
+      transition: opacity 0.42s ease, transform 0.6s var(--sb-ease-fluent);
     }
 
     .role-block:not(.is-selected):hover .role-bg-img {
-      filter: brightness(1);
+      opacity: 0.34 !important;
+      transform: translate3d(0, 0, 0) scale(1.035);
     }
 
     .role-block.is-selected .role-bg-img {
       opacity: 0.24 !important;
-      transform: scale(1.02) !important;
+      transform: translate3d(0, 0, 0) scale(1.02) !important;
     }
 
     .role-block.is-collapsed .role-bg-img {
@@ -361,17 +360,15 @@
 
     [data-theme="light"] .role-block img.role-bg-img {
       opacity: 0.38 !important;
-      filter: brightness(0.95) contrast(0.95) !important;
+      filter: brightness(0.96) contrast(0.96) !important;
     }
 
     [data-theme="light"] .role-block:not(.is-selected):hover img.role-bg-img {
       opacity: 0.52 !important;
-      filter: brightness(0.95) contrast(1) !important;
     }
 
     [data-theme="light"] .role-block.is-selected img.role-bg-img {
       opacity: 0.30 !important;
-      filter: brightness(0.96) contrast(0.96) !important;
     }
 
     [data-theme="light"] .role-block.is-collapsed img.role-bg-img {
@@ -470,11 +467,11 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      transition: transform 0.5s var(--sb-ease-fluent);
+      transition: transform 0.42s var(--sb-ease-fluent);
     }
 
     .role-block:not(.is-selected):hover .role-header-group {
-      transform: translateY(-3px);
+      transform: translate3d(0, -3px, 0);
     }
 
     /* On Mobile, left-align collapsed bar text so it never collides with top-center logo or bottom-right toggle */
@@ -554,12 +551,12 @@
       width: 100%;
       max-width: 428px;
       opacity: 0;
-      transform: translateY(10px);
+      transform: translate3d(0, 8px, 0);
       pointer-events: none;
       transition:
-        opacity 0.16s ease 0s,
-        transform 0.22s ease 0s,
-        grid-template-rows 0.42s var(--sb-ease-fluent) 0.08s;
+        opacity 0.14s ease 0s,
+        transform 0.18s ease 0s,
+        grid-template-rows 0.32s var(--sb-ease-fluent) 0.04s;
     }
 
     .sb-auth-card {
@@ -704,17 +701,26 @@
       left: 0;
       right: 0;
       z-index: 60;
-      display: none;
+      display: flex;
       flex-direction: column;
-      background-color: rgba(12, 12, 14, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      max-height: 186px;
+      overflow-y: auto;
+      background-color: rgba(14, 14, 16, 0.97);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 0.2rem 0;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, -4px, 0);
+      transition: opacity 0.18s ease, transform 0.2s var(--sb-ease-fluent), visibility 0s linear 0.18s;
     }
 
     .sb-auth-select-field.is-open .sb-auth-select-menu {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.18s ease, transform 0.2s var(--sb-ease-fluent), visibility 0s linear 0s;
     }
 
     [data-theme="light"] .sb-auth-select-menu {
@@ -788,7 +794,7 @@
       color: rgba(255, 255, 255, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.22);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
     }
 
     .sb-auth-secondary-btn:hover {
@@ -809,16 +815,21 @@
     .role-block.is-selected .role-form-shell {
       grid-template-rows: 1fr;
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
       pointer-events: auto;
       transition:
-        grid-template-rows 0.6s var(--sb-ease-fluent) 0s,
-        opacity 0.42s ease 0.14s,
-        transform 0.58s var(--sb-ease-fluent) 0.12s;
+        grid-template-rows 0.46s var(--sb-ease-fluent) 0.04s,
+        opacity 0.34s ease 0.10s,
+        transform 0.44s var(--sb-ease-fluent) 0.08s;
     }
 
     .role-form-inner {
+      min-height: 0;
       overflow: hidden;
+    }
+
+    .role-form-inner:has(.sb-auth-select-field.is-open) {
+      overflow: visible;
     }
 
     /* Subtle Back/Close Trigger inside top-right of the expanded bar */
@@ -878,24 +889,40 @@
     @keyframes sbFloatIn {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translate3d(0, 6px, 0);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
       }
     }
 
-    .role-block.is-selected .sb-auth-form:not(.hidden) > * {
-      animation: sbFloatIn 0.48s var(--sb-ease-fluent) both;
+    .role-block.is-selected .sb-auth-form:not(.hidden) > *:not(#student-signup-step1):not(#student-signup-step2),
+    .role-block.is-selected #form-signup-student:not(.hidden) #student-signup-step1:not(.hidden) > *,
+    .role-block.is-selected #form-signup-student:not(.hidden) #student-signup-step2:not(.hidden) > * {
+      animation: sbFloatIn 0.38s var(--sb-ease-fluent) both;
     }
 
-    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(1) { animation-delay: 0.05s; }
-    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(2) { animation-delay: 0.10s; }
-    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(3) { animation-delay: 0.15s; }
-    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(4) { animation-delay: 0.20s; }
-    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(5) { animation-delay: 0.25s; }
-    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(6) { animation-delay: 0.30s; }
+    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(1),
+    .role-block.is-selected #student-signup-step1:not(.hidden) > *:nth-child(1),
+    .role-block.is-selected #student-signup-step2:not(.hidden) > *:nth-child(1) { animation-delay: 0.08s; }
+    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(2),
+    .role-block.is-selected #student-signup-step1:not(.hidden) > *:nth-child(2),
+    .role-block.is-selected #student-signup-step2:not(.hidden) > *:nth-child(2) { animation-delay: 0.12s; }
+    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(3),
+    .role-block.is-selected #student-signup-step1:not(.hidden) > *:nth-child(3),
+    .role-block.is-selected #student-signup-step2:not(.hidden) > *:nth-child(3) { animation-delay: 0.16s; }
+    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(4),
+    .role-block.is-selected #student-signup-step1:not(.hidden) > *:nth-child(4),
+    .role-block.is-selected #student-signup-step2:not(.hidden) > *:nth-child(4) { animation-delay: 0.20s; }
+    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(5),
+    .role-block.is-selected #student-signup-step1:not(.hidden) > *:nth-child(5),
+    .role-block.is-selected #student-signup-step2:not(.hidden) > *:nth-child(5) { animation-delay: 0.24s; }
+    .role-block.is-selected .sb-auth-form:not(.hidden) > *:nth-child(6),
+    .role-block.is-selected #student-signup-step1:not(.hidden) > *:nth-child(6),
+    .role-block.is-selected #student-signup-step2:not(.hidden) > *:nth-child(6) { animation-delay: 0.28s; }
+    .role-block.is-selected #student-signup-step1:not(.hidden) > *:nth-child(7) { animation-delay: 0.30s; }
+    .role-block.is-selected #student-signup-step1:not(.hidden) > *:nth-child(8) { animation-delay: 0.32s; }
 
     .sb-auth-form {
       padding-top: 1.35rem;
@@ -1280,18 +1307,16 @@
       font-weight: 700;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      background-color: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background-color: rgba(255, 255, 255, 0.07);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.48);
       border-radius: 0 !important;
       cursor: pointer;
       transition:
-        background-color 0.28s var(--sb-ease-fluent),
-        color 0.28s var(--sb-ease-fluent),
-        border-color 0.28s ease,
-        transform 0.2s var(--sb-ease-fluent);
+        background-color 0.22s var(--sb-ease-fluent),
+        color 0.22s var(--sb-ease-fluent),
+        border-color 0.22s ease,
+        transform 0.18s var(--sb-ease-fluent);
     }
 
     .sb-auth-submit .material-symbols-outlined {
@@ -1333,6 +1358,7 @@
       border: none !important;
       box-shadow: none !important;
       border-radius: 9999px !important;
+      transition: opacity 0.28s ease;
     }
 
     #sb-login-brand-capsule {
@@ -1360,16 +1386,17 @@
       width: 36px !important;
       height: 36px !important;
       border-radius: 0 !important;
-      background: rgba(10, 10, 10, 0.78) !important;
-      backdrop-filter: blur(8px) !important;
-      -webkit-backdrop-filter: blur(8px) !important;
+      background: rgba(14, 14, 16, 0.9) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
       border: 1px solid rgba(255, 255, 255, 0.16) !important;
       box-shadow: none !important;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease !important;
     }
 
     #sb-theme-toggle-btn:hover {
       transform: none !important;
-      background: rgba(24, 24, 27, 0.92) !important;
+      background: rgba(24, 24, 27, 0.96) !important;
       border-color: rgba(255, 255, 255, 0.4) !important;
       box-shadow: none !important;
     }
@@ -1379,7 +1406,7 @@
     }
 
     [data-theme="light"] #sb-theme-toggle-btn {
-      background: rgba(255, 255, 255, 0.85) !important;
+      background: rgba(255, 255, 255, 0.94) !important;
       border: 1px solid rgba(0, 0, 0, 0.16) !important;
       box-shadow: none !important;
     }
@@ -1424,6 +1451,28 @@
       font-size: 0.7rem !important;
       box-shadow: none !important;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .role-block,
+      .role-form-shell,
+      .role-bg-img,
+      .role-overlay,
+      .role-header-group,
+      .luminal-title,
+      .role-subhead,
+      .role-accent-line,
+      .sb-auth-mode-tabs::before,
+      .sb-auth-input-wrap::after,
+      .sb-auth-select-menu,
+      .sb-auth-submit {
+        transition-duration: 0.01ms !important;
+      }
+      .role-block.is-selected .sb-auth-form:not(.hidden) > *,
+      .role-block.is-selected #student-signup-step1:not(.hidden) > *,
+      .role-block.is-selected #student-signup-step2:not(.hidden) > * {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -1431,7 +1480,7 @@
 
   <!-- Centered Minimalist Brand Emblem & Watermark (Middle, Pure Monochrome) -->
   <header id="sb-login-header" class="fixed top-6 sm:top-7 left-1/2 -translate-x-1/2 z-30 pointer-events-auto select-none">
-    <a href="index.html" onclick="if(activeSelectedRole){ event.preventDefault(); resetRoleSelection(); }" class="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/60 dark:bg-black/60 light:bg-white/95 border border-white/15 dark:border-white/15 light:border-black/15 backdrop-blur-xl shadow-2xl hover:border-white/30 dark:hover:border-white/30 light:hover:border-black/30 transition-all duration-300 group" id="sb-login-brand-capsule">
+    <a href="index.html" onclick="if(activeSelectedRole){ event.preventDefault(); resetRoleSelection(); }" class="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/75 dark:bg-black/75 light:bg-white/95 border border-white/15 dark:border-white/15 light:border-black/15 backdrop-blur-md shadow-lg hover:border-white/30 dark:hover:border-white/30 light:hover:border-black/30 transition-colors duration-300 group" id="sb-login-brand-capsule">
       <div class="w-4 h-4 flex items-center justify-center text-white dark:text-white light:text-black group-hover:scale-105 transition-transform">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <!-- Minimalist Architectural Diamond Bridge Vertex -->
@@ -1466,11 +1515,12 @@
       <!-- Background Image & Soft Overlay -->
       <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <img 
-          src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=1600&auto=format&fit=crop" 
+          src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=75&w=1200&auto=format&fit=crop" 
           alt="Institute Classroom"
-          class="role-bg-img w-full h-full object-cover object-center opacity-20 group-hover:opacity-35 scale-100 group-hover:scale-105"
+          decoding="async"
+          class="role-bg-img w-full h-full object-cover object-center opacity-20"
         />
-        <div class="role-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/80 group-hover:via-black/45 transition-all duration-500"></div>
+        <div class="role-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/80 group-hover:via-black/45 transition-opacity duration-300"></div>
         <div class="role-grid-overlay absolute inset-0 pointer-events-none opacity-30"></div>
       </div>
 
@@ -1602,11 +1652,12 @@
       <!-- Background Image & Soft Overlay -->
       <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <img 
-          src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop" 
+          src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=75&w=1200&auto=format&fit=crop" 
           alt="Student Study Desk"
-          class="role-bg-img w-full h-full object-cover object-center opacity-20 group-hover:opacity-35 scale-100 group-hover:scale-105"
+          decoding="async"
+          class="role-bg-img w-full h-full object-cover object-center opacity-20"
         />
-        <div class="role-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/80 group-hover:via-black/45 transition-all duration-500"></div>
+        <div class="role-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/80 group-hover:via-black/45 transition-opacity duration-300"></div>
         <div class="role-grid-overlay absolute inset-0 pointer-events-none opacity-30"></div>
       </div>
 
@@ -1790,11 +1841,12 @@
       <!-- Background Image & Soft Overlay -->
       <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <img 
-          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1600&auto=format&fit=crop" 
+          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=75&w=1200&auto=format&fit=crop" 
           alt="Company Office Workspace"
-          class="role-bg-img w-full h-full object-cover object-center opacity-20 group-hover:opacity-35 scale-100 group-hover:scale-105"
+          decoding="async"
+          class="role-bg-img w-full h-full object-cover object-center opacity-20"
         />
-        <div class="role-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/80 group-hover:via-black/45 transition-all duration-500"></div>
+        <div class="role-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/80 group-hover:via-black/45 transition-opacity duration-300"></div>
         <div class="role-grid-overlay absolute inset-0 pointer-events-none opacity-30"></div>
       </div>
 
@@ -1911,26 +1963,21 @@
   <script src="js/store.js"></script>
   <script>
     let activeSelectedRole = null;
+    let roleFocusTimer = null;
     const roleModes = { institute: 'signin', student: 'signin', company: 'signin' };
     const roleOrder = ['institute', 'student', 'company'];
 
     const roleMeta = {
       institute: {
         name: 'Institute',
-        email: 'institute@gmail.com',
-        password: '123',
         targetUrl: 'Institute_Interface/index.html'
       },
       student: {
         name: 'Student',
-        email: 'student@gmail.com',
-        password: '123',
         targetUrl: 'Student_Interface/Portal-Dashboard.html'
       },
       company: {
         name: 'Company',
-        email: 'company@gmail.com',
-        password: '123',
         targetUrl: 'Company_Interface/index.html'
       }
     };
@@ -1941,8 +1988,10 @@
     }
 
     function selectRole(role) {
-      if (!roleMeta[role]) return;
+      if (!roleMeta[role] || activeSelectedRole === role) return;
       activeSelectedRole = role;
+      closeBranchMenu();
+      clearTimeout(roleFocusTimer);
 
       const container = document.getElementById('main-login-container');
       container.setAttribute('data-active', role);
@@ -1961,13 +2010,15 @@
         if (r === role) {
           block.classList.add('is-selected');
           block.setAttribute('aria-expanded', 'true');
+          block.tabIndex = -1;
         } else {
           block.classList.add('is-collapsed');
           block.setAttribute('aria-expanded', 'false');
+          block.tabIndex = 0;
         }
       });
 
-      setTimeout(() => {
+      roleFocusTimer = setTimeout(() => {
         if (activeSelectedRole === role) {
           const targetId = roleModes[role] === 'signup'
             ? (role === 'institute' ? 'su-inst-name' : (role === 'student' ? 'su-std-name' : 'su-comp-name'))
@@ -1975,24 +2026,34 @@
           const focusEl = document.getElementById(targetId);
           if (focusEl) focusEl.focus({ preventScroll: true });
         }
-      }, 420);
+      }, 360);
     }
 
     function resetRoleSelection() {
       activeSelectedRole = null;
+      clearTimeout(roleFocusTimer);
+      closeBranchMenu();
       const container = document.getElementById('main-login-container');
       if (container) {
         container.removeAttribute('data-active');
       }
+
+      try {
+        localStorage.removeItem('sb_selected_role');
+      } catch (e) {}
 
       roleOrder.forEach(r => {
         const block = document.getElementById(`role-${r}`);
         if (block) {
           block.classList.remove('is-selected', 'is-collapsed');
           block.setAttribute('aria-expanded', 'false');
+          block.tabIndex = 0;
         }
         clearError(r);
+        clearError(r, `error-signup-${r}`);
+        hideInfo(`info-signin-${r}`);
       });
+      hideInfo('info-signup-student');
     }
 
     function togglePwd(inputId, btn) {
@@ -2113,11 +2174,13 @@
       if (signinTab) signinTab.classList.toggle('is-active', nextMode === 'signin');
       if (signupTab) signupTab.classList.toggle('is-active', nextMode === 'signup');
 
+      closeBranchMenu();
       clearError(role);
       clearError(role, `error-signup-${role}`);
       hideInfo(`info-signin-${role}`);
-      if (role === 'student' && nextMode === 'signup') {
-        populateCollegeDatalist();
+      if (role === 'student') {
+        hideInfo('info-signup-student');
+        if (nextMode === 'signup') populateCollegeDatalist();
       }
     }
 
@@ -2333,7 +2396,13 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && activeSelectedRole) {
+      if (e.key !== 'Escape') return;
+      const branchField = document.getElementById('std-branch-field');
+      if (branchField && branchField.classList.contains('is-open')) {
+        closeBranchMenu();
+        return;
+      }
+      if (activeSelectedRole) {
         resetRoleSelection();
       }
     });
