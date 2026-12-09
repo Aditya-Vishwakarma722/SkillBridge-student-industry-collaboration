@@ -1452,6 +1452,208 @@
       box-shadow: none !important;
     }
 
+    /* Minimal Demo Login Trigger Stacked Above Theme Switch */
+    #sb-demo-widget-wrap {
+      position: fixed;
+      bottom: calc(1.25rem + 36px + 8px);
+      right: 1.25rem;
+      z-index: 100000;
+      display: flex;
+      align-items: center;
+    }
+
+    #sb-demo-login-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 0 !important;
+      background: rgba(14, 14, 16, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      outline: none;
+      padding: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    #sb-demo-login-btn:hover,
+    #sb-demo-widget-wrap.is-open #sb-demo-login-btn {
+      background: rgba(24, 24, 27, 0.96);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+    }
+
+    #sb-demo-login-btn:active {
+      transform: scale(0.95);
+    }
+
+    [data-theme="light"] #sb-demo-login-btn {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(0, 0, 0, 0.16);
+      color: rgba(0, 0, 0, 0.8);
+    }
+
+    [data-theme="light"] #sb-demo-login-btn:hover,
+    [data-theme="light"] #sb-demo-widget-wrap.is-open #sb-demo-login-btn {
+      background: #ffffff;
+      border-color: rgba(0, 0, 0, 0.4);
+      color: #000000;
+    }
+
+    #sb-demo-tooltip {
+      position: absolute;
+      right: 44px;
+      top: 50%;
+      transform: translate3d(4px, -50%, 0);
+      background: rgba(14, 14, 16, 0.94);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 0 !important;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.7rem;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    #sb-demo-widget-wrap:not(.is-open):hover #sb-demo-tooltip {
+      opacity: 1;
+      transform: translate3d(0, -50%, 0);
+    }
+
+    [data-theme="light"] #sb-demo-tooltip {
+      background: rgba(255, 255, 255, 0.96);
+      color: #000000;
+      border-color: rgba(0, 0, 0, 0.16);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #sb-demo-tooltip {
+        display: none !important;
+      }
+    }
+
+    #sb-demo-login-menu {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      right: 0;
+      width: 204px;
+      background: rgba(14, 14, 16, 0.97);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 0 !important;
+      padding: 0.3rem 0;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, 6px, 0);
+      transition: opacity 0.18s ease, transform 0.2s var(--sb-ease-fluent), visibility 0s linear 0.18s;
+    }
+
+    #sb-demo-widget-wrap.is-open #sb-demo-login-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.18s ease, transform 0.2s var(--sb-ease-fluent), visibility 0s linear 0s;
+    }
+
+    [data-theme="light"] #sb-demo-login-menu {
+      background: rgba(255, 255, 255, 0.98);
+      border-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .sb-demo-menu-head {
+      padding: 0.35rem 0.75rem 0.3rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.2rem;
+    }
+
+    [data-theme="light"] .sb-demo-menu-head {
+      color: rgba(0, 0, 0, 0.48);
+      border-bottom-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .sb-demo-role-btn {
+      width: 100%;
+      padding: 0.48rem 0.75rem;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-align: left;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.85);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .sb-demo-role-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .sb-demo-role-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .sb-demo-role-title {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .sb-demo-role-sub {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .sb-demo-role-arrow {
+      font-size: 14px !important;
+      opacity: 0.45;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .sb-demo-role-btn:hover .sb-demo-role-arrow {
+      opacity: 1;
+      transform: translateX(2px);
+    }
+
+    [data-theme="light"] .sb-demo-role-btn {
+      color: rgba(0, 0, 0, 0.85);
+    }
+
+    [data-theme="light"] .sb-demo-role-btn:hover {
+      background: rgba(0, 0, 0, 0.07);
+      color: #000000;
+    }
+
+    [data-theme="light"] .sb-demo-role-sub {
+      color: rgba(0, 0, 0, 0.5);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .role-block,
       .role-form-shell,
@@ -1464,6 +1666,8 @@
       .sb-auth-mode-tabs::before,
       .sb-auth-input-wrap::after,
       .sb-auth-select-menu,
+      #sb-demo-login-menu,
+      #sb-demo-tooltip,
       .sb-auth-submit {
         transition-duration: 0.01ms !important;
       }
@@ -1960,6 +2164,55 @@
 
   </main>
 
+  <!-- Minimal Sharp-Edged Demo Login Switcher (Positioned Above Light/Dark Switch) -->
+  <div id="sb-demo-widget-wrap">
+    <div id="sb-demo-tooltip" role="tooltip">Demo Login</div>
+    <button
+      id="sb-demo-login-btn"
+      type="button"
+      onclick="toggleDemoMenu(event)"
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-label="Demo Login"
+      title="Demo Login"
+    >
+      <span class="material-symbols-outlined text-[16px]">key</span>
+    </button>
+    <div id="sb-demo-login-menu" role="menu" aria-label="Select demo role">
+      <div class="sb-demo-menu-head">Demo Access</div>
+      <button type="button" id="demo-role-institute" class="sb-demo-role-btn" role="menuitem" onclick="loginAsDemo('institute', event)">
+        <span class="sb-demo-role-left">
+          <span class="material-symbols-outlined text-[15px]">school</span>
+          <span>
+            <span class="sb-demo-role-title">Institute</span>
+            <span class="sb-demo-role-sub">Apex Institute</span>
+          </span>
+        </span>
+        <span class="material-symbols-outlined sb-demo-role-arrow">arrow_forward</span>
+      </button>
+      <button type="button" id="demo-role-student" class="sb-demo-role-btn" role="menuitem" onclick="loginAsDemo('student', event)">
+        <span class="sb-demo-role-left">
+          <span class="material-symbols-outlined text-[15px]">person</span>
+          <span>
+            <span class="sb-demo-role-title">Student</span>
+            <span class="sb-demo-role-sub">Rahul Sharma</span>
+          </span>
+        </span>
+        <span class="material-symbols-outlined sb-demo-role-arrow">arrow_forward</span>
+      </button>
+      <button type="button" id="demo-role-company" class="sb-demo-role-btn" role="menuitem" onclick="loginAsDemo('company', event)">
+        <span class="sb-demo-role-left">
+          <span class="material-symbols-outlined text-[15px]">apartment</span>
+          <span>
+            <span class="sb-demo-role-title">Company</span>
+            <span class="sb-demo-role-sub">ABC Tech</span>
+          </span>
+        </span>
+        <span class="material-symbols-outlined sb-demo-role-arrow">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+
   <script src="js/store.js"></script>
   <script>
     let activeSelectedRole = null;
@@ -1991,6 +2244,7 @@
       if (!roleMeta[role] || activeSelectedRole === role) return;
       activeSelectedRole = role;
       closeBranchMenu();
+      closeDemoMenu();
       clearTimeout(roleFocusTimer);
 
       const container = document.getElementById('main-login-container');
@@ -2033,6 +2287,7 @@
       activeSelectedRole = null;
       clearTimeout(roleFocusTimer);
       closeBranchMenu();
+      closeDemoMenu();
       const container = document.getElementById('main-login-container');
       if (container) {
         container.removeAttribute('data-active');
@@ -2273,9 +2528,56 @@
       closeBranchMenu();
     }
 
+    const DEMO_ACCOUNTS = {
+      institute: 'institute@gmail.com',
+      student: 'student@gmail.com',
+      company: 'company@gmail.com'
+    };
+
+    function closeDemoMenu() {
+      const wrap = document.getElementById('sb-demo-widget-wrap');
+      const btn = document.getElementById('sb-demo-login-btn');
+      if (wrap) wrap.classList.remove('is-open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleDemoMenu(event) {
+      if (event) event.stopPropagation();
+      const wrap = document.getElementById('sb-demo-widget-wrap');
+      const btn = document.getElementById('sb-demo-login-btn');
+      if (!wrap || !btn) return;
+      closeBranchMenu();
+      const opening = !wrap.classList.contains('is-open');
+      wrap.classList.toggle('is-open', opening);
+      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    }
+
+    function loginAsDemo(role, event) {
+      if (event) event.stopPropagation();
+      const email = DEMO_ACCOUNTS[role];
+      const meta = roleMeta[role];
+      if (!email || !meta) return;
+
+      closeDemoMenu();
+      if (window.SkillBridgeStore && typeof window.SkillBridgeStore.login === 'function') {
+        const res = window.SkillBridgeStore.login(email, '123', role);
+        if (res && res.success === false) {
+          const fallback = window.SkillBridgeStore.login(email, role);
+          if (fallback && fallback.success === false) {
+            selectRole(role);
+            showError(role, fallback.message || 'Demo account unavailable.');
+            return;
+          }
+        }
+      }
+      window.location.href = meta.targetUrl;
+    }
+
     document.addEventListener('click', (e) => {
       const field = document.getElementById('std-branch-field');
       if (field && !field.contains(e.target)) closeBranchMenu();
+      const demoWrap = document.getElementById('sb-demo-widget-wrap');
+      if (demoWrap && !demoWrap.contains(e.target)) closeDemoMenu();
     });
 
     function handleSendInstituteVerification() {
@@ -2397,6 +2699,11 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
+      const demoWrap = document.getElementById('sb-demo-widget-wrap');
+      if (demoWrap && demoWrap.classList.contains('is-open')) {
+        closeDemoMenu();
+        return;
+      }
       const branchField = document.getElementById('std-branch-field');
       if (branchField && branchField.classList.contains('is-open')) {
         closeBranchMenu();
