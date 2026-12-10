@@ -758,6 +758,30 @@
         requestedAt: '2026-12-08 09:40 AM',
         reviewedAt: null
       }
+    ],
+    connections: [
+      {
+        id: 'conn_apex_abc',
+        companyId: 'comp_abc',
+        institutionId: 'inst_apex',
+        initiatedBy: 'COMPANY',
+        status: 'CONNECTED',
+        partnershipType: 'Campus Hiring Partner',
+        note: 'Verified priority pipeline for Java, Spring Boot, and SQL cohorts from Apex Institute.',
+        requestedAt: '2026-11-28 11:00 AM',
+        respondedAt: '2026-11-29 03:20 PM'
+      },
+      {
+        id: 'conn_apex_cyber',
+        companyId: 'comp_cyber',
+        institutionId: 'inst_apex',
+        initiatedBy: 'COMPANY',
+        status: 'PENDING',
+        partnershipType: 'Internship & Fellowship Pipeline',
+        note: 'Inviting Apex Institute placement cell to partner on our 2026 Security & Full-Stack track.',
+        requestedAt: '2026-12-09 09:15 AM',
+        respondedAt: null
+      }
     ]
   };
 
@@ -836,6 +860,14 @@
                 stateToSave.verificationRequests = JSON.parse(JSON.stringify(defaultState.verificationRequests));
               }
               stateToSave._sbVerificationV1 = true;
+              cohortUpgraded = true;
+            }
+
+            if (!parsed._sbConnectionsV1) {
+              if (!Array.isArray(stateToSave.connections)) {
+                stateToSave.connections = JSON.parse(JSON.stringify(defaultState.connections));
+              }
+              stateToSave._sbConnectionsV1 = true;
               cohortUpgraded = true;
             }
 
@@ -2147,6 +2179,12 @@
         const candidateSkills = Object.assign({}, (student && student.skills) || {}, app.skillScoresAtApply || {});
         const evalRes = this.evaluateEligibility(candidateSkills, requiredSkills);
 
+        const partnerCheck = this.isInstitutePartneredWithCompany(
+          compId,
+          app.college || (student && student.college),
+          student && student.institutionId
+        );
+
         return Object.assign({}, app, {
           opp,
           student,
@@ -2160,7 +2198,9 @@
           violations: (student && student.violations) || 0,
           isBanned: Boolean(student && student.isBanned),
           resumeUnlocked,
-          passThreshold
+          passThreshold,
+          partnerInstitute: partnerCheck.connected,
+          partnershipType: partnerCheck.partnershipType
         });
       });
 
@@ -2253,6 +2293,308 @@
       });
       this.saveState(state);
       return true;
+    }
+
+    // -----------------------------------------------------------------------
+    // Company <-> Institute LinkedIn-style Connection System
+    // -----------------------------------------------------------------------
+
+    isInstitutePartneredWithCompany(companyId, collegeName, institutionId) {
+      const state = this.getState();
+      const connections = Array.isArray(state.connections) ? state.connections : [];
+      let resolvedInstId = institutionId || null;
+      if (!resolvedInstId && collegeName) {
+        const cleanCol = String(collegeName).trim().toLowerCase();
+        const foundInst = (state.institutions || []).find(i => (i.name || '').trim().toLowerCase() === cleanCol);
+        if (foundInst) resolvedInstId = foundInst.id;
+      }
+      if (!companyId || !resolvedInstId) return { connected: false, partnershipType: null, connection: null };
+      const conn = connections.find(c =>
+        c.companyId === companyId &&
+        c.institutionId === resolvedInstId &&
+        c.status === 'CONNECTED'
+      );
+      return {
+        connected: Boolean(conn),
+        partnershipType: conn ? conn.partnershipType : null,
+        connection: conn || null
+      };
+    }
+
+    getConnectedCompanyIdsForCollege(collegeName, institutionId) {
+      const state = this.getState();
+      const connections = Array.isArray(state.connections) ? state.connections : [];
+      let resolvedInstId = institutionId || null;
+      if (!resolvedInstId && collegeName) {
+        const cleanCol = String(collegeName).trim().toLowerCase();
+        const foundInst = (state.institutions || []).find(i => (i.name || '').trim().toLowerCase() === cleanCol);
+        if (foundInst) resolvedInstId = foundInst.id;
+      }
+      if (!resolvedInstId) return new Set();
+      return new Set(
+        connections
+          .filter(c => c.institutionId === resolvedInstId && c.status === 'CONNECTED')
+          .map(c => c.companyId)
+      );
+    }
+
+    getConnectionsForCompany(companyId) {
+      const state = this.getState();
+      const company = companyId
+        ? (state.companies || []).find(c => c.id === companyId) || this.getCurrentCompany()
+        : this.getCurrentCompany();
+      const compId = company ? company.id : 'comp_abc';
+      const connections = Array.isArray(state.connections) ? state.connections : [];
+      const students = Array.isArray(state.students) ? state.students : [];
+      const apps = Array.isArray(state.applications) ? state.applications : [];
+      const companyOpps = new Set((state.opportunities || []).filter(o => o.companyId === compId).map(o => o.id));
+
+      let connectedCount = 0;
+      let incomingCount = 0;
+      let sentCount = 0;
+      let partnerStudentCount = 0;
+
+      const directory = (state.institutions || []).map(inst => {
+        const conn = connections.find(c => c.companyId === compId && c.institutionId === inst.id) || null;
+        const status = conn ? conn.status : 'NONE';
+        const direction = status === 'CONNECTED'
+          ? 'CONNECTED'
+          : (status === 'PENDING' ? (conn.initiatedBy === 'COMPANY' ? 'SENT' : 'INCOMING') : 'NONE');
+
+        const instStudents = students.filter(s =>
+          (s.college || '').trim().toLowerCase() === (inst.name || '').trim().toLowerCase()
+        );
+        let tier1Ready = 0;
+        instStudents.forEach(s => {
+          const vals = Object.entries(s.skills || {})
+            .filter(([k, v]) => k !== 'Platform Activities' && typeof v === 'number')
+            .map(([, v]) => v);
+          const mean = vals.length > 0 ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+          if (mean >= 700) tier1Ready++;
+        });
+        const readyPct = instStudents.length > 0 ? Math.round((tier1Ready / instStudents.length) * 100) : 0;
+        const applicantIds = new Set(instStudents.map(s => s.id));
+        const applicantsCount = apps.filter(a =>
+          (companyOpps.has(a.opportunityId) || a.companyId === compId) &&
+          (applicantIds.has(a.studentId) || (a.college || '').trim().toLowerCase() === (inst.name || '').trim().toLowerCase())
+        ).length;
+
+        if (status === 'CONNECTED') {
+          connectedCount++;
+          partnerStudentCount += instStudents.length;
+        } else if (direction === 'INCOMING') {
+          incomingCount++;
+        } else if (direction === 'SENT') {
+          sentCount++;
+        }
+
+        return {
+          connectionId: conn ? conn.id : null,
+          companyId: compId,
+          companyName: company ? company.name : '',
+          institutionId: inst.id,
+          institutionName: inst.name,
+          partnerId: inst.id,
+          partnerName: inst.name,
+          partnerRole: 'INSTITUTE',
+          subtitle: inst.location || 'Academic Institution',
+          location: inst.location || 'India',
+          email: inst.email || '',
+          website: inst.website || '',
+          status,
+          initiatedBy: conn ? conn.initiatedBy : null,
+          direction,
+          partnershipType: conn ? conn.partnershipType : null,
+          note: conn ? conn.note : null,
+          requestedAt: conn ? conn.requestedAt : null,
+          respondedAt: conn ? conn.respondedAt : null,
+          cohortSize: instStudents.length,
+          readyPct,
+          applicantsCount
+        };
+      });
+
+      return { company, connectedCount, incomingCount, sentCount, partnerStudentCount, directory };
+    }
+
+    getConnectionsForInstitute(institutionId) {
+      const state = this.getState();
+      const inst = institutionId
+        ? (state.institutions || []).find(i => i.id === institutionId) || this.getCurrentInstitute()
+        : this.getCurrentInstitute();
+      const instId = inst ? inst.id : 'inst_apex';
+      const instName = inst ? inst.name : 'Apex Institute of Technology';
+      const connections = Array.isArray(state.connections) ? state.connections : [];
+      const opps = Array.isArray(state.opportunities) ? state.opportunities : [];
+      const apps = Array.isArray(state.applications) ? state.applications : [];
+      const cohortStudentIds = new Set(
+        (state.students || [])
+          .filter(s => (s.college || '').trim().toLowerCase() === instName.trim().toLowerCase())
+          .map(s => s.id)
+      );
+
+      let connectedCount = 0;
+      let incomingCount = 0;
+      let sentCount = 0;
+      let partnerOpeningsCount = 0;
+
+      const directory = (state.companies || []).map(comp => {
+        const conn = connections.find(c => c.companyId === comp.id && c.institutionId === instId) || null;
+        const status = conn ? conn.status : 'NONE';
+        const direction = status === 'CONNECTED'
+          ? 'CONNECTED'
+          : (status === 'PENDING' ? (conn.initiatedBy === 'INSTITUTE' ? 'SENT' : 'INCOMING') : 'NONE');
+
+        const compOpps = opps.filter(o =>
+          o.companyId === comp.id || (o.companyName || '').toLowerCase() === (comp.name || '').toLowerCase()
+        );
+        const compOppIds = new Set(compOpps.map(o => o.id));
+        const openSeats = compOpps.reduce((sum, o) => sum + (parseInt(o.openings, 10) || 0), 0);
+        const cohortApplicants = apps.filter(a =>
+          compOppIds.has(a.opportunityId) &&
+          (cohortStudentIds.has(a.studentId) || (a.college || '').trim().toLowerCase() === instName.trim().toLowerCase())
+        ).length;
+
+        if (status === 'CONNECTED') {
+          connectedCount++;
+          partnerOpeningsCount += openSeats;
+        } else if (direction === 'INCOMING') {
+          incomingCount++;
+        } else if (direction === 'SENT') {
+          sentCount++;
+        }
+
+        return {
+          connectionId: conn ? conn.id : null,
+          companyId: comp.id,
+          companyName: comp.name,
+          institutionId: instId,
+          institutionName: instName,
+          partnerId: comp.id,
+          partnerName: comp.name,
+          partnerRole: 'COMPANY',
+          subtitle: comp.industry || 'Corporate Recruiter',
+          location: comp.location || 'Remote',
+          email: comp.email || '',
+          website: comp.website || '',
+          hiringTrack: comp.hiringTrack || '',
+          status,
+          initiatedBy: conn ? conn.initiatedBy : null,
+          direction,
+          partnershipType: conn ? conn.partnershipType : null,
+          note: conn ? conn.note : null,
+          requestedAt: conn ? conn.requestedAt : null,
+          respondedAt: conn ? conn.respondedAt : null,
+          activeDrives: compOpps.length,
+          openSeats,
+          cohortApplicants
+        };
+      });
+
+      return { institution: inst, connectedCount, incomingCount, sentCount, partnerOpeningsCount, directory };
+    }
+
+    sendConnectionRequest({ fromRole, targetId, partnershipType, note }) {
+      const state = this.getState();
+      if (!Array.isArray(state.connections)) state.connections = [];
+      const user = this.getCurrentUser();
+      const actorRole = (fromRole || (user && user.role) || 'company').toLowerCase();
+
+      let companyId = null;
+      let institutionId = null;
+      let initiatedBy = 'COMPANY';
+
+      if (actorRole === 'company') {
+        const comp = this.getCurrentCompany();
+        if (!comp) return { success: false, message: 'No active company profile found.' };
+        const inst = (state.institutions || []).find(i => i.id === targetId);
+        if (!inst) return { success: false, message: 'Target institute not found.' };
+        companyId = comp.id;
+        institutionId = inst.id;
+        initiatedBy = 'COMPANY';
+      } else {
+        const inst = this.getCurrentInstitute();
+        if (!inst) return { success: false, message: 'No active institute profile found.' };
+        const comp = (state.companies || []).find(c => c.id === targetId);
+        if (!comp) return { success: false, message: 'Target company not found.' };
+        companyId = comp.id;
+        institutionId = inst.id;
+        initiatedBy = 'INSTITUTE';
+      }
+
+      const nowStr = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const cleanType = (partnershipType || 'Campus Hiring Partner').trim();
+      const cleanNote = (note || '').trim();
+
+      let existing = state.connections.find(c => c.companyId === companyId && c.institutionId === institutionId);
+      if (existing) {
+        if (existing.status === 'CONNECTED') {
+          return { success: false, message: 'Already partnered with this organization.' };
+        }
+        if (existing.status === 'PENDING') {
+          if (existing.initiatedBy !== initiatedBy) {
+            existing.status = 'CONNECTED';
+            existing.respondedAt = nowStr;
+            this.saveState(state);
+            return { success: true, connection: existing, autoConnected: true };
+          }
+          return { success: false, message: 'Connection request is already pending.' };
+        }
+        existing.initiatedBy = initiatedBy;
+        existing.status = 'PENDING';
+        existing.partnershipType = cleanType;
+        existing.note = cleanNote;
+        existing.requestedAt = nowStr;
+        existing.respondedAt = null;
+        this.saveState(state);
+        return { success: true, connection: existing };
+      }
+
+      const created = {
+        id: 'conn_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        companyId,
+        institutionId,
+        initiatedBy,
+        status: 'PENDING',
+        partnershipType: cleanType,
+        note: cleanNote,
+        requestedAt: nowStr,
+        respondedAt: null
+      };
+      state.connections.unshift(created);
+      this.saveState(state);
+      return { success: true, connection: created };
+    }
+
+    respondToConnection(connectionId, action) {
+      const state = this.getState();
+      if (!Array.isArray(state.connections)) return { success: false, message: 'No connections found.' };
+      const conn = state.connections.find(c => c.id === connectionId);
+      if (!conn) return { success: false, message: 'Connection request not found.' };
+      if (conn.status !== 'PENDING') {
+        return { success: false, message: 'This connection request has already been processed.' };
+      }
+
+      const user = this.getCurrentUser();
+      const actorRole = ((user && user.role) || '').toUpperCase();
+      if (actorRole && conn.initiatedBy === actorRole) {
+        return { success: false, message: 'Only the recipient organization can respond to this invitation.' };
+      }
+
+      conn.status = action === 'accept' ? 'CONNECTED' : 'DECLINED';
+      conn.respondedAt = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      this.saveState(state);
+      return { success: true, connection: conn };
+    }
+
+    removeConnection(connectionId) {
+      const state = this.getState();
+      if (!Array.isArray(state.connections)) return { success: false, message: 'No connections found.' };
+      const idx = state.connections.findIndex(c => c.id === connectionId);
+      if (idx === -1) return { success: false, message: 'Connection not found.' };
+      state.connections.splice(idx, 1);
+      this.saveState(state);
+      return { success: true };
     }
 
     getAssessmentHistory(studentId) {

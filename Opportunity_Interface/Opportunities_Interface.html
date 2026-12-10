@@ -125,6 +125,7 @@
       <div class="flex items-center justify-between flex-wrap gap-3">
         <div class="sb-flat-filter-strip" role="tablist" aria-label="Role category filters">
           <button type="button" onclick="setCategory('all')" class="sb-flat-filter-btn active" data-cat="all">All Roles</button>
+          <button type="button" onclick="setCategory('partnered')" class="sb-flat-filter-btn" data-cat="partnered">Campus Partners</button>
           <button type="button" onclick="setCategory('internships')" class="sb-flat-filter-btn" data-cat="internships">Internships</button>
           <button type="button" onclick="setCategory('jobs')" class="sb-flat-filter-btn" data-cat="jobs">Full-Time Jobs</button>
           <button type="button" onclick="setCategory('workshops')" class="sb-flat-filter-btn" data-cat="workshops">Workshops</button>
@@ -245,13 +246,18 @@
       const state = window.SkillBridgeStore.getState();
       const student = window.SkillBridgeStore.getCurrentStudent();
       const rawSkills = (student && student.skills) || {};
+      const partnerCompanyIds = window.SkillBridgeStore.getConnectedCompanyIdsForCollege
+        ? window.SkillBridgeStore.getConnectedCompanyIdsForCollege(student && student.college, student && student.institutionId)
+        : new Set();
 
       const searchEl = document.getElementById('opp-search');
       const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
       const opps = state.opportunities || [];
 
       const filtered = opps.filter(o => {
+        const isPartnered = partnerCompanyIds.has(o.companyId);
         const matchesCat = activeCategory === 'all' ||
+          (activeCategory === 'partnered' && isPartnered) ||
           (activeCategory === 'internships' && o.type === 'Internship') ||
           (activeCategory === 'jobs' && o.type === 'Job') ||
           (activeCategory === 'workshops' && (o.type === 'Workshop' || o.type === 'Hackathon'));
@@ -296,6 +302,7 @@
       let gridHtml = '';
 
       filtered.forEach(opp => {
+        const isPartnered = partnerCompanyIds.has(opp.companyId);
         const evalRes = window.SkillBridgeStore.evaluateEligibility(rawSkills, opp.requiredSkills);
         const isElig = evalRes && (evalRes.isEligible || evalRes.eligible);
 
@@ -339,6 +346,7 @@
               <div class="flex items-center justify-center gap-2 flex-wrap">
                 <span class="sb-opp-tag ${isElig ? 'sb-opp-tag-strong' : ''}">${isElig ? 'Eligible' : 'Skill Deficit'}</span>
                 <span class="sb-opp-tag">${opp.type}</span>
+                ${isPartnered ? `<span class="sb-opp-tag text-emerald-400 border-emerald-500/40">Campus Partner</span>` : ''}
               </div>
               <h3 class="sb-gate-title">${opp.title}</h3>
               <span class="sb-gate-company">${opp.companyName} &bull; ${opp.location}</span>

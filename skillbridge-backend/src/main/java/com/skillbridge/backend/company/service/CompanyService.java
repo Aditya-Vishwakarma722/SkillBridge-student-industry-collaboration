@@ -22,6 +22,7 @@ import com.skillbridge.backend.opportunity.dto.response.OpportunityResponse;
 import com.skillbridge.backend.opportunity.entity.Opportunity;
 import com.skillbridge.backend.opportunity.repository.OpportunityRepository;
 import com.skillbridge.backend.opportunity.service.OpportunityService;
+import com.skillbridge.backend.partnership.service.ConnectionService;
 import com.skillbridge.backend.student.entity.Student;
 import com.skillbridge.backend.student.repository.StudentRepository;
 import com.skillbridge.backend.student.service.StudentService;
@@ -46,6 +47,7 @@ public class CompanyService {
     private final ApplicationRepository applicationRepository;
     private final StudentRepository studentRepository;
     private final StudentService studentService;
+    private final ConnectionService connectionService;
     private final ObjectMapper objectMapper;
 
     public CompanyService(CompanyRepository companyRepository,
@@ -56,6 +58,7 @@ public class CompanyService {
                           ApplicationRepository applicationRepository,
                           StudentRepository studentRepository,
                           StudentService studentService,
+                          ConnectionService connectionService,
                           ObjectMapper objectMapper) {
         this.companyRepository = companyRepository;
         this.configRepository = configRepository;
@@ -65,6 +68,7 @@ public class CompanyService {
         this.applicationRepository = applicationRepository;
         this.studentRepository = studentRepository;
         this.studentService = studentService;
+        this.connectionService = connectionService;
         this.objectMapper = objectMapper;
     }
 
@@ -85,8 +89,9 @@ public class CompanyService {
                 opps.stream().map(Opportunity::getId).toList());
 
         int passThreshold = cfg.getPassingThreshold();
+        var connectedInstIds = connectionService.getConnectedInstitutionIdsForCompany(companyId);
         List<CompanyApplicantResponse> applicants = rawApps.stream()
-                .map(a -> toApplicantResponse(a, oppMap.get(a.getOpportunityId()), passThreshold))
+                .map(a -> toApplicantResponse(a, oppMap.get(a.getOpportunityId()), passThreshold, connectedInstIds))
                 .toList();
 
         int activeListings = (int) opps.stream().filter(Opportunity::isActive).count();
@@ -200,10 +205,13 @@ public class CompanyService {
         int passThreshold = configRepository.findById(companyId)
                 .map(CompanyAssessmentConfig::getPassingThreshold)
                 .orElse(15);
-        return toApplicantResponse(saved, opp, passThreshold);
+        return toApplicantResponse(saved, opp, passThreshold, connectionService.getConnectedInstitutionIdsForCompany(companyId));
     }
 
-    private CompanyApplicantResponse toApplicantResponse(Application app, Opportunity opp, int passThreshold) {
+    private CompanyApplicantResponse toApplicantResponse(Application app,
+                                                         Opportunity opp,
+                                                         int passThreshold,
+                                                         java.util.Set<String> connectedInstIds) {
         Student student = studentRepository.findByIdWithUser(app.getStudentId()).orElse(null);
         boolean unlocked = app.isResumeUnlocked()
                 || (app.getScreeningScore() != null && app.getScreeningScore() >= passThreshold)
@@ -221,6 +229,10 @@ public class CompanyService {
         }
 
         Map<String, Integer> requiredSkills = opp != null ? opportunityService.toSkillMap(opp) : Map.of();
+        boolean partnerInstitute = student != null
+                && student.getInstitutionId() != null
+                && connectedInstIds != null
+                && connectedInstIds.contains(student.getInstitutionId());
 
         return new CompanyApplicantResponse(
                 app.getId(),
@@ -245,7 +257,8 @@ public class CompanyService {
                 student != null && student.isBanned(),
                 passThreshold,
                 requiredSkills,
-                candidateSkills
+                candidateSkills,
+                partnerInstitute
         );
     }
 

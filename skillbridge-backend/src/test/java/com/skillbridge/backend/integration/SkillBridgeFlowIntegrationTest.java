@@ -263,6 +263,82 @@ class SkillBridgeFlowIntegrationTest {
                 .andExpect(jsonPath("$.data.user.contextLabel").value("VIT Vellore"));
     }
 
+    @Test
+    void companyInstituteLinkedInConnectionSystemWorksEndToEnd() throws Exception {
+        String abcToken = loginAndGetAccessToken("company@gmail.com", "123", "COMPANY");
+        String apexToken = loginAndGetAccessToken("institute@gmail.com", "123", "INSTITUTE");
+
+        // 1. Seeded partnership between ABC Tech & Apex Institute shows CONNECTED & partner flags applicants
+        mockMvc.perform(get("/api/v1/companies/me/connections")
+                        .header("Authorization", "Bearer " + abcToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.connectedCount").value(1))
+                .andExpect(jsonPath("$.data.directory[0].institutionName").value("Apex Institute of Technology"))
+                .andExpect(jsonPath("$.data.directory[0].status").value("CONNECTED"));
+
+        mockMvc.perform(get("/api/v1/companies/me/applicants")
+                        .header("Authorization", "Bearer " + abcToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].partnerInstitute").value(true));
+
+        // 2. Register a second institute & send connection request from ABC Tech
+        MvcResult nitRes = mockMvc.perform(post("/api/v1/auth/register/institute")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "name", "NIT Warangal",
+                                "email", "tpo@nitw.ac.in",
+                                "password", "nit123",
+                                "location", "Warangal, TS",
+                                "website", "https://nitw.ac.in"
+                        ))))
+                .andExpect(status().isCreated())
+                .andReturn();
+        JsonNode nitNode = objectMapper.readTree(nitRes.getResponse().getContentAsString()).path("data");
+        String nitToken = nitNode.path("accessToken").asString();
+        String nitInstId = nitNode.path("user").path("actorId").asString();
+
+        MvcResult reqRes = mockMvc.perform(post("/api/v1/companies/me/connections")
+                        .header("Authorization", "Bearer " + abcToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "targetId", nitInstId,
+                                "partnershipType", "Preferred Talent Alliance",
+                                "note", "Looking to hire CSE & ECE interns for 2027."
+                        ))))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.status").value("PENDING"))
+                .andExpect(jsonPath("$.data.direction").value("SENT"))
+                .andReturn();
+        String connId = objectMapper.readTree(reqRes.getResponse().getContentAsString())
+                .at("/data/connectionId").asString();
+
+        // 3. NIT Warangal sees incoming invitation and accepts -> both sides become CONNECTED
+        mockMvc.perform(get("/api/v1/institutes/me/connections")
+                        .header("Authorization", "Bearer " + nitToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.incomingCount").value(1));
+
+        mockMvc.perform(post("/api/v1/institutes/me/connections/" + connId + "/accept")
+                        .header("Authorization", "Bearer " + nitToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status").value("CONNECTED"))
+                .andExpect(jsonPath("$.data.direction").value("CONNECTED"));
+
+        mockMvc.perform(get("/api/v1/companies/me/connections")
+                        .header("Authorization", "Bearer " + abcToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.connectedCount").value(2));
+
+        // 4. Apex accepts CyberDynamics's seeded pending request
+        MvcResult apexConnList = mockMvc.perform(get("/api/v1/institutes/me/connections")
+                        .header("Authorization", "Bearer " + apexToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.connectedCount").value(1))
+                .andExpect(jsonPath("$.data.incomingCount").value(1))
+                .andReturn();
+        assertThat(apexConnList.getResponse().getContentAsString()).contains("conn_apex_cyber");
+    }
+
     private String loginAndGetAccessToken(String email, String password, String role) throws Exception {
         String body = objectMapper.writeValueAsString(Map.of(
                 "email", email,

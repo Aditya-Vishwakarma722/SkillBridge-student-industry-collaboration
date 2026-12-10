@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style id="sb-instant-paint">html,body{background:#000}html[data-theme="light"],html[data-theme="light"] body{background:#dce2ea}</style>
+  <title>Company Partners &amp; Network — SkillBridge</title>
+
+  <link rel="stylesheet" href="../css/sb-tailwind.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/mono-student.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body class="sb-mono-dash min-h-screen flex flex-col relative">
+  <canvas id="rb-squares-bg" aria-hidden="true"></canvas>
+
+  <header id="sb-global-header" data-sb-role="institute" data-sb-user="inst_apex" data-sb-page="connections.html" class="sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-8 text-sm font-sans">
+      <div class="flex items-center flex-shrink-0">
+        <a href="../index.html" class="sb-brand-link flex items-center gap-3">
+          <svg class="sb-brand-icon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18L12 5L21 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 14L12 9.5L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+            <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="sb-brand-name">SkillBridge</span>
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 lg:gap-9">
+        <a href="../Institute_Interface/index.html" class="sb-nav-link"><span>Overview</span></a>
+        <a href="../Institute_Interface/students.html" class="sb-nav-link"><span>Student Cohort</span></a>
+        <a href="../Institute_Interface/verifications.html" class="sb-nav-link"><span>Verifications</span></a>
+        <a href="../Institute_Interface/skill-overview.html" class="sb-nav-link"><span>Skill Analytics</span></a>
+        <a href="../Institute_Interface/department-performance.html" class="sb-nav-link"><span>Departments</span></a>
+        <a href="../Institute_Interface/opportunities.html" class="sb-nav-link"><span>Placement Drives</span></a>
+        <a href="../Institute_Interface/connections.html" class="sb-nav-link active"><span>Partners</span></a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../index.html" class="sb-logout-btn p-1.5 flex items-center justify-center" title="Exit to Portal Gateway">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+        </a>
+        <button id="sb-mobile-toggle" class="md:hidden p-1.5 sb-logout-btn" aria-label="Toggle Menu">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="sb-mobile-menu" class="hidden md:hidden border-t border-white/[0.12] bg-black/95 px-6 py-4 space-y-2">
+      <a href="../Institute_Interface/index.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Overview</a>
+      <a href="../Institute_Interface/students.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Student Cohort</a>
+      <a href="../Institute_Interface/verifications.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Verifications</a>
+      <a href="../Institute_Interface/skill-overview.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Skill Analytics</a>
+      <a href="../Institute_Interface/department-performance.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Departments</a>
+      <a href="../Institute_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Placement Drives</a>
+      <a href="../Institute_Interface/connections.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Partners</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full space-y-16 md:space-y-20">
+
+    <!-- 1. HERO HEADER -->
+    <section aria-labelledby="inst-conn-title">
+      <div class="sb-greeting-strip sb-greeting-strip-asymmetric">
+        <div class="sb-greeting-main-left">
+          <span id="inst-conn-tag" class="sb-section-kicker">Corporate Alliance Network</span>
+          <h1 id="inst-conn-title" class="sb-greeting-title-stacked">
+            <span>Company</span>
+            <span>Partnerships</span>
+          </h1>
+          <div class="sb-greeting-underbar" aria-hidden="true"></div>
+          <p class="sb-greeting-sub">
+            Build official hiring partnerships with recruiting companies so placement cells and hiring managers share reliable talent pipelines and fast-track student selection.
+          </p>
+        </div>
+
+        <a href="opportunities.html" class="sb-greeting-side sb-greeting-side-right">
+          <span class="sb-side-kicker">Drives</span>
+          <span class="sb-side-title">Placement Drives</span>
+          <span class="sb-side-bar" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <div id="inst-conn-toast" class="hidden mt-4 p-4 border sb-modal-divider text-xs flex items-center gap-3"></div>
+    </section>
+
+    <!-- 2. PARTNERSHIP SUMMARY STRIP -->
+    <section aria-labelledby="inst-conn-summary">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker">Network Standing</span>
+        <h2 id="inst-conn-summary" class="sb-section-title">Corporate Alliance Telemetry</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="sb-attached-row sb-attached-row-4">
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="cnt-connected">0</div>
+          <div class="sb-cell-topic">Partnered Companies</div>
+          <div class="sb-cell-meta">Verified Hiring Alliances</div>
+        </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="cnt-incoming">0</div>
+          <div class="sb-cell-topic">Incoming Invites</div>
+          <div class="sb-cell-meta">From Corporate Recruiters</div>
+        </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="cnt-sent">0</div>
+          <div class="sb-cell-topic">Pending Sent</div>
+          <div class="sb-cell-meta">Awaiting Recruiter Reply</div>
+        </div>
+        <div class="sb-attached-cell">
+          <div class="sb-cell-num" id="cnt-openings">0</div>
+          <div class="sb-cell-topic">Partner Openings</div>
+          <div class="sb-cell-meta">Active Seats Across Partners</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMPANY DIRECTORY & INVITATIONS -->
+    <section aria-labelledby="inst-dir-heading" class="space-y-8 pb-12">
+      <div class="sb-section-head">
+        <span class="sb-section-kicker" id="inst-conn-count-text">0 Companies</span>
+        <h2 id="inst-dir-heading" class="sb-section-title">Recruiter Directory &amp; Invitations</h2>
+        <div class="sb-underbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="sb-flat-filter-strip" role="tablist" aria-label="Partnership view tabs">
+          <button type="button" onclick="setTab('all')" class="sb-flat-filter-btn active" data-itab="all">All Companies</button>
+          <button type="button" onclick="setTab('connected')" class="sb-flat-filter-btn" data-itab="connected">Connected Partners</button>
+          <button type="button" onclick="setTab('incoming')" class="sb-flat-filter-btn" data-itab="incoming">Incoming Requests</button>
+          <button type="button" onclick="setTab('sent')" class="sb-flat-filter-btn" data-itab="sent">Pending Sent</button>
+        </div>
+
+        <div class="sb-mono-search-wrap w-full md:w-80">
+          <span class="material-symbols-outlined sb-mono-search-icon">search</span>
+          <input id="conn-search" type="text" class="sb-mono-search-input" placeholder="Search company or industry..." oninput="renderConnections()" />
+        </div>
+      </div>
+
+      <div id="inst-conn-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Invite Modal -->
+  <div id="connect-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="sb-mono-panel w-full max-w-md p-6 border sb-modal-divider space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b sb-modal-divider pb-3">
+        <div>
+          <span class="sb-section-kicker">Send Partnership Invitation</span>
+          <h3 id="connect-modal-target" class="font-display text-lg font-extrabold mt-0.5">Company Name</h3>
+        </div>
+        <button type="button" onclick="closeConnectModal()" class="p-1 opacity-60 hover:opacity-100">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <form id="connect-modal-form" class="space-y-4">
+        <input type="hidden" id="connect-target-id" />
+        <div class="space-y-1.5">
+          <label class="text-[10px] font-bold uppercase tracking-widest opacity-65 block" for="connect-type">Collaboration Model</label>
+          <select id="connect-type" class="sb-mono-field w-full">
+            <option value="Campus Hiring Partner">Campus Hiring Partner</option>
+            <option value="Internship Pipeline">Internship Pipeline</option>
+            <option value="Preferred Talent Alliance">Preferred Talent Alliance</option>
+            <option value="Joint Assessment Drive">Joint Assessment Drive</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <label class="text-[10px] font-bold uppercase tracking-widest opacity-65 block" for="connect-note">Placement Cell Note (Optional)</label>
+          <textarea id="connect-note" rows="3" class="sb-mono-field w-full" placeholder="Share batch strength, top branch skills, or campus drive availability..."></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeConnectModal()" class="sb-mono-btn-secondary sb-modal-btn-sm">Cancel</button>
+          <button type="submit" class="sb-mono-btn-primary sb-modal-btn-sm">Send Connect Request &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/mono-bg.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const sig = window.SkillBridgeNav && window.SkillBridgeNav.getPageSignal ? window.SkillBridgeNav.getPageSignal() : undefined;
+      let activeTab = 'all';
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('inst-conn-toast');
+        if (!el) return;
+        el.innerHTML = `<span class="material-symbols-outlined text-base">check_circle</span><span>${esc(msg)}</span>`;
+        el.classList.remove('hidden');
+        setTimeout(() => el.classList.add('hidden'), 4500);
+      }
+
+      window.setTab = function (tab) {
+        activeTab = tab;
+        document.querySelectorAll('.sb-flat-filter-btn[data-itab]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.itab === tab);
+        });
+        renderConnections();
+      };
+
+      window.openConnectModal = function (compId, compName) {
+        document.getElementById('connect-target-id').value = compId;
+        document.getElementById('connect-modal-target').textContent = compName;
+        document.getElementById('connect-note').value = '';
+        document.getElementById('connect-modal').classList.remove('hidden');
+      };
+
+      window.closeConnectModal = function () {
+        document.getElementById('connect-modal').classList.add('hidden');
+      };
+
+      window.handleRespond = function (connId, action) {
+        const res = window.SkillBridgeStore.respondToConnection(connId, action);
+        if (!res || !res.success) {
+          showToast((res && res.message) || 'Unable to update invitation.');
+          return;
+        }
+        showToast(action === 'accept' ? 'Company partnership accepted! Campus drives from this partner are now verified.' : 'Invitation declined.');
+        renderConnections();
+      };
+
+      window.handleRemove = function (connId, actionLabel) {
+        const res = window.SkillBridgeStore.removeConnection(connId);
+        if (!res || !res.success) return;
+        showToast(actionLabel === 'withdraw' ? 'Pending invitation withdrawn.' : 'Partnership connection removed.');
+        renderConnections();
+      };
+
+      window.renderConnections = function () {
+        if (!window.SkillBridgeStore) return;
+        const data = window.SkillBridgeStore.getConnectionsForInstitute();
+        const inst = data.institution || {};
+        const tag = document.getElementById('inst-conn-tag');
+        if (tag) tag.textContent = `${inst.name || 'Institute'} \u2022 Corporate Partnerships`;
+
+        document.getElementById('cnt-connected').textContent = String(data.connectedCount || 0);
+        document.getElementById('cnt-incoming').textContent = String(data.incomingCount || 0);
+        document.getElementById('cnt-sent').textContent = String(data.sentCount || 0);
+        document.getElementById('cnt-openings').textContent = String(data.partnerOpeningsCount || 0);
+
+        const q = (document.getElementById('conn-search')?.value || '').trim().toLowerCase();
+        const filtered = (data.directory || []).filter(item => {
+          const tabOk = activeTab === 'all'
+            ? true
+            : (activeTab === 'connected' ? item.status === 'CONNECTED'
+              : (activeTab === 'incoming' ? item.direction === 'INCOMING'
+                : (activeTab === 'sent' ? item.direction === 'SENT' : true)));
+          const qOk = !q ||
+            (item.partnerName || '').toLowerCase().includes(q) ||
+            (item.subtitle || '').toLowerCase().includes(q) ||
+            (item.location || '').toLowerCase().includes(q);
+          return tabOk && qOk;
+        });
+
+        document.getElementById('inst-conn-count-text').textContent = `${filtered.length} Compan${filtered.length === 1 ? 'y' : 'ies'}`;
+
+        const grid = document.getElementById('inst-conn-grid');
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="col-span-full sb-empty-open"><p class="sb-empty-open-title">No Companies Match This View</p><p class="sb-empty-open-sub">Try switching tabs or clearing your search filter.</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(item => {
+          let pill = `<span class="sb-opp-tag">Not Connected</span>`;
+          if (item.status === 'CONNECTED') pill = `<span class="sb-opp-tag sb-opp-tag-strong text-emerald-400 border-emerald-500/40">Connected Partner</span>`;
+          else if (item.direction === 'INCOMING') pill = `<span class="sb-opp-tag text-amber-300 border-amber-400/40">Incoming Request</span>`;
+          else if (item.direction === 'SENT') pill = `<span class="sb-opp-tag">Pending Sent</span>`;
+          else if (item.status === 'DECLINED') pill = `<span class="sb-opp-tag opacity-60">Declined</span>`;
+
+          let actions = '';
+          if (item.status === 'CONNECTED') {
+            actions = `
+              <a href="opportunities.html" class="sb-mono-btn-primary sb-modal-btn-sm">View Active Drives (${item.activeDrives}) &rarr;</a>
+              <button type="button" onclick="handleRemove('${esc(item.connectionId)}', 'disconnect')" class="sb-mono-btn-secondary sb-modal-btn-sm">Disconnect</button>
+            `;
+          } else if (item.direction === 'INCOMING') {
+            actions = `
+              <button type="button" onclick="handleRespond('${esc(item.connectionId)}', 'accept')" class="sb-mono-btn-primary sb-modal-btn-sm">Accept Partnership &check;</button>
+              <button type="button" onclick="handleRespond('${esc(item.connectionId)}', 'decline')" class="sb-mono-btn-secondary sb-modal-btn-sm">Decline</button>
+            `;
+          } else if (item.direction === 'SENT') {
+            actions = `
+              <span class="text-[11px] font-mono opacity-60">Awaiting company approval</span>
+              <button type="button" onclick="handleRemove('${esc(item.connectionId)}', 'withdraw')" class="sb-mono-btn-secondary sb-modal-btn-sm">Withdraw</button>
+            `;
+          } else {
+            actions = `
+              <button type="button" onclick="openConnectModal('${esc(item.companyId)}', '${esc(item.companyName)}')" class="sb-mono-btn-primary sb-modal-btn-sm">Connect with Company +</button>
+            `;
+          }
+
+          return `
+            <article class="border border-current/18 p-6 space-y-4 bg-current/[0.015] flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex items-start justify-between gap-3 border-b border-current/10 pb-3">
+                  <div>
+                    <h3 class="font-display text-lg font-extrabold tracking-tight">${esc(item.partnerName)}</h3>
+                    <p class="font-mono text-xs opacity-60 mt-0.5">${esc(item.subtitle)} &bull; ${esc(item.location)}</p>
+                  </div>
+                  ${pill}
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 text-xs font-mono">
+                  <div>
+                    <span class="opacity-50 block text-[10px] uppercase">Drives</span>
+                    <strong>${item.activeDrives} Active</strong>
+                  </div>
+                  <div>
+                    <span class="opacity-50 block text-[10px] uppercase">Open Seats</span>
+                    <strong>${item.openSeats}</strong>
+                  </div>
+                  <div>
+                    <span class="opacity-50 block text-[10px] uppercase">Cohort Apps</span>
+                    <strong>${item.cohortApplicants}</strong>
+                  </div>
+                </div>
+
+                ${item.partnershipType ? `<div class="text-xs"><span class="font-mono text-[10px] uppercase opacity-55">Track:</span> <strong>${esc(item.partnershipType)}</strong></div>` : ''}
+                ${item.note ? `<p class="text-xs opacity-70 border-l-2 border-current/25 pl-3 italic">${esc(item.note)}</p>` : ''}
+              </div>
+
+              <div class="flex items-center justify-between gap-2.5 flex-wrap pt-2 border-t border-current/10">
+                ${actions}
+              </div>
+            </article>
+          `;
+        }).join('');
+      };
+
+      document.getElementById('connect-modal-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const targetId = document.getElementById('connect-target-id').value;
+        const partnershipType = document.getElementById('connect-type').value;
+        const note = document.getElementById('connect-note').value;
+        const res = window.SkillBridgeStore.sendConnectionRequest({ fromRole: 'institute', targetId, partnershipType, note });
+        closeConnectModal();
+        if (!res || !res.success) {
+          showToast((res && res.message) || 'Could not send invitation.');
+          return;
+        }
+        showToast(res.autoConnected ? 'Mutual request detected — company partnership is now active!' : 'Partnership connection request sent to the company.');
+        renderConnections();
+      });
+
+      window.addEventListener('skillbridge-state-change', renderConnections, sig ? { signal: sig } : undefined);
+      document.addEventListener('DOMContentLoaded', renderConnections);
+    })();
+  </script>
+</body>
+</html>

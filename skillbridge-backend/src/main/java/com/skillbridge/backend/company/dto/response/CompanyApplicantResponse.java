@@ -25,6 +25,7 @@ public record CompanyApplicantResponse(
         boolean isBanned,
         int passThreshold,
         Map<String, Integer> requiredSkills,
-        Map<String, Integer> candidateSkills
+        Map<String, Integer> candidateSkills,
+        boolean partnerInstitute
 ) {
 }

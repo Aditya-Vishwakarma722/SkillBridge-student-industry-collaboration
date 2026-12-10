@@ -176,6 +176,7 @@
             ${linkHtml('Company_Interface/opportunities.html', 'Listings', 'post_add')}
             ${linkHtml('Company_Interface/applicants.html', 'Candidates', 'groups')}
             ${linkHtml('Company_Interface/shortlisted.html', 'Shortlisted', 'verified')}
+            ${linkHtml('Company_Interface/connections.html', 'Partners', 'hub')}
           `;
         } else if (user.role === 'institute') {
           profileHref = `${rootPath}Institute_Interface/profile.html`;
@@ -187,6 +188,7 @@
             ${linkHtml('Institute_Interface/skill-overview.html', 'Skill Analytics', 'psychology')}
             ${linkHtml('Institute_Interface/department-performance.html', 'Departments', 'domain')}
             ${linkHtml('Institute_Interface/opportunities.html', 'Placement Drives', 'work')}
+            ${linkHtml('Institute_Interface/connections.html', 'Partners', 'hub')}
           `;
         }
 

@@ -49,6 +49,9 @@
         <a href="../Institute_Interface/opportunities.html" class="sb-nav-link active">
           <span>Placement Drives</span>
         </a>
+        <a href="../Institute_Interface/connections.html" class="sb-nav-link">
+          <span>Partners</span>
+        </a>
       </nav>
 
       <div class="flex items-center gap-2 flex-shrink-0">
@@ -68,6 +71,7 @@
       <a href="../Institute_Interface/skill-overview.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Skill Analytics</a>
       <a href="../Institute_Interface/department-performance.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Departments</a>
       <a href="../Institute_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Placement Drives</a>
+      <a href="../Institute_Interface/connections.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Partners</a>
     </div>
   </header>
 
@@ -107,6 +111,7 @@
       <div class="flex items-center justify-between flex-wrap gap-4 pb-2">
         <div class="sb-flat-filter-strip" role="tablist" aria-label="Drive category filters">
           <button type="button" onclick="setDriveCategory('all')" class="sb-flat-filter-btn active" data-dcat="all">All Drives</button>
+          <button type="button" onclick="setDriveCategory('partnered')" class="sb-flat-filter-btn" data-dcat="partnered">Partnered Companies</button>
           <button type="button" onclick="setDriveCategory('jobs')" class="sb-flat-filter-btn" data-dcat="jobs">Full-Time Jobs</button>
           <button type="button" onclick="setDriveCategory('internships')" class="sb-flat-filter-btn" data-dcat="internships">Internships</button>
           <button type="button" onclick="setDriveCategory('workshops')" class="sb-flat-filter-btn" data-dcat="workshops">Workshops</button>
@@ -171,10 +176,16 @@
         const state = window.SkillBridgeStore.getState();
         const inst = window.SkillBridgeStore.getCurrentInstitute();
         const instName = (inst && inst.name) || 'Apex Institute of Technology';
+        const instId = inst ? inst.id : null;
         const data = window.SkillBridgeStore.getInstitutionData(instName);
+        const connData = window.SkillBridgeStore.getConnectionsForInstitute(instId);
+        const partnerCompanyIds = new Set(
+          (connData.directory || []).filter(c => c.status === 'CONNECTED').map(c => c.companyId)
+        );
         const allOpps = state.opportunities || [];
         const opps = allOpps.filter(o => {
           if (activeDriveCat === 'all') return true;
+          if (activeDriveCat === 'partnered') return partnerCompanyIds.has(o.companyId);
           if (activeDriveCat === 'internships') return o.type === 'Internship';
           if (activeDriveCat === 'jobs') return o.type === 'Job';
           if (activeDriveCat === 'workshops') return o.type === 'Workshop' || o.type === 'Hackathon';
@@ -210,8 +221,11 @@
               return `
                 <div class="sb-matrix-cell sb-gate-cell">
                   <div class="sb-gate-header w-full">
-                    <div class="flex items-center justify-between w-full gap-2">
-                      <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(opp.type)}</span>
+                    <div class="flex items-center justify-between w-full gap-2 flex-wrap">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(opp.type)}</span>
+                        ${partnerCompanyIds.has(opp.companyId) ? `<span class="sb-opp-tag text-emerald-400 border-emerald-500/40">Partnered Company</span>` : ''}
+                      </div>
                       <span class="sb-opp-tag">${eligibleCount} / ${data.totalStudents} Cohort Eligible</span>
                     </div>
                     <h3 class="sb-gate-title text-left w-full">${escapeHtml(opp.title)}</h3>

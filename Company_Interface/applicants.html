@@ -43,6 +43,9 @@
         <a href="../Company_Interface/shortlisted.html" class="sb-nav-link">
           <span>Shortlisted</span>
         </a>
+        <a href="../Company_Interface/connections.html" class="sb-nav-link">
+          <span>Partners</span>
+        </a>
       </nav>
 
       <div class="flex items-center gap-2 flex-shrink-0">
@@ -60,6 +63,7 @@
       <a href="../Company_Interface/opportunities.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Listings</a>
       <a href="../Company_Interface/applicants.html" class="block py-2 text-xs uppercase tracking-widest font-bold text-white">Candidates</a>
       <a href="../Company_Interface/shortlisted.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Shortlisted</a>
+      <a href="../Company_Interface/connections.html" class="block py-2 text-xs uppercase tracking-widest text-white/60">Partners</a>
     </div>
   </header>
 
@@ -111,6 +115,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="sb-flat-filter-strip" role="tablist" aria-label="Pipeline stage filters">
             <button type="button" onclick="setStageFilter('all')" class="sb-flat-filter-btn active" data-stage="all">All Stages</button>
+            <button type="button" onclick="setStageFilter('partnered')" class="sb-flat-filter-btn" data-stage="partnered">Partnered Institutes</button>
             <button type="button" onclick="setStageFilter('unlocked')" class="sb-flat-filter-btn" data-stage="unlocked">Resume Unlocked (&ge; 15/20)</button>
             <button type="button" onclick="setStageFilter('pending')" class="sb-flat-filter-btn" data-stage="pending">Awaiting Screening</button>
             <button type="button" onclick="setStageFilter('Shortlisted')" class="sb-flat-filter-btn" data-stage="Shortlisted">Shortlisted</button>
@@ -206,6 +211,7 @@
 
         const apps = data.companyApps.filter(a => {
           if (roleFilter !== 'all' && a.opportunityId !== roleFilter) return false;
+          if (activeStage === 'partnered' && !a.partnerInstitute) return false;
           if (activeStage === 'unlocked' && !a.resumeUnlocked) return false;
           if (activeStage === 'pending' && a.resumeUnlocked) return false;
           if ((activeStage === 'Shortlisted' || activeStage === 'Selected') && a.status !== activeStage) return false;
@@ -265,6 +271,7 @@
                 <div class="space-y-3 flex-1 min-w-0">
                   <div class="flex items-center gap-2.5 flex-wrap">
                     <span class="sb-opp-title">${escapeHtml(app.studentName)}</span>
+                    ${app.partnerInstitute ? `<span class="sb-opp-tag text-emerald-400 border-emerald-500/40">Verified Partner Institute</span>` : ''}
                     <span class="sb-opp-tag sb-opp-tag-strong">${escapeHtml(app.status)}</span>
                     <span class="sb-opp-tag">Applied: ${escapeHtml(app.opportunityTitle)}</span>
                     <span class="sb-opp-tag">Screening: ${scrLabel}</span>
