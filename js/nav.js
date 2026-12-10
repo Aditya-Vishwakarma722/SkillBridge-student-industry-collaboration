@@ -774,6 +774,13 @@
     await executeTargetScripts(parsedDoc, targetUrl);
     if (navSeq !== activeNavSeq) return;
 
+    if (targetUrl.hash && targetUrl.hash.length > 1) {
+      const hashTarget = document.getElementById(decodeURIComponent(targetUrl.hash.slice(1)));
+      if (hashTarget) {
+        requestAnimationFrame(() => hashTarget.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      }
+    }
+
     // Smoothly fade in stage (no transform on stage so fixed modals remain viewport-anchored) and glide <main>
     requestAnimationFrame(() => {
       if (navSeq !== activeNavSeq) return;
@@ -844,6 +851,9 @@
 
       let targetUrl;
       try { targetUrl = new URL(href, window.location.href); } catch (_) { return; }
+      if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search && targetUrl.hash) {
+        return;
+      }
       if (!isMonoPortalUrl(targetUrl)) return;
 
       e.preventDefault();

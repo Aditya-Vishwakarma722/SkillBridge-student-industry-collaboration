@@ -88,11 +88,11 @@
           </p>
         </div>
 
-        <a href="#cohort-section" class="sb-greeting-side sb-greeting-side-right">
-          <span class="sb-side-kicker">Registry</span>
+        <button type="button" id="btn-toggle-cohort" onclick="toggleCohortSection()" class="sb-greeting-side sb-greeting-side-right cursor-pointer w-full md:w-auto" aria-expanded="false" aria-controls="cohort-section">
+          <span class="sb-side-kicker" id="btn-cohort-kicker">Show Below</span>
           <span class="sb-side-title">Enrolled Students</span>
           <span class="sb-side-bar" aria-hidden="true"></span>
-        </a>
+        </button>
       </div>
     </section>
 
@@ -122,12 +122,16 @@
       </div>
     </section>
 
-    <!-- 4. COMBINED STUDENT COHORT SECTION (Filter & Sort by Branch) -->
-    <section id="cohort-section" aria-labelledby="cohort-grid-heading" class="space-y-8 pb-12">
+    <!-- 4. COMBINED STUDENT COHORT SECTION (Revealed Below When Tapped / Filtered) -->
+    <section id="cohort-section" aria-labelledby="cohort-grid-heading" class="hidden space-y-8 pb-12" style="scroll-margin-top: 5.5rem;">
       <div class="sb-section-head">
         <span class="sb-section-kicker">Institutional Roster</span>
         <h2 id="cohort-grid-heading" class="sb-section-title">Enrolled Students by Branch</h2>
         <div class="sb-underbar" aria-hidden="true"></div>
+        <button type="button" onclick="hideCohortSection()" class="sb-header-subtab cursor-pointer">
+          <span>Hide Student List</span>
+          <span>&uarr;</span>
+        </button>
       </div>
 
       <div class="space-y-5">
@@ -240,6 +244,41 @@
 
       let activeDept = 'all';
       let activeModalStudentId = null;
+      let cohortVisible = false;
+
+      function syncCohortVisibility(shouldScroll) {
+        const sec = document.getElementById('cohort-section');
+        const btn = document.getElementById('btn-toggle-cohort');
+        const kicker = document.getElementById('btn-cohort-kicker');
+        if (sec) sec.classList.toggle('hidden', !cohortVisible);
+        if (btn) btn.setAttribute('aria-expanded', String(cohortVisible));
+        if (kicker) kicker.textContent = cohortVisible ? 'Showing Below' : 'Show Below';
+        if (cohortVisible && shouldScroll && sec) {
+          requestAnimationFrame(() => {
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      }
+
+      function showCohortSection(shouldScroll = true) {
+        cohortVisible = true;
+        renderStudents();
+        syncCohortVisibility(shouldScroll);
+      }
+
+      function hideCohortSection() {
+        cohortVisible = false;
+        syncCohortVisibility(false);
+      }
+
+      function toggleCohortSection() {
+        if (!cohortVisible) {
+          showCohortSection(true);
+        } else {
+          const sec = document.getElementById('cohort-section');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
 
       function escapeHtml(str) {
         return String(str == null ? '' : str)
@@ -281,14 +320,12 @@
 
       function filterDept(dept, shouldScroll) {
         activeDept = dept || 'all';
+        if (shouldScroll) cohortVisible = true;
         document.querySelectorAll('.sb-flat-filter-btn[data-dept]').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.dept === activeDept);
         });
         renderStudents();
-        if (shouldScroll) {
-          const sec = document.getElementById('cohort-section');
-          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        syncCohortVisibility(Boolean(shouldScroll));
       }
 
       function filterCohortSearch() {
@@ -670,12 +707,19 @@
       function renderAll() {
         renderDepartments();
         renderStudents();
+        syncCohortVisibility(false);
       }
 
       try {
         const params = new URLSearchParams(window.location.search);
         const deptParam = params.get('dept');
-        if (deptParam) activeDept = deptParam;
+        if (deptParam) {
+          activeDept = deptParam;
+          cohortVisible = true;
+        }
+        if (window.location.hash === '#cohort-section') {
+          cohortVisible = true;
+        }
       } catch (e) {}
 
       document.getElementById('dossier-training-form').addEventListener('submit', (e) => {
@@ -700,6 +744,9 @@
       }, sig ? { signal: sig } : undefined);
 
       window.filterDept = filterDept;
+      window.showCohortSection = showCohortSection;
+      window.hideCohortSection = hideCohortSection;
+      window.toggleCohortSection = toggleCohortSection;
       window.filterCohortSearch = filterCohortSearch;
       window.renderStudents = renderStudents;
       window.handleUnbanStudent = handleUnbanStudent;
