@@ -183,7 +183,6 @@
           roleBadge = `<span class="sb-badge sb-badge-amber text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Institute</span>`;
           roleLinks = `
             ${linkHtml('Institute_Interface/index.html', 'Overview', 'bar_chart')}
-            ${linkHtml('Institute_Interface/students.html', 'Student Cohort', 'school')}
             ${linkHtml('Institute_Interface/verifications.html', 'Verifications', 'verified_user')}
             ${linkHtml('Institute_Interface/skill-overview.html', 'Skill Analytics', 'psychology')}
             ${linkHtml('Institute_Interface/department-performance.html', 'Departments', 'domain')}
@@ -432,6 +431,7 @@
     '/institute_interface/skill-overview.html',
     '/institute_interface/department-performance.html',
     '/institute_interface/opportunities.html',
+    '/institute_interface/connections.html',
     '/institute_interface/profile.html'
   ]);
 
@@ -440,6 +440,7 @@
     '/company_interface/opportunities.html',
     '/company_interface/applicants.html',
     '/company_interface/shortlisted.html',
+    '/company_interface/connections.html',
     '/company_interface/jobs.html',
     '/company_interface/internships.html',
     '/company_interface/workshops.html',
